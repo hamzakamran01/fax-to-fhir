@@ -66,9 +66,9 @@ mypy_path = "packages/core/src:packages/platform/src:apps/api/src:apps/worker/sr
 module = ["faxfhir_core", "faxfhir_core.*"]
 strict = true
 
-# boto3 and botocore ship no type information; the S3 adapter wraps them in a typed class.
+# These ship no type information; adapters wrap them in typed functions and classes.
 [[tool.mypy.overrides]]
-module = ["boto3", "boto3.*", "botocore", "botocore.*"]
+module = ["boto3", "boto3.*", "botocore", "botocore.*", "pypdfium2", "pypdfium2.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- pytest
