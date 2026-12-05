@@ -31,7 +31,7 @@ Goal: a fax dropped into the simulator becomes a document with page thumbnails; 
 - [x] 1.5 **F1 ingest**: upload endpoint and simulator; PDF and TIFF up to 30 pages; SHA-256 dedupe; signed webhook endpoint (HMAC) with replay window; email-to-PDF stub (the 30-page limit is enforced by the prepare stage, 1.7, which parses the file)
 - [x] 1.6 **Logging foundation**: structured logging with allow-list redaction; canary PHI log test in CI (formatter-level canary now; whole-pipeline canary extends it once stages exist)
 - [x] 1.7 **F2 page preparation**: split, auto-rotate, deskew, quality score, thumbnails; "needs re-fax" flag (180-degree flips are left to the OCR engine's orientation output in 2.1)
-- [ ] 1.8 **Generator part 1**: Synthea patients, synthetic NPIs with valid check digits, payer alias table, ground truth JSON model
+- [x] 1.8 **Generator part 1**: Synthea patients, synthetic NPIs with valid check digits, payer alias table, ground truth JSON model (`faxfhir-eval generate`: seed 42 gives 340 cases from 170 Synthea patients)
 - [ ] 1.9 **Generator part 2**: 6 referral layouts (Jinja2 + WeasyPrint in Docker), clean tier
 - [ ] 1.10 **Generator part 3**: Augraphy degradation, handwriting fonts, packets and edge cases; split manifest with fixed seed
 - [ ] 1.11 Owner task: print, hand-fill (about 30) and phone-capture (40) documents; label them with the labeling helper
