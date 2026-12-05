@@ -1,11 +1,19 @@
-"""``faxfhir-eval`` command line. Phase 0: commands exist, bodies arrive in Phase 1 and 2."""
+"""``faxfhir-eval`` command line.
+
+faxfhir-eval generate --seed 42 --cases 340      Synthea patients -> referral cases
+faxfhir-eval generate --csv-dir data/synthea/42/csv   reuse an existing Synthea run
+faxfhir-eval run --split smoke --replay          eval runner (task 2.8)
+"""
 
 from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 from faxfhir_evals.splits import Split, assert_split_allowed
+
+DATA_DIR = Path("data")
 
 
 def _not_ready(what: str) -> int:
@@ -13,7 +21,35 @@ def _not_ready(what: str) -> int:
     return 0
 
 
+def generate(args: argparse.Namespace) -> int:
+    from faxfhir_evals.generator.cases import build_cases, write_cases
+    from faxfhir_evals.generator.synthea import load_patients, run_synthea
+
+    csv_dir: Path = args.csv_dir
+    if csv_dir is None:
+        population = max(50, args.cases // 2)
+        sys.stdout.write(
+            f"[faxfhir-eval] running Synthea: {population} patients, seed {args.seed}\n"
+        )
+        csv_dir = run_synthea(
+            jar=args.jar,
+            out_dir=args.out / "synthea" / str(args.seed),
+            population=population,
+            seed=args.seed,
+        )
+    patients = load_patients(csv_dir)
+    cases, providers = build_cases(seed=args.seed, patients=patients, count=args.cases)
+    target = args.out / "cases" / str(args.seed)
+    write_cases(target, cases, providers)
+    sys.stdout.write(
+        f"[faxfhir-eval] wrote {len(cases)} cases from {len(patients)} patients to {target}\n"
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
+    from faxfhir_evals.generator.synthea import DEFAULT_JAR
+
     parser = argparse.ArgumentParser(prog="faxfhir-eval")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -22,13 +58,18 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--release", action="store_true", help="required to read the held-out split")
     run.add_argument("--replay", action="store_true", help="use recorded model and OCR responses")
 
-    sub.add_parser("generate", help="generate the synthetic dataset and ground truth")
+    gen = sub.add_parser("generate", help="generate synthetic referral cases and ground truth")
+    gen.add_argument("--seed", type=int, default=42)
+    gen.add_argument("--cases", type=int, default=340)
+    gen.add_argument("--out", type=Path, default=DATA_DIR)
+    gen.add_argument("--jar", type=Path, default=DEFAULT_JAR)
+    gen.add_argument("--csv-dir", type=Path, default=None, help="skip Synthea, load this CSV dir")
 
     args = parser.parse_args(argv)
     if args.command == "run":
         assert_split_allowed(args.split, release=args.release)
         return _not_ready(f"eval run on split '{args.split}'")
-    return _not_ready("dataset generation")
+    return generate(args)
 
 
 if __name__ == "__main__":
