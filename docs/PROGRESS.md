@@ -14,6 +14,33 @@ Next:
 
 ---
 
+## 2026-12-05: Persistence, queue, audit, storage, logging, ingest (Phase 1, tasks 1.1 to 1.6)
+
+Done:
+
+- `packages/platform` (new): SQLAlchemy 2 models, hand-written Alembic migration 0001, `faxfhir-db` CLI (upgrade, current, verify-audit).
+- Audit log: hash-chained, insert-only (triggers block UPDATE, DELETE, TRUNCATE), advisory-lock serialized appends, payload hashed not stored, allow-listed `detail`.
+- Job queue: `SKIP LOCKED` claim with lease, fencing on `(locked_by, attempts)`, backoff with jitter, dead letter, reaper for crash loops. Worker runner commits stage output and job completion in one transaction.
+- Document transitions with optimistic locking and audit; kill-switch flag (fails closed).
+- S3 object store adapter (SeaweedFS or AWS) plus in-memory store; content-addressed keys in core.
+- Redacting JSON logging: allow-listed extras, no format args, exception class and frames only, third-party text muted; canary test.
+- Ingest: signed fax and email webhooks (HMAC, 5 min replay window, secret rotation), upload route (off by default), SHA-256 dedupe including concurrent uploads, `faxfhir-fax-sim` CLI.
+- CI: new integration job runs against a Postgres 16 service container.
+
+Verified:
+
+- `just check` green: 91 unit tests (Python), 3 Vitest tests, ruff, mypy (40 files), ESLint, tsc.
+- 43 integration tests green against a real PostgreSQL 16.11 (portable binaries on this machine, port 5433), including concurrent claims, lease expiry, fencing, trigger blocks, tamper detection and 8-way concurrent duplicate uploads.
+
+Not done / blocked:
+
+- Docker still not used. SeaweedFS adapter tested with botocore stubs only; a live S3 round trip waits for `just up`.
+- Local `infra/.env` needs two new keys (see `infra/.env.example`, ingest section): `FAXFHIR_WEBHOOK_SECRETS` and `FAXFHIR_ALLOW_UNAUTHENTICATED_UPLOAD`.
+
+Next:
+
+- 1.7 page preparation (needs image and PDF libraries: owner approval), 1.8 generator part 1.
+
 ## 2026-12-05: Project foundation (Phase 0, tasks 0.1 to 0.9)
 
 Done:

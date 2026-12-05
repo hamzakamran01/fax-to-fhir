@@ -28,7 +28,7 @@ Goal: a fax dropped into the simulator becomes a document with page thumbnails; 
 - [x] 1.2 **Audit log skeleton**: append-only hash-chained `audit_events` (insert-only trigger, chain verifier), `record_event()` API, tests including tamper detection
 - [x] 1.3 **Job queue**: `SKIP LOCKED` claim, retries with backoff, dead letter, stage idempotency key; crash-safety tests
 - [x] 1.4 **Object storage adapter**: boto3 `ObjectStore` against SeaweedFS, content-addressed keys
-- [ ] 1.5 **F1 ingest**: upload endpoint and simulator; PDF and TIFF up to 30 pages; SHA-256 dedupe; signed webhook endpoint (HMAC) with replay window; email-to-PDF stub
+- [x] 1.5 **F1 ingest**: upload endpoint and simulator; PDF and TIFF up to 30 pages; SHA-256 dedupe; signed webhook endpoint (HMAC) with replay window; email-to-PDF stub (the 30-page limit is enforced by the prepare stage, 1.7, which parses the file)
 - [x] 1.6 **Logging foundation**: structured logging with allow-list redaction; canary PHI log test in CI (formatter-level canary now; whole-pipeline canary extends it once stages exist)
 - [ ] 1.7 **F2 page preparation**: split, auto-rotate, deskew, quality score, thumbnails; "needs re-fax" flag
 - [ ] 1.8 **Generator part 1**: Synthea patients, synthetic NPIs with valid check digits, payer alias table, ground truth JSON model
