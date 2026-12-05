@@ -25,8 +25,14 @@ Done:
 
 Verified:
 
-- `just lint`, `just typecheck`, `just test` green locally (see the commit for counts).
-- Stack status recorded in the foundation commit message and README.
+- `just check` green locally: ruff, mypy (16 files), ESLint, Prettier, tsc, 20 pytest tests, 3 Vitest tests.
+- All pre-commit hooks pass on every file (gitleaks, repo guard, commit-msg guard).
+- Pushed tree scanned: no private files, business content or personal email.
+
+Not done / blocked:
+
+- `just up` not verified: the Docker Desktop Linux engine returned HTTP 500 and then hung on this machine. Compose file, Dockerfiles and healthchecks are written but have not run yet. Fix: restart Docker Desktop (or `wsl --shutdown`, then start Docker Desktop), then `just up` and `just health`.
+- Medplum admin UI reachability (http://localhost:3000) not yet confirmed, same cause.
 
 Next:
 

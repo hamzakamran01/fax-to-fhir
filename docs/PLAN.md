@@ -14,7 +14,7 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [x] 0.2 Monorepo: uv workspace (Python 3.12) and pnpm workspace (Next.js 16)
 - [x] 0.3 `packages/core` stubs: extraction schema, `DocumentState`, provider Protocols, tests
 - [x] 0.4 API, worker, MCP and evals scaffolds with health endpoints and tests
-- [x] 0.5 Docker Compose: app Postgres, SeaweedFS, Medplum (server, app, Postgres, Valkey), api, worker, web
+- [~] 0.5 Docker Compose: app Postgres, SeaweedFS, Medplum (server, app, Postgres, Valkey), api, worker, web (written; `just up` not yet verified, see PROGRESS.md)
 - [x] 0.6 Tooling: ruff, mypy (strict core), pytest, ESLint, Prettier, tsc, Vitest, pre-commit, gitleaks, repo guard
 - [x] 0.7 CI skeleton (lint, typecheck, tests, secret scan, eval smoke placeholder)
 - [x] 0.8 Docs, ADRs 0001 to 0008, contribution and security policies
