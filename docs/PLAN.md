@@ -51,9 +51,9 @@ Goal: first honest eval report on the held-out set, with per-tier numbers.
 - [ ] 2.2 **LLM providers**: OpenAI (Structured Outputs) and Bedrock adapters behind `LLMProvider`; recording and replay for evals
 - [ ] 2.3 **F3 classification and packet splitting**, versioned prompt `classify_page/v1`
 - [ ] 2.4 **F4 extraction with evidence**, versioned prompt `extract_referral/v1`, evidence checks
-- [ ] 2.5 **F5 validators**: NPI check digit + NPPES lookup (cached, stub in CI), ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement
+- [~] 2.5 **F5 validators**: NPI check digit + NPPES lookup (cached, stub in CI), ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement (all validators done and tested; left: download the CDC ICD-10-CM order file, wire into the validate stage)
 - [ ] 2.6 **F6 confidence and routing**, SLA timers, urgency flags
-- [ ] 2.7 **F7 patient matching** (Jaro-Winkler and weighted features), threshold tuned on dev for precision
+- [~] 2.7 **F7 patient matching** (Jaro-Winkler and weighted features), threshold tuned on dev for precision (matcher and `faxfhir-eval match-eval` done: precision 1.0, recall 0.94 on 170 generated patients; left: Medplum search adapter and the match stage)
 - [ ] 2.8 **F11 eval runner**: metrics, per-tier breakdown, HTML report, smoke baseline, CI gate wired
 - [ ] 2.9 First held-out release run and report
 
