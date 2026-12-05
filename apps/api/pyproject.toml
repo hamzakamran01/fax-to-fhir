@@ -15,6 +15,7 @@ dependencies = [
 
 [project.scripts]
 faxfhir-api = "faxfhir_api.main:run"
+faxfhir-fax-sim = "faxfhir_api.simulator:main"
 
 [tool.uv.sources]
 faxfhir-core = { workspace = true }
