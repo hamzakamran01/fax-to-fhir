@@ -102,3 +102,10 @@ def test_png_output_is_deterministic_and_thumbnail_sized() -> None:
     thumb = thumbnail(PAGE)
     assert thumb.width == 200
     assert thumb.height == round(2200 * 200 / 1700)
+
+
+def test_refax_threshold_matches_versioned_config() -> None:
+    from faxfhir_core.config import load_thresholds
+    from faxfhir_worker.imaging import REFAX_THRESHOLD
+
+    assert load_thresholds().page_quality.refax_below == REFAX_THRESHOLD

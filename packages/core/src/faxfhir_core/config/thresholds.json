@@ -1,0 +1,32 @@
+{
+  "version": "1",
+  "routing": {
+    "critical_min_confidence": 0.8,
+    "highlight_below": 0.9,
+    "validator_factor": {
+      "ok": 1.0,
+      "warning": 0.7,
+      "not_checked": 0.9,
+      "invalid": 0.0,
+      "missing": 0.0
+    },
+    "agreement_factor_no_ocr": 0.5,
+    "classification_min_confidence": 0.85
+  },
+  "matching": {
+    "existing": 0.92,
+    "possible": 0.75,
+    "margin": 0.05
+  },
+  "ocr_agreement": {
+    "agree_at": 0.85
+  },
+  "page_quality": {
+    "refax_below": 0.35
+  },
+  "sla_hours": {
+    "stat": 2,
+    "urgent": 24,
+    "routine": 72
+  }
+}
