@@ -400,10 +400,14 @@ version = "0.0.0"
 source = { editable = "apps/worker" }
 dependencies = [
     { name = "faxfhir-core" },
+    { name = "faxfhir-platform" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "faxfhir-core", editable = "packages/core" }]
+requires-dist = [
+    { name = "faxfhir-core", editable = "packages/core" },
+    { name = "faxfhir-platform", editable = "packages/platform" },
+]
 
 [[package]]
 name = "filelock"

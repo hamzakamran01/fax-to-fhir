@@ -5,13 +5,14 @@ description = "FaxToFHIR pipeline workers: prepare, classify, OCR, extract, vali
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
 authors = [{ name = "Hamza Kamran" }]
-dependencies = ["faxfhir-core"]
+dependencies = ["faxfhir-core", "faxfhir-platform"]
 
 [project.scripts]
 faxfhir-worker = "faxfhir_worker.main:run"
 
 [tool.uv.sources]
 faxfhir-core = { workspace = true }
+faxfhir-platform = { workspace = true }
 
 [build-system]
 requires = ["uv_build>=0.8,<0.14"]
