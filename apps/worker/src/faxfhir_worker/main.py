@@ -14,6 +14,7 @@ import socket
 import threading
 
 from faxfhir_platform.db.engine import make_engine, make_session_factory
+from faxfhir_platform.logs import configure_logging
 from faxfhir_worker.health import start_health_server
 from faxfhir_worker.runner import Runner, RunResult
 from faxfhir_worker.stages import STAGE_HANDLERS
@@ -25,7 +26,11 @@ REAP_EVERY_SECONDS = 60.0
 
 
 def run() -> None:
-    logging.basicConfig(level=os.environ.get("FAXFHIR_LOG_LEVEL", "INFO"))
+    configure_logging(
+        service="worker",
+        level=os.environ.get("FAXFHIR_LOG_LEVEL", "INFO"),
+        env=os.environ.get("FAXFHIR_ENV", "local"),
+    )
     host = os.environ.get("FAXFHIR_WORKER_HEALTH_HOST", "0.0.0.0")  # noqa: S104
     port = int(os.environ.get("FAXFHIR_WORKER_HEALTH_PORT", "8001"))
     database_url = os.environ.get("FAXFHIR_DATABASE_URL", "")
