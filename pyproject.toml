@@ -46,6 +46,7 @@ select = [
 "**/tests/**" = ["S101", "S105", "S106", "S311"]
 # Seeded randomness is the point of the dataset generator; catalogs are one row per line.
 "evals/src/faxfhir_evals/generator/**" = ["S311"]
+"evals/src/faxfhir_evals/matching_eval.py" = ["S311"]
 "evals/src/faxfhir_evals/generator/reasons.py" = ["S311", "E501"]
 "evals/tests/test_generator.py" = ["E501"]
 

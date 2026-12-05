@@ -47,6 +47,20 @@ def generate(args: argparse.Namespace) -> int:
     return 0
 
 
+def match_eval(args: argparse.Namespace) -> int:
+    import dataclasses
+    import json
+
+    from faxfhir_core.matching import Thresholds
+    from faxfhir_evals.matching_eval import evaluate, people_from_cases
+
+    people = people_from_cases(args.cases_file)
+    thresholds = Thresholds(existing=args.existing, possible=args.possible)
+    metrics = evaluate(people, seed=args.seed, thresholds=thresholds)
+    sys.stdout.write(json.dumps(dataclasses.asdict(metrics)) + "\n")
+    return 0 if metrics.precision >= args.min_precision else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     from faxfhir_evals.generator.synthea import DEFAULT_JAR
 
@@ -65,7 +79,16 @@ def main(argv: list[str] | None = None) -> int:
     gen.add_argument("--jar", type=Path, default=DEFAULT_JAR)
     gen.add_argument("--csv-dir", type=Path, default=None, help="skip Synthea, load this CSV dir")
 
+    me = sub.add_parser("match-eval", help="patient-matching precision and recall")
+    me.add_argument("cases_file", type=Path, help="cases.jsonl from `generate`")
+    me.add_argument("--seed", type=int, default=1)
+    me.add_argument("--existing", type=float, default=0.92)
+    me.add_argument("--possible", type=float, default=0.75)
+    me.add_argument("--min-precision", type=float, default=0.98)
+
     args = parser.parse_args(argv)
+    if args.command == "match-eval":
+        return match_eval(args)
     if args.command == "run":
         assert_split_allowed(args.split, release=args.release)
         return _not_ready(f"eval run on split '{args.split}'")
