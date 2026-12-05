@@ -1,0 +1,21 @@
+{
+  "name": "fax-to-fhir",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "Hamza Kamran",
+  "packageManager": "pnpm@11.0.9",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.2"
+  }
+}

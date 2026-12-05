@@ -1,0 +1,56 @@
+# Install with `just setup` (runs `pre-commit install --install-hooks`).
+# Run on everything with `just precommit`.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: detect-private-key
+      - id: no-commit-to-branch
+        args: [--branch, main]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: pnpm exec prettier --write --ignore-unknown
+        language: system
+        types_or: [javascript, jsx, ts, tsx, json, yaml, css, markdown]
+        exclude: ^(docs/PRD\.md|pnpm-lock\.yaml)$
+
+      - id: repo-guard
+        name: repo guard (private files, em dashes, AI attribution, PHI markers)
+        entry: uv run python infra/scripts/repo_guard.py files
+        language: system
+        types: [text]
+
+      - id: commit-msg-guard
+        name: commit message (Conventional Commits, no AI attribution)
+        entry: uv run python infra/scripts/repo_guard.py commit-msg
+        language: system
+        stages: [commit-msg]

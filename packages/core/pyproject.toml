@@ -1,0 +1,16 @@
+[project]
+name = "faxfhir-core"
+version = "0.0.0"
+description = "Shared domain code for FaxToFHIR: schemas, document state machine, provider interfaces."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+authors = [{ name = "Hamza Kamran" }]
+dependencies = ["pydantic==2.14.4"]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "faxfhir_core"

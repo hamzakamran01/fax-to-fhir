@@ -1,0 +1,23 @@
+[project]
+name = "faxfhir-evals"
+version = "0.0.0"
+description = "FaxToFHIR synthetic dataset generator, ground truth, eval runner and reports."
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+authors = [{ name = "Hamza Kamran" }]
+# Heavy generator deps (weasyprint, augraphy, jinja2) are added in Phase 1,
+# after approval, and run inside Docker because WeasyPrint needs GTK/Pango.
+dependencies = ["faxfhir-core"]
+
+[project.scripts]
+faxfhir-eval = "faxfhir_evals.cli:main"
+
+[tool.uv.sources]
+faxfhir-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "faxfhir_evals"

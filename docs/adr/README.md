@@ -1,0 +1,14 @@
+# Architecture Decision Records
+
+Short records of significant decisions. Create one with the template [0000-template.md](0000-template.md); number sequentially; never edit an accepted ADR's decision, supersede it with a new one. Every ADR is also listed in [../DECISIONS.md](../DECISIONS.md).
+
+| ADR                                                     | Title                                              | Status   |
+| ------------------------------------------------------- | -------------------------------------------------- | -------- |
+| [0001](0001-monorepo-layout.md)                         | Monorepo layout with uv and pnpm workspaces        | accepted |
+| [0002](0002-postgres-queue-and-transactional-outbox.md) | Postgres-backed job queue and transactional outbox | accepted |
+| [0003](0003-medplum-ehr-target-hapi-second-adapter.md)  | Medplum as EHR target, HAPI FHIR as second adapter | accepted |
+| [0004](0004-deterministic-pipeline-bounded-llm.md)      | Deterministic pipeline with bounded LLM steps      | accepted |
+| [0005](0005-llm-provider-abstraction.md)                | LLM provider abstraction                           | accepted |
+| [0006](0006-ocr-textract-with-local-fallback.md)        | OCR: Textract main path, local fallback            | accepted |
+| [0007](0007-idempotency.md)                             | Idempotency strategy                               | accepted |
+| [0008](0008-seaweedfs-object-storage.md)                | SeaweedFS for local object storage                 | accepted |
