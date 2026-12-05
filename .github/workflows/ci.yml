@@ -44,7 +44,7 @@ jobs:
       - run: uv sync --all-packages --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy packages/core/src apps/api/src apps/worker/src apps/mcp/src evals/src
+      - run: uv run mypy packages/core/src packages/platform/src apps/api/src apps/worker/src apps/mcp/src evals/src
       - run: uv run pytest -m "not integration" --cov=packages/core/src --cov-report=term-missing
 
   web:

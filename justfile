@@ -5,7 +5,7 @@ set windows-shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
 set dotenv-load := false
 
 compose := "docker compose -f infra/docker-compose.yml --env-file infra/.env"
-py_src := "packages/core/src apps/api/src apps/worker/src apps/mcp/src evals/src"
+py_src := "packages/core/src packages/platform/src apps/api/src apps/worker/src apps/mcp/src evals/src"
 
 # List recipes
 default:
