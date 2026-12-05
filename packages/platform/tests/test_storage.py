@@ -21,7 +21,7 @@ SETTINGS = S3Settings(
     endpoint_url="http://127.0.0.1:8333",
     bucket="test-bucket",
     access_key="test-access",
-    secret_key="test-secret",  # noqa: S106  (fake credential for a stubbed client)
+    secret_key="test-secret",
 )
 
 
@@ -31,7 +31,7 @@ def stubbed() -> tuple[S3ObjectStore, Stubber]:
         "s3",
         endpoint_url=SETTINGS.endpoint_url,
         aws_access_key_id="x",
-        aws_secret_access_key="x",  # noqa: S106
+        aws_secret_access_key="x",
         region_name="us-east-1",
     )
     return S3ObjectStore(SETTINGS, client=client), Stubber(client)

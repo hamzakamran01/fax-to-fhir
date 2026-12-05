@@ -324,6 +324,7 @@ source = { editable = "apps/api" }
 dependencies = [
     { name = "fastapi" },
     { name = "faxfhir-core" },
+    { name = "faxfhir-platform" },
     { name = "pydantic-settings" },
     { name = "uvicorn" },
 ]
@@ -332,6 +333,7 @@ dependencies = [
 requires-dist = [
     { name = "fastapi", specifier = "==0.165.1" },
     { name = "faxfhir-core", editable = "packages/core" },
+    { name = "faxfhir-platform", editable = "packages/platform" },
     { name = "pydantic-settings", specifier = "==2.16.4" },
     { name = "uvicorn", specifier = "==0.55.0" },
 ]
