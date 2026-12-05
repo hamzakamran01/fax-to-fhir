@@ -13,7 +13,7 @@ chain with :func:`faxfhir_core.audit_chain.find_chain_break`.
 from __future__ import annotations
 
 import datetime as dt
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from typing import Any
 
@@ -100,10 +100,7 @@ class VerifyResult:
         return self.broken_at is None
 
 
-def _stream(session: Session, batch_size: int) -> Iterator[ChainEvent]:
-    rows = session.execute(
-        select(AuditEvent).order_by(AuditEvent.seq).execution_options(yield_per=batch_size)
-    ).scalars()
+def _to_chain_events(rows: Iterable[AuditEvent]) -> Iterator[ChainEvent]:
     for row in rows:
         yield ChainEvent(
             seq=row.seq,
@@ -122,13 +119,21 @@ def verify_chain(session: Session, *, batch_size: int = 1000) -> VerifyResult:
     """Recompute the whole chain. Returns the number of events checked and the first break."""
     counted = 0
 
-    def counting() -> Iterator[ChainEvent]:
+    def counting(events: Iterator[ChainEvent]) -> Iterator[ChainEvent]:
         nonlocal counted
-        for event in _stream(session, batch_size):
+        for event in events:
             counted += 1
             yield event
 
-    broken = find_chain_break(counting())
+    # Stream with a server-side cursor; close it explicitly because the check
+    # stops at the first break without draining the rows.
+    result = session.execute(
+        select(AuditEvent).order_by(AuditEvent.seq).execution_options(yield_per=batch_size)
+    ).scalars()
+    try:
+        broken = find_chain_break(counting(_to_chain_events(result)))
+    finally:
+        result.close()
     return VerifyResult(checked=counted, broken_at=broken)
 
 

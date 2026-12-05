@@ -67,7 +67,7 @@ test:
     uv run pytest -m "not integration"
     pnpm -r test
 
-# Run only integration tests (needs `just up`)
+# Run only integration tests (needs Postgres: `just up`, then set FAXFHIR_TEST_DATABASE_URL)
 test-integration:
     uv run pytest -m integration
 
