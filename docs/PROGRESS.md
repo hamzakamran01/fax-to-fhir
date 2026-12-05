@@ -14,6 +14,32 @@ Next:
 
 ---
 
+## 2026-12-05: Page prep, generator, validators, matching, routing (tasks 1.7, 1.8, 2.5 to 2.7)
+
+Done:
+
+- 1.7 page preparation: pdfium/Pillow loading with page and pixel limits, orientation, projection-profile deskew, quality score, thumbnails; idempotent prepare stage that routes to PREPARED or NEEDS_ATTENTION and enqueues classify.
+- 1.8 generator part 1: Synthea runner and CSV loader, synthetic providers with valid NPIs, fictional 555-01xx phones, payer alias table, ICD-10-CM reason catalog, exact ground-truth model; `faxfhir-eval generate`.
+- 2.5 validators: birth date, NANP phone to E.164, ZIP and state, ICD-10-CM shape and code-set lookup, NPI, member id shape, OCR agreement; NPPES stub and cached https client.
+- 2.7 patient matching: Jaro-Winkler, swapped-name and DOB-transposition aware, precision-first decisions; `faxfhir-eval match-eval` harness.
+- 2.6 routing: versioned `thresholds.json`, field confidence = model x validator x agreement, reason codes, priority from explicit text only, SLA due times and queue order.
+
+Verified:
+
+- 220 unit tests green; worker and api integration tests green against local PostgreSQL 16.
+- Real Synthea run (seed 42): 340 cases from 170 patients, all NPIs valid, every payer represented, 18 uninsured.
+- Matching on those patients: precision 1.0, recall 0.94, review rate 0.20 at the default threshold.
+
+Not done / blocked:
+
+- Docker engine still returns HTTP 500 (Docker Desktop needs a restart, see top of this file's previous entry). Blocks 1.9 (WeasyPrint rendering runs in Docker), live S3 and Medplum checks.
+- Stage wiring for 2.5 to 2.7 waits for OCR and LLM providers (2.1, 2.2: provider choice and keys need the owner).
+
+Next:
+
+- Owner: restart Docker Desktop; decide OCR engine (C12) and LLM provider keys for 2.1 and 2.2.
+- Then 1.9 rendering, 2.1 and 2.2 adapters, classify and extract stages.
+
 ## 2026-12-05: Persistence, queue, audit, storage, logging, ingest (Phase 1, tasks 1.1 to 1.6)
 
 Done:
