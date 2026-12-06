@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import uuid
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import (
@@ -24,6 +25,7 @@ from sqlalchemy import (
     Index,
     Integer,
     MetaData,
+    Numeric,
     String,
     Text,
     UniqueConstraint,
@@ -124,6 +126,33 @@ class Page(Base):
     ocr_key: Mapped[str | None] = mapped_column(Text)
     segment_no: Mapped[int | None] = mapped_column(Integer)
     """Logical document within a packet (F3). None for cover sheets and junk."""
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class Extraction(Base):
+    """Extraction result for one referral segment (F4). ``result`` holds PHI: never log it."""
+
+    __tablename__ = "extractions"
+    __table_args__ = (CheckConstraint("segment_no >= 1", name="extraction_segment_positive"),)
+
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("inbound_documents.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    segment_no: Mapped[int] = mapped_column(Integer, primary_key=True)
+    schema_version: Mapped[str] = mapped_column(String(16), nullable=False)
+    prompt_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    prompt_version: Mapped[str] = mapped_column(String(16), nullable=False)
+    provider: Mapped[str] = mapped_column(String(32), nullable=False)
+    model: Mapped[str] = mapped_column(String(128), nullable=False)
+    input_tokens: Mapped[int] = mapped_column(Integer, nullable=False)
+    output_tokens: Mapped[int] = mapped_column(Integer, nullable=False)
+    cost_usd: Mapped[Decimal] = mapped_column(Numeric(12, 6), nullable=False)
+    latency_ms: Mapped[int] = mapped_column(Integer, nullable=False)
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    checks: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    """Per-field outcome counts of the evidence checks (no values)."""
     created_at: Mapped[dt.datetime] = _now()
 
 

@@ -297,3 +297,23 @@ def test_factory(tmp_path: Path) -> None:
     assert rec.name == "openai"
     with pytest.raises(ValueError, match="FAXFHIR_LLM_PROVIDER"):
         build_llm_provider({"FAXFHIR_LLM_PROVIDER": "magic"})
+
+
+# ------------------------------------------------------------------ real schemas
+
+
+@pytest.mark.parametrize("schema_name", ["PacketClassification", "ReferralDraft"])
+def test_pipeline_schemas_are_valid_openai_strict_schemas(schema_name: str) -> None:
+    from openai.lib._parsing._completions import type_to_response_format_param
+
+    from faxfhir_core.classification import PacketClassification
+    from faxfhir_core.extraction_draft import ReferralDraft
+
+    schema = {"PacketClassification": PacketClassification, "ReferralDraft": ReferralDraft}[
+        schema_name
+    ]
+    param = type_to_response_format_param(schema)
+    assert isinstance(param, dict)
+    body = param["json_schema"]
+    assert body["strict"] is True
+    assert body["schema"]["additionalProperties"] is False
