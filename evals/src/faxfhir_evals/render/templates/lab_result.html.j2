@@ -1,0 +1,25 @@
+{% extends "base.html.j2" %}
+{% import "macros.html.j2" as m with context %}
+{% block style %}
+  body { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 9.5pt; }
+  .labs td, .labs th { border-bottom: 1px solid #000; padding: 3px 6px; text-align: left; }
+  .flag { font-weight: bold; }
+{% endblock %}
+{% block body %}
+<div class="page">
+  {{ m.fax_header(1) }}
+  <h1 style="font-size: 13pt;">LABORATORY REPORT</h1>
+  <p>Northgate Clinical Laboratory &middot; CLIA 00D0000000 (sample)</p>
+  <table class="small">
+    <tr><td><b>Patient:</b> {{ patient.display_name }}</td><td><b>DOB:</b> {{ patient.birth_date }}</td><td><b>Sex:</b> {{ patient.sex }}</td></tr>
+    <tr><td><b>Ordering:</b> {{ referrer.name }}</td><td><b>Collected:</b> {{ form_date }}</td><td><b>Status:</b> Final</td></tr>
+  </table>
+  <table class="labs" style="margin-top: 12px;">
+    <tr><th>Test</th><th>Result</th><th>Flag</th><th>Units</th><th>Reference range</th></tr>
+    {% for row in labs %}
+    <tr><td>{{ row.test }}</td><td>{{ row.value }}</td><td class="flag">{{ row.flag }}</td><td>{{ row.units }}</td><td>{{ row.range }}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="small" style="margin-top: 20px;">Results reviewed electronically. Contact the laboratory with questions.</p>
+</div>
+{% endblock %}

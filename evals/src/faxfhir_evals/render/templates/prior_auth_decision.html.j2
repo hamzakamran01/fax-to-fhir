@@ -1,0 +1,18 @@
+{% extends "base.html.j2" %}
+{% import "macros.html.j2" as m with context %}
+{% block body %}
+<div class="page">
+  {{ m.fax_header(1) }}
+  <h1>PRIOR AUTHORIZATION DETERMINATION</h1>
+  <p>{{ coverage.payer_name }} Utilization Management &middot; Fax (800) 555-0190</p>
+  <p>Date of notice: {{ form_date }}</p>
+  <table class="small" style="margin: 10px 0;">
+    <tr><td><b>Member:</b> {{ patient.display_name }}</td><td><b>Member ID:</b> {{ coverage.member_id }}</td></tr>
+    <tr><td><b>Requesting provider:</b> {{ referrer.name }}</td><td><b>NPI:</b> {{ referrer.npi }}</td></tr>
+    <tr><td><b>Service:</b> {{ referral.specialty }} {{ referral.service | lower }}</td><td><b>Reference #:</b> {{ auth_number }}</td></tr>
+  </table>
+  <p><b>Decision: {{ auth_decision }}</b></p>
+  <p>{% if auth_decision == "APPROVED" %}The requested service is authorized for one visit within 90 days of this notice.{% else %}The request does not meet medical necessity criteria based on the information provided. You may submit additional clinical information or request a peer-to-peer review.{% endif %}</p>
+  <p class="small muted">This notice is not a guarantee of payment.</p>
+</div>
+{% endblock %}

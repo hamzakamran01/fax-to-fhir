@@ -1,0 +1,1702 @@
+{
+  "doc-42-clean-0000": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0001": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0002": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0003": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0004": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0005": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0006": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0007": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0008": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0009": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0010": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0011": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0012": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0013": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0014": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0015": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0016": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0017": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0018": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0019": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0020": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0021": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0022": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0023": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0024": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0025": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0026": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0027": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0028": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0029": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0030": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0031": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0032": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0033": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0034": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0035": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0036": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0037": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0038": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0039": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0040": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0041": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0042": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0043": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0044": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0045": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0046": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0047": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0048": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0049": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0050": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0051": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0052": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0053": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0054": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0055": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0056": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0057": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0058": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0059": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0060": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0061": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0062": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0063": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0064": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0065": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0066": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0067": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0068": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0069": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0070": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0071": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0072": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0073": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0074": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0075": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0076": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0077": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "clean"
+  },
+  "doc-42-clean-0078": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-clean-0079": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "clean"
+  },
+  "doc-42-degraded-0000": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0001": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0002": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0003": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0004": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0005": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0006": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0007": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0008": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0009": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0010": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0011": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0012": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0013": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0014": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0015": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0016": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0017": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0018": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0019": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0020": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0021": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0022": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0023": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0024": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0025": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0026": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0027": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0028": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0029": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0030": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0031": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0032": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0033": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0034": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0035": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0036": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0037": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0038": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0039": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0040": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0041": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0042": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0043": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0044": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0045": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0046": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0047": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0048": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0049": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0050": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0051": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0052": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0053": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0054": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0055": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0056": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0057": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0058": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0059": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0060": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0061": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0062": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0063": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0064": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0065": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0066": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0067": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0068": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0069": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0070": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0071": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0072": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0073": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0074": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0075": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0076": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0077": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0078": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0079": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0080": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0081": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0082": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0083": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0084": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0085": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0086": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0087": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0088": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0089": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0090": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0091": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0092": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0093": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0094": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0095": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0096": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0097": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0098": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0099": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0100": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0101": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0102": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0103": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0104": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0105": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0106": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0107": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0108": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0109": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0110": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0111": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0112": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0113": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0114": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0115": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0116": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0117": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0118": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "degraded"
+  },
+  "doc-42-degraded-0119": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "degraded"
+  },
+  "doc-42-handwritten-0000": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0001": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0002": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0003": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0004": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0005": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0006": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0007": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0008": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0009": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0010": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0011": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0012": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0013": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0014": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0015": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0016": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0017": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0018": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0019": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0020": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0021": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0022": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0023": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0024": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0025": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0026": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0027": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0028": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0029": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0030": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0031": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0032": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0033": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0034": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0035": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0036": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0037": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0038": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0039": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0040": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0041": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0042": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0043": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0044": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0045": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0046": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0047": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0048": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0049": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0050": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0051": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0052": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0053": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0054": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0055": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0056": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0057": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0058": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-handwritten-0059": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "handwritten"
+  },
+  "doc-42-packets_edge_cases-0000": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0001": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0002": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0003": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0004": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0005": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0006": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0007": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0008": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0009": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0010": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0011": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0012": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0013": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0014": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0015": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0016": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0017": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0018": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0019": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0020": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0021": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0022": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0023": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0024": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0025": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0026": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0027": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0028": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0029": {
+    "smoke": true,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0030": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0031": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0032": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0033": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0034": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0035": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0036": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0037": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0038": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-packets_edge_cases-0039": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "packets_edge_cases"
+  },
+  "doc-42-real_world_capture-0000": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0001": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0002": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0003": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0004": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0005": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0006": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0007": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0008": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0009": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0010": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0011": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0012": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0013": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0014": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0015": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0016": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0017": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0018": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0019": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0020": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0021": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0022": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0023": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0024": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0025": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0026": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0027": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0028": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0029": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0030": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0031": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0032": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0033": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0034": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0035": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0036": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0037": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0038": {
+    "smoke": false,
+    "split": "held_out",
+    "tier": "real_world_capture"
+  },
+  "doc-42-real_world_capture-0039": {
+    "smoke": false,
+    "split": "dev",
+    "tier": "real_world_capture"
+  }
+}

@@ -1,0 +1,18 @@
+{% extends "base.html.j2" %}
+{% import "macros.html.j2" as m with context %}
+{% block body %}
+<div class="page">
+  {{ m.fax_header(1) }}
+  <h1>REQUEST FOR MEDICAL RECORDS</h1>
+  <p>Date: {{ form_date }}</p>
+  <p>To: Medical Records, {{ to_clinic }}<br>From: {{ referrer.practice }}, phone {{ referrer.phone }}, fax {{ referrer.fax }}</p>
+  <p>Please send copies of the following records for our mutual patient:</p>
+  <table class="small" style="margin: 8px 0 12px;">
+    <tr><td><b>Patient name:</b> {{ patient.display_name }}</td><td><b>DOB:</b> {{ patient.birth_date }}</td></tr>
+  </table>
+  <p>&#9746; Office visit notes (last 12 months) &nbsp; &#9746; Consult reports &nbsp; &#9744; Imaging &nbsp; &#9746; Lab results</p>
+  <p>Purpose: continuity of care. A signed patient authorization is on file at our office.</p>
+  <p style="margin-top: 30px;">Requested by: {{ referrer.name }}</p>
+  <p class="small muted">This is not a referral. Please do not schedule an appointment.</p>
+</div>
+{% endblock %}

@@ -14,6 +14,29 @@ Next:
 
 ---
 
+## 2026-12-06: Generator part 3 and CI repair (tasks 1.9, 1.10)
+
+Done:
+
+- 1.9 generator part 2 merged: six referral layouts rendered with Jinja2 and WeasyPrint in the generator image.
+- 1.10 generator part 3: Augraphy degradation profiles (scan, fax fine, standard, heavy) with explicit skew, handwriting fonts, packets and edge-case documents (cover sheets, lab results, insurance cards, refill and records requests, prior auth decisions, junk ads), owner print kits, manifest and patient-grouped splits; `just data-build` and `just data-attach`.
+- Split manifest committed as `evals/splits/seed-42.json` (document id to split only, no case data).
+- CI repair: `render/degrade.py` had reached main before `render/specs.py` and augraphy, breaking mypy; removed in PR #18 and restored here with its dependencies.
+
+Verified:
+
+- `just check` green: 297 tests passed, 6 skipped (WeasyPrint needs Pango outside the generator image).
+- `just data-build` (seed 42): 270 generated documents, 70 owner documents planned with truth and print kits.
+
+Not done / blocked:
+
+- 1.11 is an owner task: print, hand-fill and phone-capture the 70 owner documents.
+- Dependabot PRs #4 (node 26 image), #10 (valkey 9) and #11 (@types/node 26) wait for a local `just up` check.
+
+Next:
+
+- 2.1 OCR providers.
+
 ## 2026-12-05: Page prep, generator, validators, matching, routing (tasks 1.7, 1.8, 2.5 to 2.7)
 
 Done:

@@ -10,9 +10,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_PYTHON_DOWNLOADS=never
 COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /usr/local/bin/uv
 # Pango/HarfBuzz for WeasyPrint; DejaVu and Liberation are the fonts the layouts name.
+# libgl1 and libglib2.0-0 are runtime libraries of opencv-python (used by Augraphy).
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 \
+        libgl1 libglib2.0-0 \
         fonts-dejavu-core fonts-liberation \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
@@ -24,7 +26,8 @@ COPY apps/api ./apps/api
 COPY apps/worker ./apps/worker
 COPY apps/mcp ./apps/mcp
 COPY evals ./evals
-RUN --mount=type=cache,target=/root/.cache/uv \
+# Own cache id: never contends with the app images' uv cache lock.
+RUN --mount=type=cache,id=uv-generator,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-editable --package faxfhir-evals --extra render
 
 FROM base AS runtime

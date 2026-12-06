@@ -1,0 +1,18 @@
+{% extends "base.html.j2" %}
+{% block style %}
+  body { font-size: 11pt; }
+  td { border-bottom: 1px solid #999; padding: 4px 8px; }
+  td.k { width: 2.2in; color: #333; }
+  .id { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 13pt; }
+{% endblock %}
+{% block body %}
+<div class="page">
+  <h1>Fill sheet <span class="id">{{ document_id }}</span></h1>
+  <p class="small">Write these values by hand on the blank {{ layout_label }} form with the same id. Leave a box empty when its value is empty here. Do not write the id on the form. When done, scan or photograph it and run <span class="id">faxfhir-eval attach {{ document_id }} &lt;file&gt;</span>.</p>
+  <table>
+    {% for label, value in rows %}
+    <tr><td class="k">{{ label }}</td><td>{{ value }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
