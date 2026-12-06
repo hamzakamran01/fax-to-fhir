@@ -19,6 +19,7 @@ from faxfhir_platform.logs import configure_logging
 from faxfhir_platform.ocr import build_ocr_provider
 from faxfhir_platform.storage import S3ObjectStore, S3Settings
 from faxfhir_worker.health import start_health_server
+from faxfhir_worker.references import build_npi_registry, load_icd10_codes
 from faxfhir_worker.runner import Runner, RunResult
 from faxfhir_worker.stages import build_handlers
 
@@ -59,6 +60,8 @@ def run() -> None:
                 store,
                 ocr=build_ocr_provider(os.environ, store) if model_stages else None,
                 llm=build_llm_provider(os.environ) if model_stages else None,
+                icd10_codes=load_icd10_codes(os.environ),
+                npi_registry=build_npi_registry(os.environ),
             ),
             worker_id=f"{socket.gethostname()}:{os.getpid()}",
         )

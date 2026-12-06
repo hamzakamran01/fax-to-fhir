@@ -7,9 +7,10 @@ succeeded (see :mod:`faxfhir_worker.runner`). Stages are added task by task
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 
 from faxfhir_core.providers import LLMProvider, ObjectStore
+from faxfhir_core.validation import NpiRegistryCheck
 from faxfhir_platform.ocr import CachedOCR
 from faxfhir_worker.runner import Handler
 from faxfhir_worker.stages.classify import STAGE as CLASSIFY
@@ -18,6 +19,8 @@ from faxfhir_worker.stages.extract import STAGE as EXTRACT
 from faxfhir_worker.stages.extract import ExtractStage
 from faxfhir_worker.stages.prepare import STAGE as PREPARE
 from faxfhir_worker.stages.prepare import PrepareStage
+from faxfhir_worker.stages.validate import STAGE as VALIDATE
+from faxfhir_worker.stages.validate import ValidateStage
 
 
 def build_handlers(
@@ -25,13 +28,18 @@ def build_handlers(
     *,
     ocr: CachedOCR | None = None,
     llm: LLMProvider | None = None,
+    icd10_codes: Collection[str] | None = None,
+    npi_registry: NpiRegistryCheck | None = None,
 ) -> Mapping[str, Handler]:
     """Wire every implemented stage to its dependencies.
 
     Model stages are registered only when OCR and a model provider are configured;
     without them documents wait in the queue at that stage.
     """
-    handlers: dict[str, Handler] = {PREPARE: PrepareStage(store)}
+    handlers: dict[str, Handler] = {
+        PREPARE: PrepareStage(store),
+        VALIDATE: ValidateStage(store, icd10_codes=icd10_codes, npi_registry=npi_registry),
+    }
     if ocr is not None and llm is not None:
         handlers[CLASSIFY] = ClassifyStage(store, ocr, llm)
         handlers[EXTRACT] = ExtractStage(store, llm)

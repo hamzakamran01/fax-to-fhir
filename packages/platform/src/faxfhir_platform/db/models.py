@@ -153,6 +153,8 @@ class Extraction(Base):
     result: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     checks: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     """Per-field outcome counts of the evidence checks (no values)."""
+    validation: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    """Validator checks and OCR agreement per field (F5). Holds normalized PHI."""
     created_at: Mapped[dt.datetime] = _now()
 
 
