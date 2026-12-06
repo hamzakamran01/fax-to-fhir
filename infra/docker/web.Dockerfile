@@ -2,7 +2,7 @@
 # Next.js standalone image. Build from the repo root:
 #   docker build -f infra/docker/web.Dockerfile .
 
-FROM node:24-slim AS base
+FROM node:26-slim AS base
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm install -g pnpm@11.0.9 --no-fund --no-audit
 WORKDIR /repo
@@ -15,7 +15,7 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 COPY apps/web ./apps/web
 RUN pnpm --filter @faxfhir/web build
 
-FROM node:24-slim AS runtime
+FROM node:26-slim AS runtime
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3100 HOSTNAME=0.0.0.0
 WORKDIR /app
 COPY --from=build --chown=node:node /repo/apps/web/.next/standalone ./
