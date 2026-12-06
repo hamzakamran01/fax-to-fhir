@@ -21,7 +21,7 @@ x-healthcheck-defaults: &hc
 services:
   # ------------------------------------------------------------------ app data
   app-postgres:
-    image: postgres:16.16
+    image: postgres:19.0
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${APP_DB_NAME}
@@ -75,7 +75,7 @@ services:
 
   # ------------------------------------------------------------------ Medplum (EHR target)
   medplum-postgres:
-    image: postgres:16.16
+    image: postgres:19.0
     restart: unless-stopped
     environment:
       POSTGRES_USER: medplum
