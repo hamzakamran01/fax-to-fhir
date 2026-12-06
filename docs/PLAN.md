@@ -24,9 +24,9 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 
 Goal: a fax dropped into the simulator becomes a document with page thumbnails; 340 labeled synthetic documents exist.
 
-- [ ] 1.1 **Database layer**: SQLAlchemy 2 + psycopg 3 + Alembic; migrations for `inbound_documents`, `pages`, `jobs`, `audit_events`, `settings_flags`; integration test fixture against compose Postgres
-- [ ] 1.2 **Audit log skeleton**: append-only hash-chained `audit_events` (insert-only trigger, chain verifier), `record_event()` API, tests including tamper detection
-- [ ] 1.3 **Job queue**: `SKIP LOCKED` claim, retries with backoff, dead letter, stage idempotency key; crash-safety tests
+- [x] 1.1 **Database layer**: SQLAlchemy 2 + psycopg 3 + Alembic; migrations for `inbound_documents`, `pages`, `jobs`, `audit_events`, `settings_flags`; integration test fixture against compose Postgres
+- [x] 1.2 **Audit log skeleton**: append-only hash-chained `audit_events` (insert-only trigger, chain verifier), `record_event()` API, tests including tamper detection
+- [x] 1.3 **Job queue**: `SKIP LOCKED` claim, retries with backoff, dead letter, stage idempotency key; crash-safety tests
 - [ ] 1.4 **Object storage adapter**: boto3 `ObjectStore` against SeaweedFS, content-addressed keys
 - [ ] 1.5 **F1 ingest**: upload endpoint and simulator; PDF and TIFF up to 30 pages; SHA-256 dedupe; signed webhook endpoint (HMAC) with replay window; email-to-PDF stub
 - [ ] 1.6 **Logging foundation**: structured logging with allow-list redaction; canary PHI log test in CI

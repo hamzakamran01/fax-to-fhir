@@ -18,13 +18,18 @@ Conventions: `id` is a UUIDv7 (time-ordered). All timestamps are `timestamptz` i
 | `reviewer_edits`             | task_id, field_path, before, after, editor, edited_at                                                                 | Feeds the eval set (labeled cases).                                                                          |
 | `fhir_writes`                | `idempotency_key` UNIQUE, document_id, bundle_hash, state, attempts, response_ids, last_error                         | One row per approval.                                                                                        |
 | `outbox`                     | id, kind, payload, attempts, next_attempt_at, done_at                                                                 | Written in the same transaction as the approval.                                                             |
-| `audit_events`               | id, seq, actor, action, object_ref, payload_hash, prev_hash, hash, created_at                                         | Append-only, hash-chained. See below.                                                                        |
+| `audit_events`               | id, seq, actor, action, object_ref, detail, payload_hash, prev_hash, hash, created_at                                 | Append-only, hash-chained. See below.                                                                        |
 | `settings_flags`             | key, value, updated_by, updated_at                                                                                    | Kill switch (`writes_paused`) and similar.                                                                   |
 | `eval_runs` / `eval_results` | dataset_version, split, git_sha, prompt_version, metrics_json; per-document and per-field outcomes                    |                                                                                                              |
 
 ### Audit hash chain
 
-`hash = sha256(prev_hash || seq || actor || action || object_ref || payload_hash || created_at)`. The table is insert-only (a trigger rejects UPDATE and DELETE; the app role has no UPDATE or DELETE grant). `payload_hash` is a hash of the event payload, so the audit table never stores PHI values directly. A verifier job recomputes the chain and alerts on a break.
+`hash = sha256(canonical_json([prev_hash, seq, actor, action, object_ref, detail, payload_hash, created_at]))`. Fields are encoded as one canonical JSON array (sorted keys, no whitespace, timestamps as UTC with microseconds) so field boundaries are unambiguous. The rules live in `packages/core/src/faxfhir_core/audit_chain.py`.
+
+- The table is insert-only: triggers reject UPDATE, DELETE and TRUNCATE. In a real deployment the app role also gets no UPDATE or DELETE grant.
+- `payload_hash` is a hash of the event payload, which is never stored, so the audit table holds no PHI. `detail` is a small stored map of non-PHI facts (states, stage, counts) whose keys are allow-listed in code.
+- Appends are serialized with a transaction-scoped advisory lock, so concurrent writers cannot fork the chain, and a rolled-back transaction leaves no gap.
+- `faxfhir-db verify-audit` recomputes the whole chain and exits non-zero on the first break (edited, deleted or inserted rows).
 
 ## 2. FHIR R4 resource mapping
 

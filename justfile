@@ -5,7 +5,7 @@ set windows-shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
 set dotenv-load := false
 
 compose := "docker compose -f infra/docker-compose.yml --env-file infra/.env"
-py_src := "packages/core/src apps/api/src apps/worker/src apps/mcp/src evals/src"
+py_src := "packages/core/src packages/platform/src apps/api/src apps/worker/src apps/mcp/src evals/src"
 
 # List recipes
 default:
@@ -67,7 +67,7 @@ test:
     uv run pytest -m "not integration"
     pnpm -r test
 
-# Run only integration tests (needs `just up`)
+# Run only integration tests (needs Postgres: `just up`, then set FAXFHIR_TEST_DATABASE_URL)
 test-integration:
     uv run pytest -m integration
 
