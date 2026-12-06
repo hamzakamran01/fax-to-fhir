@@ -50,7 +50,7 @@ Goal: first honest eval report on the held-out set, with per-tier numbers.
 - [x] 2.1 **OCR providers**: local engine adapter (choice via ADR) and Textract adapter; OCR cache by page hash (Tesseract 5 in the worker image, ADR 0009; Textract on recorded responses)
 - [x] 2.2 **LLM providers**: OpenAI (Structured Outputs) and Bedrock adapters behind `LLMProvider`; recording and replay for evals (both tested offline; prompts as versioned package data)
 - [x] 2.3 **F3 classification and packet splitting**, versioned prompt `classify_page/v1` (classify stage: OCR, one model call per document, deterministic split into `pages.segment_no`)
-- [ ] 2.4 **F4 extraction with evidence**, versioned prompt `extract_referral/v1`, evidence checks
+- [x] 2.4 **F4 extraction with evidence**, versioned prompt `extract_referral/v1`, evidence checks (OCR grounding of every value, per-segment results in `extractions`)
 - [~] 2.5 **F5 validators**: NPI check digit + NPPES lookup (cached, stub in CI), ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement (all validators done and tested; left: download the CDC ICD-10-CM order file, wire into the validate stage)
 - [~] 2.6 **F6 confidence and routing**, SLA timers, urgency flags (routing, priority, SLA and versioned `thresholds.json` done and tested; left: the route stage that persists decisions)
 - [~] 2.7 **F7 patient matching** (Jaro-Winkler and weighted features), threshold tuned on dev for precision (matcher and `faxfhir-eval match-eval` done: precision 1.0, recall 0.94 on 170 generated patients; left: Medplum search adapter and the match stage)
