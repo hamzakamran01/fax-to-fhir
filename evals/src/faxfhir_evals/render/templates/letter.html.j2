@@ -1,0 +1,42 @@
+{% extends "base.html.j2" %}
+{% import "macros.html.j2" as m with context %}
+{% block style %}
+  body { font-family: "DejaVu Serif", "Liberation Serif", Georgia, serif; font-size: 11pt; line-height: 1.45; }
+  .letterhead { text-align: center; border-bottom: 1px solid #000; padding-bottom: 6px; margin-bottom: 18px; }
+  .letterhead .practice { font-size: 17pt; font-variant: small-caps; letter-spacing: 1px; }
+  .re { margin: 14px 0; }
+  .re td { padding: 1px 10px 1px 0; vertical-align: top; }
+  p { margin: 0 0 10px; }
+{% endblock %}
+{% block body %}
+<div class="page">
+  {{ m.fax_header(1) }}
+  <div class="letterhead">
+    <div class="practice">{{ referrer.practice }}</div>
+    <div class="small">Phone {{ referrer.phone }} &nbsp;|&nbsp; Fax {{ referrer.fax }}</div>
+  </div>
+  <p>{{ form_date }}</p>
+  <p>{{ to_clinic }}<br>Referral Intake{% if referral.specialty %}, {{ referral.specialty }}{% endif %}<br>Fax {{ to_fax }}</p>
+  <table class="re">
+    <tr><td><b>RE:</b></td><td>{{ patient.display_name }}</td></tr>
+    <tr><td><b>DOB:</b></td><td>{{ patient.birth_date }}{% if patient.sex %} &nbsp;&nbsp; <b>Sex:</b> {{ patient.sex }}{% endif %}</td></tr>
+    {% if referral.priority %}<tr><td><b>Priority:</b></td><td>{{ referral.priority }}</td></tr>{% endif %}
+  </table>
+  <p>Dear Colleague,</p>
+  <p>I am referring {{ patient.full_name }}{% if patient.age is not none %}, a {{ patient.age }}-year-old patient,{% endif %} to your {{ referral.specialty }} service for {{ referral.service | lower }}. Reason for referral: {{ referral.reason_text }}{% if referral.icd10 %} (ICD-10 {{ referral.icd10 }}){% endif %}.</p>
+  {% if referral.priority == "Urgent" or referral.priority == "STAT" %}
+  <p>This referral is {{ referral.priority | upper }}. Please contact the patient as soon as possible.</p>
+  {% endif %}
+  {% if patient.phone or patient.address_line %}
+  <p>{% if patient.phone %}The patient can be reached at {{ patient.phone }}. {% endif %}{% if patient.address_line %}Home address: {{ patient.address_line }}{% if patient.city_line %}, {{ patient.city_line }}{% endif %}.{% endif %}</p>
+  {% endif %}
+  {% if coverage.payer_name %}
+  <p>Insurance: {{ coverage.payer_name }}, member ID {{ coverage.member_id }}{% if coverage.group_number %}, group {{ coverage.group_number }}{% endif %}.</p>
+  {% else %}
+  <p>We do not have insurance information on file for this patient.</p>
+  {% endif %}
+  <p>Relevant office notes are available on request. Thank you for seeing this patient.</p>
+  <p style="margin-top: 26px;">Sincerely,</p>
+  <p style="margin-top: 30px;">{{ referrer.name }}<br>NPI {{ referrer.npi }}<br>{{ referrer.practice }}</p>
+</div>
+{% endblock %}

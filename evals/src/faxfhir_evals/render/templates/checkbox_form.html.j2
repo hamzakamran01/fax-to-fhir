@@ -1,0 +1,83 @@
+{% extends "base.html.j2" %}
+{% import "macros.html.j2" as m with context %}
+{% block style %}
+  body { font-size: 10pt; }
+  .head { text-align: center; border: 2px solid #000; padding: 4px; }
+  .head h1 { margin: 0; font-size: 15pt; }
+  fieldset { border: 1px solid #000; margin: 8px 0 0; padding: 4px 8px 6px; }
+  legend { font-weight: bold; font-size: 9.5pt; padding: 0 4px; }
+  .line td { padding: 3px 4px; vertical-align: bottom; }
+  .line td.l { white-space: nowrap; width: 1%; font-size: 9pt; }
+  .line td.v { border-bottom: 1px solid #000; font-size: 11pt; }
+  .grid { display: flex; flex-wrap: wrap; }
+  .grid span { width: 33%; padding: 1px 0; font-size: 9.5pt; }
+  .box { font-family: "DejaVu Sans", sans-serif; font-size: 11pt; }
+{% endblock %}
+{% macro line(label, value) -%}
+<td class="l">{{ label }}</td><td class="v">{{ value }}</td>
+{%- endmacro %}
+{% block body %}
+<div class="page">
+  {{ m.fax_header(1) }}
+  <div class="head">
+    <h1>SPECIALTY REFERRAL REQUEST</h1>
+    <div class="small">Fax completed form to {{ to_clinic }} at {{ to_fax }}</div>
+  </div>
+
+  <fieldset>
+    <legend>Urgency</legend>
+    {% for option in ["Routine", "Urgent", "STAT"] %}
+    <span class="box">{{ m.check(referral.priority == option) }}</span> {{ option }} &nbsp;&nbsp;&nbsp;
+    {% endfor %}
+    <span class="small muted">&nbsp; (leave blank if not specified)</span>
+  </fieldset>
+
+  <fieldset>
+    <legend>Patient</legend>
+    <table class="line">
+      <tr>{{ line("Patient name:", patient.display_name) }}{{ line("DOB:", patient.birth_date) }}{{ line("Sex:", patient.sex) }}</tr>
+    </table>
+    <table class="line">
+      <tr>{{ line("Address:", patient.address_line) }}{{ line("Phone:", patient.phone) }}</tr>
+    </table>
+    <table class="line">
+      <tr>{{ line("City:", patient.city) }}{{ line("State:", patient.state) }}{{ line("ZIP:", patient.postal_code) }}</tr>
+    </table>
+  </fieldset>
+
+  <fieldset>
+    <legend>Insurance</legend>
+    <table class="line">
+      <tr>{{ line("Plan:", coverage.payer_name) }}{{ line("ID #:", coverage.member_id) }}{{ line("Group:", coverage.group_number) }}</tr>
+    </table>
+  </fieldset>
+
+  <fieldset>
+    <legend>Specialty requested (check one)</legend>
+    <div class="grid">
+      {% for name in specialties %}
+      <span><span class="box">{{ m.check(referral.specialty == name) }}</span> {{ name }}</span>
+      {% endfor %}
+    </div>
+    <table class="line">
+      <tr>{{ line("Service:", referral.service) }}</tr>
+      <tr>{{ line("Reason / diagnosis:", referral.reason_text) }}</tr>
+      <tr>{{ line("ICD-10 code(s):", referral.icd10) }}</tr>
+    </table>
+  </fieldset>
+
+  <fieldset>
+    <legend>Referring provider</legend>
+    <table class="line">
+      <tr>{{ line("Name:", referrer.name) }}{{ line("NPI:", referrer.npi) }}</tr>
+    </table>
+    <table class="line">
+      <tr>{{ line("Practice:", referrer.practice) }}</tr>
+    </table>
+    <table class="line">
+      <tr>{{ line("Phone:", referrer.phone) }}{{ line("Fax:", referrer.fax) }}</tr>
+    </table>
+  </fieldset>
+  <p class="small">Signature: ____________________________ &nbsp;&nbsp; Date: {{ form_date }}</p>
+</div>
+{% endblock %}

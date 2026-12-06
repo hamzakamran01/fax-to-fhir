@@ -14,7 +14,7 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [x] 0.2 Monorepo: uv workspace (Python 3.12) and pnpm workspace (Next.js 16)
 - [x] 0.3 `packages/core` stubs: extraction schema, `DocumentState`, provider Protocols, tests
 - [x] 0.4 API, worker, MCP and evals scaffolds with health endpoints and tests
-- [~] 0.5 Docker Compose: app Postgres, SeaweedFS, Medplum (server, app, Postgres, Valkey), api, worker, web (written; `just up` not yet verified, see PROGRESS.md)
+- [~] 0.5 Docker Compose: app Postgres, SeaweedFS, Medplum (server, app, Postgres, Valkey), api, worker, web (`just up` verified 2026-12-06 for app services; Medplum first-run seed still to confirm)
 - [x] 0.6 Tooling: ruff, mypy (strict core), pytest, ESLint, Prettier, tsc, Vitest, pre-commit, gitleaks, repo guard
 - [x] 0.7 CI skeleton (lint, typecheck, tests, secret scan, eval smoke placeholder)
 - [x] 0.8 Docs, ADRs 0001 to 0008, contribution and security policies
@@ -27,12 +27,12 @@ Goal: a fax dropped into the simulator becomes a document with page thumbnails; 
 - [x] 1.1 **Database layer**: SQLAlchemy 2 + psycopg 3 + Alembic; migrations for `inbound_documents`, `pages`, `jobs`, `audit_events`, `settings_flags`; integration test fixture against compose Postgres
 - [x] 1.2 **Audit log skeleton**: append-only hash-chained `audit_events` (insert-only trigger, chain verifier), `record_event()` API, tests including tamper detection
 - [x] 1.3 **Job queue**: `SKIP LOCKED` claim, retries with backoff, dead letter, stage idempotency key; crash-safety tests
-- [ ] 1.4 **Object storage adapter**: boto3 `ObjectStore` against SeaweedFS, content-addressed keys
-- [ ] 1.5 **F1 ingest**: upload endpoint and simulator; PDF and TIFF up to 30 pages; SHA-256 dedupe; signed webhook endpoint (HMAC) with replay window; email-to-PDF stub
-- [ ] 1.6 **Logging foundation**: structured logging with allow-list redaction; canary PHI log test in CI
-- [ ] 1.7 **F2 page preparation**: split, auto-rotate, deskew, quality score, thumbnails; "needs re-fax" flag
-- [ ] 1.8 **Generator part 1**: Synthea patients, synthetic NPIs with valid check digits, payer alias table, ground truth JSON model
-- [ ] 1.9 **Generator part 2**: 6 referral layouts (Jinja2 + WeasyPrint in Docker), clean tier
+- [x] 1.4 **Object storage adapter**: boto3 `ObjectStore` against SeaweedFS, content-addressed keys
+- [x] 1.5 **F1 ingest**: upload endpoint and simulator; PDF and TIFF up to 30 pages; SHA-256 dedupe; signed webhook endpoint (HMAC) with replay window; email-to-PDF stub (the 30-page limit is enforced by the prepare stage, 1.7, which parses the file)
+- [x] 1.6 **Logging foundation**: structured logging with allow-list redaction; canary PHI log test in CI (formatter-level canary now; whole-pipeline canary extends it once stages exist)
+- [x] 1.7 **F2 page preparation**: split, auto-rotate, deskew, quality score, thumbnails; "needs re-fax" flag (180-degree flips are left to the OCR engine's orientation output in 2.1)
+- [x] 1.8 **Generator part 1**: Synthea patients, synthetic NPIs with valid check digits, payer alias table, ground truth JSON model (`faxfhir-eval generate`: seed 42 gives 340 cases from 170 Synthea patients)
+- [x] 1.9 **Generator part 2**: 6 referral layouts (Jinja2 + WeasyPrint in Docker), clean tier (`just data-render --tier clean --count 80`: 80 PDFs, page counts checked against ground truth)
 - [ ] 1.10 **Generator part 3**: Augraphy degradation, handwriting fonts, packets and edge cases; split manifest with fixed seed
 - [ ] 1.11 Owner task: print, hand-fill (about 30) and phone-capture (40) documents; label them with the labeling helper
 
@@ -51,9 +51,9 @@ Goal: first honest eval report on the held-out set, with per-tier numbers.
 - [ ] 2.2 **LLM providers**: OpenAI (Structured Outputs) and Bedrock adapters behind `LLMProvider`; recording and replay for evals
 - [ ] 2.3 **F3 classification and packet splitting**, versioned prompt `classify_page/v1`
 - [ ] 2.4 **F4 extraction with evidence**, versioned prompt `extract_referral/v1`, evidence checks
-- [ ] 2.5 **F5 validators**: NPI check digit + NPPES lookup (cached, stub in CI), ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement
-- [ ] 2.6 **F6 confidence and routing**, SLA timers, urgency flags
-- [ ] 2.7 **F7 patient matching** (Jaro-Winkler and weighted features), threshold tuned on dev for precision
+- [~] 2.5 **F5 validators**: NPI check digit + NPPES lookup (cached, stub in CI), ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement (all validators done and tested; left: download the CDC ICD-10-CM order file, wire into the validate stage)
+- [~] 2.6 **F6 confidence and routing**, SLA timers, urgency flags (routing, priority, SLA and versioned `thresholds.json` done and tested; left: the route stage that persists decisions)
+- [~] 2.7 **F7 patient matching** (Jaro-Winkler and weighted features), threshold tuned on dev for precision (matcher and `faxfhir-eval match-eval` done: precision 1.0, recall 0.94 on 170 generated patients; left: Medplum search adapter and the match stage)
 - [ ] 2.8 **F11 eval runner**: metrics, per-tier breakdown, HTML report, smoke baseline, CI gate wired
 - [ ] 2.9 First held-out release run and report
 

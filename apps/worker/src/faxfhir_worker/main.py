@@ -14,9 +14,11 @@ import socket
 import threading
 
 from faxfhir_platform.db.engine import make_engine, make_session_factory
+from faxfhir_platform.logs import configure_logging
+from faxfhir_platform.storage import S3ObjectStore, S3Settings
 from faxfhir_worker.health import start_health_server
 from faxfhir_worker.runner import Runner, RunResult
-from faxfhir_worker.stages import STAGE_HANDLERS
+from faxfhir_worker.stages import build_handlers
 
 log = logging.getLogger("faxfhir.worker")
 
@@ -25,7 +27,11 @@ REAP_EVERY_SECONDS = 60.0
 
 
 def run() -> None:
-    logging.basicConfig(level=os.environ.get("FAXFHIR_LOG_LEVEL", "INFO"))
+    configure_logging(
+        service="worker",
+        level=os.environ.get("FAXFHIR_LOG_LEVEL", "INFO"),
+        env=os.environ.get("FAXFHIR_ENV", "local"),
+    )
     host = os.environ.get("FAXFHIR_WORKER_HEALTH_HOST", "0.0.0.0")  # noqa: S104
     port = int(os.environ.get("FAXFHIR_WORKER_HEALTH_PORT", "8001"))
     database_url = os.environ.get("FAXFHIR_DATABASE_URL", "")
@@ -43,13 +49,26 @@ def run() -> None:
         engine = make_engine(database_url)
         runner = Runner(
             session_factory=make_session_factory(engine),
-            handlers=STAGE_HANDLERS,
+            handlers=build_handlers(store_from_env()),
             worker_id=f"{socket.gethostname()}:{os.getpid()}",
         )
         loop(runner, stop)
         engine.dispose()
     server.shutdown()
     log.info("worker stopped")
+
+
+def store_from_env() -> S3ObjectStore:
+    """Object store from the same FAXFHIR_S3_* variables the api reads."""
+    return S3ObjectStore(
+        S3Settings(
+            endpoint_url=os.environ.get("FAXFHIR_S3_ENDPOINT_URL") or None,
+            bucket=os.environ.get("FAXFHIR_S3_BUCKET", "faxfhir-documents"),
+            access_key=os.environ.get("FAXFHIR_S3_ACCESS_KEY") or None,
+            secret_key=os.environ.get("FAXFHIR_S3_SECRET_KEY") or None,
+            region=os.environ.get("FAXFHIR_S3_REGION", "us-east-1"),
+        )
+    )
 
 
 def loop(runner: Runner, stop: threading.Event) -> None:

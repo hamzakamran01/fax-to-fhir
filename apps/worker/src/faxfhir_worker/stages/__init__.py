@@ -9,6 +9,12 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+from faxfhir_core.providers import ObjectStore
 from faxfhir_worker.runner import Handler
+from faxfhir_worker.stages.prepare import STAGE as PREPARE
+from faxfhir_worker.stages.prepare import PrepareStage
 
-STAGE_HANDLERS: Mapping[str, Handler] = {}
+
+def build_handlers(store: ObjectStore) -> Mapping[str, Handler]:
+    """Wire every implemented stage to its dependencies."""
+    return {PREPARE: PrepareStage(store)}

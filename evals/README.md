@@ -11,7 +11,8 @@ Synthetic dataset generator, ground truth, eval runner and reports. Design and r
 | `reports/out/`       | local scratch reports                     | no                          |
 
 ```bash
-just data-gen     # generate the dataset (Phase 1)
+just data-gen     # Synthea patients -> referral cases and ground truth (host, needs Java)
+just data-render --tier clean --count 80   # cases -> fax PDFs in the generator image
 just eval-smoke   # CI gate: smoke split, replay mode
 just eval-full    # held-out release run (requires --release, live providers)
 ```

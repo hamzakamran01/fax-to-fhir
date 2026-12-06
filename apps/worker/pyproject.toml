@@ -5,7 +5,13 @@ description = "FaxToFHIR pipeline workers: prepare, classify, OCR, extract, vali
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
 authors = [{ name = "Hamza Kamran" }]
-dependencies = ["faxfhir-core", "faxfhir-platform"]
+dependencies = [
+    "faxfhir-core",
+    "faxfhir-platform",
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+    "pypdfium2==5.15.2",
+]
 
 [project.scripts]
 faxfhir-worker = "faxfhir_worker.main:run"

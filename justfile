@@ -88,9 +88,17 @@ eval-smoke:
 eval-full:
     uv run faxfhir-eval run --split held_out --release
 
-# Generate the synthetic dataset and ground truth (runs in Docker from Phase 1)
+# Generate referral cases and ground truth from Synthea (host, needs Java)
 data-gen:
     uv run faxfhir-eval generate
+
+# Build the generator image (WeasyPrint with Pango and fonts)
+generator-image:
+    docker build -f infra/docker/generator.Dockerfile -t faxfhir/generator:dev .
+
+# Render cases into fax PDFs inside the generator image (e.g. just data-render --tier clean --count 80)
+data-render *args: generator-image
+    docker run --rm -v "{{justfile_directory()}}/data:/work/data" faxfhir/generator:dev render {{args}}
 
 # ---------------------------------------------------------------- cleanup
 
