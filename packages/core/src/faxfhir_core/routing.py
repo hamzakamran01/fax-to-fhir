@@ -1,0 +1,175 @@
+"""Confidence, routing, priority and SLA (PRD F6). Pure code, explainable by design.
+
+Field confidence = model confidence x validator factor x OCR-agreement factor.
+Each factor comes from the versioned thresholds file, and every factor is kept
+in the result so the review UI can say *why* a field is highlighted.
+
+A document goes to ``NEEDS_ATTENTION`` (with reason codes) when:
+
+* a critical field is missing, invalid, or below ``critical_min_confidence``;
+* patient matching ended in ``possible_duplicate`` (a human must pick);
+* page classification confidence is low;
+* any page needs a re-fax.
+
+Otherwise it is ``READY_FOR_REVIEW``. Confidence never approves anything: it
+only orders the queue and highlights fields (no auto-approval in v1).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from collections.abc import Sequence
+from dataclasses import dataclass
+
+from faxfhir_core.config import Thresholds, load_thresholds
+from faxfhir_core.matching import MatchDecision
+from faxfhir_core.schemas import CRITICAL_FIELD_PATHS, Priority
+from faxfhir_core.state import DocumentState
+from faxfhir_core.validators.agreement import Agreement
+from faxfhir_core.validators.base import Check, Status
+
+PRIORITY_RANK = {Priority.STAT: 0, Priority.URGENT: 1, Priority.ROUTINE: 2}
+
+
+@dataclass(frozen=True, slots=True)
+class FieldInput:
+    field_path: str
+    has_value: bool
+    model_confidence: float
+    check: Check | None = None
+    """Validator result; None when no validator applies to this field."""
+    agreement: Agreement | None = None
+    """OCR agreement; None when not computed (for example no OCR for that page)."""
+
+
+@dataclass(frozen=True, slots=True)
+class FieldAssessment:
+    field_path: str
+    confidence: float
+    validator_factor: float
+    agreement_factor: float
+    critical: bool
+    highlight: bool
+    reason: str | None
+    """Why the field needs attention (``missing``, ``invalid:<code>``, ``low_confidence``)."""
+
+
+def assess_field(field: FieldInput, cfg: Thresholds | None = None) -> FieldAssessment:
+    config = cfg or load_thresholds()
+    routing = config.routing
+    critical = field.field_path in CRITICAL_FIELD_PATHS
+
+    if not field.has_value:
+        return FieldAssessment(
+            field_path=field.field_path,
+            confidence=0.0,
+            validator_factor=routing.validator_factor.missing,
+            agreement_factor=0.0,
+            critical=critical,
+            highlight=critical,
+            reason="missing" if critical else None,
+        )
+
+    status = field.check.status if field.check else Status.OK
+    validator_factor = float(getattr(routing.validator_factor, status.value))
+    if field.agreement is None:
+        agreement_factor = 1.0
+    elif not field.agreement.ocr_found:
+        agreement_factor = routing.agreement_factor_no_ocr
+    elif field.agreement.score >= config.ocr_agreement.agree_at:
+        agreement_factor = 1.0
+    else:
+        agreement_factor = field.agreement.score
+
+    confidence = round(field.model_confidence * validator_factor * agreement_factor, 4)
+    reason: str | None = None
+    if status is Status.INVALID and field.check is not None:
+        reason = f"invalid:{field.check.code}"
+    elif critical and confidence < routing.critical_min_confidence:
+        reason = "low_confidence"
+    return FieldAssessment(
+        field_path=field.field_path,
+        confidence=confidence,
+        validator_factor=validator_factor,
+        agreement_factor=round(agreement_factor, 4),
+        critical=critical,
+        highlight=confidence < routing.highlight_below or reason is not None,
+        reason=reason,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class RoutingDecision:
+    target: DocumentState
+    reasons: tuple[str, ...]
+    """Document-level reason codes, for example ``patient.birth_date:missing``."""
+    fields: tuple[FieldAssessment, ...]
+    priority: Priority
+    sla_due_at: dt.datetime
+    thresholds_version: str
+
+
+def route_document(
+    fields: Sequence[FieldInput],
+    *,
+    received_at: dt.datetime,
+    priority: Priority | None,
+    match_decision: MatchDecision | None,
+    classification_confidence: float | None = None,
+    needs_refax: bool = False,
+    cfg: Thresholds | None = None,
+) -> RoutingDecision:
+    config = cfg or load_thresholds()
+    assessed = tuple(assess_field(f, config) for f in fields)
+    seen = {a.field_path for a in assessed}
+
+    reasons: list[str] = [
+        f"{path}:missing" for path in CRITICAL_FIELD_PATHS if path not in seen
+    ]  # a critical field the extraction did not even report
+    reasons += [f"{a.field_path}:{a.reason}" for a in assessed if a.critical and a.reason]
+    reasons += [f"{a.field_path}:{a.reason}" for a in assessed if not a.critical and a.reason]
+    if match_decision is MatchDecision.POSSIBLE_DUPLICATE:
+        reasons.append("patient_match:possible_duplicate")
+    if (
+        classification_confidence is not None
+        and classification_confidence < config.routing.classification_min_confidence
+    ):
+        reasons.append("classification:low_confidence")
+    if needs_refax:
+        reasons.append("pages:needs_refax")
+
+    blocking = [
+        r
+        for r in reasons
+        if r.split(":", 1)[0] in CRITICAL_FIELD_PATHS
+        or r.startswith(("patient_match:", "classification:", "pages:"))
+    ]
+    effective = priority or Priority.ROUTINE
+    return RoutingDecision(
+        target=DocumentState.NEEDS_ATTENTION if blocking else DocumentState.READY_FOR_REVIEW,
+        reasons=tuple(reasons),
+        fields=assessed,
+        priority=effective,
+        sla_due_at=sla_due_at(received_at, effective, config),
+        thresholds_version=config.version,
+    )
+
+
+def sla_due_at(
+    received_at: dt.datetime, priority: Priority, cfg: Thresholds | None = None
+) -> dt.datetime:
+    if received_at.tzinfo is None:
+        raise ValueError("received_at must be timezone-aware")
+    hours = getattr((cfg or load_thresholds()).sla_hours, priority.value)
+    return received_at + dt.timedelta(hours=float(hours))
+
+
+def queue_sort_key(
+    priority: Priority, sla_due: dt.datetime, received_at: dt.datetime
+) -> tuple[int, dt.datetime, dt.datetime]:
+    """STAT first, then urgent, then routine; within a level, the earliest deadline first."""
+    return (PRIORITY_RANK[priority], sla_due, received_at)
+
+
+def is_overdue(sla_due: dt.datetime, now: dt.datetime) -> bool:
+    return now >= sla_due

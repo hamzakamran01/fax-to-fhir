@@ -1,0 +1,192 @@
+"""SQLAlchemy 2 models for the application database (docs/DATA_MODEL.md).
+
+The Alembic migrations are the source of truth for the schema; these models
+mirror them for typed queries. ``tests/integration/test_migrations.py`` fails if
+the two drift apart.
+
+Columns that may hold PHI are named plainly (``value``, ``before``) and are never
+logged; nothing in this module formats a row into a string.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import uuid
+from typing import Any
+
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    MetaData,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+    text,
+)
+from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+from faxfhir_core.ids import uuid7
+from faxfhir_core.schemas import Priority
+from faxfhir_core.state import DocumentState
+
+NAMING_CONVENTION = {
+    "ix": "ix_%(table_name)s_%(column_0_N_name)s",
+    "uq": "uq_%(table_name)s_%(column_0_N_name)s",
+    "ck": "ck_%(table_name)s_%(constraint_name)s",
+    "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+    "pk": "pk_%(table_name)s",
+}
+
+DOCUMENT_SOURCES = ("upload", "webhook", "email", "simulator")
+JOB_STATES = ("queued", "running", "succeeded", "dead")
+
+
+def _in(column: str, values: tuple[str, ...] | list[str]) -> str:
+    quoted = ", ".join(f"'{v}'" for v in values)
+    return f"{column} IN ({quoted})"
+
+
+class Base(DeclarativeBase):
+    metadata = MetaData(naming_convention=NAMING_CONVENTION)
+
+
+def _uuid_pk() -> Mapped[uuid.UUID]:
+    return mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid7)
+
+
+def _now() -> Mapped[dt.datetime]:
+    return mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class InboundDocument(Base):
+    __tablename__ = "inbound_documents"
+    __table_args__ = (
+        CheckConstraint(_in("source", DOCUMENT_SOURCES), name="source"),
+        CheckConstraint(_in("state", [s.value for s in DocumentState]), name="state"),
+        CheckConstraint(_in("priority", [p.value for p in Priority]), name="priority"),
+        CheckConstraint("size_bytes > 0", name="size_positive"),
+        Index("ix_inbound_documents_state_received_at", "state", "received_at"),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    source: Mapped[str] = mapped_column(String(16), nullable=False)
+    received_at: Mapped[dt.datetime] = _now()
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    storage_key: Mapped[str] = mapped_column(Text, nullable=False)
+    content_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    page_count: Mapped[int | None] = mapped_column(Integer)
+    state: Mapped[str] = mapped_column(
+        String(32), nullable=False, server_default=DocumentState.RECEIVED.value
+    )
+    state_version: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    priority: Mapped[str] = mapped_column(
+        String(16), nullable=False, server_default=Priority.ROUTINE.value
+    )
+    sla_due_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    attention_reason: Mapped[str | None] = mapped_column(String(64))
+    """Reason code for NEEDS_ATTENTION (for example ``needs_refax``). Never free text."""
+    updated_at: Mapped[dt.datetime] = _now()
+
+
+class Page(Base):
+    __tablename__ = "pages"
+    __table_args__ = (
+        CheckConstraint("page_no >= 1", name="page_no_positive"),
+        CheckConstraint("quality_score IS NULL OR quality_score BETWEEN 0 AND 1", name="quality"),
+        Index("ix_pages_sha256", "sha256"),
+    )
+
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("inbound_documents.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    page_no: Mapped[int] = mapped_column(Integer, primary_key=True)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    image_key: Mapped[str] = mapped_column(Text, nullable=False)
+    thumb_key: Mapped[str | None] = mapped_column(Text)
+    quality_score: Mapped[float | None] = mapped_column(Float)
+    needs_refax: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    rotation_degrees: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    skew_degrees: Mapped[float | None] = mapped_column(Float)
+    doc_type: Mapped[str | None] = mapped_column(String(32))
+    doc_type_confidence: Mapped[float | None] = mapped_column(Float)
+    ocr_key: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class Job(Base):
+    __tablename__ = "jobs"
+    __table_args__ = (
+        UniqueConstraint("document_id", "stage", "stage_version"),
+        CheckConstraint(_in("state", JOB_STATES), name="state"),
+        CheckConstraint("attempts >= 0 AND max_attempts >= 1", name="attempts"),
+        # Claim path: queued jobs that are due, and running jobs whose lease may have expired.
+        Index(
+            "ix_jobs_claimable",
+            "run_after",
+            postgresql_where=text("state = 'queued'"),
+        ),
+        Index("ix_jobs_running_locked_at", "locked_at", postgresql_where=text("state = 'running'")),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("inbound_documents.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    stage: Mapped[str] = mapped_column(String(32), nullable=False)
+    stage_version: Mapped[str] = mapped_column(String(16), nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False, server_default="queued")
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    max_attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="5")
+    run_after: Mapped[dt.datetime] = _now()
+    locked_by: Mapped[str | None] = mapped_column(String(128))
+    locked_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    last_error: Mapped[str | None] = mapped_column(String(128))
+    """Exception class name only. Messages can embed values, so they are never stored."""
+    created_at: Mapped[dt.datetime] = _now()
+    updated_at: Mapped[dt.datetime] = _now()
+    finished_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AuditEvent(Base):
+    """Append-only, hash-chained. A trigger rejects UPDATE, DELETE and TRUNCATE."""
+
+    __tablename__ = "audit_events"
+    __table_args__ = (
+        CheckConstraint("seq >= 1", name="seq_positive"),
+        Index("ix_audit_events_object_ref", "object_ref"),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    seq: Mapped[int] = mapped_column(BigInteger, nullable=False, unique=True)
+    actor: Mapped[str] = mapped_column(String(128), nullable=False)
+    action: Mapped[str] = mapped_column(String(64), nullable=False)
+    object_ref: Mapped[str] = mapped_column(String(128), nullable=False)
+    detail: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'{}'::jsonb")
+    )
+    payload_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    prev_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    hash: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class SettingsFlag(Base):
+    __tablename__ = "settings_flags"
+
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    value: Mapped[Any] = mapped_column(JSONB, nullable=False)
+    updated_by: Mapped[str] = mapped_column(String(128), nullable=False)
+    updated_at: Mapped[dt.datetime] = _now()

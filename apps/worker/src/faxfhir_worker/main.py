@@ -1,21 +1,40 @@
-"""Worker process entrypoint. Phase 0: health server plus an idle loop."""
+"""Worker process entrypoint: health server plus the job loop.
+
+Without ``FAXFHIR_DATABASE_URL`` the worker only serves its health endpoint
+(useful for container smoke tests). With it, the worker claims jobs for every
+registered stage. Migrations are applied by the api, not the worker.
+"""
 
 from __future__ import annotations
 
 import logging
 import os
 import signal
+import socket
 import threading
 
+from faxfhir_platform.db.engine import make_engine, make_session_factory
+from faxfhir_platform.logs import configure_logging
+from faxfhir_platform.storage import S3ObjectStore, S3Settings
 from faxfhir_worker.health import start_health_server
+from faxfhir_worker.runner import Runner, RunResult
+from faxfhir_worker.stages import build_handlers
 
 log = logging.getLogger("faxfhir.worker")
 
+IDLE_POLL_SECONDS = 1.0
+REAP_EVERY_SECONDS = 60.0
+
 
 def run() -> None:
-    logging.basicConfig(level=os.environ.get("FAXFHIR_LOG_LEVEL", "INFO"))
+    configure_logging(
+        service="worker",
+        level=os.environ.get("FAXFHIR_LOG_LEVEL", "INFO"),
+        env=os.environ.get("FAXFHIR_ENV", "local"),
+    )
     host = os.environ.get("FAXFHIR_WORKER_HEALTH_HOST", "0.0.0.0")  # noqa: S104
     port = int(os.environ.get("FAXFHIR_WORKER_HEALTH_PORT", "8001"))
+    database_url = os.environ.get("FAXFHIR_DATABASE_URL", "")
 
     stop = threading.Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
@@ -23,10 +42,50 @@ def run() -> None:
 
     server = start_health_server(host, port)
     log.info("worker started", extra={"health_port": port})
-    while not stop.wait(timeout=5.0):
-        pass  # Phase 1+: claim jobs with SELECT ... FOR UPDATE SKIP LOCKED
+    if not database_url:
+        log.warning("FAXFHIR_DATABASE_URL not set; job loop disabled")
+        stop.wait()
+    else:
+        engine = make_engine(database_url)
+        runner = Runner(
+            session_factory=make_session_factory(engine),
+            handlers=build_handlers(store_from_env()),
+            worker_id=f"{socket.gethostname()}:{os.getpid()}",
+        )
+        loop(runner, stop)
+        engine.dispose()
     server.shutdown()
     log.info("worker stopped")
+
+
+def store_from_env() -> S3ObjectStore:
+    """Object store from the same FAXFHIR_S3_* variables the api reads."""
+    return S3ObjectStore(
+        S3Settings(
+            endpoint_url=os.environ.get("FAXFHIR_S3_ENDPOINT_URL") or None,
+            bucket=os.environ.get("FAXFHIR_S3_BUCKET", "faxfhir-documents"),
+            access_key=os.environ.get("FAXFHIR_S3_ACCESS_KEY") or None,
+            secret_key=os.environ.get("FAXFHIR_S3_SECRET_KEY") or None,
+            region=os.environ.get("FAXFHIR_S3_REGION", "us-east-1"),
+        )
+    )
+
+
+def loop(runner: Runner, stop: threading.Event) -> None:
+    """Process jobs until ``stop`` is set. Sleeps only when the queue is empty."""
+    since_reap = REAP_EVERY_SECONDS
+    while not stop.is_set():
+        if since_reap >= REAP_EVERY_SECONDS:
+            runner.reap()
+            since_reap = 0.0
+        try:
+            result = runner.run_once()
+        except Exception as exc:
+            log.warning("job loop error", extra={"error_class": type(exc).__name__})
+            result = RunResult.IDLE
+        if result is RunResult.IDLE:
+            stop.wait(IDLE_POLL_SECONDS)
+            since_reap += IDLE_POLL_SECONDS
 
 
 if __name__ == "__main__":

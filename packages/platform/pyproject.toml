@@ -1,0 +1,28 @@
+[project]
+name = "faxfhir-platform"
+version = "0.0.0"
+description = "FaxToFHIR shared infrastructure: database models and migrations, audit log, job queue, object storage, logging."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+authors = [{ name = "Hamza Kamran" }]
+dependencies = [
+    "faxfhir-core",
+    "sqlalchemy==2.1.10",
+    "psycopg[binary]==3.3.9",
+    "alembic==1.20.1",
+    "boto3==1.44.19",
+]
+
+[project.scripts]
+faxfhir-db = "faxfhir_platform.db.migrate:main"
+
+[tool.uv.sources]
+faxfhir-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "faxfhir_platform"

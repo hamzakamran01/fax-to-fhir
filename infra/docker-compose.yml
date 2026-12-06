@@ -64,10 +64,13 @@ services:
     entrypoint: ['/bin/sh', '-c']
     command:
       - |
+        # Idempotent: create the bucket if missing, then succeed once it is listed.
         for i in 1 2 3 4 5 6 7 8 9 10; do
-          echo "s3.bucket.create -name $$S3_BUCKET" | weed shell -master=s3:9333 && exit 0
+          echo "s3.bucket.create -name $$S3_BUCKET" | weed shell -master=s3:9333 >/dev/null 2>&1
+          echo "s3.bucket.list" | weed shell -master=s3:9333 2>/dev/null | grep -qw "$$S3_BUCKET" && exit 0
           sleep 3
         done
+        echo "bucket $$S3_BUCKET not available" >&2
         exit 1
     environment:
       S3_BUCKET: ${S3_BUCKET}
@@ -184,6 +187,12 @@ services:
       FAXFHIR_LOG_LEVEL: ${FAXFHIR_LOG_LEVEL}
       FAXFHIR_PORT: 8000
       FAXFHIR_DATABASE_URL: postgresql://${APP_DB_USER}:${APP_DB_PASSWORD}@app-postgres:5432/${APP_DB_NAME}
+      FAXFHIR_S3_ENDPOINT_URL: http://s3:8333
+      FAXFHIR_S3_BUCKET: ${S3_BUCKET}
+      FAXFHIR_S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      FAXFHIR_S3_SECRET_KEY: ${S3_SECRET_KEY}
+      FAXFHIR_WEBHOOK_SECRETS: ${FAXFHIR_WEBHOOK_SECRETS}
+      FAXFHIR_ALLOW_UNAUTHENTICATED_UPLOAD: ${FAXFHIR_ALLOW_UNAUTHENTICATED_UPLOAD:-false}
     depends_on:
       app-postgres:
         condition: service_healthy
@@ -215,8 +224,15 @@ services:
       FAXFHIR_LOG_LEVEL: ${FAXFHIR_LOG_LEVEL}
       FAXFHIR_WORKER_HEALTH_PORT: 8001
       FAXFHIR_DATABASE_URL: postgresql://${APP_DB_USER}:${APP_DB_PASSWORD}@app-postgres:5432/${APP_DB_NAME}
+      FAXFHIR_S3_ENDPOINT_URL: http://s3:8333
+      FAXFHIR_S3_BUCKET: ${S3_BUCKET}
+      FAXFHIR_S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      FAXFHIR_S3_SECRET_KEY: ${S3_SECRET_KEY}
     depends_on:
       app-postgres:
+        condition: service_healthy
+      # The api applies migrations at startup; the worker waits for it.
+      api:
         condition: service_healthy
     ports:
       - '127.0.0.1:${WORKER_HEALTH_PORT}:8001'

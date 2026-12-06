@@ -1,0 +1,71 @@
+{% extends "base.html.j2" %}
+{% import "macros.html.j2" as m with context %}
+{% block style %}
+  .cover h1 { font-size: 34pt; letter-spacing: 6px; margin: 0.3in 0 0.2in; }
+  .cover td { padding: 6px 8px; border-bottom: 1px solid #000; font-size: 12pt; }
+  .cover td.k { width: 1.4in; font-weight: bold; }
+  .notice { border: 1px solid #000; padding: 8px; margin-top: 0.5in; font-size: 8.5pt; }
+  td.box { border: 1px solid #000; padding: 3px 5px; vertical-align: top; height: 0.42in; }
+  td.box .label { font-size: 7.5pt; text-transform: uppercase; }
+  td.box .value { font-size: 10.5pt; margin-top: 2px; }
+  h2.bar { background: #ccc; padding: 2px 5px; margin: 10px 0 0; font-size: 9.5pt; }
+  .note p { margin: 0 0 8px; line-height: 1.35; }
+  .note .hdr td { padding: 1px 12px 1px 0; }
+{% endblock %}
+{% block body %}
+<div class="page cover">
+  {{ m.fax_header(1) }}
+  <h1>FAX</h1>
+  <table>
+    <tr><td class="k">To:</td><td>{{ to_clinic }}, Referral Intake</td></tr>
+    <tr><td class="k">Fax:</td><td>{{ to_fax }}</td></tr>
+    <tr><td class="k">From:</td><td>{{ referrer.practice }}</td></tr>
+    <tr><td class="k">Phone:</td><td>{{ referrer.phone }}</td></tr>
+    <tr><td class="k">Fax:</td><td>{{ referrer.fax }}</td></tr>
+    <tr><td class="k">Date:</td><td>{{ form_date }}</td></tr>
+    <tr><td class="k">Pages:</td><td>{{ page_count }} (including cover)</td></tr>
+    <tr><td class="k">Re:</td><td>New patient referral</td></tr>
+  </table>
+  <div class="notice">CONFIDENTIALITY NOTICE: This facsimile contains confidential information intended only for the recipient named above. If you received it in error, notify the sender by telephone and destroy all copies.</div>
+</div>
+
+<div class="page">
+  {{ m.fax_header(2) }}
+  <h1 style="font-size: 14pt;">Referral Form</h1>
+  <h2 class="bar">Patient</h2>
+  <table>
+    <tr>{{ m.box("Name", patient.display_name) }}{{ m.box("DOB", patient.birth_date) }}{{ m.box("Sex", patient.sex) }}</tr>
+    <tr>{{ m.box("Address", patient.address_line) }}{{ m.box("City / State / ZIP", patient.city_line) }}{{ m.box("Phone", patient.phone) }}</tr>
+  </table>
+  <h2 class="bar">Insurance</h2>
+  <table>
+    <tr>{{ m.box("Payer", coverage.payer_name) }}{{ m.box("Member ID", coverage.member_id) }}{{ m.box("Group", coverage.group_number) }}</tr>
+  </table>
+  <h2 class="bar">Request</h2>
+  <table>
+    <tr>{{ m.box("Specialty", referral.specialty) }}{{ m.box("Service", referral.service) }}{{ m.box("Priority", referral.priority) }}</tr>
+    <tr>{{ m.box("Reason", referral.reason_text) }}{{ m.box("ICD-10", referral.icd10) }}<td class="box"></td></tr>
+  </table>
+  <h2 class="bar">Referring provider</h2>
+  <table>
+    <tr>{{ m.box("Name", referrer.name) }}{{ m.box("NPI", referrer.npi) }}{{ m.box("Practice", referrer.practice) }}</tr>
+    <tr>{{ m.box("Phone", referrer.phone) }}{{ m.box("Fax", referrer.fax) }}<td class="box"></td></tr>
+  </table>
+  <p class="small">Office notes attached (page 3).</p>
+</div>
+
+<div class="page note">
+  {{ m.fax_header(3) }}
+  <h1 style="font-size: 14pt;">Progress Note</h1>
+  <table class="hdr small">
+    <tr><td><b>Patient:</b> {{ patient.display_name }}</td><td><b>DOB:</b> {{ patient.birth_date }}</td><td><b>Visit date:</b> {{ form_date }}</td></tr>
+    <tr><td colspan="3"><b>Provider:</b> {{ referrer.name }}, {{ referrer.practice }}</td></tr>
+  </table>
+  <hr>
+  <p><b>Chief complaint / assessment:</b> {{ referral.reason_text }}{% if referral.icd10 %} ({{ referral.icd10 }}){% endif %}.</p>
+  <p><b>Vitals:</b> {{ vitals }}</p>
+  <p><b>Medications:</b> Reviewed and reconciled at this visit. See medication list in the chart.</p>
+  <p><b>Plan:</b> Refer to {{ referral.specialty }} for {{ referral.service | lower }}. Follow up in clinic after the specialist visit. Patient agrees with the plan.</p>
+  <p class="small muted" style="margin-top: 0.4in;">Electronically signed by {{ referrer.name }}.</p>
+</div>
+{% endblock %}

@@ -5,12 +5,20 @@ description = "FaxToFHIR synthetic dataset generator, ground truth, eval runner 
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
 authors = [{ name = "Hamza Kamran" }]
-# Heavy generator deps (weasyprint, augraphy, jinja2) are added in Phase 1,
-# after approval, and run inside Docker because WeasyPrint needs GTK/Pango.
-dependencies = ["faxfhir-core"]
+# Rendering needs Pango (WeasyPrint), so it is an optional extra installed only
+# in the generator image (infra/docker/generator.Dockerfile, `just data-render`).
+dependencies = [
+    "faxfhir-core",
+    "jinja2==3.1.6",
+]
 
 [project.scripts]
 faxfhir-eval = "faxfhir_evals.cli:main"
+
+[project.optional-dependencies]
+render = [
+    "weasyprint==70.0",
+]
 
 [tool.uv.sources]
 faxfhir-core = { workspace = true }

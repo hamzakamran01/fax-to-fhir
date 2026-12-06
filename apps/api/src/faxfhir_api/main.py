@@ -1,18 +1,108 @@
-"""FastAPI application factory and entrypoint."""
+"""FastAPI application factory and entrypoint.
+
+Routes (Phase 1):
+
+    GET  /healthz                 liveness, touches nothing
+    GET  /readyz                  database and object storage reachable
+    POST /v1/webhooks/fax         signed (HMAC) fax delivery, raw PDF or TIFF body
+    POST /v1/webhooks/email       signed (HMAC) raw RFC 822 message; PDF/TIFF attachments
+    POST /v1/documents            direct upload; disabled unless explicitly allowed
+                                  (it has no auth until task 3.1 adds RBAC)
+
+Ingest responses: 202 for a new document, 200 when the file was already
+received (same SHA-256). Error bodies carry a reason code, never input values.
+"""
 
 from __future__ import annotations
 
+import logging
+import time
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from typing import Any
+
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from sqlalchemy.orm import Session, sessionmaker
 
 from faxfhir_api import __doc__ as api_doc
+from faxfhir_api.ingest import (
+    IngestRejectedError,
+    IngestResult,
+    RejectReason,
+    extract_email_attachments,
+    ingest_bytes,
+)
 from faxfhir_api.settings import Settings
 from faxfhir_core import __version__ as core_version
+from faxfhir_core.ingest import (
+    SIGNATURE_HEADER,
+    TIMESTAMP_HEADER,
+    WebhookAuthError,
+    verify,
+)
+from faxfhir_core.providers import ObjectStore
 from faxfhir_core.schemas import SCHEMA_VERSION
+from faxfhir_platform.db.engine import make_engine, make_session_factory
+from faxfhir_platform.db.migrate import upgrade
+from faxfhir_platform.logs import configure_logging
+from faxfhir_platform.storage import S3ObjectStore, S3Settings
+
+log = logging.getLogger("faxfhir.api")
+
+_REJECT_STATUS = {
+    RejectReason.EMPTY: 400,
+    RejectReason.TOO_LARGE: 413,
+    RejectReason.UNSUPPORTED_TYPE: 415,
+    RejectReason.NO_ATTACHMENTS: 422,
+}
 
 
-def create_app() -> FastAPI:
-    app = FastAPI(title="FaxToFHIR API", version="0.0.0", description=api_doc or "")
+def _default_store(settings: Settings) -> ObjectStore:
+    return S3ObjectStore(
+        S3Settings(
+            endpoint_url=settings.s3_endpoint_url,
+            bucket=settings.s3_bucket,
+            access_key=settings.s3_access_key.get_secret_value() or None,
+            secret_key=settings.s3_secret_key.get_secret_value() or None,
+            region=settings.s3_region,
+        )
+    )
+
+
+def create_app(
+    settings: Settings | None = None,
+    *,
+    session_factory: sessionmaker[Session] | None = None,
+    store: ObjectStore | None = None,
+) -> FastAPI:
+    """Build the app. Tests inject ``session_factory`` and ``store``."""
+    cfg = settings or Settings()
+    database_url = cfg.database_url.get_secret_value()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        engine = None
+        if app.state.session_factory is None and database_url:
+            if cfg.migrate_on_start:
+                await run_in_threadpool(upgrade, database_url)
+            engine = make_engine(database_url)
+            app.state.session_factory = make_session_factory(engine)
+        if app.state.store is None and database_url:
+            app.state.store = _default_store(cfg)
+        yield
+        if engine is not None:
+            engine.dispose()
+
+    app = FastAPI(
+        title="FaxToFHIR API", version="0.0.0", description=api_doc or "", lifespan=lifespan
+    )
+    app.state.settings = cfg
+    app.state.session_factory = session_factory
+    app.state.store = store
 
     @app.get("/healthz", tags=["ops"])
     def healthz() -> dict[str, str]:
@@ -20,23 +110,153 @@ def create_app() -> FastAPI:
         return {"status": "ok"}
 
     @app.get("/readyz", tags=["ops"])
-    def readyz() -> dict[str, str]:
-        """Readiness. Phase 1 adds database and object storage checks here."""
-        return {"status": "ok", "core_version": core_version, "schema_version": SCHEMA_VERSION}
+    def readyz(request: Request) -> JSONResponse:
+        """Readiness: the database answers and the bucket is reachable (when configured)."""
+        checks: dict[str, str] = {}
+        factory = request.app.state.session_factory
+        if factory is not None:
+            try:
+                with factory() as session:
+                    session.execute(text("SELECT 1"))
+                checks["database"] = "ok"
+            except Exception as exc:  # any failure means not ready
+                checks["database"] = type(exc).__name__
+        current_store = request.app.state.store
+        if current_store is not None:
+            ping = getattr(current_store, "ping", None)
+            checks["storage"] = "ok" if ping is None or ping() else "unreachable"
+        ready = all(v == "ok" for v in checks.values())
+        body: dict[str, Any] = {
+            "status": "ok" if ready else "degraded",
+            "core_version": core_version,
+            "schema_version": SCHEMA_VERSION,
+            "checks": checks,
+        }
+        return JSONResponse(body, status_code=200 if ready else 503)
+
+    @app.post("/v1/webhooks/fax", tags=["ingest"])
+    async def fax_webhook(request: Request) -> JSONResponse:
+        body = await _read_limited(request, cfg.max_upload_bytes)
+        _verify_signature(request, body, cfg)
+        result = await _ingest(request, body, source="webhook", actor="system:fax-webhook")
+        return _ingest_response(result)
+
+    @app.post("/v1/webhooks/email", tags=["ingest"])
+    async def email_webhook(request: Request) -> JSONResponse:
+        # A MIME message is larger than its attachments (base64): allow 4/3 plus headers.
+        body = await _read_limited(request, cfg.max_upload_bytes * 4 // 3 + 64 * 1024)
+        _verify_signature(request, body, cfg)
+        attachments = extract_email_attachments(body)
+        if not attachments:
+            _reject(RejectReason.NO_ATTACHMENTS)
+        results = [
+            await _ingest(request, data, source="email", actor="system:email-webhook")
+            for data in attachments
+        ]
+        new = any(not r.duplicate for r in results)
+        return JSONResponse(
+            {"documents": [_result_body(r) for r in results]}, status_code=202 if new else 200
+        )
+
+    @app.post("/v1/documents", tags=["ingest"])
+    async def upload(request: Request) -> JSONResponse:
+        if not cfg.allow_unauthenticated_upload:
+            raise HTTPException(status_code=404)
+        body = await _read_limited(request, cfg.max_upload_bytes)
+        result = await _ingest(request, body, source="upload", actor="user:anonymous-upload")
+        return _ingest_response(result)
 
     return app
 
 
-app = create_app()
+async def _read_limited(request: Request, limit: int) -> bytes:
+    """Read the body, failing fast with 413 once it exceeds ``limit`` bytes."""
+    declared = request.headers.get("content-length")
+    if declared is not None and declared.isdigit() and int(declared) > limit:
+        _reject(RejectReason.TOO_LARGE)
+    chunks: list[bytes] = []
+    size = 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > limit:
+            _reject(RejectReason.TOO_LARGE)
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+def _verify_signature(request: Request, body: bytes, cfg: Settings) -> None:
+    try:
+        verify(
+            secrets=cfg.webhook_secret_list(),
+            timestamp_header=request.headers.get(TIMESTAMP_HEADER),
+            signature_header=request.headers.get(SIGNATURE_HEADER),
+            body=body,
+            now=time.time(),
+            tolerance_seconds=cfg.webhook_tolerance_seconds,
+        )
+    except WebhookAuthError as exc:
+        log.warning("webhook rejected", extra={"reason_code": exc.reason.value})
+        raise HTTPException(status_code=401, detail={"reason": exc.reason.value}) from None
+
+
+async def _ingest(request: Request, data: bytes, *, source: str, actor: str) -> IngestResult:
+    factory = request.app.state.session_factory
+    store = request.app.state.store
+    if factory is None or store is None:
+        raise HTTPException(status_code=503, detail={"reason": "storage_not_configured"})
+    cfg: Settings = request.app.state.settings
+    try:
+        result: IngestResult = await run_in_threadpool(
+            lambda: ingest_bytes(
+                session_factory=factory,
+                store=store,
+                data=data,
+                source=source,
+                actor=actor,
+                max_bytes=cfg.max_upload_bytes,
+            )
+        )
+    except IngestRejectedError as exc:
+        _reject(exc.reason)
+    log.info(
+        "document ingested",
+        extra={
+            "document_id": str(result.document_id),
+            "duplicate": result.duplicate,
+            "source": source,
+            "size_bytes": len(data),
+        },
+    )
+    return result
+
+
+def _reject(reason: RejectReason) -> Any:
+    log.info("ingest rejected", extra={"reason_code": reason.value})
+    raise HTTPException(status_code=_REJECT_STATUS[reason], detail={"reason": reason.value})
+
+
+def _result_body(result: IngestResult) -> dict[str, Any]:
+    return {
+        "document_id": str(result.document_id),
+        "duplicate": result.duplicate,
+        "sha256": result.sha256,
+    }
+
+
+def _ingest_response(result: IngestResult) -> JSONResponse:
+    return JSONResponse(_result_body(result), status_code=200 if result.duplicate else 202)
 
 
 def run() -> None:
     settings = Settings()
+    configure_logging(service="api", level=settings.log_level, env=settings.env)
     uvicorn.run(
-        "faxfhir_api.main:app",
+        "faxfhir_api.main:create_app",
+        factory=True,
         host=settings.host,
         port=settings.port,
         log_level=settings.log_level.lower(),
+        log_config=None,  # keep our redacting handler
         access_log=False,  # access logs can contain PHI in query strings; we log our own events
     )
 
