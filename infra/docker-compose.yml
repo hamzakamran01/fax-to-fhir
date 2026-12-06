@@ -216,6 +216,7 @@ services:
       dockerfile: infra/docker/python-app.Dockerfile
       args:
         PACKAGE: faxfhir-worker
+        SYSTEM_PACKAGES: tesseract-ocr tesseract-ocr-eng
     image: faxfhir/worker:dev
     restart: unless-stopped
     command: ['faxfhir-worker']
@@ -228,6 +229,7 @@ services:
       FAXFHIR_S3_BUCKET: ${S3_BUCKET}
       FAXFHIR_S3_ACCESS_KEY: ${S3_ACCESS_KEY}
       FAXFHIR_S3_SECRET_KEY: ${S3_SECRET_KEY}
+      FAXFHIR_OCR_PROVIDER: ${FAXFHIR_OCR_PROVIDER:-local}
     depends_on:
       app-postgres:
         condition: service_healthy

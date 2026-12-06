@@ -47,7 +47,7 @@ Acceptance:
 
 Goal: first honest eval report on the held-out set, with per-tier numbers.
 
-- [ ] 2.1 **OCR providers**: local engine adapter (choice via ADR) and Textract adapter; OCR cache by page hash
+- [x] 2.1 **OCR providers**: local engine adapter (choice via ADR) and Textract adapter; OCR cache by page hash (Tesseract 5 in the worker image, ADR 0009; Textract on recorded responses)
 - [ ] 2.2 **LLM providers**: OpenAI (Structured Outputs) and Bedrock adapters behind `LLMProvider`; recording and replay for evals
 - [ ] 2.3 **F3 classification and packet splitting**, versioned prompt `classify_page/v1`
 - [ ] 2.4 **F4 extraction with evidence**, versioned prompt `extract_referral/v1`, evidence checks

@@ -1,0 +1,83 @@
+"""OCR cache keyed by page SHA-256, engine and engine version (ADR 0006).
+
+The cache sits in object storage under :func:`faxfhir_core.storage_keys.ocr_key`.
+A hit costs one GET; a miss runs the engine once and stores the JSON, so repeat
+eval runs and retried stages never pay for OCR twice. A new engine version gets
+new keys, so stale results are never served.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from typing import Any, Protocol
+
+from faxfhir_core.providers import ObjectStore, OCRPage, OCRProvider, OCRWord
+from faxfhir_core.storage_keys import ocr_key
+
+SCHEMA_VERSION = 1
+
+
+class VersionedOCR(OCRProvider, Protocol):
+    """An OCR provider that can name its version before running (needed for the key)."""
+
+    @property
+    def version(self) -> str: ...
+
+
+def page_to_json(page: OCRPage) -> bytes:
+    body: dict[str, Any] = {
+        "schema": SCHEMA_VERSION,
+        "engine": page.engine,
+        "engine_version": page.engine_version,
+        "words": [
+            {"text": w.text, "confidence": w.confidence, "bbox": list(w.bbox)} for w in page.words
+        ],
+    }
+    return json.dumps(body, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+def page_from_json(data: bytes, *, page: int) -> OCRPage:
+    body = json.loads(data)
+    if body.get("schema") != SCHEMA_VERSION:
+        raise ValueError("unsupported OCR cache schema")
+    words = [
+        OCRWord(
+            text=str(w["text"]),
+            confidence=float(w["confidence"]),
+            bbox=(
+                float(w["bbox"][0]),
+                float(w["bbox"][1]),
+                float(w["bbox"][2]),
+                float(w["bbox"][3]),
+            ),
+        )
+        for w in body["words"]
+    ]
+    return OCRPage(
+        page=page,
+        words=words,
+        engine=str(body["engine"]),
+        engine_version=str(body["engine_version"]),
+    )
+
+
+class CachedOCR:
+    """Wraps a provider with a read-through cache. Itself an :class:`OCRProvider`."""
+
+    def __init__(self, inner: VersionedOCR, store: ObjectStore) -> None:
+        self._inner = inner
+        self._store = store
+        self.name = inner.name
+        self.hits = 0
+        self.misses = 0
+
+    def recognize(self, *, page: int, png: bytes) -> OCRPage:
+        key = ocr_key(hashlib.sha256(png).hexdigest(), self._inner.name, self._inner.version)
+        if self._store.exists(key=key):
+            self.hits += 1
+            return page_from_json(self._store.get(key=key), page=page)
+        self.misses += 1
+        result = self._inner.recognize(page=page, png=png)
+        self._store.put(key=key, data=page_to_json(result), content_type="application/json")
+        return result
