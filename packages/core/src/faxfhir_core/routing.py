@@ -173,3 +173,69 @@ def queue_sort_key(
 
 def is_overdue(sla_due: dt.datetime, now: dt.datetime) -> bool:
     return now >= sla_due
+
+
+@dataclass(frozen=True, slots=True)
+class SegmentInput:
+    """Routing input for one referral segment of a packet."""
+
+    segment_no: int
+    fields: Sequence[FieldInput]
+    priority: Priority | None
+    """Explicit priority written on that referral, if any."""
+    match_decision: MatchDecision | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class PacketDecision:
+    target: DocumentState
+    reasons: tuple[str, ...]
+    """Reason codes prefixed with the segment, for example ``s1:patient.birth_date:missing``."""
+    segments: tuple[tuple[int, RoutingDecision], ...]
+    priority: Priority
+    sla_due_at: dt.datetime
+    thresholds_version: str
+
+
+def route_packet(
+    segments: Sequence[SegmentInput],
+    *,
+    received_at: dt.datetime,
+    classification_confidence: float | None = None,
+    needs_refax: bool = False,
+    cfg: Thresholds | None = None,
+) -> PacketDecision:
+    """Route a document with one or more referral segments.
+
+    Each segment is routed on its own; the document needs attention when any
+    segment does. The most urgent segment sets the priority and the deadline.
+    """
+    if not segments:
+        raise ValueError("route_packet needs at least one referral segment")
+    config = cfg or load_thresholds()
+    decisions = tuple(
+        (
+            s.segment_no,
+            route_document(
+                s.fields,
+                received_at=received_at,
+                priority=s.priority,
+                match_decision=s.match_decision,
+                classification_confidence=classification_confidence,
+                needs_refax=needs_refax,
+                cfg=config,
+            ),
+        )
+        for s in segments
+    )
+    reasons = tuple(f"s{n}:{r}" for n, d in decisions for r in d.reasons)
+    attention = any(d.target is DocumentState.NEEDS_ATTENTION for _, d in decisions)
+    priority = min((d.priority for _, d in decisions), key=PRIORITY_RANK.__getitem__)
+    return PacketDecision(
+        target=DocumentState.NEEDS_ATTENTION if attention else DocumentState.READY_FOR_REVIEW,
+        reasons=reasons,
+        segments=decisions,
+        priority=priority,
+        sla_due_at=min(d.sla_due_at for _, d in decisions),
+        thresholds_version=config.version,
+    )
