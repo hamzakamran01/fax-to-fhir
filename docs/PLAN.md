@@ -14,7 +14,7 @@ Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
 - [x] 0.2 Monorepo: uv workspace (Python 3.12) and pnpm workspace (Next.js 16)
 - [x] 0.3 `packages/core` stubs: extraction schema, `DocumentState`, provider Protocols, tests
 - [x] 0.4 API, worker, MCP and evals scaffolds with health endpoints and tests
-- [~] 0.5 Docker Compose: app Postgres, SeaweedFS, Medplum (server, app, Postgres, Valkey), api, worker, web (written; `just up` not yet verified, see PROGRESS.md)
+- [~] 0.5 Docker Compose: app Postgres, SeaweedFS, Medplum (server, app, Postgres, Valkey), api, worker, web (`just up` verified 2026-12-06 for app services; Medplum first-run seed still to confirm)
 - [x] 0.6 Tooling: ruff, mypy (strict core), pytest, ESLint, Prettier, tsc, Vitest, pre-commit, gitleaks, repo guard
 - [x] 0.7 CI skeleton (lint, typecheck, tests, secret scan, eval smoke placeholder)
 - [x] 0.8 Docs, ADRs 0001 to 0008, contribution and security policies
@@ -32,7 +32,7 @@ Goal: a fax dropped into the simulator becomes a document with page thumbnails; 
 - [x] 1.6 **Logging foundation**: structured logging with allow-list redaction; canary PHI log test in CI (formatter-level canary now; whole-pipeline canary extends it once stages exist)
 - [x] 1.7 **F2 page preparation**: split, auto-rotate, deskew, quality score, thumbnails; "needs re-fax" flag (180-degree flips are left to the OCR engine's orientation output in 2.1)
 - [x] 1.8 **Generator part 1**: Synthea patients, synthetic NPIs with valid check digits, payer alias table, ground truth JSON model (`faxfhir-eval generate`: seed 42 gives 340 cases from 170 Synthea patients)
-- [ ] 1.9 **Generator part 2**: 6 referral layouts (Jinja2 + WeasyPrint in Docker), clean tier
+- [x] 1.9 **Generator part 2**: 6 referral layouts (Jinja2 + WeasyPrint in Docker), clean tier (`just data-render --tier clean --count 80`: 80 PDFs, page counts checked against ground truth)
 - [ ] 1.10 **Generator part 3**: Augraphy degradation, handwriting fonts, packets and edge cases; split manifest with fixed seed
 - [ ] 1.11 Owner task: print, hand-fill (about 30) and phone-capture (40) documents; label them with the labeling helper
 
