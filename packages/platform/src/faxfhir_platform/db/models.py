@@ -95,6 +95,8 @@ class InboundDocument(Base):
     )
     sla_due_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
     attention_reason: Mapped[str | None] = mapped_column(String(64))
+    routing: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    """Latest routing decision (F6): reason codes, thresholds version, field flags. No values."""
     """Reason code for NEEDS_ATTENTION (for example ``needs_refax``). Never free text."""
     updated_at: Mapped[dt.datetime] = _now()
 
