@@ -1,0 +1,45 @@
+{% extends "base.html.j2" %}
+{% import "macros.html.j2" as m with context %}
+{% block style %}
+  td.box { border: 1px solid #000; padding: 3px 5px; vertical-align: top; height: 0.46in; }
+  td.box .label { font-size: 7.5pt; text-transform: uppercase; }
+  td.box .value { font-size: 11pt; margin-top: 2px; }
+  .section { background: #000; color: #fff; font-weight: bold; padding: 2px 5px; font-size: 9.5pt; margin-top: 10px; }
+  .title { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #000; }
+{% endblock %}
+{% block body %}
+<div class="page">
+  {{ m.fax_header(1) }}
+  <div class="title">
+    <div><h1>OUTPATIENT REFERRAL FORM</h1></div>
+    <div class="right small">{{ referrer.practice }}<br>Phone {{ referrer.phone }} &middot; Fax {{ referrer.fax }}</div>
+  </div>
+  <p class="small">Date: {{ form_date }} &nbsp;&nbsp; To: {{ to_clinic }} &nbsp;&nbsp; Fax: {{ to_fax }}</p>
+
+  <div class="section">PATIENT INFORMATION</div>
+  <table>
+    <tr>{{ m.box("Last name", patient.family_name) }}{{ m.box("First name", patient.given_name) }}{{ m.box("Date of birth", patient.birth_date) }}{{ m.box("Sex", patient.sex) }}</tr>
+    <tr>{{ m.box("Street address", patient.address_line) }}{{ m.box("City", patient.city) }}{{ m.box("State", patient.state) }}{{ m.box("ZIP", patient.postal_code) }}</tr>
+    <tr>{{ m.box("Phone", patient.phone) }}<td class="box" colspan="3"></td></tr>
+  </table>
+
+  <div class="section">INSURANCE</div>
+  <table>
+    <tr>{{ m.box("Insurance carrier", coverage.payer_name) }}{{ m.box("Member ID", coverage.member_id) }}{{ m.box("Group #", coverage.group_number) }}</tr>
+  </table>
+
+  <div class="section">REFERRAL</div>
+  <table>
+    <tr>{{ m.box("Referred to (specialty)", referral.specialty) }}{{ m.box("Service requested", referral.service) }}{{ m.box("Priority", referral.priority) }}</tr>
+    <tr>{{ m.box("Reason for referral", referral.reason_text) }}{{ m.box("Diagnosis (ICD-10)", referral.icd10) }}<td class="box"></td></tr>
+  </table>
+
+  <div class="section">REFERRING PROVIDER</div>
+  <table>
+    <tr>{{ m.box("Provider name", referrer.name) }}{{ m.box("NPI", referrer.npi) }}<td class="box"></td></tr>
+    <tr>{{ m.box("Practice", referrer.practice) }}{{ m.box("Phone", referrer.phone) }}{{ m.box("Fax", referrer.fax) }}</tr>
+  </table>
+  <p class="small" style="margin-top: 22px;">Provider signature: ______________________________ &nbsp; Date: {{ form_date }}</p>
+  <p class="small muted">Please attach recent office notes, labs and imaging. Call the referral coordinator with questions.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Referral</title>
+<style>
+  @page { size: letter; margin: 0.45in 0.55in; }
+  * { box-sizing: border-box; }
+  body { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; color: #000; margin: 0; }
+  .page { page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .fax-header { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 8pt; border-bottom: 1px solid #000; padding-bottom: 2px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  h1 { font-size: 16pt; margin: 4px 0 8px; }
+  h2 { font-size: 11pt; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  table { border-collapse: collapse; width: 100%; }
+  .small { font-size: 8.5pt; }
+  .muted { color: #333; }
+  .center { text-align: center; }
+  .right { text-align: right; }
+  {% block style %}{% endblock %}
+</style>
+</head>
+<body>
+{% block body %}{% endblock %}
+</body>
+</html>

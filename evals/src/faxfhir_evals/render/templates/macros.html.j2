@@ -1,0 +1,12 @@
+{% macro fax_header(page_no) -%}
+<div class="fax-header">
+  <span>{{ sent_at }}</span>
+  <span>FROM: {{ referrer.fax }} {{ referrer.practice }}</span>
+  <span>TO: {{ to_fax }}</span>
+  <span>P.{{ page_no }}/{{ page_count }}</span>
+</div>
+{%- endmacro %}
+{% macro box(label, value, cls="") -%}
+<td class="box {{ cls }}"><div class="label">{{ label }}</div><div class="value">{{ value }}</div></td>
+{%- endmacro %}
+{% macro check(selected) -%}{% if selected %}&#9746;{% else %}&#9744;{% endif %}{%- endmacro %}
