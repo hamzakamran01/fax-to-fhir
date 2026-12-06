@@ -52,7 +52,7 @@ Goal: first honest eval report on the held-out set, with per-tier numbers.
 - [x] 2.3 **F3 classification and packet splitting**, versioned prompt `classify_page/v1` (classify stage: OCR, one model call per document, deterministic split into `pages.segment_no`)
 - [x] 2.4 **F4 extraction with evidence**, versioned prompt `extract_referral/v1`, evidence checks (OCR grounding of every value, per-segment results in `extractions`)
 - [x] 2.5 **F5 validators**: NPI check digit + NPPES lookup (cached, stub in CI), ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement (validate stage stores checks per field; CMS FY2027 code set via `just icd10-download`)
-- [~] 2.6 **F6 confidence and routing**, SLA timers, urgency flags (routing, priority, SLA and versioned `thresholds.json` done and tested; left: the route stage that persists decisions)
+- [x] 2.6 **F6 confidence and routing**, SLA timers, urgency flags (route stage persists priority, SLA and the decision; packets routed per segment)
 - [~] 2.7 **F7 patient matching** (Jaro-Winkler and weighted features), threshold tuned on dev for precision (matcher and `faxfhir-eval match-eval` done: precision 1.0, recall 0.94 on 170 generated patients; left: Medplum search adapter and the match stage)
 - [ ] 2.8 **F11 eval runner**: metrics, per-tier breakdown, HTML report, smoke baseline, CI gate wired
 - [ ] 2.9 First held-out release run and report
