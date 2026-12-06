@@ -14,7 +14,7 @@ faxfhir-worker = "faxfhir_worker.main:run"
 faxfhir-core = { workspace = true }
 
 [build-system]
-requires = ["uv_build>=0.8,<0.14"]
+requires = ["uv_build>=0.13.12,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
