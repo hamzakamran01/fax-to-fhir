@@ -2,7 +2,7 @@
 # One image recipe for every Python app in the uv workspace.
 # Build from the repo root:  docker build -f infra/docker/python-app.Dockerfile --build-arg PACKAGE=faxfhir-api .
 
-FROM python:3.12.16-slim AS base
+FROM python:3.15.2-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
@@ -22,7 +22,7 @@ COPY evals ./evals
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-editable --package "${PACKAGE}"
 
-FROM python:3.12.16-slim AS runtime
+FROM python:3.15.2-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:${PATH}"
 RUN groupadd --system app && useradd --system --gid app --no-create-home app
 WORKDIR /app
