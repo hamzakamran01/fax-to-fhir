@@ -14,6 +14,29 @@ Next:
 
 ---
 
+## 2026-12-06: OCR, LLM providers, classify, extract, validate (Phase 2, tasks 2.1 to 2.5)
+
+Done:
+
+- 2.1 OCR: Tesseract 5 adapter (subprocess, TSV) in the worker image, Textract adapter, page-hash OCR cache (ADR 0009).
+- 2.2 LLM: OpenAI Structured Outputs and Bedrock Converse adapters, record and replay, versioned prompt registry.
+- 2.3 Classify stage: one model call per document (`classify_page/v1`), deterministic packet split into `pages.segment_no`.
+- 2.4 Extract stage: strict `ReferralDraft` (`extract_referral/v1`), OCR-grounded evidence checks, results in `extractions`.
+- 2.5 Validate stage: F5 validators and OCR agreement per field, CMS FY2027 ICD-10-CM code set (`just icd10-download`).
+
+Verified:
+
+- `just check` green (350 passed); worker integration tests run prepare through validate on local Postgres 16.
+- Real Tesseract 5.5.0 in the worker image; both pipeline schemas accepted by OpenAI strict mode.
+
+Not done / blocked:
+
+- Model stages untested against a live model: needs `OPENAI_API_KEY` and `FAXFHIR_OPENAI_MODEL` in `infra/.env`.
+
+Next:
+
+- 2.6 route stage, 2.7 match stage, 2.8 eval runner.
+
 ## 2026-12-06: Generator part 3 and CI repair (tasks 1.9, 1.10)
 
 Done:
