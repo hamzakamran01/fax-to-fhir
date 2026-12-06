@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}
+{% import "macros.html.j2" as m with context %}
+{% block style %}
+  .cover h1 { font-size: 34pt; letter-spacing: 6px; margin: 0.3in 0 0.2in; }
+  .cover td { padding: 6px 8px; border-bottom: 1px solid #000; font-size: 12pt; }
+  .cover td.k { width: 1.4in; font-weight: bold; }
+  .notice { border: 1px solid #000; padding: 8px; margin-top: 0.5in; font-size: 8.5pt; }
+{% endblock %}
+{% block body %}
+<div class="page cover">
+  {{ m.fax_header(1) }}
+  <h1>FAX</h1>
+  <table>
+    <tr><td class="k">To:</td><td>{{ to_clinic }}, Referral Intake</td></tr>
+    <tr><td class="k">Fax:</td><td>{{ to_fax }}</td></tr>
+    <tr><td class="k">From:</td><td>{{ sender_name }}</td></tr>
+    <tr><td class="k">Fax:</td><td>{{ sender_fax }}</td></tr>
+    <tr><td class="k">Date:</td><td>{{ form_date }}</td></tr>
+    <tr><td class="k">Pages:</td><td>{{ page_total }} (including cover)</td></tr>
+    <tr><td class="k">Re:</td><td>{{ cover_note }}</td></tr>
+  </table>
+  <div class="notice">CONFIDENTIALITY NOTICE: This facsimile contains confidential information intended only for the recipient named above. If you received it in error, notify the sender by telephone and destroy all copies.</div>
+</div>
+{% endblock %}

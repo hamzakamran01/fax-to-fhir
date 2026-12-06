@@ -12,7 +12,7 @@ from faxfhir_evals.render.layouts import TEMPLATE_DIR
 
 
 class RendererUnavailableError(RuntimeError):
-    """WeasyPrint or its system libraries are missing (use `just data-render`)."""
+    """WeasyPrint or its system libraries are missing (use `just data-build`)."""
 
 
 class PageCountMismatchError(RuntimeError):
@@ -25,7 +25,7 @@ def html_to_pdf(html: str, *, expected_pages: int) -> bytes:
         from weasyprint import HTML
     except (ImportError, OSError) as exc:
         raise RendererUnavailableError(
-            "WeasyPrint is not available here; run the generator image (`just data-render`)"
+            "WeasyPrint is not available here; run the generator image (`just data-build`)"
         ) from exc
     document = HTML(string=html, base_url=str(TEMPLATE_DIR)).render()
     if len(document.pages) != expected_pages:
@@ -34,3 +34,8 @@ def html_to_pdf(html: str, *, expected_pages: int) -> bytes:
         )
     pdf: bytes = document.write_pdf()
     return pdf
+
+
+def render_pdf(html: str, pages: int) -> bytes:
+    """Positional form of :func:`html_to_pdf` (module level, so worker processes can use it)."""
+    return html_to_pdf(html, expected_pages=pages)

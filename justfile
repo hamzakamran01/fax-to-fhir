@@ -96,9 +96,13 @@ data-gen:
 generator-image:
     docker build -f infra/docker/generator.Dockerfile -t faxfhir/generator:dev .
 
-# Render cases into fax PDFs inside the generator image (e.g. just data-render --tier clean --count 80)
-data-render *args: generator-image
-    docker run --rm -v "{{justfile_directory()}}/data:/work/data" faxfhir/generator:dev render {{args}}
+# Render the 340-document dataset, ground truth, owner kits and manifest in the generator image
+data-build *args: generator-image
+    docker run --rm -v "{{justfile_directory()}}/data:/work/data" faxfhir/generator:dev dataset {{args}}
+
+# Register an owner scan or photo for a pending document (task 1.11): just data-attach doc-42-handwritten-0030 scan.pdf
+data-attach document_id file:
+    uv run faxfhir-eval attach {{document_id}} {{file}}
 
 # ---------------------------------------------------------------- cleanup
 

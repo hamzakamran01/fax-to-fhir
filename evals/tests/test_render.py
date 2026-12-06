@@ -3,27 +3,22 @@
 from __future__ import annotations
 
 import datetime as dt
-import hashlib
 import html as html_lib
-import json
 import random
 import re
 import tempfile
-from collections import Counter
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 
-from faxfhir_core.schemas import DocType, Priority, Sex
-from faxfhir_evals.cli import main
-from faxfhir_evals.ground_truth import (
-    CoverageTruth,
-    DocumentTruth,
-    PatientTruth,
-    ReferralCase,
-    ReferralTruth,
-    ReferrerTruth,
+from faxfhir_core.schemas import DocType
+from faxfhir_evals.ground_truth import DocumentTruth, ReferralCase
+from faxfhir_evals.render.handwriting import (
+    FONT_DIR,
+    HANDWRITING_FONTS,
+    font_uri,
+    pick_handwriting,
 )
 from faxfhir_evals.render.layouts import (
     PAGE_TYPES,
@@ -37,54 +32,10 @@ from faxfhir_evals.render.layouts import (
     pick_style,
     render_html,
 )
-from faxfhir_evals.render.tiers import assign_layouts, plan_tier, render_document, write_tier
+from faxfhir_evals.render.specs import single_layout_spec
 from faxfhir_evals.splits import Tier
 
-# Invented values only (555-01xx phones, fictional names and places).
-INSURED = ReferralCase(
-    case_id="case-t-0001",
-    patient=PatientTruth(
-        given_name="Aurelia",
-        family_name="Quillfeather",
-        birth_date=dt.date(1961, 4, 2),
-        sex=Sex.FEMALE,
-        phone="(413) 555-0142",
-        address_line="12 Test Lane Apt 4",
-        city="Springfield",
-        state="MA",
-        postal_code="01103",
-    ),
-    coverage=CoverageTruth(
-        payer_name="Blue Cross",
-        payer_id="payer:bcbs",
-        member_id="XQZ123456789",
-        group_number="11223-344",
-    ),
-    referrer=ReferrerTruth(
-        name="Tobin Marlow, MD",
-        npi="1234567893",
-        practice="Example Valley Medicine",
-        phone="(617) 555-0123",
-        fax="(617) 555-0199",
-    ),
-    referral=ReferralTruth(
-        specialty="Cardiology",
-        service="Consult",
-        reason_text="New onset atrial fibrillation, please evaluate",
-        reason_icd10=("I48.91",),
-        priority=Priority.URGENT,
-    ),
-)
-
-UNINSURED = INSURED.model_copy(
-    update={
-        "case_id": "case-t-0002",
-        "coverage": CoverageTruth(
-            payer_name=None, payer_id=None, member_id=None, group_number=None
-        ),
-        "referral": INSURED.referral.model_copy(update={"priority": None}),
-    }
-)
+from .sample_cases import INSURED, UNINSURED
 
 
 @pytest.fixture
@@ -199,90 +150,50 @@ def test_fax_header_numbers_every_page() -> None:
     assert all(f"P.{n}/3" in text for n in (1, 2, 3))
 
 
-def test_render_document_builds_valid_truth() -> None:
-    doc = render_document(
+def test_single_layout_spec_builds_valid_truth() -> None:
+    spec = single_layout_spec(
         INSURED, document_id="doc-1-clean-0000", tier=Tier.CLEAN, layout=Layout.LETTER, seed=1
     )
-    truth = DocumentTruth.model_validate_json(doc.truth.model_dump_json())
+    truth = DocumentTruth.model_validate_json(spec.truth().model_dump_json())
     assert truth.tier == "clean"
     assert truth.layout == "letter"
     assert truth.cases == (INSURED,)
     assert len(truth.pages) == len(PAGE_TYPES[Layout.LETTER])
 
 
-def test_assign_layouts_is_balanced_and_seeded() -> None:
-    assigned = assign_layouts(80, seed=42)
-    counts = Counter(assigned)
-    assert set(counts) == set(Layout)
-    assert max(counts.values()) - min(counts.values()) <= 1
-    assert assigned == assign_layouts(80, seed=42)
-    assert assigned != assign_layouts(80, seed=43)
+def test_spec_html_is_deterministic() -> None:
+    def make() -> list[tuple[str, int]]:
+        return single_layout_spec(
+            INSURED, document_id="d", tier=Tier.CLEAN, layout=Layout.TWO_COLUMN, seed=7
+        ).html_parts()
+
+    assert make() == make()
 
 
-def test_plan_tier_is_deterministic() -> None:
-    cases = [INSURED.model_copy(update={"case_id": f"case-t-{i:04d}"}) for i in range(12)]
-    first = plan_tier(cases, tier=Tier.CLEAN, seed=7)
-    second = plan_tier(cases, tier=Tier.CLEAN, seed=7)
-    assert [d.html for d in first] == [d.html for d in second]
-    assert [d.truth for d in first] == [d.truth for d in second]
-    assert len({d.truth.document_id for d in first}) == 12
-
-
-def test_write_tier_html_only(workdir: Path) -> None:
-    documents = plan_tier([INSURED, UNINSURED], tier=Tier.CLEAN, seed=3)
-    index = write_tier(documents, workdir, to_pdf=None)
-    rows = [json.loads(line) for line in index.read_text(encoding="utf-8").splitlines()]
-    assert [row["case_ids"] for row in rows] == [[INSURED.case_id], [UNINSURED.case_id]]
-    for row in rows:
-        body = (workdir / row["file"]).read_bytes()
-        assert hashlib.sha256(body).hexdigest() == row["sha256"]
-        truth = DocumentTruth.model_validate_json(
-            (workdir / f"{row['document_id']}.truth.json").read_text(encoding="utf-8")
-        )
-        assert len(truth.pages) == row["pages"]
-
-
-def test_write_tier_passes_expected_page_count_to_renderer(workdir: Path) -> None:
-    calls: list[int] = []
-
-    def fake_pdf(html: str, pages: int) -> bytes:
-        calls.append(pages)
-        return b"%PDF-fake"
-
-    documents = [
-        render_document(INSURED, document_id=f"d{i}", tier=Tier.CLEAN, layout=layout, seed=1)
-        for i, layout in enumerate(Layout)
-    ]
-    write_tier(documents, workdir, to_pdf=fake_pdf)
-    assert calls == [len(PAGE_TYPES[layout]) for layout in Layout]
-    assert (workdir / "d0.pdf").read_bytes() == b"%PDF-fake"
-
-
-def test_render_command_html_only(workdir: Path) -> None:
-    cases_file = workdir / "cases.jsonl"
-    cases_file.write_text(
-        "\n".join(c.model_dump_json() for c in (INSURED, UNINSURED)) + "\n", encoding="utf-8"
+def test_handwriting_css_only_restyles_fill_fields() -> None:
+    style = pick_handwriting(random.Random(3))
+    spec = single_layout_spec(
+        INSURED,
+        document_id="d",
+        tier=Tier.HANDWRITTEN,
+        layout=Layout.BOXED_FORM,
+        seed=1,
+        handwriting=style,
     )
-    code = main(
-        [
-            "render",
-            "--seed", "9",
-            "--count", "2",
-            "--cases-file", str(cases_file),
-            "--out", str(workdir),
-            "--html-only",
-        ]
-    )  # fmt: skip
-    assert code == 0
-    produced = sorted(p.name for p in (workdir / "docs" / "9" / "clean").glob("*.html"))
-    assert produced == ["doc-9-clean-0000.html", "doc-9-clean-0001.html"]
+    ((html, _),) = spec.html_parts()
+    assert f'font-family: "{style.font.family}"' in html
+    assert "@font-face" in html
+    assert html.count('class="value fill"') >= 15
+    text = visible_text(html)
+    assert all(value in text for value in ("Quillfeather", "XQZ123456789", "1234567893"))
 
 
-def test_render_command_fails_when_cases_run_short(workdir: Path) -> None:
-    cases_file = workdir / "cases.jsonl"
-    cases_file.write_text(INSURED.model_dump_json() + "\n", encoding="utf-8")
-    code = main(["render", "--count", "5", "--cases-file", str(cases_file), "--out", str(workdir)])
-    assert code == 1
+def test_every_vendored_font_has_its_licence() -> None:
+    for font in HANDWRITING_FONTS:
+        path = FONT_DIR / font.path
+        assert path.read_bytes()[:4] in (b"\x00\x01\x00\x00", b"OTTO", b"true")
+        assert (path.parent / "OFL.txt").read_text(encoding="utf-8").startswith("Copyright")
+        assert font_uri(font).startswith("file:")
 
 
 def _weasyprint_available() -> bool:
@@ -298,6 +209,7 @@ def _weasyprint_available() -> bool:
 def test_pdf_page_count_matches_truth(layout: Layout) -> None:
     from faxfhir_evals.render.pdf import html_to_pdf
 
-    doc = render_document(INSURED, document_id="d", tier=Tier.CLEAN, layout=layout, seed=1)
-    pdf = html_to_pdf(doc.html, expected_pages=len(doc.truth.pages))
+    spec = single_layout_spec(INSURED, document_id="d", tier=Tier.CLEAN, layout=layout, seed=1)
+    ((html, pages),) = spec.html_parts()
+    pdf = html_to_pdf(html, expected_pages=pages)
     assert pdf.startswith(b"%PDF")

@@ -1,0 +1,16 @@
+{% extends "base.html.j2" %}
+{% import "macros.html.j2" as m with context %}
+{% block style %}
+  .ad h1 { font-size: 30pt; text-align: center; margin-top: 0.5in; }
+  .ad p { font-size: 14pt; text-align: center; }
+  .optout { font-size: 8pt; margin-top: 1in; text-align: center; }
+{% endblock %}
+{% block body %}
+<div class="page ad">
+  {{ m.fax_header(1) }}
+  <h1>{{ ad_headline }}</h1>
+  <p>{{ ad_body }}</p>
+  <p><b>CALL TODAY: 1-888-555-0155</b></p>
+  <p class="optout">To be removed from our fax list, call 1-888-555-0156. Offer for medical offices only.</p>
+</div>
+{% endblock %}

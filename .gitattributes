@@ -8,5 +8,7 @@ justfile text eol=lf
 *.jpg binary
 *.tif binary
 *.tiff binary
+*.ttf binary
+*.otf binary
 pnpm-lock.yaml linguist-generated=true -diff
 uv.lock linguist-generated=true -diff

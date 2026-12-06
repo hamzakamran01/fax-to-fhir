@@ -19,6 +19,7 @@
   .right { text-align: right; }
   {% block style %}{% endblock %}
 </style>
+{% if extra_css %}<style>{{ extra_css }}</style>{% endif %}
 </head>
 <body>
 {% block body %}{% endblock %}

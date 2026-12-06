@@ -14,6 +14,16 @@ Source: [PRD section 11](PRD.md). Code: `evals/`. The point of this project is t
 
 Total 340. Ground truth JSON is produced from the same source data that rendered each document, so labels are exact.
 
+How the generated tiers are made (`faxfhir-eval dataset`, run with `just data-build`):
+
+- **Layouts**: boxed form, narrative letter, EHR printout, checkbox form, two-column form, and a 3-page fax (cover sheet, form, progress note). Date format, name order and sex notation vary per document from a seed; printed text is always derived from the case.
+- **Degradation profiles** (Augraphy plus a controlled skew): `scan` (grayscale image PDF), `fax_fine` (G4 TIFF, 204 x 196 dpi), `fax_standard` (G4 TIFF, 204 x 98 dpi, half vertical resolution), `fax_heavy` (streaks, toner loss, up to 2.5 degrees of skew). The degraded tier uses 50 fine, 30 standard, 20 heavy and 20 scan.
+- **Handwritten**: 30 generated with OFL handwriting fonts on the fill-in fields of form layouts, plus 30 blank forms the owner fills by hand (task 1.11).
+- **Packets and edge cases** (40): two patients' referrals in one fax (8), referral with insurance card and lab pages (6), insurance section blank (6), one critical field blank (8: DOB, referrer NPI or reason), non-referral documents (8: records request, refill request, prior auth decision, lab result) and fax adverts (4). Deliberately blank critical fields are listed in `expected_missing`.
+- **Owner tiers**: ground truth and print material (`owner_kit/`) are produced now; captures are registered with `faxfhir-eval attach`, which marks the manifest entry ready.
+
+Each case is used by at most one document. Case generation produces 360 cases; the plan uses 348.
+
 Synthetic identities: Synthea patients; referring providers use **synthetic NPIs with valid check digits** and a recorded NPPES stub. Real providers' NPIs are never attached to fake referrals.
 
 ## 2. Splits
@@ -27,7 +37,8 @@ Synthetic identities: Synthea patients; referring providers use **synthetic NPIs
 Enforcement:
 
 - `evals/src/faxfhir_evals/splits.py::assert_split_allowed` refuses `held_out` unless `--release` is passed. Tested.
-- The split assignment is a committed manifest (document id to split) generated once with a fixed seed. Changing it needs an ADR.
+- The split assignment is a committed manifest (document id to split) generated once with a fixed seed: `evals/splits/seed-42.json` (ids, tiers and splits only). `dataset.check_splits` refuses a dataset that disagrees with it. Changing it needs an ADR.
+- Splits are grouped by patient: every document of one Synthea patient lands in the same split, so a patient seen while tuning never appears in the held-out set. The held-out share is met per tier. Smoke documents are generated (not owner-made), so CI can rebuild them.
 - Generated documents are not committed (`evals/datasets/` is gitignored); the generator, seed and manifest are, so the dataset is reproducible.
 
 ## 3. Metrics

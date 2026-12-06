@@ -1,14 +1,16 @@
 """``faxfhir-eval`` command line.
 
-faxfhir-eval generate --seed 42 --cases 340      Synthea patients -> referral cases
+faxfhir-eval generate --seed 42                   Synthea patients -> referral cases
 faxfhir-eval generate --csv-dir data/synthea/42/csv   reuse an existing Synthea run
-faxfhir-eval render --tier clean --count 80       cases -> PDFs + ground truth (generator image)
+faxfhir-eval dataset --seed 42                    cases -> 340 documents + truth (generator image)
+faxfhir-eval attach DOC_ID scan.pdf              register an owner capture (task 1.11)
 faxfhir-eval run --split smoke --replay          eval runner (task 2.8)
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -48,22 +50,45 @@ def generate(args: argparse.Namespace) -> int:
     return 0
 
 
-def render(args: argparse.Namespace) -> int:
+def dataset(args: argparse.Namespace) -> int:
+    import json
+
+    from faxfhir_evals.dataset import summary
     from faxfhir_evals.generator.cases import read_cases
-    from faxfhir_evals.render.pdf import html_to_pdf
-    from faxfhir_evals.render.tiers import plan_tier, write_tier
+    from faxfhir_evals.render.assemble import write_dataset
+    from faxfhir_evals.render.degrade import degrade_page
+    from faxfhir_evals.render.pdf import render_pdf
+    from faxfhir_evals.render.tiers import plan_dataset
 
     cases_file: Path = args.cases_file or args.out / "cases" / str(args.seed) / "cases.jsonl"
-    cases = read_cases(cases_file)[args.offset : args.offset + args.count]
-    if len(cases) < args.count:
-        sys.stderr.write(f"[faxfhir-eval] only {len(cases)} cases available in {cases_file}\n")
+    plan = plan_dataset(read_cases(cases_file), args.seed)
+    target = args.out / "docs" / str(args.seed)
+
+    def progress(message: str) -> None:
+        sys.stdout.write(f"[faxfhir-eval] {message}\n")
+        sys.stdout.flush()
+
+    entries = write_dataset(
+        plan,
+        target,
+        to_pdf=render_pdf,
+        degrade=degrade_page,
+        progress=progress,
+        workers=args.workers,
+    )
+    sys.stdout.write(json.dumps(summary(entries), indent=2) + "\n")
+    return 0
+
+
+def attach(args: argparse.Namespace) -> int:
+    from faxfhir_evals.dataset import AttachError, attach_capture
+
+    try:
+        entry = attach_capture(args.out / "docs" / str(args.seed), args.document_id, args.file)
+    except AttachError as exc:
+        sys.stderr.write(f"[faxfhir-eval] {exc}\n")
         return 1
-    documents = plan_tier(cases, tier=args.tier, seed=args.seed)
-    target = args.out / "docs" / str(args.seed) / args.tier.value
-    to_pdf = None if args.html_only else lambda html, pages: html_to_pdf(html, expected_pages=pages)
-    write_tier(documents, target, to_pdf=to_pdf)
-    kind = "HTML" if args.html_only else "PDF"
-    sys.stdout.write(f"[faxfhir-eval] wrote {len(documents)} {kind} documents to {target}\n")
+    sys.stdout.write(f"[faxfhir-eval] {entry.document_id} ready: {entry.file}\n")
     return 0
 
 
@@ -83,7 +108,6 @@ def match_eval(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     from faxfhir_evals.generator.synthea import DEFAULT_JAR
-    from faxfhir_evals.splits import Tier
 
     parser = argparse.ArgumentParser(prog="faxfhir-eval")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -95,19 +119,22 @@ def main(argv: list[str] | None = None) -> int:
 
     gen = sub.add_parser("generate", help="generate synthetic referral cases and ground truth")
     gen.add_argument("--seed", type=int, default=42)
-    gen.add_argument("--cases", type=int, default=340)
+    gen.add_argument("--cases", type=int, default=360, help="the dataset plan uses 348")
     gen.add_argument("--out", type=Path, default=DATA_DIR)
     gen.add_argument("--jar", type=Path, default=DEFAULT_JAR)
     gen.add_argument("--csv-dir", type=Path, default=None, help="skip Synthea, load this CSV dir")
 
-    ren = sub.add_parser("render", help="render cases into fax documents with ground truth")
-    ren.add_argument("--seed", type=int, default=42)
-    ren.add_argument("--tier", type=Tier, choices=[Tier.CLEAN], default=Tier.CLEAN)
-    ren.add_argument("--count", type=int, default=80)
-    ren.add_argument("--offset", type=int, default=0, help="first case to use")
-    ren.add_argument("--out", type=Path, default=DATA_DIR)
-    ren.add_argument("--cases-file", type=Path, default=None)
-    ren.add_argument("--html-only", action="store_true", help="skip WeasyPrint, write HTML")
+    ds = sub.add_parser("dataset", help="render all documents, ground truth and the manifest")
+    ds.add_argument("--seed", type=int, default=42)
+    ds.add_argument("--out", type=Path, default=DATA_DIR)
+    ds.add_argument("--cases-file", type=Path, default=None)
+    ds.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+
+    at = sub.add_parser("attach", help="register an owner scan or photo (PDF or TIFF)")
+    at.add_argument("document_id")
+    at.add_argument("file", type=Path)
+    at.add_argument("--seed", type=int, default=42)
+    at.add_argument("--out", type=Path, default=DATA_DIR)
 
     me = sub.add_parser("match-eval", help="patient-matching precision and recall")
     me.add_argument("cases_file", type=Path, help="cases.jsonl from `generate`")
@@ -117,8 +144,10 @@ def main(argv: list[str] | None = None) -> int:
     me.add_argument("--min-precision", type=float, default=0.98)
 
     args = parser.parse_args(argv)
-    if args.command == "render":
-        return render(args)
+    if args.command == "dataset":
+        return dataset(args)
+    if args.command == "attach":
+        return attach(args)
     if args.command == "match-eval":
         return match_eval(args)
     if args.command == "run":

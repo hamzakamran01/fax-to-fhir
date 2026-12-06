@@ -15,7 +15,7 @@
   .ins th { font-size: 8pt; background: #ddd; }
 {% endblock %}
 {% macro field(label, value) -%}
-<dt>{{ label }}</dt><dd>{{ value }}</dd>
+<dt>{{ label }}</dt><dd class="fill">{{ value }}</dd>
 {%- endmacro %}
 {% block body %}
 <div class="page">
@@ -51,7 +51,7 @@
     <h2 style="margin-top: 0;">Insurance</h2>
     <table class="ins">
       <tr><th>Carrier</th><th>Member ID</th><th>Group number</th></tr>
-      <tr><td>{{ coverage.payer_name }}</td><td>{{ coverage.member_id }}</td><td>{{ coverage.group_number }}</td></tr>
+      <tr><td class="fill">{{ coverage.payer_name }}</td><td class="fill">{{ coverage.member_id }}</td><td class="fill">{{ coverage.group_number }}</td></tr>
     </table>
   </div>
   <div class="wide">

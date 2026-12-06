@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from markupsafe import Markup
 
 from faxfhir_core.schemas import DocType, Priority, Sex
 from faxfhir_evals.generator.cases import REFERENCE_DATE
@@ -144,8 +145,24 @@ def _environment() -> Environment:
 _ENV = _environment()
 
 
-def build_context(case: ReferralCase, layout: Layout, style: PrintStyle) -> dict[str, Any]:
-    """Template variables. Every value is a printable string or None."""
+def build_context(
+    case: ReferralCase,
+    style: PrintStyle,
+    *,
+    page_offset: int = 0,
+    page_total: int = 1,
+    extra_css: str = "",
+    sender_name: str | None = None,
+    sender_fax: str | None = None,
+    extras: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Template variables. Every value is a printable string or None.
+
+    ``page_offset`` and ``page_total`` number the fax header across a document
+    built from several parts. The sender defaults to the referring practice.
+    ``extras`` adds page-specific filler (lab values, an advert) that is never
+    a ground-truth field.
+    """
     p, c, r, ref = case.patient, case.coverage, case.referrer, case.referral
 
     def date(value: dt.date | None) -> str | None:
@@ -171,9 +188,12 @@ def build_context(case: ReferralCase, layout: Layout, style: PrintStyle) -> dict
     if p.city or p.state or p.postal_code:
         city_state = ", ".join(part for part in (p.city, p.state) if part)
         city_line = " ".join(part for part in (city_state, p.postal_code) if part)
-    return {
-        "layout": layout.value,
-        "page_count": len(PAGE_TYPES[layout]),
+    return (extras or {}) | {
+        "page_offset": page_offset,
+        "page_total": page_total,
+        "extra_css": Markup(extra_css),  # noqa: S704 (generator-owned CSS, never case data)
+        "sender_name": sender_name if sender_name is not None else r.practice,
+        "sender_fax": sender_fax if sender_fax is not None else r.fax,
         "sent_at": f"{format_date(style.sent_at.date(), DateStyle.US)} {style.sent_at:%H:%M}",
         "form_date": date(REFERENCE_DATE),
         "to_clinic": RECEIVING_CLINIC,
@@ -218,6 +238,14 @@ def build_context(case: ReferralCase, layout: Layout, style: PrintStyle) -> dict
     }
 
 
-def render_html(case: ReferralCase, layout: Layout, style: PrintStyle) -> str:
-    template = _ENV.get_template(f"{layout.value}.html.j2")
-    return template.render(build_context(case, layout, style))
+def render_template(name: str, context: dict[str, Any]) -> str:
+    """Render ``templates/<name>.html.j2`` with a context from :func:`build_context`."""
+    return _ENV.get_template(f"{name}.html.j2").render(context)
+
+
+def render_html(
+    case: ReferralCase, layout: Layout, style: PrintStyle, *, extra_css: str = ""
+) -> str:
+    """A whole single-referral document in one of the six layouts."""
+    context = build_context(case, style, page_total=len(PAGE_TYPES[layout]), extra_css=extra_css)
+    return render_template(layout.value, context)

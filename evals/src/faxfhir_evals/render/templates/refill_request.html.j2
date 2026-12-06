@@ -1,0 +1,17 @@
+{% extends "base.html.j2" %}
+{% import "macros.html.j2" as m with context %}
+{% block body %}
+<div class="page">
+  {{ m.fax_header(1) }}
+  <h1>PRESCRIPTION REFILL REQUEST</h1>
+  <p>From: {{ pharmacy }} &middot; Phone (617) 555-0177 &middot; Fax (617) 555-0178</p>
+  <p>To prescriber: {{ referrer.name }}, {{ referrer.practice }}, fax {{ referrer.fax }}</p>
+  <table class="small" style="margin: 10px 0;">
+    <tr><td><b>Patient:</b> {{ patient.display_name }}</td><td><b>DOB:</b> {{ patient.birth_date }}</td></tr>
+    <tr><td><b>Medication:</b> {{ medication }}</td><td><b>Last filled:</b> {{ form_date }}</td></tr>
+    <tr><td><b>Sig:</b> Take 1 tablet by mouth daily</td><td><b>Qty:</b> 90, refills requested: 3</td></tr>
+  </table>
+  <p>&#9744; Approved as written &nbsp; &#9744; Approved with changes &nbsp; &#9744; Denied, patient must be seen</p>
+  <p style="margin-top: 26px;">Prescriber signature: ____________________________</p>
+</div>
+{% endblock %}
