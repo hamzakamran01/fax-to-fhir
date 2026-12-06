@@ -19,6 +19,8 @@ from faxfhir_worker.stages.extract import STAGE as EXTRACT
 from faxfhir_worker.stages.extract import ExtractStage
 from faxfhir_worker.stages.prepare import STAGE as PREPARE
 from faxfhir_worker.stages.prepare import PrepareStage
+from faxfhir_worker.stages.route import STAGE as ROUTE
+from faxfhir_worker.stages.route import RouteStage
 from faxfhir_worker.stages.validate import STAGE as VALIDATE
 from faxfhir_worker.stages.validate import ValidateStage
 
@@ -39,6 +41,7 @@ def build_handlers(
     handlers: dict[str, Handler] = {
         PREPARE: PrepareStage(store),
         VALIDATE: ValidateStage(store, icd10_codes=icd10_codes, npi_registry=npi_registry),
+        ROUTE: RouteStage(),
     }
     if ocr is not None and llm is not None:
         handlers[CLASSIFY] = ClassifyStage(store, ocr, llm)
