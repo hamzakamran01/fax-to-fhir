@@ -1,0 +1,128 @@
+# Plan
+
+Phased roadmap. Each task is sized for one working session, ends with green `just check`, a push, and a checkbox ticked here. Progress notes go in [PROGRESS.md](PROGRESS.md); decisions in [DECISIONS.md](DECISIONS.md).
+
+**Timeline.** The PRD estimates about 100 focused hours (demo cut at the end of week 3, complete at the end of week 4, at about 25 hours a week). A 2-week finish is tracked as a stretch goal only. If time runs short, cut in this order: **F15, then F16, then F14**. Never cut evals, idempotency or the audit trail.
+
+Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
+
+---
+
+## Phase 0: Foundation (done when this file exists and `just check` is green)
+
+- [x] 0.1 PRD converted; public edition in `docs/PRD.md`, full edition kept private
+- [x] 0.2 Monorepo: uv workspace (Python 3.12) and pnpm workspace (Next.js 16)
+- [x] 0.3 `packages/core` stubs: extraction schema, `DocumentState`, provider Protocols, tests
+- [x] 0.4 API, worker, MCP and evals scaffolds with health endpoints and tests
+- [~] 0.5 Docker Compose: app Postgres, SeaweedFS, Medplum (server, app, Postgres, Valkey), api, worker, web (written; `just up` not yet verified, see PROGRESS.md)
+- [x] 0.6 Tooling: ruff, mypy (strict core), pytest, ESLint, Prettier, tsc, Vitest, pre-commit, gitleaks, repo guard
+- [x] 0.7 CI skeleton (lint, typecheck, tests, secret scan, eval smoke placeholder)
+- [x] 0.8 Docs, ADRs 0001 to 0008, contribution and security policies
+- [x] 0.9 First commit pushed on `chore/project-foundation`
+
+## Phase 1: Ingest and data (PRD week 1)
+
+Goal: a fax dropped into the simulator becomes a document with page thumbnails; 340 labeled synthetic documents exist.
+
+- [ ] 1.1 **Database layer**: SQLAlchemy 2 + psycopg 3 + Alembic; migrations for `inbound_documents`, `pages`, `jobs`, `audit_events`, `settings_flags`; integration test fixture against compose Postgres
+- [ ] 1.2 **Audit log skeleton**: append-only hash-chained `audit_events` (insert-only trigger, chain verifier), `record_event()` API, tests including tamper detection
+- [ ] 1.3 **Job queue**: `SKIP LOCKED` claim, retries with backoff, dead letter, stage idempotency key; crash-safety tests
+- [ ] 1.4 **Object storage adapter**: boto3 `ObjectStore` against SeaweedFS, content-addressed keys
+- [ ] 1.5 **F1 ingest**: upload endpoint and simulator; PDF and TIFF up to 30 pages; SHA-256 dedupe; signed webhook endpoint (HMAC) with replay window; email-to-PDF stub
+- [ ] 1.6 **Logging foundation**: structured logging with allow-list redaction; canary PHI log test in CI
+- [ ] 1.7 **F2 page preparation**: split, auto-rotate, deskew, quality score, thumbnails; "needs re-fax" flag
+- [ ] 1.8 **Generator part 1**: Synthea patients, synthetic NPIs with valid check digits, payer alias table, ground truth JSON model
+- [ ] 1.9 **Generator part 2**: 6 referral layouts (Jinja2 + WeasyPrint in Docker), clean tier
+- [ ] 1.10 **Generator part 3**: Augraphy degradation, handwriting fonts, packets and edge cases; split manifest with fixed seed
+- [ ] 1.11 Owner task: print, hand-fill (about 30) and phone-capture (40) documents; label them with the labeling helper
+
+Acceptance:
+
+- Uploading the same file twice creates one document.
+- Simulator fax shows page thumbnails and quality scores.
+- 340 documents with exact ground truth; tier counts match `TIER_TARGET_COUNTS`.
+- Canary log test passes in CI.
+
+## Phase 2: Extraction brain (PRD week 2)
+
+Goal: first honest eval report on the held-out set, with per-tier numbers.
+
+- [ ] 2.1 **OCR providers**: local engine adapter (choice via ADR) and Textract adapter; OCR cache by page hash
+- [ ] 2.2 **LLM providers**: OpenAI (Structured Outputs) and Bedrock adapters behind `LLMProvider`; recording and replay for evals
+- [ ] 2.3 **F3 classification and packet splitting**, versioned prompt `classify_page/v1`
+- [ ] 2.4 **F4 extraction with evidence**, versioned prompt `extract_referral/v1`, evidence checks
+- [ ] 2.5 **F5 validators**: NPI check digit + NPPES lookup (cached, stub in CI), ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement
+- [ ] 2.6 **F6 confidence and routing**, SLA timers, urgency flags
+- [ ] 2.7 **F7 patient matching** (Jaro-Winkler and weighted features), threshold tuned on dev for precision
+- [ ] 2.8 **F11 eval runner**: metrics, per-tier breakdown, HTML report, smoke baseline, CI gate wired
+- [ ] 2.9 First held-out release run and report
+
+Acceptance (targets from PRD section 7, measured on held-out):
+
+- Critical fields >= 95% exact match after validation.
+- Zero-critical-error documents >= 85%.
+- Classification >= 97%.
+- Patient-match precision >= 98%.
+- p95 receipt to ready for review < 60 s for documents of 5 pages or fewer.
+- The report is published even if numbers are below target.
+
+## Phase 3: Human loop and write-back (PRD week 3, DEMO CUT)
+
+Goal: fax in, review, approve, resources visible in Medplum; 50 crash tests with zero duplicates; demo URL live.
+
+- [ ] 3.1 **Auth and RBAC**: coordinator, supervisor, admin; short-lived tokens
+- [ ] 3.2 **F8 review queue**: filters, SLA badges, keyboard shortcuts
+- [ ] 3.3 **F8 evidence viewer**: react-pdf with bbox overlays, click-to-evidence, inline edit, approve, reject with reason, reassign; WCAG 2.1 AA
+- [ ] 3.4 **F9 FHIR bundle builder**: mapping per DATA_MODEL.md, conditional creates on every entry, Medplum adapter
+- [ ] 3.5 **F9 outbox relay**: idempotency key per approval, retries with backoff, failure states
+- [ ] 3.6 **F10 Provenance, audit wiring and kill switch** (stops new writes within 1 s)
+- [ ] 3.7 **Crash tests**: 50 forced worker kills mid-write, zero duplicate resources
+- [ ] 3.8 **F12 tracing and cost**: OpenTelemetry with PHI masking, per-stage latency, cost per referral
+- [ ] 3.9 **Demo deploy**: one VM, TLS, synthetic data seeded
+
+Acceptance:
+
+- End-to-end demo path works on a degraded handwritten fax.
+- 50/50 crash tests with zero duplicates.
+- Approval to FHIR write p95 < 3 s.
+- No PHI in any log or trace (canary test).
+
+## Phase 4: Differentiators and packaging (PRD week 4)
+
+- [ ] 4.1 **F13 missing-information outreach** (CommunicationRequest, draft for staff to send)
+- [ ] 4.2 **F14 MCP server**: search_patient, list_review_queue, get_referral_draft, request_missing_info (approval token), OAuth scopes
+- [ ] 4.3 **F15 eligibility check** (Stedi test mode, mocked 270/271)
+- [ ] 4.4 **F16 ops dashboard**: volume, median and p90 turnaround, auto-draft rate, edit rate, urgent backlog, cost
+- [ ] 4.5 README with results table by tier, threat model page, runbook
+- [ ] 4.6 Demo script ([DEMO.md](DEMO.md)) and recording
+
+Cut order if time runs short: F15, then F16, then F14.
+
+## Phase 5: Extensions (P2, never blocks shipping)
+
+- [ ] 5.1 F17 HAPI FHIR as a second write target (adapter proof)
+- [ ] 5.2 F18 prior auth packet module
+- [ ] 5.3 F19 patient confirmation (SMS or voice, test credentials)
+- [ ] 5.4 Terraform module for the demo deploy
+
+---
+
+## Open questions and PRD corrections
+
+Decided items are mirrored in [DECISIONS.md](DECISIONS.md). Status: **proposed** until the owner confirms.
+
+| #   | Item                                                       | Proposal                                                                                   | Status             |
+| --- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------ |
+| C1  | Timeline: 2 weeks vs PRD's ~100 h over 4 weeks             | Keep the PRD's 4-week shape, 2 weeks as stretch                                            | accepted (default) |
+| C2  | Conditional create only on Patient and Practitioner        | Conditional create on every entry via business identifiers (DATA_MODEL.md)                 | proposed           |
+| C3  | Patient conditional create key                             | Minted `urn:faxfhir:patient` id stored with the approval; never name plus DOB              | proposed           |
+| C4  | NPI "Luhn check"                                           | Luhn over `80840` + first 9 digits; synthetic NPIs + NPPES stub in evals and CI            | proposed           |
+| C5  | Eval gate with live models on every PR                     | Replay mode on PRs; live runs on release                                                   | proposed           |
+| C6  | Agent runtime (OpenAI Agents SDK) vs model-agnostic goal   | Decide in Phase 4 via ADR, behind the provider interface                                   | open               |
+| C7  | Kill switch "within one second"                            | Stops new writes within 1 s; in-flight requests complete idempotently                      | proposed           |
+| C8  | `DEAD_LETTER` missing from the state list                  | Added to the state machine                                                                 | accepted           |
+| C9  | MinIO (PRD) is unmaintained, image removed from Docker Hub | SeaweedFS locally, S3 in AWS ([ADR 0008](adr/0008-seaweedfs-object-storage.md))            | accepted           |
+| C10 | ICD-10-CM "against the CMS code set"                       | Code set is maintained by CDC/NCHS (distributed by CMS); use the current fiscal year files | proposed           |
+| C11 | Handwritten and real-world tiers need physical work        | Owner task 1.11                                                                            | accepted           |
+| C12 | Local OCR fallback (docTR or PaddleOCR) is heavy (PyTorch) | Pick in task 2.1 via ADR; Tesseract considered for size                                    | open               |
+| C13 | Langfuse self-hosting needs ClickHouse                     | Optional profile only; decide in 3.8                                                       | open               |

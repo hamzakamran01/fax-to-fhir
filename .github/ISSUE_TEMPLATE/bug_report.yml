@@ -1,0 +1,40 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include real patient data, real faxes or secrets.** Use synthetic samples only.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Expected vs actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. just up
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [api, worker, web, mcp, core, evals, infra, docs]
+  - type: checkboxes
+    id: phi
+    attributes:
+      label: Data safety
+      options:
+        - label: This report contains no real patient data and no secrets.
+          required: true

@@ -1,0 +1,12 @@
+node_modules
+.next
+.venv
+pnpm-lock.yaml
+uv.lock
+private
+data
+evals/datasets
+evals/reports/out
+coverage
+docs/PRD.md
+**/*.py

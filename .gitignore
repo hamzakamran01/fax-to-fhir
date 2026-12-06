@@ -1,0 +1,64 @@
+# ---- Secrets and local config (never commit) ----
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets/
+
+# ---- Private, non-public material ----
+private/
+*.docx
+*.xlsx
+
+# ---- Local AI assistant config (kept local by decision, see docs/adr) ----
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# ---- Data (synthetic or not, generated data never goes in git) ----
+data/
+evals/datasets/
+evals/reports/out/
+evals/.cache/
+*.tif
+*.tiff
+infra/volumes/
+
+# ---- Python ----
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+
+# ---- JavaScript ----
+node_modules/
+.next/
+out/
+.pnpm-store/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+next-env.d.ts
+
+# ---- Logs and OS / editor noise ----
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

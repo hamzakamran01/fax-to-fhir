@@ -1,0 +1,26 @@
+[project]
+name = "faxfhir-api"
+version = "0.0.0"
+description = "FaxToFHIR ingest API and internal endpoints."
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+authors = [{ name = "Hamza Kamran" }]
+dependencies = [
+    "faxfhir-core",
+    "fastapi==0.165.1",
+    "uvicorn==0.55.0",
+    "pydantic-settings==2.16.4",
+]
+
+[project.scripts]
+faxfhir-api = "faxfhir_api.main:run"
+
+[tool.uv.sources]
+faxfhir-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "faxfhir_api"

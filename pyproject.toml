@@ -1,0 +1,83 @@
+# Workspace root. This file is not a package; it only ties the Python members
+# together and holds shared tool configuration (ruff, mypy, pytest).
+
+[tool.uv.workspace]
+members = ["packages/core", "apps/api", "apps/worker", "apps/mcp", "evals"]
+
+[tool.uv]
+required-version = ">=0.8"
+# fastapi 0.165.1 telemetry calls the pre-1.46 opentelemetry get_logger signature.
+# Remove once fastapi supports opentelemetry-api 1.46+.
+constraint-dependencies = ["opentelemetry-api<1.46"]
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "pre-commit==4.7.0",
+    "httpx==0.29.0",
+]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["apps/web", "node_modules"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",   # pycodestyle, pyflakes
+    "I",             # isort
+    "B",             # bugbear
+    "UP",            # pyupgrade
+    "S",             # bandit (security)
+    "SIM",           # simplify
+    "RUF",           # ruff-specific
+    "N",             # naming
+    "PT",            # pytest style
+    "LOG", "G",      # logging hygiene
+    "T20",           # no print()
+    "DTZ",           # timezone-aware datetimes only
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["faxfhir_core", "faxfhir_api", "faxfhir_worker", "faxfhir_mcp", "faxfhir_evals"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+explicit_package_bases = true
+mypy_path = "packages/core/src:apps/api/src:apps/worker/src:apps/mcp/src:evals/src"
+
+# packages/core is the shared domain layer: fully strict.
+[[tool.mypy.overrides]]
+module = ["faxfhir_core", "faxfhir_core.*"]
+strict = true
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --import-mode=importlib"
+testpaths = [
+    "packages/core/tests",
+    "apps/api/tests",
+    "apps/worker/tests",
+    "apps/mcp/tests",
+    "evals/tests",
+]
+markers = [
+    "integration: needs the docker compose stack running (just up)",
+    "eval: runs against an eval dataset",
+]
+filterwarnings = ["error"]

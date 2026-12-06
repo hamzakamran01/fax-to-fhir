@@ -1,0 +1,266 @@
+# FaxToFHIR local stack. Run through the justfile (`just up`), which passes
+# --env-file infra/.env. Every port binds to 127.0.0.1 only.
+#
+#   app-postgres    App database and job queue           127.0.0.1:5433
+#   s3              SeaweedFS, S3-compatible storage     127.0.0.1:8333
+#   medplum-*       FHIR R4 server (the "clinic EHR")    127.0.0.1:8103 (API), 127.0.0.1:3000 (admin UI)
+#   api             FastAPI ingest API                   127.0.0.1:8000
+#   worker          Pipeline worker (health only)        127.0.0.1:8001
+#   web             Next.js review app                   127.0.0.1:3100
+#
+# Medplum services follow Medplum's docker-compose.full-stack.yml (medplum/medplum, main).
+
+name: faxfhir
+
+x-healthcheck-defaults: &hc
+  interval: 10s
+  timeout: 5s
+  retries: 10
+  start_period: 20s
+
+services:
+  # ------------------------------------------------------------------ app data
+  app-postgres:
+    image: postgres:16.16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${APP_DB_NAME}
+      POSTGRES_USER: ${APP_DB_USER}
+      POSTGRES_PASSWORD: ${APP_DB_PASSWORD}
+    volumes:
+      - app-postgres-data:/var/lib/postgresql/data
+    ports:
+      - '127.0.0.1:${APP_DB_PORT}:5432'
+    healthcheck:
+      <<: *hc
+      test: ['CMD-SHELL', 'pg_isready -U ${APP_DB_USER} -d ${APP_DB_NAME}']
+
+  s3:
+    image: chrislusf/seaweedfs:4.56
+    restart: unless-stopped
+    entrypoint: ['/bin/sh', '-c']
+    # The S3 identity file is rendered from env at start so no credential lives in git.
+    command:
+      - |
+        printf '{"identities":[{"name":"faxfhir","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}' \
+          "$$S3_ACCESS_KEY" "$$S3_SECRET_KEY" > /tmp/s3.json
+        exec weed server -dir=/data -ip.bind=0.0.0.0 -volume.max=0 -s3 -s3.port=8333 -s3.config=/tmp/s3.json
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+    volumes:
+      - s3-data:/data
+    ports:
+      - '127.0.0.1:${S3_PORT}:8333'
+    healthcheck:
+      <<: *hc
+      test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:9333/cluster/status || exit 1']
+
+  s3-init:
+    image: chrislusf/seaweedfs:4.56
+    depends_on:
+      s3:
+        condition: service_healthy
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        for i in 1 2 3 4 5 6 7 8 9 10; do
+          echo "s3.bucket.create -name $$S3_BUCKET" | weed shell -master=s3:9333 && exit 0
+          sleep 3
+        done
+        exit 1
+    environment:
+      S3_BUCKET: ${S3_BUCKET}
+    restart: 'no'
+
+  # ------------------------------------------------------------------ Medplum (EHR target)
+  medplum-postgres:
+    image: postgres:16.16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medplum
+      POSTGRES_PASSWORD: ${MEDPLUM_DB_PASSWORD}
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - statement_timeout=60000
+      - -c
+      - default_transaction_isolation=REPEATABLE READ
+      - -c
+      - shared_preload_libraries=pg_stat_statements,auto_explain
+    volumes:
+      - medplum-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      <<: *hc
+      test: ['CMD-SHELL', 'pg_isready -U medplum']
+
+  medplum-redis:
+    image: valkey/valkey:8.1.11
+    restart: unless-stopped
+    command: ['valkey-server', '--requirepass', '${MEDPLUM_REDIS_PASSWORD}']
+    healthcheck:
+      <<: *hc
+      test:
+        [
+          'CMD-SHELL',
+          'valkey-cli -a "${MEDPLUM_REDIS_PASSWORD}" --no-auth-warning ping | grep -q PONG',
+        ]
+
+  medplum-server:
+    image: medplum/medplum-server:5.2.18
+    restart: unless-stopped
+    depends_on:
+      medplum-postgres:
+        condition: service_healthy
+      medplum-redis:
+        condition: service_healthy
+    command: ['env']
+    environment:
+      MEDPLUM_PORT: 8103
+      MEDPLUM_BASE_URL: http://localhost:${MEDPLUM_PORT}/
+      MEDPLUM_APP_BASE_URL: http://localhost:${MEDPLUM_APP_PORT}/
+      MEDPLUM_STORAGE_BASE_URL: http://localhost:${MEDPLUM_PORT}/storage/
+      MEDPLUM_DATABASE_HOST: medplum-postgres
+      MEDPLUM_DATABASE_PORT: 5432
+      MEDPLUM_DATABASE_DBNAME: medplum
+      MEDPLUM_DATABASE_USERNAME: medplum
+      MEDPLUM_DATABASE_PASSWORD: ${MEDPLUM_DB_PASSWORD}
+      MEDPLUM_REDIS_HOST: medplum-redis
+      MEDPLUM_REDIS_PORT: 6379
+      MEDPLUM_REDIS_PASSWORD: ${MEDPLUM_REDIS_PASSWORD}
+      MEDPLUM_BINARY_STORAGE: file:./binary/
+      MEDPLUM_SUPPORT_EMAIL: '"FaxToFHIR Local" <noreply@localhost>'
+      MEDPLUM_MAX_JSON_SIZE: 1mb
+      MEDPLUM_MAX_BATCH_SIZE: 50mb
+      MEDPLUM_VM_CONTEXT_BOTS_ENABLED: 'true'
+      MEDPLUM_DEFAULT_BOT_RUNTIME_VERSION: vmcontext
+      MEDPLUM_ALLOWED_ORIGINS: http://localhost:${MEDPLUM_APP_PORT},http://localhost:${WEB_PORT}
+      MEDPLUM_INTROSPECTION_ENABLED: 'true'
+      MEDPLUM_SHUTDOWN_TIMEOUT_MILLISECONDS: 30000
+    ports:
+      - '127.0.0.1:${MEDPLUM_PORT}:8103'
+    healthcheck:
+      <<: *hc
+      interval: 15s
+      retries: 20
+      start_period: 60s
+      # The image has no curl or wget, so use Node's fetch (same as Medplum's compose).
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          'fetch("http://localhost:8103/healthcheck").then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))',
+        ]
+
+  medplum-app:
+    image: medplum/medplum-app:5.2.18
+    restart: unless-stopped
+    depends_on:
+      medplum-server:
+        condition: service_healthy
+    environment:
+      MEDPLUM_BASE_URL: http://localhost:${MEDPLUM_PORT}/
+    ports:
+      - '127.0.0.1:${MEDPLUM_APP_PORT}:3000'
+    healthcheck:
+      <<: *hc
+      test: ['CMD', 'curl', '-f', 'http://localhost:3000']
+
+  # ------------------------------------------------------------------ FaxToFHIR apps
+  api:
+    build:
+      context: ..
+      dockerfile: infra/docker/python-app.Dockerfile
+      args:
+        PACKAGE: faxfhir-api
+    image: faxfhir/api:dev
+    restart: unless-stopped
+    command: ['faxfhir-api']
+    environment:
+      FAXFHIR_ENV: ${FAXFHIR_ENV}
+      FAXFHIR_LOG_LEVEL: ${FAXFHIR_LOG_LEVEL}
+      FAXFHIR_PORT: 8000
+      FAXFHIR_DATABASE_URL: postgresql://${APP_DB_USER}:${APP_DB_PASSWORD}@app-postgres:5432/${APP_DB_NAME}
+    depends_on:
+      app-postgres:
+        condition: service_healthy
+      s3-init:
+        condition: service_completed_successfully
+    ports:
+      - '127.0.0.1:${API_PORT}:8000'
+    healthcheck:
+      <<: *hc
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          'import urllib.request,sys; sys.exit(0 if urllib.request.urlopen("http://127.0.0.1:8000/healthz", timeout=3).status == 200 else 1)',
+        ]
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/docker/python-app.Dockerfile
+      args:
+        PACKAGE: faxfhir-worker
+    image: faxfhir/worker:dev
+    restart: unless-stopped
+    command: ['faxfhir-worker']
+    environment:
+      FAXFHIR_ENV: ${FAXFHIR_ENV}
+      FAXFHIR_LOG_LEVEL: ${FAXFHIR_LOG_LEVEL}
+      FAXFHIR_WORKER_HEALTH_PORT: 8001
+      FAXFHIR_DATABASE_URL: postgresql://${APP_DB_USER}:${APP_DB_PASSWORD}@app-postgres:5432/${APP_DB_NAME}
+    depends_on:
+      app-postgres:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${WORKER_HEALTH_PORT}:8001'
+    healthcheck:
+      <<: *hc
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          'import urllib.request,sys; sys.exit(0 if urllib.request.urlopen("http://127.0.0.1:8001/healthz", timeout=3).status == 200 else 1)',
+        ]
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+    image: faxfhir/web:dev
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${WEB_PORT}:3100'
+    healthcheck:
+      <<: *hc
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          'fetch("http://127.0.0.1:3100/api/health").then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))',
+        ]
+
+  # ------------------------------------------------------------------ optional: Langfuse (LLM tracing)
+  # Self-hosted Langfuse v3 needs ClickHouse, Redis and S3 in addition to Postgres,
+  # so it is opt-in. Enable in Phase 3 (F12) after an ADR. Sketch:
+  #
+  # langfuse-web:
+  #   image: langfuse/langfuse:3
+  #   profiles: [observability]
+  #   ...
+
+volumes:
+  app-postgres-data:
+  s3-data:
+  medplum-postgres-data:
