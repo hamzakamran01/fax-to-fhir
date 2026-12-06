@@ -14,7 +14,9 @@ import socket
 import threading
 
 from faxfhir_platform.db.engine import make_engine, make_session_factory
+from faxfhir_platform.llm import build_llm_provider
 from faxfhir_platform.logs import configure_logging
+from faxfhir_platform.ocr import build_ocr_provider
 from faxfhir_platform.storage import S3ObjectStore, S3Settings
 from faxfhir_worker.health import start_health_server
 from faxfhir_worker.runner import Runner, RunResult
@@ -47,9 +49,17 @@ def run() -> None:
         stop.wait()
     else:
         engine = make_engine(database_url)
+        store = store_from_env()
+        model_stages = bool(os.environ.get("FAXFHIR_LLM_PROVIDER"))
+        if not model_stages:
+            log.warning("FAXFHIR_LLM_PROVIDER not set; model stages disabled")
         runner = Runner(
             session_factory=make_session_factory(engine),
-            handlers=build_handlers(store_from_env()),
+            handlers=build_handlers(
+                store,
+                ocr=build_ocr_provider(os.environ, store) if model_stages else None,
+                llm=build_llm_provider(os.environ) if model_stages else None,
+            ),
             worker_id=f"{socket.gethostname()}:{os.getpid()}",
         )
         loop(runner, stop)

@@ -102,6 +102,7 @@ class Page(Base):
     __table_args__ = (
         CheckConstraint("page_no >= 1", name="page_no_positive"),
         CheckConstraint("quality_score IS NULL OR quality_score BETWEEN 0 AND 1", name="quality"),
+        CheckConstraint("segment_no IS NULL OR segment_no >= 1", name="segment_no_positive"),
         Index("ix_pages_sha256", "sha256"),
     )
 
@@ -121,6 +122,8 @@ class Page(Base):
     doc_type: Mapped[str | None] = mapped_column(String(32))
     doc_type_confidence: Mapped[float | None] = mapped_column(Float)
     ocr_key: Mapped[str | None] = mapped_column(Text)
+    segment_no: Mapped[int | None] = mapped_column(Integer)
+    """Logical document within a packet (F3). None for cover sheets and junk."""
     created_at: Mapped[dt.datetime] = _now()
 
 

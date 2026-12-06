@@ -72,8 +72,12 @@ class CachedOCR:
         self.hits = 0
         self.misses = 0
 
+    def key_for(self, png: bytes) -> str:
+        """Object key where this page's OCR is (or will be) cached."""
+        return ocr_key(hashlib.sha256(png).hexdigest(), self._inner.name, self._inner.version)
+
     def recognize(self, *, page: int, png: bytes) -> OCRPage:
-        key = ocr_key(hashlib.sha256(png).hexdigest(), self._inner.name, self._inner.version)
+        key = self.key_for(png)
         if self._store.exists(key=key):
             self.hits += 1
             return page_from_json(self._store.get(key=key), page=page)
