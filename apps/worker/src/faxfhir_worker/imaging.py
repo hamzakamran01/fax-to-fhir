@@ -2,7 +2,9 @@
 
 * **Load**: PDF pages rendered with pdfium at 200 dpi (capped by pixel size),
   TIFF frames read with Pillow. Both are untrusted input, so page count and
-  pixel count are bounded before any heavy work.
+  pixel count are bounded before any heavy work. Fax TIFFs in standard mode
+  have non-square pixels (204 x 98 dpi); those frames are stretched to square
+  pixels so text is not squashed to half height.
 * **Orientation (coarse)**: text lines on an upright page make the horizontal
   projection profile far "spikier" than the vertical one. When the vertical
   profile wins clearly, the page is lying on its side and is turned 90 degrees.
@@ -134,9 +136,36 @@ def _load_tiff(data: bytes, max_pages: int) -> list[Image.Image]:
         image.seek(index)
         if image.width * image.height > MAX_PIXELS:
             raise UnreadableDocumentError("tiff frame too large")
+        dpi = image.info.get("dpi")
         frame = ImageOps.exif_transpose(image) or image
-        pages.append(_fit(frame.convert("L")))
+        pages.append(_fit(square_pixels(frame.convert("L"), dpi)))
     return pages
+
+
+MAX_ASPECT_CORRECTION = 4.0
+"""Largest x/y resolution ratio corrected; anything beyond is treated as bad metadata."""
+
+
+def square_pixels(image: Image.Image, dpi: object) -> Image.Image:
+    """Resample so horizontal and vertical resolution match (fax standard mode).
+
+    ``dpi`` is Pillow's ``(x, y)`` resolution tuple, or None. Only the shorter
+    axis is stretched, so no detail is thrown away.
+    """
+    if not (isinstance(dpi, tuple) and len(dpi) == 2):
+        return image
+    try:
+        x_dpi, y_dpi = float(dpi[0]), float(dpi[1])
+    except (TypeError, ValueError):
+        return image
+    if x_dpi <= 0 or y_dpi <= 0:
+        return image
+    ratio = x_dpi / y_dpi
+    if abs(ratio - 1.0) < 0.1 or not (1 / MAX_ASPECT_CORRECTION <= ratio <= MAX_ASPECT_CORRECTION):
+        return image
+    if ratio > 1:
+        return image.resize((image.width, round(image.height * ratio)), Image.Resampling.BILINEAR)
+    return image.resize((round(image.width / ratio), image.height), Image.Resampling.BILINEAR)
 
 
 def _fit(image: Image.Image) -> Image.Image:

@@ -11,6 +11,7 @@ from faxfhir_worker.imaging import (
     load_pages,
     measure_quality,
     prepare_page,
+    square_pixels,
     thumbnail,
     to_png,
 )
@@ -30,6 +31,30 @@ def test_pdf_pages_render_to_grayscale_at_200_dpi() -> None:
 def test_tiff_frames_are_loaded() -> None:
     pages = load_pages(as_tiff(PAGE, PAGE, PAGE), "image/tiff")
     assert len(pages) == 3
+
+
+def test_standard_mode_fax_tiff_gets_square_pixels() -> None:
+    """204 x 98 dpi G4 frames (fax standard mode) are stretched back to full height."""
+    import io
+
+    squashed = PAGE.resize((PAGE.width, PAGE.height // 2)).convert("1")
+    buffer = io.BytesIO()
+    squashed.save(buffer, format="TIFF", compression="group4", dpi=(204, 98))
+    (page,) = load_pages(buffer.getvalue(), "image/tiff")
+    assert page.mode == "L"
+    assert page.width == squashed.width
+    assert abs(page.height - squashed.height * 204 / 98) <= 1
+
+
+@pytest.mark.parametrize("dpi", [None, (200, 200), (204, 196), "bad", (0, 98), (300, 10), ("x", 1)])
+def test_square_pixels_leaves_square_or_suspect_metadata_alone(dpi: object) -> None:
+    image = Image.new("L", (100, 50))
+    assert square_pixels(image, dpi).size == (100, 50)
+
+
+def test_square_pixels_stretches_the_shorter_axis() -> None:
+    image = Image.new("L", (100, 50))
+    assert square_pixels(image, (100, 200)).size == (200, 50)
 
 
 def test_page_limit_is_enforced_for_both_formats() -> None:
