@@ -32,9 +32,22 @@ class Settings(BaseSettings):
     webhook_tolerance_seconds: int = 300
     max_upload_bytes: int = MAX_UPLOAD_BYTES
 
-    allow_unauthenticated_upload: bool = False
-    """Enable POST /v1/documents without auth. Local development only, until RBAC (task 3.1)."""
+    auth_issuer: str = ""
+    """Expected ``iss`` of staff tokens: Medplum's public base URL. Empty = staff routes closed."""
+    auth_jwks_url: str = ""
+    """Where the API fetches Medplum's signing keys (may be an internal URL)."""
+    auth_client_ids: str = ""
+    """Comma-separated Medplum ClientApplication ids whose staff tokens are accepted."""
 
     def webhook_secret_list(self) -> list[str]:
-        raw = self.webhook_secrets.get_secret_value()
-        return [part.strip() for part in raw.split(",") if part.strip()]
+        return _split(self.webhook_secrets.get_secret_value())
+
+    def auth_client_id_set(self) -> frozenset[str]:
+        return frozenset(_split(self.auth_client_ids))
+
+    def jwks_url(self) -> str:
+        return self.auth_jwks_url or f"{self.auth_issuer.rstrip('/')}/.well-known/jwks.json"
+
+
+def _split(raw: str) -> list[str]:
+    return [part.strip() for part in raw.split(",") if part.strip()]

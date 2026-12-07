@@ -51,6 +51,7 @@ ALLOWED_DETAIL_KEYS: frozenset[str] = frozenset(
         "idempotency_key",
         "schema_version",
         "prompt_version",
+        "role",
     }
 )
 """Keys that may appear in a stored ``detail``. Values must be ids, enums or counts, never PHI."""

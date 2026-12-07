@@ -1,4 +1,4 @@
-"""Bootstrap a local Medplum for FaxToFHIR: one project, one client application.
+"""Bootstrap a local Medplum for FaxToFHIR: one project, two client applications.
 
 ``faxfhir-medplum-bootstrap`` (or ``just medplum-bootstrap``):
 
@@ -6,11 +6,15 @@
    overridable with ``MEDPLUM_ADMIN_EMAIL`` and ``MEDPLUM_ADMIN_PASSWORD``);
 2. finds or creates the project ``FaxToFHIR EHR (local)``, so the clinic's synthetic
    records never mix with Medplum's super admin project;
-3. finds or creates the client application ``faxfhir-worker`` in it;
-4. writes its credentials to ``infra/.env.medplum`` (gitignored, mode 0600), which
-   compose loads for the worker. The secret is never printed.
+3. finds or creates the client application ``faxfhir-worker`` in it (confidential,
+   client credentials, used by the worker for FHIR search and writes);
+4. finds or creates ``faxfhir-web``: the staff sign-in client (public, PKCE,
+   15-minute access tokens, redirect to the web app's callback);
+5. writes the worker credentials to ``infra/.env.medplum`` (gitignored, mode 0600,
+   loaded by the worker only) and the web client id to ``infra/.env.auth`` (loaded
+   by the API, which never sees the worker secret). The secret is never printed.
 
-Idempotent: running it again reuses the project and client. It refuses any
+Idempotent: running it again reuses the project and clients. It refuses any
 server that is not on localhost unless ``--allow-remote`` is given.
 """
 
@@ -23,6 +27,7 @@ import os
 import secrets
 import sys
 from collections.abc import Mapping
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -31,14 +36,25 @@ import httpx
 
 PROJECT_NAME = "FaxToFHIR EHR (local)"
 CLIENT_NAME = "faxfhir-worker"
+WEB_CLIENT_NAME = "faxfhir-web"
+WEB_REDIRECT_URI = "http://localhost:3100/auth/callback"
+STAFF_TOKEN_LIFETIME = "15m"  # noqa: S105  a duration, not a secret
 DEFAULT_ADMIN_EMAIL = "admin@example.com"
 DEFAULT_ADMIN_PASSWORD = "medplum_admin"  # noqa: S105  Medplum's public local-dev default
 DEFAULT_OUTPUT = Path("infra/.env.medplum")
+AUTH_OUTPUT_NAME = ".env.auth"
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "medplum-server"})
 
 
 class BootstrapError(RuntimeError):
     pass
+
+
+@dataclass(frozen=True, slots=True)
+class BootstrapResult:
+    client_id: str
+    client_secret: str
+    web_client_id: str
 
 
 def _pkce() -> tuple[str, str]:
@@ -94,8 +110,8 @@ def _project_code(http: httpx.Client, email: str, password: str, challenge: str)
 
 def bootstrap(
     base_url: str, *, email: str, password: str, transport: httpx.BaseTransport | None = None
-) -> tuple[str, str]:
-    """Return ``(client_id, client_secret)`` for the worker's client application."""
+) -> BootstrapResult:
+    """Ensure the project, the worker client and the web client; return their ids."""
     verifier, challenge = _pkce()
     with httpx.Client(base_url=base_url, timeout=30.0, transport=transport) as http:
         code = _project_code(http, email, password, challenge)
@@ -109,23 +125,49 @@ def bootstrap(
         auth = {"Authorization": f"Bearer {token['access_token']}"}
         project_id = str(token["project"]["reference"]).removeprefix("Project/")
 
-        found = _ok(
-            http.get("fhir/R4/ClientApplication", params={"name:exact": CLIENT_NAME}, headers=auth),
-            "client lookup",
+        worker = _ensure_client(
+            http,
+            auth,
+            project_id,
+            {"name": CLIENT_NAME, "description": "FaxToFHIR worker (local, synthetic)"},
         )
-        for entry in found.get("entry") or ():
-            client = entry["resource"]
-            if client.get("secret"):
-                return str(client["id"]), str(client["secret"])
-        client = _ok(
-            http.post(
-                f"admin/projects/{project_id}/client",
-                json={"name": CLIENT_NAME, "description": "FaxToFHIR worker (local, synthetic)"},
-                headers=auth,
-            ),
-            "client creation",
+        web = _ensure_client(
+            http,
+            auth,
+            project_id,
+            {
+                "name": WEB_CLIENT_NAME,
+                "description": "FaxToFHIR staff sign-in (PKCE)",
+                "redirectUri": WEB_REDIRECT_URI,
+            },
         )
-        return str(client["id"]), str(client["secret"])
+        if web.get("accessTokenLifetime") != STAFF_TOKEN_LIFETIME or web.get("pkceOptional"):
+            web = {**web, "accessTokenLifetime": STAFF_TOKEN_LIFETIME, "pkceOptional": False}
+            _ok(
+                http.put(
+                    f"fhir/R4/ClientApplication/{web['id']}",
+                    json=web,
+                    headers={**auth, "Content-Type": "application/fhir+json"},
+                ),
+                "web client update",
+            )
+        return BootstrapResult(str(worker["id"]), str(worker["secret"]), str(web["id"]))
+
+
+def _ensure_client(
+    http: httpx.Client, auth: Mapping[str, str], project_id: str, spec: Mapping[str, str]
+) -> dict[str, Any]:
+    found = _ok(
+        http.get("fhir/R4/ClientApplication", params={"name:exact": spec["name"]}, headers=auth),
+        "client lookup",
+    )
+    for entry in found.get("entry") or ():
+        if entry["resource"].get("secret"):
+            return dict(entry["resource"])
+    return _ok(
+        http.post(f"admin/projects/{project_id}/client", json=dict(spec), headers=auth),
+        "client creation",
+    )
 
 
 def write_env_file(path: Path, values: Mapping[str, str]) -> None:
@@ -149,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stderr.write(f"refusing non-local Medplum host {host!r} (use --allow-remote)\n")
         return 2
     try:
-        client_id, client_secret = bootstrap(
+        result = bootstrap(
             args.base_url if args.base_url.endswith("/") else args.base_url + "/",
             email=os.environ.get("MEDPLUM_ADMIN_EMAIL", DEFAULT_ADMIN_EMAIL),
             password=os.environ.get("MEDPLUM_ADMIN_PASSWORD", DEFAULT_ADMIN_PASSWORD),
@@ -159,9 +201,17 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     write_env_file(
         args.output,
-        {"FAXFHIR_MEDPLUM_CLIENT_ID": client_id, "FAXFHIR_MEDPLUM_CLIENT_SECRET": client_secret},
+        {
+            "FAXFHIR_MEDPLUM_CLIENT_ID": result.client_id,
+            "FAXFHIR_MEDPLUM_CLIENT_SECRET": result.client_secret,
+        },
     )
-    sys.stdout.write(f"Medplum client {client_id} ready; credentials written to {args.output}\n")
+    auth_output = args.output.with_name(AUTH_OUTPUT_NAME)
+    write_env_file(auth_output, {"FAXFHIR_AUTH_CLIENT_IDS": result.web_client_id})
+    sys.stdout.write(
+        f"Medplum worker client {result.client_id} and web client {result.web_client_id}"
+        f" ready; written to {args.output} and {auth_output}\n"
+    )
     return 0
 
 

@@ -37,6 +37,7 @@ from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from faxfhir_core.ids import uuid7
+from faxfhir_core.rbac import Role
 from faxfhir_core.schemas import Priority
 from faxfhir_core.state import DocumentState
 
@@ -51,6 +52,7 @@ NAMING_CONVENTION = {
 DOCUMENT_SOURCES = ("upload", "webhook", "email", "simulator")
 JOB_STATES = ("queued", "running", "succeeded", "dead")
 MATCH_DECISIONS = ("existing", "possible_duplicate", "new", "insufficient_data")
+STAFF_ROLES = tuple(r.value for r in Role)
 
 
 def _in(column: str, values: tuple[str, ...] | list[str]) -> str:
@@ -192,6 +194,18 @@ class PatientMatch(Base):
     query_count: Mapped[int] = mapped_column(Integer, nullable=False)
     search_truncated: Mapped[bool] = mapped_column(Boolean, nullable=False)
     created_at: Mapped[dt.datetime] = _now()
+
+
+class StaffRole(Base):
+    """Role of one staff member. Identity is the Medplum ``Practitioner`` id."""
+
+    __tablename__ = "staff_roles"
+    __table_args__ = (CheckConstraint(_in("role", STAFF_ROLES), name="staff_role"),)
+
+    practitioner_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    role: Mapped[str] = mapped_column(String(16), nullable=False)
+    granted_by: Mapped[str] = mapped_column(String(128), nullable=False)
+    granted_at: Mapped[dt.datetime] = _now()
 
 
 class Job(Base):

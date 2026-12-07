@@ -14,6 +14,29 @@ Next:
 
 ---
 
+## 2026-12-07: Staff auth and RBAC, API side (Phase 3, task 3.1)
+
+Done:
+
+- Owner chose Medplum as the staff identity provider. `faxfhir_core.rbac` (roles, permissions, separation of duties), `staff_roles` table (migration 0007) with audited grant and revoke, `faxfhir-staff` CLI and `just staff`.
+- `faxfhir_api.auth`: ES384 verification against Medplum's JWKS, issuer, expiry, client allow-list, Practitioner profile; `require(permission)` dependency; `GET /v1/me`. Upload now needs `document:upload` and is attributed to the Practitioner; the unauthenticated upload switch is gone.
+- `just medplum-bootstrap` also creates `faxfhir-web` (public, PKCE, 15-minute tokens) and writes its id to `infra/.env.auth`, which only the API loads. ADR 0012.
+
+Verified:
+
+- Unit and integration tests for tokens (expired, wrong issuer, unknown key, foreign signature, `alg: none`, worker token, wrong client), roles, revocation, attribution, CLI.
+- Live: a synthetic practitioner signed in to Medplum with PKCE through `faxfhir-web`; `/v1/me` gave 403 `no_role`, then 200 after `just staff grant`; upload 202 audited as the Practitioner; a tampered token 401; no token text in API logs.
+- The container build caught `pyjwt` being only a transitive dependency; now declared.
+
+Not done / blocked:
+
+- Web sign-in (Next.js PKCE flow, session, refresh) is the remaining part of 3.1.
+- Local `infra/.env` has no `FAXFHIR_WEBHOOK_SECRETS` (compose warns); the webhook fails closed until it is set. `FAXFHIR_ALLOW_UNAUTHENTICATED_UPLOAD` can be removed from it.
+
+Next:
+
+- 3.1 web sign-in, then 3.2 review queue.
+
 ## 2026-12-07: Eval runner, metrics, report and replay gate (Phase 2, task 2.8)
 
 Done:

@@ -19,6 +19,7 @@ dependencies = [
 [project.scripts]
 faxfhir-db = "faxfhir_platform.db.migrate:main"
 faxfhir-medplum-bootstrap = "faxfhir_platform.fhir.bootstrap:main"
+faxfhir-staff = "faxfhir_platform.staff:main"
 
 [tool.uv.sources]
 faxfhir-core = { workspace = true }

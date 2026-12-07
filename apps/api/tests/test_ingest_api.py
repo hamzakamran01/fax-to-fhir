@@ -16,10 +16,14 @@ from faxfhir_api.ingest import extract_email_attachments
 from faxfhir_api.main import create_app
 from faxfhir_api.settings import Settings
 from faxfhir_core.ingest import SIGNATURE_HEADER, TIMESTAMP_HEADER, sign
+from faxfhir_core.rbac import Role
 from faxfhir_platform.audit import verify_chain
 from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import AuditEvent, InboundDocument, Job
+from faxfhir_platform.staff import grant_role
 from faxfhir_platform.storage import InMemoryObjectStore
+
+from .auth_helpers import bearer, mint, verifier
 
 SECRET = "test-webhook-secret"
 PDF = b"%PDF-1.7\n% synthetic referral for tests\n"
@@ -30,7 +34,6 @@ def settings(**overrides: object) -> Settings:
     base: dict[str, object] = {
         "webhook_secrets": SecretStr(f"old-secret, {SECRET}"),
         "max_upload_bytes": 1024,
-        "allow_unauthenticated_upload": True,
         "migrate_on_start": False,
     }
     base.update(overrides)
@@ -92,9 +95,17 @@ def test_valid_webhook_without_storage_is_503() -> None:
     assert response.status_code == 503
 
 
-def test_upload_route_hidden_unless_allowed() -> None:
-    client = TestClient(create_app(settings(allow_unauthenticated_upload=False)))
-    assert client.post("/v1/documents", content=PDF).status_code == 404
+def test_upload_needs_a_token() -> None:
+    client = TestClient(create_app(settings(), token_verifier=verifier()))
+    response = client.post("/v1/documents", content=PDF)
+    assert response.status_code == 401
+    assert response.json() == {"detail": {"reason": "missing_token"}}
+
+
+def test_upload_closed_when_auth_not_configured() -> None:
+    client = TestClient(create_app(settings()))
+    response = client.post("/v1/documents", content=PDF, headers=bearer(mint()))
+    assert response.status_code == 503
 
 
 def test_email_attachment_extraction_uses_magic_bytes() -> None:
@@ -113,8 +124,12 @@ def test_email_attachment_extraction_uses_magic_bytes() -> None:
 @pytest.fixture
 def client(session_factory: sessionmaker[Session]) -> tuple[TestClient, InMemoryObjectStore]:
     store = InMemoryObjectStore()
-    app = create_app(settings(), session_factory=session_factory, store=store)
-    return TestClient(app), store
+    with session_scope(session_factory) as session:
+        grant_role(session, "pract-coord", Role.COORDINATOR, actor="test")
+    app = create_app(
+        settings(), session_factory=session_factory, store=store, token_verifier=verifier()
+    )
+    return TestClient(app, headers=bearer(mint("pract-coord"))), store
 
 
 def count(factory: sessionmaker[Session], model: type) -> int:
@@ -143,7 +158,9 @@ def test_fax_webhook_creates_document_job_and_audit(
         assert store.get(key=doc.storage_key) == PDF
         job = session.execute(select(Job)).scalar_one()
         assert (job.stage, job.state) == ("prepare", "queued")
-        event = session.execute(select(AuditEvent)).scalar_one()
+        event = session.execute(
+            select(AuditEvent).where(AuditEvent.action == "document.received")
+        ).scalar_one()
         assert event.action == "document.received"
         assert event.detail == {"source": "webhook", "to_state": "RECEIVED"}
         assert verify_chain(session).ok

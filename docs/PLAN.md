@@ -70,7 +70,7 @@ Acceptance (targets from PRD section 7, measured on held-out):
 
 Goal: fax in, review, approve, resources visible in Medplum; 50 crash tests with zero duplicates; demo URL live.
 
-- [ ] 3.1 **Auth and RBAC**: coordinator, supervisor, admin; short-lived tokens
+- [~] 3.1 **Auth and RBAC**: coordinator, supervisor, admin; short-lived tokens (API side done, ADR 0012: Medplum identity, JWKS verification, audited roles, `just staff`; left: web sign-in with PKCE)
 - [ ] 3.2 **F8 review queue**: filters, SLA badges, keyboard shortcuts
 - [ ] 3.3 **F8 evidence viewer**: react-pdf with bbox overlays, click-to-evidence, inline edit, approve, reject with reason, reassign; WCAG 2.1 AA
 - [ ] 3.4 **F9 FHIR bundle builder**: mapping per DATA_MODEL.md, conditional creates on every entry, Medplum adapter
