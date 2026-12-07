@@ -7,7 +7,8 @@ in the result so the review UI can say *why* a field is highlighted.
 A document goes to ``NEEDS_ATTENTION`` (with reason codes) when:
 
 * a critical field is missing, invalid, or below ``critical_min_confidence``;
-* patient matching ended in ``possible_duplicate`` (a human must pick);
+* patient matching ended in ``possible_duplicate`` (a human must pick) or
+  ``insufficient_data`` (a human must identify the patient);
 * page classification confidence is low;
 * any page needs a re-fax.
 
@@ -128,8 +129,8 @@ def route_document(
     ]  # a critical field the extraction did not even report
     reasons += [f"{a.field_path}:{a.reason}" for a in assessed if a.critical and a.reason]
     reasons += [f"{a.field_path}:{a.reason}" for a in assessed if not a.critical and a.reason]
-    if match_decision is MatchDecision.POSSIBLE_DUPLICATE:
-        reasons.append("patient_match:possible_duplicate")
+    if match_decision in (MatchDecision.POSSIBLE_DUPLICATE, MatchDecision.INSUFFICIENT_DATA):
+        reasons.append(f"patient_match:{match_decision.value}")
     if (
         classification_confidence is not None
         and classification_confidence < config.routing.classification_min_confidence
