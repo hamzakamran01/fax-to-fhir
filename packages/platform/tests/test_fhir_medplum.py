@@ -275,3 +275,13 @@ def test_env_file_is_written_without_printing_the_secret(tmp_path: Path) -> None
     )
     lines = target.read_text(encoding="utf-8").splitlines()
     assert lines[1:] == ["FAXFHIR_MEDPLUM_CLIENT_ID=c1", "FAXFHIR_MEDPLUM_CLIENT_SECRET=s1"]
+
+
+def test_web_session_secret_is_created_once(tmp_path: Path) -> None:
+    target = tmp_path / ".env.web"
+    assert boot.ensure_web_session_secret(target)
+    first = target.read_text(encoding="utf-8")
+    assert "FAXFHIR_WEB_SESSION_SECRET=" in first
+    assert len(first.split("FAXFHIR_WEB_SESSION_SECRET=")[1].strip()) >= 32
+    assert not boot.ensure_web_session_secret(target)
+    assert target.read_text(encoding="utf-8") == first

@@ -8,6 +8,7 @@ Routes (Phase 1):
     POST /v1/webhooks/email       signed (HMAC) raw RFC 822 message; PDF/TIFF attachments
     POST /v1/documents            direct upload by staff (permission document:upload)
     GET  /v1/me                   the signed-in staff member, role and permissions
+    GET  /v1/queue, POST /v1/documents/{id}/claim|assign   review queue (faxfhir_api.review)
 
 Staff routes take a Medplum access token (``Authorization: Bearer``); see
 ``faxfhir_api.auth``. They answer 503 when auth is not configured.
@@ -40,6 +41,7 @@ from faxfhir_api.ingest import (
     extract_email_attachments,
     ingest_bytes,
 )
+from faxfhir_api.review import router as review_router
 from faxfhir_api.settings import Settings
 from faxfhir_core import __version__ as core_version
 from faxfhir_core.ingest import (
@@ -113,6 +115,7 @@ def create_app(
     app.state.session_factory = session_factory
     app.state.store = store
     app.state.token_verifier = token_verifier or _default_verifier(cfg)
+    app.include_router(review_router)
 
     @app.get("/healthz", tags=["ops"])
     def healthz() -> dict[str, str]:

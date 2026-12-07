@@ -10,7 +10,8 @@
    client credentials, used by the worker for FHIR search and writes);
 4. finds or creates ``faxfhir-web``: the staff sign-in client (public, PKCE,
    15-minute access tokens, redirect to the web app's callback);
-5. writes the worker credentials to ``infra/.env.medplum`` (gitignored, mode 0600,
+5. creates the web session cookie key once in ``infra/.env.web`` (web only);
+6. writes the worker credentials to ``infra/.env.medplum`` (gitignored, mode 0600,
    loaded by the worker only) and the web client id to ``infra/.env.auth`` (loaded
    by the API, which never sees the worker secret). The secret is never printed.
 
@@ -43,6 +44,7 @@ DEFAULT_ADMIN_EMAIL = "admin@example.com"
 DEFAULT_ADMIN_PASSWORD = "medplum_admin"  # noqa: S105  Medplum's public local-dev default
 DEFAULT_OUTPUT = Path("infra/.env.medplum")
 AUTH_OUTPUT_NAME = ".env.auth"
+WEB_OUTPUT_NAME = ".env.web"
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "medplum-server"})
 
 
@@ -170,6 +172,14 @@ def _ensure_client(
     )
 
 
+def ensure_web_session_secret(path: Path) -> bool:
+    """Create the web session cookie key once; keep it on later runs (sessions survive)."""
+    if path.is_file() and "FAXFHIR_WEB_SESSION_SECRET=" in path.read_text(encoding="utf-8"):
+        return False
+    write_env_file(path, {"FAXFHIR_WEB_SESSION_SECRET": secrets.token_urlsafe(48)})
+    return True
+
+
 def write_env_file(path: Path, values: Mapping[str, str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     body = "".join(f"{k}={v}\n" for k, v in values.items())
@@ -208,6 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     auth_output = args.output.with_name(AUTH_OUTPUT_NAME)
     write_env_file(auth_output, {"FAXFHIR_AUTH_CLIENT_IDS": result.web_client_id})
+    ensure_web_session_secret(args.output.with_name(WEB_OUTPUT_NAME))
     sys.stdout.write(
         f"Medplum worker client {result.client_id} and web client {result.web_client_id}"
         f" ready; written to {args.output} and {auth_output}\n"

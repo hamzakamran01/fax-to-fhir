@@ -14,6 +14,28 @@ Next:
 
 ---
 
+## 2026-12-07: Web sign-in and review queue (Phase 3, tasks 3.1 and 3.2)
+
+Done:
+
+- Web sign-in (ADR 0013): PKCE through Medplum in Next.js route handlers, tokens sealed in an httpOnly cookie, `/api/v1` proxy with an Origin check, server-side refresh, sign-out. `just medplum-bootstrap` now also creates the session key in `infra/.env.web`. 3.1 complete.
+- Review queue: migration 0008 (assignment and a partial queue index), `faxfhir_platform.review_queue`, `GET /v1/queue` with filters and paging, claim and supervisor reassign or release (audited), SLA badges (`faxfhir_core.routing.sla_status`), `/queue` page with filters, pagination and keyboard shortcuts. 3.2 complete.
+- Owner asked for fewer, larger commits and PRs; this PR bundles both tasks.
+
+Verified:
+
+- Unit tests for cookie sealing (tamper, wrong key, wrong purpose), PKCE (RFC 7636 vector), open-redirect guard, token exchange and refresh; integration tests for queue order, every filter, badges, claim exclusivity, reassignment rules and audit chain.
+- Live with the stack: PKCE sign-in, forged `state` refused, httpOnly cookie without token text, "No role assigned" until a grant, proxy upload refused without a same-origin Origin, path traversal 400, sign-out ends the session, supervisor lands on `/queue` and sees the real queue, no tokens in web or API logs.
+
+Not done / blocked:
+
+- Evidence viewer, approve and reject are 3.3; `/documents/{id}` is a placeholder.
+- Model stages still wait for `OPENAI_API_KEY`, so new uploads stop before extraction.
+
+Next:
+
+- 3.3 evidence viewer, then 3.4 to 3.6 write-back, bundled.
+
 ## 2026-12-07: Staff auth and RBAC, API side (Phase 3, task 3.1)
 
 Done:

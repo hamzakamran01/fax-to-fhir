@@ -45,7 +45,7 @@ health:
 # Create the local Medplum project, worker and staff sign-in clients (idempotent), restart users
 medplum-bootstrap:
     uv run faxfhir-medplum-bootstrap
-    {{compose}} up -d --wait worker api
+    {{compose}} up -d --wait worker api web
 
 # Staff roles: `just staff grant <practitioner-id> coordinator|supervisor|admin`, `revoke <id>`, `list`
 staff *args:

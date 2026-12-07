@@ -35,7 +35,7 @@ A test (Phase 1, runs in CI) pushes a document whose fields contain unique canar
 | `pipeline` (service) | Read and write app tables; FHIR search only               |
 | `writer` (service)   | FHIR transaction writes only, via the outbox relay        |
 
-Staff sign in with Medplum (OAuth authorization code with PKCE, public client `faxfhir-web`, 15-minute access tokens). The API verifies each token against Medplum's JWKS and reads the role from `staff_roles` on every request, so a revocation applies at once; role changes are audited. Routes check permissions (`faxfhir_core.rbac`), and admin cannot review, approve or upload. Medplum access policies restrict each client to the resource types it needs. See [ADR 0012](adr/0012-staff-auth-medplum-identity.md).
+Staff sign in with Medplum (OAuth authorization code with PKCE, public client `faxfhir-web`, 15-minute access tokens). The API verifies each token against Medplum's JWKS and reads the role from `staff_roles` on every request, so a revocation applies at once; role changes are audited. Routes check permissions (`faxfhir_core.rbac`), and admin cannot review, approve or upload. Medplum access policies restrict each client to the resource types it needs. See [ADR 0012](adr/0012-staff-auth-medplum-identity.md). The web app keeps tokens server-side in a sealed httpOnly cookie and calls the API through its own server, so browser scripts never see a token ([ADR 0013](adr/0013-web-sign-in-bff.md)).
 
 ## 4. Audit trail
 
