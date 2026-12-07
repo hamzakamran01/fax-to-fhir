@@ -42,6 +42,11 @@ ps:
 health:
     uv run python infra/scripts/check_health.py
 
+# Create the local Medplum project and worker client (idempotent), then restart the worker
+medplum-bootstrap:
+    uv run faxfhir-medplum-bootstrap
+    {{compose}} up -d --wait worker
+
 # ---------------------------------------------------------------- quality
 
 # Lint Python (ruff) and web (eslint), check formatting

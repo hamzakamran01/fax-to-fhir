@@ -241,8 +241,15 @@ services:
       FAXFHIR_ICD10_ORDER_FILE: ${FAXFHIR_ICD10_ORDER_FILE:-}
       FAXFHIR_NPPES: ${FAXFHIR_NPPES:-}
       FAXFHIR_NPPES_STUB_FILE: ${FAXFHIR_NPPES_STUB_FILE:-}
+      FAXFHIR_MEDPLUM_BASE_URL: http://medplum-server:8103/
+    # Medplum client credentials, written by `just medplum-bootstrap` (gitignored).
+    env_file:
+      - path: .env.medplum
+        required: false
     depends_on:
       app-postgres:
+        condition: service_healthy
+      medplum-server:
         condition: service_healthy
       # The api applies migrations at startup; the worker waits for it.
       api:

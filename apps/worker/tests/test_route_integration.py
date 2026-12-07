@@ -12,18 +12,18 @@ from faxfhir_core.schemas import DocType as D
 from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import InboundDocument
 from faxfhir_platform.ocr import CachedOCR
-from faxfhir_platform.queue import enqueue
 from faxfhir_platform.storage import InMemoryObjectStore
 from faxfhir_worker.runner import Runner, RunResult
 from faxfhir_worker.stages import build_handlers
 
+from .fhir_fakes import FakeFHIR
 from .pages import as_pdf, text_page
 from .test_extract_integration import FakeOCR, ScriptedModel
 
 pytestmark = pytest.mark.integration
 
 
-def validated_document(factory: sessionmaker[Session]) -> tuple[uuid.UUID, Runner]:
+def matched_document(factory: sessionmaker[Session]) -> tuple[uuid.UUID, Runner]:
     store = InMemoryObjectStore()
     doc_id = ingest_bytes(
         session_factory=factory,
@@ -35,11 +35,14 @@ def validated_document(factory: sessionmaker[Session]) -> tuple[uuid.UUID, Runne
     runner = Runner(
         factory,
         build_handlers(
-            store, ocr=CachedOCR(FakeOCR(), store), llm=ScriptedModel([(D.REFERRAL_FORM, True)])
+            store,
+            ocr=CachedOCR(FakeOCR(), store),
+            llm=ScriptedModel([(D.REFERRAL_FORM, True)]),
+            fhir=FakeFHIR(),
         ),
         worker_id="w",
     )
-    for _ in range(4):  # prepare, classify, extract, validate
+    for _ in range(5):  # prepare, classify, extract, validate, match
         assert runner.run_once() is RunResult.SUCCEEDED
     return doc_id, runner
 
@@ -47,9 +50,7 @@ def validated_document(factory: sessionmaker[Session]) -> tuple[uuid.UUID, Runne
 def test_document_with_missing_critical_fields_needs_attention(
     session_factory: sessionmaker[Session],
 ) -> None:
-    doc_id, runner = validated_document(session_factory)
-    with session_scope(session_factory) as session:
-        enqueue(session, document_id=doc_id, stage="route", stage_version="1")
+    doc_id, runner = matched_document(session_factory)
     assert runner.run_once() is RunResult.SUCCEEDED
 
     with session_scope(session_factory) as session:
