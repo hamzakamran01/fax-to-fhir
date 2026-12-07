@@ -124,15 +124,6 @@ class FHIRAdapter(Protocol):
         ...
 
 
-@runtime_checkable
-class FHIRBinaryStore(Protocol):
-    """Upload of the original fax as a FHIR Binary (referenced by DocumentReference)."""
-
-    def upload_binary(self, *, content_type: str, data: bytes) -> str:
-        """Store bytes; return ``Binary/<id>``."""
-        ...
-
-
 # --------------------------------------------------------------------------- Storage
 
 

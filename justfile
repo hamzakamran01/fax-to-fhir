@@ -80,6 +80,14 @@ test:
 test-integration:
     uv run pytest -m integration
 
+# Crash tests (PLAN.md 3.7): 50 hard worker kills mid-write, zero duplicates (needs FAXFHIR_TEST_DATABASE_URL)
+crash-test:
+    uv run pytest -m integration apps/worker/tests/test_crash_writes.py -s -q
+
+# The same 50 kills against the local Medplum (client credentials from infra/.env.medplum)
+crash-test-live:
+    uv run --env-file infra/.env.medplum pytest -m integration "apps/worker/tests/test_crash_writes.py::test_fifty_worker_kills_mid_write_leave_zero_duplicates[medplum]" -s -q
+
 # Everything CI runs, in order
 check: lint typecheck test
 

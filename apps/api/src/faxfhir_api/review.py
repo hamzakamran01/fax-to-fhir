@@ -5,6 +5,8 @@
     POST /v1/documents/{id}/assign          reassign or release (document:reassign)
     GET  /v1/documents/{id}                 evidence viewer data (document:review)
     GET  /v1/documents/{id}/pages/{n}/image page image, PNG (document:review)
+    GET  /v1/documents/{id}/original        original fax as received (document:review);
+                                            the written DocumentReference links here
     PUT  /v1/documents/{id}/segments/{s}/fields/{path}   inline edit (document:review)
     POST /v1/documents/{id}/approve         approve; Idempotency-Key header (document:approve)
     POST /v1/documents/{id}/reject          reject with a reason code (document:reject)
@@ -42,6 +44,7 @@ from faxfhir_platform.review import (
     ReviewError,
     approve,
     edit_field,
+    original_object,
     page_image_key,
     reject,
     retry_write,
@@ -258,6 +261,33 @@ async def get_page_image(
         raise _review_error(exc) from None
     return Response(
         content=png, media_type="image/png", headers={"Cache-Control": "private, no-store"}
+    )
+
+
+@router.get("/documents/{document_id}/original")
+async def get_original(request: Request, document_id: uuid.UUID, principal: CanReview) -> Response:
+    store = request.app.state.store
+    if store is None:
+        raise HTTPException(status_code=503, detail={"reason": "storage_unavailable"})
+
+    def load() -> tuple[bytes, str]:
+        with session_scope(_factory(request)) as session:
+            key, content_type = original_object(session, document_id)
+        data: bytes = store.get(key=key)
+        return data, content_type
+
+    try:
+        data, content_type = await run_in_threadpool(load)
+    except ReviewError as exc:
+        raise _review_error(exc) from None
+    return Response(
+        content=data,
+        media_type=content_type,
+        headers={
+            "Cache-Control": "private, no-store",
+            "Content-Disposition": "inline",
+            "X-Content-Type-Options": "nosniff",
+        },
     )
 
 

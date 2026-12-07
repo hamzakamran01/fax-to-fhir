@@ -289,7 +289,6 @@ class FhirWrite(Base):
     fhir_server: Mapped[str | None] = mapped_column(String(32))
     bundle_version: Mapped[str | None] = mapped_column(String(16))
     bundle_hash: Mapped[str | None] = mapped_column(String(64))
-    binary_reference: Mapped[str | None] = mapped_column(String(128))
     resource_ids: Mapped[dict[str, str] | None] = mapped_column(JSONB)
     created_count: Mapped[int | None] = mapped_column(Integer)
     existing_count: Mapped[int | None] = mapped_column(Integer)

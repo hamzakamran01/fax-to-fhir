@@ -199,15 +199,38 @@ def test_transact_classifies_failures(status: int, error: type[Exception]) -> No
     assert "Quillfeather" not in str(caught.value)
 
 
-def test_upload_binary_returns_reference() -> None:
+@pytest.mark.parametrize(
+    ("entry_status", "error"),
+    [
+        ("429 Too Many Requests", FHIRUnavailableError),
+        ("503 Service Unavailable", FHIRUnavailableError),
+        ("412 Precondition Failed", FHIRError),
+        ("400 Bad Request", FHIRError),
+    ],
+)
+def test_transact_classifies_failed_entries_in_a_200_response(
+    entry_status: str, error: type[Exception]
+) -> None:
+    """Medplum's rate limiter answers 200 with every entry 429: that must be retried."""
+
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path.endswith("/oauth2/token"):
             return token_response()
-        assert request.headers["content-type"] == "application/pdf"
-        return httpx.Response(201, json={"resourceType": "Binary", "id": "b7"})
+        failed = {
+            "response": {
+                "status": entry_status,
+                "outcome": {"issue": [{"diagnostics": "Quillfeather"}]},
+            }
+        }
+        return httpx.Response(
+            200,
+            json={"resourceType": "Bundle", "type": "transaction-response", "entry": [failed] * 2},
+        )
 
-    ref = make_client(handler).upload_binary(content_type="application/pdf", data=b"%PDF-")
-    assert ref == "Binary/b7"
+    with pytest.raises(error) as caught:
+        make_client(handler).transact(bundle=TX_BUNDLE, idempotency_key="k")
+    assert type(caught.value) is error
+    assert "Quillfeather" not in str(caught.value)
 
 
 def test_build_adapter_needs_both_credentials() -> None:

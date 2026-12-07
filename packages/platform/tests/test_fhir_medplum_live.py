@@ -106,8 +106,6 @@ def test_transaction_replay_creates_nothing_new(medplum: MedplumClient) -> None:
     from faxfhir_core.review import PatientChoice
 
     original = b"%PDF-1.7\n% synthetic contract test " + secrets.token_hex(8).encode()
-    binary = medplum.upload_binary(content_type="application/pdf", data=original)
-    assert binary.startswith("Binary/")
     family = "Zz" + "".join(secrets.choice(string.ascii_lowercase) for _ in range(10))
     key = uuid.uuid4()
     now = dt.datetime.now(dt.UTC)
@@ -119,8 +117,8 @@ def test_transaction_replay_creates_nothing_new(medplum: MedplumClient) -> None:
         document_sha256=hashlib.sha256(original).hexdigest(),
         content_type="application/pdf",
         size_bytes=len(original),
-        binary_reference=binary,
-        binary_sha1_b64=base64.b64encode(hashlib.sha1(original).digest()).decode(),  # noqa: S324
+        original_url=f"https://staff.example.test/api/v1/documents/{key}/original",
+        original_sha1_b64=base64.b64encode(hashlib.sha1(original).digest()).decode(),  # noqa: S324
         pipeline_version="contract",
         segments=[
             SegmentWrite(

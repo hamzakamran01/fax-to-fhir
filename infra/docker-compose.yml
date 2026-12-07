@@ -248,6 +248,7 @@ services:
       FAXFHIR_NPPES: ${FAXFHIR_NPPES:-}
       FAXFHIR_NPPES_STUB_FILE: ${FAXFHIR_NPPES_STUB_FILE:-}
       FAXFHIR_MEDPLUM_BASE_URL: http://medplum-server:8103/
+      FAXFHIR_WEB_BASE_URL: http://localhost:${WEB_PORT}/
     # Medplum client credentials, written by `just medplum-bootstrap` (gitignored).
     env_file:
       - path: .env.medplum

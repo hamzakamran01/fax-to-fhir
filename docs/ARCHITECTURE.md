@@ -141,12 +141,11 @@ sequenceDiagram
   UI->>API: approve(document, idempotency_key)
   API->>DB: state APPROVED + fhir_writes row (approved values) + audit, one transaction
   OB->>DB: claim fhir_writes row (SKIP LOCKED, lease), state WRITING
-  OB->>EHR: upload original as Binary (first attempt only)
   OB->>DB: check kill switch again
   OB->>EHR: transaction bundle (conditional creates, Provenance)
   EHR-->>OB: bundle response
   OB->>DB: fhir_writes(response ids) + state WRITTEN + audit
-  Note over OB,EHR: Crash anywhere: retry with the same key.<br/>Conditional creates make the replay a no-op.
+  Note over OB,EHR: Crash anywhere: retry with the same key.<br/>Conditional creates make the replay a no-op.<br/>The bundle is the only write; the original fax stays in our store (ADR 0015).<br/>50 hard kills, zero duplicates (crash tests, PLAN 3.7).
 ```
 
 ## 5. Runtime topology (local)

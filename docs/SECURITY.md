@@ -49,7 +49,7 @@ Staff sign in with Medplum (OAuth authorization code with PKCE, public client `f
 - Only a staff approval inserts a write; no model output, job or API route other than approve can create one.
 - The approval stores the exact values approved; the relay rebuilds the bundle from that snapshot, never from current data.
 - The kill switch (`PUT /v1/writes/paused`, supervisor only, audited) is checked before claiming and right before sending; it stops new writes within about a second, and held writes keep their attempts.
-- The page image endpoint answers `Cache-Control: private, no-store`; state-changing calls from the browser need a same-origin `Origin` (ADR 0013).
+- The page image and original fax endpoints answer `Cache-Control: private, no-store` (the original also `X-Content-Type-Options: nosniff`); the written DocumentReference links to the original, so a link from the EHR still needs a staff sign-in (ADR 0015); state-changing calls from the browser need a same-origin `Origin` (ADR 0013).
 - See [ADR 0014](adr/0014-write-back-outbox-relay.md).
 
 ## 5. Threat model (one page)

@@ -14,6 +14,31 @@ Next:
 
 ---
 
+## 2026-12-07: Crash tests and exactly-once write (Phase 3, task 3.7)
+
+Done:
+
+- Crash tests (`apps/worker/tests/test_crash_writes.py`, `just crash-test`, `just crash-test-live`): 50 hard kills (TerminateProcess or SIGKILL) of real worker processes over 46 approvals. Deterministic points through a chaos FHIR endpoint and a row lock: after the claim, transaction in flight, committed with the response lost, and response received before success is recorded (10 each). Then 10 random moments and 4 double crashes. A surviving relay takes over when the lease expires; no clock is faked.
+- Found and closed a duplicate path: the original fax was a FHIR Binary uploaded before the bundle, and Medplum cannot make that exactly-once. It has no Binary search (so no conditional create), no update-as-create, no Binary history, and a body limit near 1 MB, all probed live. Owner chose to keep the original in our own store: DocumentReference now links to `/api/v1/documents/{id}/original` (new API route) with size and SHA-1. Bundle version 2, migration 0010 drops `binary_reference`, `upload_binary` removed. ADR 0015.
+- Found and fixed with the live run: Medplum's rate limiter answers HTTP 200 with every entry 429, which the relay treated as a permanent `ValueError` (WRITE_FAILED). Failed entries are now classified like HTTP statuses (429 and 5xx retry).
+- Relay lease is now a setting (must exceed the FHIR request timeout); the worker reads `FAXFHIR_WEB_BASE_URL` for the link.
+
+Verified:
+
+- Fake target: 50 kills, zero duplicates, zero non-conditional writes, 46 of 46 documents WRITTEN, one `fhir.written` each, audit chain intact (about 60 s).
+- Live Medplum 5.2.18, three runs: 50 kills each, every approval's Patient, Coverage, DocumentReference, ServiceRequest, Task and Provenance found exactly once by approval tag. One run was throttled (4 transactions answered 429 per entry), retried, still zero duplicates.
+- Mutation check: making one bundle entry unconditional fails the crash test (76 violations flagged).
+- `just check` equivalent green (ruff, format, mypy 121 files, 485 unit tests, ESLint, Prettier, tsc, 37 Vitest tests); full integration suite 93 passed, including both crash targets and the live contract tests.
+
+Not done / blocked:
+
+- The compose stack was not rebuilt: its API would apply migration 0010 while the in-progress UI redesign branch still maps `binary_reference`. Rebuild (`just up`) after both branches are merged.
+- Integration tests ran on a throwaway Postgres 16.16 container (port 5440), because the compose database password sits in `infra/.env`.
+
+Next:
+
+- 3.8 tracing and cost (OpenTelemetry with PHI masking), then 3.9 demo deploy.
+
 ## 2026-12-07: Evidence viewer and FHIR write-back (Phase 3, tasks 3.3 to 3.6)
 
 Done:

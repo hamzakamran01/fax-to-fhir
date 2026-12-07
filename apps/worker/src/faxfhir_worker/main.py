@@ -21,7 +21,7 @@ from faxfhir_platform.ocr import build_ocr_provider
 from faxfhir_platform.storage import S3ObjectStore, S3Settings
 from faxfhir_worker.health import start_health_server
 from faxfhir_worker.references import build_npi_registry, load_icd10_codes
-from faxfhir_worker.relay import RelayResult, WriteRelay
+from faxfhir_worker.relay import DEFAULT_PUBLIC_BASE_URL, RelayResult, WriteRelay
 from faxfhir_worker.runner import Runner, RunResult
 from faxfhir_worker.stages import build_handlers
 
@@ -62,7 +62,13 @@ def run() -> None:
         factory = make_session_factory(engine)
         worker_id = f"{socket.gethostname()}:{os.getpid()}"
         relay = (
-            WriteRelay(session_factory=factory, fhir=fhir, store=store, worker_id=worker_id)
+            WriteRelay(
+                session_factory=factory,
+                fhir=fhir,
+                store=store,
+                worker_id=worker_id,
+                public_base_url=os.environ.get("FAXFHIR_WEB_BASE_URL", DEFAULT_PUBLIC_BASE_URL),
+            )
             if fhir is not None
             else None
         )
