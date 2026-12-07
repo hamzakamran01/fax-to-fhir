@@ -14,3 +14,4 @@ Short records of significant decisions. Create one with the template [0000-templ
 | [0008](0008-seaweedfs-object-storage.md)                | SeaweedFS for local object storage                 | accepted |
 | [0009](0009-local-ocr-tesseract.md)                     | Tesseract 5 as the local OCR engine                | accepted |
 | [0010](0010-patient-matching-stage.md)                  | Patient matching as a read-only stage              | accepted |
+| [0011](0011-eval-recordings-and-gate.md)                | Eval recordings and a zero-tolerance replay gate   | accepted |

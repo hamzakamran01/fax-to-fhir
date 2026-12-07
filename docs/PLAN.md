@@ -54,7 +54,7 @@ Goal: first honest eval report on the held-out set, with per-tier numbers.
 - [x] 2.5 **F5 validators**: NPI check digit + NPPES lookup (cached, stub in CI), ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement (validate stage stores checks per field; CMS FY2027 code set via `just icd10-download`)
 - [x] 2.6 **F6 confidence and routing**, SLA timers, urgency flags (route stage persists priority, SLA and the decision; packets routed per segment)
 - [x] 2.7 **F7 patient matching** (Jaro-Winkler and weighted features), threshold tuned on dev for precision (precision 1.0, recall 0.94 on 170 generated patients; Medplum client-credentials adapter, `match` stage per segment, `patient_matches` table, ADR 0010)
-- [ ] 2.8 **F11 eval runner**: metrics, per-tier breakdown, HTML report, smoke baseline, CI gate wired
+- [~] 2.8 **F11 eval runner**: metrics, per-tier breakdown, HTML report, smoke baseline, CI gate wired (runner, metrics, report, replay gate and eval image done, ADR 0011; left: record the smoke split and commit the baseline, needs `OPENAI_API_KEY`)
 - [ ] 2.9 First held-out release run and report
 
 Acceptance (targets from PRD section 7, measured on held-out):
