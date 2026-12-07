@@ -1,4 +1,5 @@
 import { QueueTable } from '@/components/queue-table';
+import { WritesControl } from '@/components/review/writes-control';
 import { StaffHeader } from '@/components/staff-header';
 import { SyntheticDataBanner } from '@/components/synthetic-data-banner';
 import { ApiError, apiGet, type Me, requireSession } from '@/lib/auth/server';
@@ -77,6 +78,10 @@ export default async function QueuePageView({ searchParams }: { searchParams: Pr
     }
     throw error;
   }
+  const writes = await apiGet<{ paused: boolean; counts: Record<string, number> }>(
+    session,
+    '/v1/writes',
+  );
   const renderedAt = requestTime();
   const current = Math.floor(page.offset / PAGE_SIZE) + 1;
   const pages = Math.max(1, Math.ceil(page.total / PAGE_SIZE));
@@ -88,6 +93,11 @@ export default async function QueuePageView({ searchParams }: { searchParams: Pr
       <div className="mt-6">
         <StaffHeader me={me} displayName={session.displayName} />
       </div>
+      <WritesControl
+        initialPaused={writes.paused}
+        counts={writes.counts}
+        canPause={me.permissions.includes('writes:pause')}
+      />
       <div className="mt-6 flex items-baseline justify-between">
         <h1 className="text-xl font-semibold">Review queue</h1>
         <p className="text-muted-foreground text-sm">

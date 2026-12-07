@@ -38,6 +38,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from faxfhir_core.ids import uuid7
 from faxfhir_core.rbac import Role
+from faxfhir_core.review import RejectReason
 from faxfhir_core.schemas import Priority
 from faxfhir_core.state import DocumentState
 
@@ -53,6 +54,8 @@ DOCUMENT_SOURCES = ("upload", "webhook", "email", "simulator")
 JOB_STATES = ("queued", "running", "succeeded", "dead")
 MATCH_DECISIONS = ("existing", "possible_duplicate", "new", "insufficient_data")
 STAFF_ROLES = tuple(r.value for r in Role)
+WRITE_STATES = ("pending", "sending", "written", "failed")
+REJECT_REASONS = tuple(r.value for r in RejectReason)
 
 
 def _in(column: str, values: tuple[str, ...] | list[str]) -> str:
@@ -81,6 +84,9 @@ class InboundDocument(Base):
         CheckConstraint("size_bytes > 0", name="size_positive"),
         CheckConstraint(
             "(assigned_to IS NULL) = (assigned_at IS NULL)", name="assignment_complete"
+        ),
+        CheckConstraint(
+            "reject_reason IS NULL OR " + _in("reject_reason", REJECT_REASONS), name="reject_reason"
         ),
         Index("ix_inbound_documents_state_received_at", "state", "received_at"),
         Index(
@@ -114,6 +120,10 @@ class InboundDocument(Base):
     assigned_to: Mapped[str | None] = mapped_column(String(64))
     """Practitioner id of the reviewer working on it (review queue, task 3.2)."""
     assigned_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    reviewed_by: Mapped[str | None] = mapped_column(String(64))
+    """Practitioner id who approved or rejected the document."""
+    reviewed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    reject_reason: Mapped[str | None] = mapped_column(String(32))
     updated_at: Mapped[dt.datetime] = _now()
 
 
@@ -218,6 +228,75 @@ class StaffRole(Base):
     role: Mapped[str] = mapped_column(String(16), nullable=False)
     granted_by: Mapped[str] = mapped_column(String(128), nullable=False)
     granted_at: Mapped[dt.datetime] = _now()
+
+
+class ReviewerEdit(Base):
+    """One reviewer change to one field. ``before`` and ``after`` are PHI: never logged."""
+
+    __tablename__ = "reviewer_edits"
+    __table_args__ = (
+        Index("ix_reviewer_edits_document", "document_id", "segment_no", "edited_at"),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("inbound_documents.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    segment_no: Mapped[int] = mapped_column(Integer, nullable=False)
+    field_path: Mapped[str] = mapped_column(String(64), nullable=False)
+    before: Mapped[Any] = mapped_column(JSONB, nullable=True)
+    after: Mapped[Any] = mapped_column(JSONB, nullable=True)
+    editor: Mapped[str] = mapped_column(String(64), nullable=False)
+    edited_at: Mapped[dt.datetime] = _now()
+
+
+class FhirWrite(Base):
+    """Outbox row: one approval waiting to be (or already) written to the FHIR server."""
+
+    __tablename__ = "fhir_writes"
+    __table_args__ = (
+        CheckConstraint(_in("state", WRITE_STATES), name="state"),
+        CheckConstraint(
+            "state <> 'written' OR (resource_ids IS NOT NULL AND written_at IS NOT NULL)",
+            name="written_complete",
+        ),
+        Index(
+            "ix_fhir_writes_due",
+            "next_attempt_at",
+            postgresql_where=text("state IN ('pending', 'sending')"),
+        ),
+    )
+
+    idempotency_key: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("inbound_documents.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
+    )
+    approved_by: Mapped[str] = mapped_column(String(64), nullable=False)
+    approved_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    request: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    """Approval snapshot (reviewed values per segment, patient choices). PHI."""
+    state: Mapped[str] = mapped_column(String(16), nullable=False, server_default="pending")
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    max_attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="8")
+    next_attempt_at: Mapped[dt.datetime] = _now()
+    locked_by: Mapped[str | None] = mapped_column(String(128))
+    locked_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    fhir_server: Mapped[str | None] = mapped_column(String(32))
+    bundle_version: Mapped[str | None] = mapped_column(String(16))
+    bundle_hash: Mapped[str | None] = mapped_column(String(64))
+    binary_reference: Mapped[str | None] = mapped_column(String(128))
+    resource_ids: Mapped[dict[str, str] | None] = mapped_column(JSONB)
+    created_count: Mapped[int | None] = mapped_column(Integer)
+    existing_count: Mapped[int | None] = mapped_column(Integer)
+    last_error: Mapped[str | None] = mapped_column(String(128))
+    written_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[dt.datetime] = _now()
+    updated_at: Mapped[dt.datetime] = _now()
 
 
 class Job(Base):

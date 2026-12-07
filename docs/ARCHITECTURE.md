@@ -139,9 +139,10 @@ sequenceDiagram
   W->>DB: fields + state READY_FOR_REVIEW or NEEDS_ATTENTION + audit
   Coord->>UI: open document, review evidence, edit
   UI->>API: approve(document, idempotency_key)
-  API->>DB: state APPROVED + reviewer edits + outbox row + audit, one transaction
-  OB->>DB: claim outbox row, check kill switch
-  OB->>DB: state WRITING
+  API->>DB: state APPROVED + fhir_writes row (approved values) + audit, one transaction
+  OB->>DB: claim fhir_writes row (SKIP LOCKED, lease), state WRITING
+  OB->>EHR: upload original as Binary (first attempt only)
+  OB->>DB: check kill switch again
   OB->>EHR: transaction bundle (conditional creates, Provenance)
   EHR-->>OB: bundle response
   OB->>DB: fhir_writes(response ids) + state WRITTEN + audit
@@ -166,5 +167,5 @@ sequenceDiagram
 
 - **Configuration:** environment variables only, documented in `infra/.env.example`. Prompts, schema versions and thresholds are versioned files in the repo.
 - **Observability (F12):** OpenTelemetry traces with a PHI-masking processor; Langfuse optional. Logs are structured, carry ids and never values.
-- **Kill switch (F10):** a row in Postgres read by the outbox relay before every write. It stops new writes within one second. A request already sent to the FHIR server cannot be recalled; idempotency makes it safe to finish.
+- **Kill switch (F10):** a row in Postgres read by the outbox relay before claiming and again right before every send ([ADR 0014](adr/0014-write-back-outbox-relay.md)). It stops new writes within one second. A request already sent to the FHIR server cannot be recalled; idempotency makes it safe to finish.
 - **Deploy (demo):** the same Compose stack on one small VM behind TLS. Terraform is P2.

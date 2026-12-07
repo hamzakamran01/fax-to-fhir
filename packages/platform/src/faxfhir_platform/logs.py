@@ -57,8 +57,12 @@ ALLOWED_EXTRA_KEYS: frozenset[str] = frozenset(
         "resource_type",
         "decision",
         "truncated",
+        "write_state",
+        "fhir_server",
         # measurements
         "count",
+        "created_count",
+        "existing_count",
         "page_count",
         "size_bytes",
         "duration_ms",

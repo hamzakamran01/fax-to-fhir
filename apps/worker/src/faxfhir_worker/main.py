@@ -21,6 +21,7 @@ from faxfhir_platform.ocr import build_ocr_provider
 from faxfhir_platform.storage import S3ObjectStore, S3Settings
 from faxfhir_worker.health import start_health_server
 from faxfhir_worker.references import build_npi_registry, load_icd10_codes
+from faxfhir_worker.relay import RelayResult, WriteRelay
 from faxfhir_worker.runner import Runner, RunResult
 from faxfhir_worker.stages import build_handlers
 
@@ -58,8 +59,17 @@ def run() -> None:
         fhir = build_fhir_adapter(os.environ)
         if fhir is None:
             log.warning("FAXFHIR_MEDPLUM_CLIENT_ID not set; match stage disabled")
+        factory = make_session_factory(engine)
+        worker_id = f"{socket.gethostname()}:{os.getpid()}"
+        relay = (
+            WriteRelay(session_factory=factory, fhir=fhir, store=store, worker_id=worker_id)
+            if fhir is not None
+            else None
+        )
+        if relay is None:
+            log.warning("FHIR writes disabled: no Medplum client configured")
         runner = Runner(
-            session_factory=make_session_factory(engine),
+            session_factory=factory,
             handlers=build_handlers(
                 store,
                 ocr=build_ocr_provider(os.environ, store) if model_stages else None,
@@ -68,9 +78,9 @@ def run() -> None:
                 npi_registry=build_npi_registry(os.environ),
                 fhir=fhir,
             ),
-            worker_id=f"{socket.gethostname()}:{os.getpid()}",
+            worker_id=worker_id,
         )
-        loop(runner, stop)
+        loop(runner, stop, relay)
         if fhir is not None:
             fhir.close()
         engine.dispose()
@@ -91,19 +101,28 @@ def store_from_env() -> S3ObjectStore:
     )
 
 
-def loop(runner: Runner, stop: threading.Event) -> None:
-    """Process jobs until ``stop`` is set. Sleeps only when the queue is empty."""
+def loop(runner: Runner, stop: threading.Event, relay: WriteRelay | None = None) -> None:
+    """Process writes and jobs until ``stop`` is set. Sleeps only when both are idle.
+
+    Approved writes go first each round, so pipeline work never starves them.
+    """
     since_reap = REAP_EVERY_SECONDS
     while not stop.is_set():
         if since_reap >= REAP_EVERY_SECONDS:
             runner.reap()
             since_reap = 0.0
+        wrote = False
+        if relay is not None:
+            try:
+                wrote = relay.run_once() not in (RelayResult.IDLE, RelayResult.PAUSED)
+            except Exception as exc:
+                log.warning("relay loop error", extra={"error_class": type(exc).__name__})
         try:
             result = runner.run_once()
         except Exception as exc:
             log.warning("job loop error", extra={"error_class": type(exc).__name__})
             result = RunResult.IDLE
-        if result is RunResult.IDLE:
+        if result is RunResult.IDLE and not wrote:
             stop.wait(IDLE_POLL_SECONDS)
             since_reap += IDLE_POLL_SECONDS
 

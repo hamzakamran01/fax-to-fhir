@@ -53,6 +53,10 @@ ALLOWED_DETAIL_KEYS: frozenset[str] = frozenset(
         "prompt_version",
         "role",
         "assignee",
+        "field",
+        "segment_no",
+        "resource_count",
+        "fhir_server",
     }
 )
 """Keys that may appear in a stored ``detail``. Values must be ids, enums or counts, never PHI."""

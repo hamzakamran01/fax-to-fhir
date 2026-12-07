@@ -72,10 +72,10 @@ Goal: fax in, review, approve, resources visible in Medplum; 50 crash tests with
 
 - [x] 3.1 **Auth and RBAC**: coordinator, supervisor, admin; short-lived tokens (ADR 0012, ADR 0013)
 - [x] 3.2 **F8 review queue**: filters, SLA badges, keyboard shortcuts
-- [ ] 3.3 **F8 evidence viewer**: react-pdf with bbox overlays, click-to-evidence, inline edit, approve, reject with reason, reassign; WCAG 2.1 AA
-- [ ] 3.4 **F9 FHIR bundle builder**: mapping per DATA_MODEL.md, conditional creates on every entry, Medplum adapter
-- [ ] 3.5 **F9 outbox relay**: idempotency key per approval, retries with backoff, failure states
-- [ ] 3.6 **F10 Provenance, audit wiring and kill switch** (stops new writes within 1 s)
+- [x] 3.3 **F8 evidence viewer**: page images with bbox overlays (react-pdf dropped, see DECISIONS), click-to-evidence, inline edit, approve, reject with reason, reassign; WCAG 2.1 AA
+- [x] 3.4 **F9 FHIR bundle builder**: mapping per DATA_MODEL.md, conditional creates on every entry, Medplum adapter
+- [x] 3.5 **F9 outbox relay**: idempotency key per approval, retries with backoff, failure states
+- [x] 3.6 **F10 Provenance, audit wiring and kill switch** (stops new writes within 1 s)
 - [ ] 3.7 **Crash tests**: 50 forced worker kills mid-write, zero duplicate resources
 - [ ] 3.8 **F12 tracing and cost**: OpenTelemetry with PHI masking, per-stage latency, cost per referral
 - [ ] 3.9 **Demo deploy**: one VM, TLS, synthetic data seeded
