@@ -191,6 +191,7 @@ def get_queue(
         "items": [_item_body(i) for i in page.items],
         "total": page.total,
         "counts": page.counts,
+        "summary": page.summary,
         "limit": limit,
         "offset": offset,
     }

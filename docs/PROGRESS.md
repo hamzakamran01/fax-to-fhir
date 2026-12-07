@@ -66,6 +66,30 @@ Next:
 
 - 3.8 tracing and cost (OpenTelemetry with PHI masking), then 3.9 demo deploy.
 
+## 2026-12-07: Review UI redesign (Phase 3, owner request before 3.7)
+
+Done:
+
+- Design system: semantic oklch tokens for light, dark and system themes (`light-dark()`, theme cookie), Geist type, Radix-based primitives (button, badge, card, dialog, dropdown menu, tabs, radio cards, tooltip, kbd, meter, skeleton, toasts).
+- App shell: navigation rail with live queue and failed-write counts, EHR write switch status, account menu with theme choice and sign-out, skip link, permanent synthetic-data strip.
+- Sign-in: split layout explaining the product's safety model.
+- Review queue: workload tiles (overdue, due within 1 h, needs attention, ready, assigned to you) that act as filters, status tabs with counts, filter chips, dense table with priority accents, claim and review actions, toasts, shortcuts dialog. API adds a whole-queue `summary`.
+- Review workspace: document viewer with thumbnails, page navigation, zoom, evidence toggle, legend and a floating label on the selected box; field panel by section with confidence meters, flags, edit history and inline edit; patient match panel with radio cards; document tab; approve confirmation that lists what will be written; reject with coded reasons; reassign; live write tracker (approved, sending, written or failed with retry); keyboard shortcuts for the whole flow.
+- Write operations page: kill switch with confirmation, outbox counts, failed writes with retry.
+
+Verified:
+
+- Web tests 49 passing (format, filters, approval summary, workspace helpers); queue API integration tests updated.
+- In the browser against the live stack, dark and light themes: sign-in, queue, review (j selects the flagged field and its evidence), approve confirmation, write tracker reached "Written to EHR" in under 3 s, operations page. Fixed a table column shift found there (pseudo-element on a table row).
+
+Not done / blocked:
+
+- No automated axe audit or screen reader pass yet; contrast was chosen per token pair, not measured by a tool.
+
+Next:
+
+- 3.7 crash tests.
+
 ## 2026-12-07: Evidence viewer and FHIR write-back (Phase 3, tasks 3.3 to 3.6)
 
 Done:

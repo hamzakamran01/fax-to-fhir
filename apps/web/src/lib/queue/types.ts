@@ -24,6 +24,8 @@ export interface QueuePage {
   items: QueueItem[];
   total: number;
   counts: Record<QueueState, number>;
+  /** Whole-queue workload, unfiltered. */
+  summary: { overdue: number; due_soon: number; unassigned: number; mine: number };
   limit: number;
   offset: number;
 }
