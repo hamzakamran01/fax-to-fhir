@@ -1,6 +1,8 @@
+import { ShieldQuestion } from 'lucide-react';
 import { redirect } from 'next/navigation';
-import { StaffHeader } from '@/components/staff-header';
+import { AppShell } from '@/components/shell/app-shell';
 import { SyntheticDataBanner } from '@/components/synthetic-data-banner';
+import { Button } from '@/components/ui/button';
 import { ApiError, apiGet, type Me, requireSession } from '@/lib/auth/server';
 
 export const dynamic = 'force-dynamic';
@@ -13,33 +15,35 @@ export default async function HomePage() {
   } catch (error) {
     if (error instanceof ApiError && error.status === 403) {
       return (
-        <main className="mx-auto max-w-3xl p-8">
+        <div className="flex min-h-dvh flex-col">
           <SyntheticDataBanner />
-          <h1 className="mt-6 text-xl font-semibold">No role assigned</h1>
-          <p className="text-muted-foreground mt-2 text-sm">
-            You are signed in, but no FaxToFHIR role is assigned to your account yet. Ask an admin
-            to grant one.
-          </p>
-          <form action="/auth/logout" method="post" className="mt-4">
-            <button type="submit" className="border-border rounded-lg border px-3 py-1 text-sm">
-              Sign out
-            </button>
-          </form>
-        </main>
+          <main className="mx-auto flex max-w-md flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
+            <ShieldQuestion className="text-muted-foreground size-10" aria-hidden />
+            <h1 className="text-lg font-semibold">No role assigned yet</h1>
+            <p className="text-muted-foreground text-sm">
+              You are signed in, but no FaxToFHIR role is assigned to your account. Ask an
+              administrator to grant one, then sign in again.
+            </p>
+            <form action="/auth/logout" method="post" className="mt-2">
+              <Button type="submit" variant="outline">
+                Sign out
+              </Button>
+            </form>
+          </main>
+        </div>
       );
     }
     throw error;
   }
   if (me.permissions.includes('queue:view')) redirect('/queue');
   return (
-    <main className="mx-auto max-w-5xl p-8">
-      <SyntheticDataBanner />
-      <div className="mt-6">
-        <StaffHeader me={me} displayName={session.displayName} />
+    <AppShell session={session} me={me}>
+      <div className="mx-auto max-w-md px-6 py-24 text-center">
+        <h1 className="text-lg font-semibold">Administration</h1>
+        <p className="text-muted-foreground mt-2 text-sm">
+          Configuration and staff tools arrive in a later task.
+        </p>
       </div>
-      <p className="text-muted-foreground mt-6 text-sm">
-        Admin tools (configuration and staff) arrive in a later task.
-      </p>
-    </main>
+    </AppShell>
   );
 }

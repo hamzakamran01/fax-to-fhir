@@ -77,6 +77,8 @@ class QueuePage:
     total: int
     counts: dict[str, int] = field(default_factory=dict)
     """Documents per state in the whole queue, unfiltered, for the tab badges."""
+    summary: dict[str, int] = field(default_factory=dict)
+    """Whole-queue workload, unfiltered: overdue, due_soon, unassigned, mine."""
 
 
 class QueueError(Exception):
@@ -176,6 +178,17 @@ def list_queue(
             .group_by(InboundDocument.state)
         ).all()
     }
+    in_queue = InboundDocument.state.in_([s.value for s in QUEUE_STATES])
+    due = InboundDocument.sla_due_at
+    row = session.execute(
+        select(
+            func.count().filter(due <= now),
+            func.count().filter(and_(due > now, due <= now + DUE_SOON_WINDOW)),
+            func.count().filter(InboundDocument.assigned_to.is_(None)),
+            func.count().filter(InboundDocument.assigned_to == viewer),
+        ).where(in_queue)
+    ).one()
+    summary = dict(zip(("overdue", "due_soon", "unassigned", "mine"), map(int, row), strict=True))
     items = []
     for doc in docs:
         segments, result = extractions.get(doc.id, (0, {}))
@@ -207,6 +220,7 @@ def list_queue(
         items=tuple(items),
         total=int(total),
         counts={s.value: int(counts.get(s.value, 0)) for s in QUEUE_STATES},
+        summary=summary,
     )
 
 
