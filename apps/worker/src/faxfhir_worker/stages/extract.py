@@ -15,19 +15,13 @@ produce what is stored. Then the document moves to ``EXTRACTED`` and the
 from __future__ import annotations
 
 import logging
-from collections import Counter
 from decimal import Decimal
 
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from faxfhir_core.extraction_draft import (
-    PROMPT_ID,
-    PROMPT_VERSION,
-    ReferralDraft,
-    draft_to_result,
-)
+from faxfhir_core.extraction_draft import PROMPT_ID, PROMPT_VERSION
 from faxfhir_core.providers import LLMProvider, ObjectStore, OCRPage, PageImage
 from faxfhir_core.schemas import SCHEMA_VERSION, DocType
 from faxfhir_core.state import DocumentState
@@ -35,7 +29,7 @@ from faxfhir_platform.db.models import Extraction, InboundDocument, Page
 from faxfhir_platform.documents import transition
 from faxfhir_platform.ocr.cache import page_from_json
 from faxfhir_platform.queue import ClaimedJob, enqueue
-from faxfhir_worker.stages.classify import ocr_text
+from faxfhir_worker.steps import extract_segment
 
 STAGE = "extract"
 STAGE_VERSION = "1"
@@ -101,16 +95,10 @@ class ExtractStage:
                 self.store.get(key=page.ocr_key), page=page.page_no
             )
 
-        draft, usage = self.llm.extract(
-            prompt_id=PROMPT_ID,
-            prompt_version=PROMPT_VERSION,
-            pages=images,
-            ocr_text=ocr_text(list(recognized.values())),
-            output_schema=ReferralDraft,
-        )
         labels = {p.page_no: DocType(p.doc_type) for p in pages if p.doc_type is not None}
-        result, checks = draft_to_result(draft, ocr_pages=recognized, page_labels=labels)
-        outcome_counts = dict(Counter(c.outcome for c in checks))
+        extracted = extract_segment(self.llm, images, recognized, labels)
+        result, usage = extracted.result, extracted.usage
+        outcome_counts = extracted.outcome_counts
 
         values = {
             "schema_version": SCHEMA_VERSION,
