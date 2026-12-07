@@ -1,0 +1,262 @@
+"""Medplum adapter and bootstrap against a mocked HTTP transport (no network)."""
+
+from __future__ import annotations
+
+import json
+import logging
+from collections.abc import Callable
+from pathlib import Path
+
+import httpx
+import pytest
+
+from faxfhir_platform.fhir import (
+    FHIRAuthError,
+    FHIRError,
+    FHIRUnavailableError,
+    MedplumClient,
+    MedplumSettings,
+    build_fhir_adapter,
+)
+from faxfhir_platform.fhir import bootstrap as boot
+
+SETTINGS = MedplumSettings(base_url="http://medplum.test", client_id="cid", client_secret="sec")
+PHI_NAME = "Quillfeather"
+
+
+class Clock:
+    def __init__(self) -> None:
+        self.now = 0.0
+
+    def __call__(self) -> float:
+        return self.now
+
+
+def bundle(*resources: dict[str, object], next_link: bool = False) -> dict[str, object]:
+    links = [{"relation": "next", "url": "http://medplum.test/next"}] if next_link else []
+    return {"resourceType": "Bundle", "entry": [{"resource": r} for r in resources], "link": links}
+
+
+def make_client(
+    handler: Callable[[httpx.Request], httpx.Response], clock: Clock | None = None
+) -> MedplumClient:
+    return MedplumClient(SETTINGS, transport=httpx.MockTransport(handler), clock=clock or Clock())
+
+
+def token_response(token: str = "t1", expires_in: int = 3600) -> httpx.Response:  # noqa: S107
+    return httpx.Response(200, json={"access_token": token, "expires_in": expires_in})
+
+
+def test_search_returns_resources_and_sends_bearer_token() -> None:
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        if request.url.path == "/oauth2/token":
+            form = dict(x.split("=") for x in request.content.decode().split("&"))
+            assert form == {
+                "grant_type": "client_credentials",
+                "client_id": "cid",
+                "client_secret": "sec",
+            }
+            return token_response()
+        assert request.headers["Authorization"] == "Bearer t1"
+        assert request.url.path == "/fhir/R4/Patient"
+        assert request.url.params["family"] == "Qui"
+        return httpx.Response(
+            200, json=bundle({"resourceType": "Patient", "id": "p1"}, next_link=True)
+        )
+
+    client = make_client(handler)
+    page = client.search_page("Patient", {"family": "Qui"})
+    assert [r["id"] for r in page.resources] == ["p1"]
+    assert page.has_next
+    assert client.search("Patient", {"family": "Qui"})[0]["id"] == "p1"
+    assert sum(r.url.path == "/oauth2/token" for r in seen) == 1  # token cached
+
+
+def test_token_is_refreshed_after_expiry_and_on_401() -> None:
+    clock = Clock()
+    tokens = iter(["t1", "t2", "t3"])
+    rejected: set[str] = {"t2"}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/oauth2/token":
+            return token_response(next(tokens), expires_in=120)
+        if request.headers["Authorization"].removeprefix("Bearer ") in rejected:
+            return httpx.Response(401)
+        return httpx.Response(200, json=bundle())
+
+    client = make_client(handler, clock)
+    client.search("Patient", {})  # t1
+    clock.now = 61  # past expiry minus the refresh margin
+    client.search("Patient", {})  # t2 rejected, refreshed to t3
+    assert client._token == "t3"
+
+
+def test_persistent_401_is_an_auth_error() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/oauth2/token":
+            return token_response()
+        return httpx.Response(401)
+
+    with pytest.raises(FHIRAuthError):
+        make_client(handler).search("Patient", {})
+
+
+def test_rejected_credentials_are_an_auth_error() -> None:
+    with pytest.raises(FHIRAuthError):
+        make_client(lambda _: httpx.Response(401)).search("Patient", {})
+
+
+@pytest.mark.parametrize(
+    ("status", "error"),
+    [(429, FHIRUnavailableError), (503, FHIRUnavailableError), (400, FHIRError)],
+)
+def test_server_errors_are_classified_without_echoing_the_body(
+    status: int, error: type[Exception]
+) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/oauth2/token":
+            return token_response()
+        return httpx.Response(status, json={"issue": [{"diagnostics": PHI_NAME}]})
+
+    with pytest.raises(error) as caught:
+        make_client(handler).search("Patient", {"family": PHI_NAME})
+    assert PHI_NAME not in str(caught.value)
+
+
+def test_transport_failure_is_retryable() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("boom", request=request)
+
+    with pytest.raises(FHIRUnavailableError):
+        make_client(handler).search("Patient", {})
+
+
+def test_search_logs_carry_no_search_values(caplog: pytest.LogCaptureFixture) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/oauth2/token":
+            return token_response()
+        return httpx.Response(200, json=bundle({"resourceType": "Patient", "id": "p1"}))
+
+    with caplog.at_level(logging.INFO, logger="faxfhir.fhir.medplum"):
+        make_client(handler).search("Patient", {"family": PHI_NAME, "birthdate": "1961-04-02"})
+    for record in caplog.records:
+        flat = json.dumps(vars(record), default=str)
+        assert PHI_NAME not in flat
+        assert "1961-04-02" not in flat
+
+
+def test_transact_is_not_available_yet() -> None:
+    with pytest.raises(NotImplementedError):
+        make_client(lambda _: token_response()).transact(bundle={}, idempotency_key="k")
+
+
+def test_build_adapter_needs_both_credentials() -> None:
+    assert build_fhir_adapter({}) is None
+    assert build_fhir_adapter({"FAXFHIR_MEDPLUM_CLIENT_ID": "x"}) is None
+    adapter = build_fhir_adapter(
+        {"FAXFHIR_MEDPLUM_CLIENT_ID": "x", "FAXFHIR_MEDPLUM_CLIENT_SECRET": "y"}
+    )
+    assert adapter is not None
+    assert adapter.name == "medplum"
+
+
+# --------------------------------------------------------------------------- bootstrap
+
+
+class FakeMedplum:
+    """Just enough of Medplum's auth and admin API for the bootstrap flow."""
+
+    def __init__(self, *, project_exists: bool, client_exists: bool) -> None:
+        self.project_exists = project_exists
+        self.client_exists = client_exists
+        self.calls: list[str] = []
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        self.calls.append(path)
+        body = (
+            json.loads(request.content)
+            if request.headers.get("content-type") == "application/json"
+            else {}
+        )
+        if path == "/auth/login":
+            if body.get("projectId") == "new" or not self.project_exists:
+                return httpx.Response(
+                    200,
+                    json={"login": "L", "code": "super-admin-code"}
+                    if "projectId" not in body
+                    else {"login": "L"},
+                )
+            return httpx.Response(
+                200,
+                json={
+                    "login": "L",
+                    "memberships": [
+                        {"id": "m0", "project": {"display": "Super Admin"}},
+                        {"id": "m1", "project": {"display": boot.PROJECT_NAME}},
+                    ],
+                },
+            )
+        if path == "/auth/profile":
+            assert body["profile"] == "m1"
+            return httpx.Response(200, json={"code": "project-code"})
+        if path == "/auth/newproject":
+            self.project_exists = True
+            return httpx.Response(200, json={"code": "project-code"})
+        if path == "/oauth2/token":
+            assert b"code=project-code" in request.content
+            return httpx.Response(
+                200, json={"access_token": "a", "project": {"reference": "Project/p9"}}
+            )
+        if path == "/fhir/R4/ClientApplication":
+            entries = [{"resource": {"id": "c1", "secret": "s1"}}] if self.client_exists else []
+            return httpx.Response(200, json={"resourceType": "Bundle", "entry": entries})
+        if path == "/admin/projects/p9/client":
+            self.client_exists = True
+            return httpx.Response(201, json={"id": "c1", "secret": "s1"})
+        return httpx.Response(404)
+
+
+def run_bootstrap(fake: FakeMedplum) -> tuple[str, str]:
+    return boot.bootstrap(
+        "http://medplum.test/", email="e", password="p", transport=httpx.MockTransport(fake)
+    )
+
+
+def test_bootstrap_creates_project_and_client_once() -> None:
+    fake = FakeMedplum(project_exists=False, client_exists=False)
+    assert run_bootstrap(fake) == ("c1", "s1")
+    assert "/auth/newproject" in fake.calls
+    assert "/admin/projects/p9/client" in fake.calls
+
+    fake.calls.clear()
+    assert run_bootstrap(fake) == ("c1", "s1")
+    assert "/auth/newproject" not in fake.calls
+    assert "/admin/projects/p9/client" not in fake.calls
+
+
+def test_bootstrap_surfaces_http_failures() -> None:
+    with pytest.raises(boot.BootstrapError, match="admin login failed with HTTP 429"):
+        boot.bootstrap(
+            "http://medplum.test/",
+            email="e",
+            password="p",
+            transport=httpx.MockTransport(lambda _: httpx.Response(429)),
+        )
+
+
+def test_bootstrap_refuses_remote_hosts(capsys: pytest.CaptureFixture[str]) -> None:
+    assert boot.main(["--base-url", "https://ehr.example.org/"]) == 2
+    assert "refusing non-local" in capsys.readouterr().err
+
+
+def test_env_file_is_written_without_printing_the_secret(tmp_path: Path) -> None:
+    target = tmp_path / "infra" / ".env.medplum"
+    boot.write_env_file(
+        target, {"FAXFHIR_MEDPLUM_CLIENT_ID": "c1", "FAXFHIR_MEDPLUM_CLIENT_SECRET": "s1"}
+    )
+    lines = target.read_text(encoding="utf-8").splitlines()
+    assert lines[1:] == ["FAXFHIR_MEDPLUM_CLIENT_ID=c1", "FAXFHIR_MEDPLUM_CLIENT_SECRET=s1"]
