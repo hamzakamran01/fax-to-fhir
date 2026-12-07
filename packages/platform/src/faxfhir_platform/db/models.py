@@ -79,7 +79,16 @@ class InboundDocument(Base):
         CheckConstraint(_in("state", [s.value for s in DocumentState]), name="state"),
         CheckConstraint(_in("priority", [p.value for p in Priority]), name="priority"),
         CheckConstraint("size_bytes > 0", name="size_positive"),
+        CheckConstraint(
+            "(assigned_to IS NULL) = (assigned_at IS NULL)", name="assignment_complete"
+        ),
         Index("ix_inbound_documents_state_received_at", "state", "received_at"),
+        Index(
+            "ix_inbound_documents_queue",
+            "state",
+            "sla_due_at",
+            postgresql_where=text("state IN ('READY_FOR_REVIEW', 'NEEDS_ATTENTION')"),
+        ),
     )
 
     id: Mapped[uuid.UUID] = _uuid_pk()
@@ -102,6 +111,9 @@ class InboundDocument(Base):
     """Reason code for NEEDS_ATTENTION (for example ``needs_refax``). Never free text."""
     routing: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     """Latest routing decision (F6): reason codes, thresholds version, field flags. No values."""
+    assigned_to: Mapped[str | None] = mapped_column(String(64))
+    """Practitioner id of the reviewer working on it (review queue, task 3.2)."""
+    assigned_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
     updated_at: Mapped[dt.datetime] = _now()
 
 

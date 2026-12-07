@@ -165,3 +165,15 @@ def test_sla_by_priority_and_queue_order() -> None:
 def test_sla_needs_aware_timestamps() -> None:
     with pytest.raises(ValueError, match="timezone-aware"):
         sla_due_at(dt.datetime(2026, 1, 1), Priority.ROUTINE)  # noqa: DTZ001
+
+
+def test_sla_status_badges() -> None:
+    import datetime as _dt
+
+    from faxfhir_core.routing import SlaStatus, sla_status
+
+    due = _dt.datetime(2026, 12, 7, 12, 0, tzinfo=_dt.UTC)
+    assert sla_status(due, due) is SlaStatus.OVERDUE
+    assert sla_status(due, due - _dt.timedelta(minutes=59)) is SlaStatus.DUE_SOON
+    assert sla_status(due, due - _dt.timedelta(hours=1)) is SlaStatus.DUE_SOON
+    assert sla_status(due, due - _dt.timedelta(hours=2)) is SlaStatus.ON_TRACK

@@ -21,6 +21,7 @@ from __future__ import annotations
 import datetime as dt
 from collections.abc import Sequence
 from dataclasses import dataclass
+from enum import StrEnum
 
 from faxfhir_core.config import Thresholds, load_thresholds
 from faxfhir_core.matching import MatchDecision
@@ -174,6 +175,26 @@ def queue_sort_key(
 
 def is_overdue(sla_due: dt.datetime, now: dt.datetime) -> bool:
     return now >= sla_due
+
+
+class SlaStatus(StrEnum):
+    OVERDUE = "overdue"
+    DUE_SOON = "due_soon"
+    ON_TRACK = "on_track"
+
+
+DUE_SOON_WINDOW = dt.timedelta(hours=1)
+
+
+def sla_status(
+    sla_due: dt.datetime, now: dt.datetime, *, due_soon: dt.timedelta = DUE_SOON_WINDOW
+) -> SlaStatus:
+    """Badge for the review queue: overdue, due within ``due_soon``, or on track."""
+    if is_overdue(sla_due, now):
+        return SlaStatus.OVERDUE
+    if sla_due - now <= due_soon:
+        return SlaStatus.DUE_SOON
+    return SlaStatus.ON_TRACK
 
 
 @dataclass(frozen=True, slots=True)
