@@ -1,57 +1,26 @@
+import { ChevronLeft, ChevronRight, ShieldAlert } from 'lucide-react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { FilterBar } from '@/components/queue/filter-bar';
+import { WorkloadTiles } from '@/components/queue/workload-tiles';
 import { QueueTable } from '@/components/queue-table';
-import { WritesControl } from '@/components/review/writes-control';
-import { StaffHeader } from '@/components/staff-header';
-import { SyntheticDataBanner } from '@/components/synthetic-data-banner';
+import { AppShell, PageHeader } from '@/components/shell/app-shell';
+import { Button } from '@/components/ui/button';
 import { ApiError, apiGet, type Me, requireSession } from '@/lib/auth/server';
+import { activeFilterCount, pageHref, type Params, values } from '@/lib/queue/filters';
 import { PAGE_SIZE, queueQuery, type QueuePage } from '@/lib/queue/types';
 import { requestTime } from '@/lib/time';
 
 export const dynamic = 'force-dynamic';
+export const metadata: Metadata = { title: 'Review queue' };
 
-type Params = Record<string, string | string[] | undefined>;
-
-const FILTERS: Array<{ name: string; legend: string; options: Array<[string, string]> }> = [
-  {
-    name: 'state',
-    legend: 'Status',
-    options: [
-      ['NEEDS_ATTENTION', 'Needs attention'],
-      ['READY_FOR_REVIEW', 'Ready for review'],
-    ],
-  },
-  {
-    name: 'priority',
-    legend: 'Priority',
-    options: [
-      ['stat', 'STAT'],
-      ['urgent', 'Urgent'],
-      ['routine', 'Routine'],
-    ],
-  },
-  {
-    name: 'sla',
-    legend: 'SLA',
-    options: [
-      ['overdue', 'Overdue'],
-      ['due_soon', 'Due within 1 h'],
-      ['on_track', 'On track'],
-    ],
-  },
-];
-
-function selected(params: Params, name: string): string[] {
-  const raw = params[name];
-  return Array.isArray(raw) ? raw : raw ? [raw] : [];
-}
-
-function pageHref(params: Params, page: number): string {
-  const query = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    if (key === 'page' || value === undefined) continue;
-    for (const v of Array.isArray(value) ? value : [value]) query.append(key, v);
+function activeTile(params: Params): string | null {
+  if (activeFilterCount(params) !== 1) return null;
+  for (const key of ['sla', 'state', 'assigned']) {
+    const v = values(params, key);
+    if (v.length === 1) return `${key}=${v[0]}`;
   }
-  query.set('page', String(page));
-  return `/queue?${query.toString()}`;
+  return null;
 }
 
 export default async function QueuePageView({ searchParams }: { searchParams: Promise<Params> }) {
@@ -60,13 +29,15 @@ export default async function QueuePageView({ searchParams }: { searchParams: Pr
   const me = await apiGet<Me>(session, '/v1/me');
   if (!me.permissions.includes('queue:view')) {
     return (
-      <main className="mx-auto max-w-5xl p-8">
-        <SyntheticDataBanner />
-        <div className="mt-6">
-          <StaffHeader me={me} displayName={session.displayName} />
+      <AppShell session={session} me={me}>
+        <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-24 text-center">
+          <ShieldAlert className="text-muted-foreground size-10" aria-hidden />
+          <h1 className="text-lg font-semibold">No access to the review queue</h1>
+          <p className="text-muted-foreground text-sm">
+            Your role does not include reviewing referrals. Ask a supervisor if you need access.
+          </p>
         </div>
-        <p className="mt-6 text-sm">Your role does not include the review queue.</p>
-      </main>
+      </AppShell>
     );
   }
   let page: QueuePage;
@@ -74,98 +45,78 @@ export default async function QueuePageView({ searchParams }: { searchParams: Pr
     page = await apiGet<QueuePage>(session, `/v1/queue?${queueQuery(params).toString()}`);
   } catch (error) {
     if (error instanceof ApiError) {
-      return <p className="p-8 text-sm">The queue could not be loaded ({error.reason}).</p>;
+      return (
+        <AppShell session={session} me={me}>
+          <p role="alert" className="p-8 text-sm">
+            The queue could not be loaded ({error.reason}). Try again in a moment.
+          </p>
+        </AppShell>
+      );
     }
     throw error;
   }
-  const writes = await apiGet<{ paused: boolean; counts: Record<string, number> }>(
-    session,
-    '/v1/writes',
-  );
   const renderedAt = requestTime();
   const current = Math.floor(page.offset / PAGE_SIZE) + 1;
   const pages = Math.max(1, Math.ceil(page.total / PAGE_SIZE));
-  const assigned = selected(params, 'assigned')[0] ?? 'any';
+  const filtered = activeFilterCount(params) > 0;
 
   return (
-    <main className="mx-auto max-w-6xl p-8">
-      <SyntheticDataBanner />
-      <div className="mt-6">
-        <StaffHeader me={me} displayName={session.displayName} />
-      </div>
-      <WritesControl
-        initialPaused={writes.paused}
-        counts={writes.counts}
-        canPause={me.permissions.includes('writes:pause')}
-      />
-      <div className="mt-6 flex items-baseline justify-between">
-        <h1 className="text-xl font-semibold">Review queue</h1>
-        <p className="text-muted-foreground text-sm">
-          {page.counts.NEEDS_ATTENTION} need attention, {page.counts.READY_FOR_REVIEW} ready for
-          review. Press ? for shortcuts.
-        </p>
-      </div>
-      <form
-        method="get"
-        action="/queue"
-        className="border-border mt-4 flex flex-wrap items-end gap-6 rounded-lg border p-3 text-sm"
-      >
-        {FILTERS.map((filter) => (
-          <fieldset key={filter.name} className="flex gap-3">
-            <legend className="mb-1 font-medium">{filter.legend}</legend>
-            {filter.options.map(([value, label]) => (
-              <label key={value} className="flex items-center gap-1">
-                <input
-                  type="checkbox"
-                  name={filter.name}
-                  value={value}
-                  defaultChecked={selected(params, filter.name).includes(value)}
-                />
-                {label}
-              </label>
-            ))}
-          </fieldset>
-        ))}
-        <label className="flex flex-col gap-1">
-          <span className="font-medium">Assigned</span>
-          <select
-            name="assigned"
-            defaultValue={assigned}
-            className="border-border rounded border px-2 py-1"
-          >
-            <option value="any">Anyone</option>
-            <option value="me">Me</option>
-            <option value="unassigned">Unassigned</option>
-          </select>
-        </label>
-        <button type="submit" className="bg-primary text-primary-foreground rounded-lg px-3 py-1">
-          Apply
-        </button>
-        <a href="/queue" className="underline">
-          Clear
-        </a>
-      </form>
-      <QueueTable
-        items={page.items}
-        me={me.practitioner.replace(/^Practitioner\//, '')}
-        canClaim={me.permissions.includes('document:review')}
-        now={renderedAt}
-      />
-      <nav aria-label="Queue pages" className="mt-4 flex items-center gap-3 text-sm">
-        {current > 1 ? (
-          <a href={pageHref(params, current - 1)} className="underline">
-            Previous
-          </a>
+    <AppShell session={session} me={me}>
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-6 py-6 lg:px-8">
+        <PageHeader
+          title="Review queue"
+          description="Faxed referrals waiting for a human decision. Nothing is written to the EHR until you approve it."
+        />
+        <WorkloadTiles counts={page.counts} summary={page.summary} active={activeTile(params)} />
+        <FilterBar params={params} counts={page.counts} total={page.total} />
+        <QueueTable
+          items={page.items}
+          me={me.practitioner.replace(/^Practitioner\//, '')}
+          canClaim={me.permissions.includes('document:review')}
+          now={renderedAt}
+          emptyHint={
+            filtered
+              ? 'No documents match these filters. Clear a filter to see more.'
+              : 'The queue is clear. New referrals appear here as soon as they are processed.'
+          }
+        />
+        {pages > 1 ? (
+          <nav aria-label="Queue pages" className="flex items-center justify-between text-sm">
+            <span className="text-muted-foreground">
+              Page {current} of {pages} · {page.total} documents
+            </span>
+            <div className="flex gap-2">
+              <Button size="sm" variant="outline" asChild={current > 1} disabled={current <= 1}>
+                {current > 1 ? (
+                  <Link href={pageHref(params, current - 1)}>
+                    <ChevronLeft aria-hidden /> Previous
+                  </Link>
+                ) : (
+                  <>
+                    <ChevronLeft aria-hidden /> Previous
+                  </>
+                )}
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                asChild={current < pages}
+                disabled={current >= pages}
+              >
+                {current < pages ? (
+                  <Link href={pageHref(params, current + 1)}>
+                    Next <ChevronRight aria-hidden />
+                  </Link>
+                ) : (
+                  <>
+                    Next <ChevronRight aria-hidden />
+                  </>
+                )}
+              </Button>
+            </div>
+          </nav>
         ) : null}
-        <span>
-          Page {current} of {pages} ({page.total} documents)
-        </span>
-        {current < pages ? (
-          <a href={pageHref(params, current + 1)} className="underline">
-            Next
-          </a>
-        ) : null}
-      </nav>
-    </main>
+      </div>
+    </AppShell>
   );
 }

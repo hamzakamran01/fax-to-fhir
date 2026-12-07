@@ -1,3 +1,4 @@
+import { FlaskConical } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /** Always-visible notice. The app must never be mistaken for a system holding real PHI. */
@@ -7,11 +8,14 @@ export function SyntheticDataBanner({ className }: { className?: string }) {
       role="note"
       aria-label="Synthetic data notice"
       className={cn(
-        'border-border bg-muted rounded-lg border px-4 py-2 text-sm font-medium',
+        'bg-warning-subtle text-warning-foreground border-warning/40 flex items-center justify-center gap-2 border-b px-4 py-1.5 text-xs font-medium',
         className,
       )}
     >
-      Demo environment. All patients and documents are synthetic. Do not enter real patient data.
+      <FlaskConical className="size-3.5 shrink-0" aria-hidden />
+      <span>
+        Demo environment. All patients and documents are synthetic. Do not enter real patient data.
+      </span>
     </div>
   );
 }

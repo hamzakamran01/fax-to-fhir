@@ -157,6 +157,7 @@ def test_queue_is_ordered_by_priority_then_sla(
     assert order == [str(i) for i in expected]
     assert body["total"] == 5
     assert body["counts"] == {"NEEDS_ATTENTION": 1, "READY_FOR_REVIEW": 4}
+    assert body["summary"] == {"overdue": 1, "due_soon": 1, "unassigned": 4, "mine": 1}
     first = body["items"][0]
     assert first["patient_name"] == "Aurelia Quillfeather"
     assert first["specialty"] == "Cardiology"
