@@ -20,24 +20,17 @@ Logs carry ids, counts and token totals only.
 from __future__ import annotations
 
 import logging
-from collections.abc import Sequence
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from faxfhir_core.classification import (
-    PROMPT_ID,
-    PROMPT_VERSION,
-    PacketClassification,
-    split_packet,
-)
 from faxfhir_core.providers import LLMProvider, ObjectStore, OCRPage, PageImage
 from faxfhir_core.state import DocumentState
 from faxfhir_platform.db.models import InboundDocument, Page
 from faxfhir_platform.documents import transition
-from faxfhir_platform.llm import LLMOutputError
 from faxfhir_platform.ocr import CachedOCR
 from faxfhir_platform.queue import ClaimedJob, enqueue
+from faxfhir_worker.steps import classify_packet
 
 STAGE = "classify"
 STAGE_VERSION = "1"
@@ -46,13 +39,6 @@ NEXT_STAGE_VERSION = "1"
 ACTOR = "system:worker:classify"
 
 log = logging.getLogger("faxfhir.worker.classify")
-
-
-def ocr_text(pages: Sequence[OCRPage]) -> str:
-    """Plain text for the model, one block per page, words in engine reading order."""
-    return "\n\n".join(
-        f"--- page {p.page} ---\n" + " ".join(w.text for w in p.words) for p in pages
-    )
 
 
 class ClassifyStage:
@@ -81,32 +67,23 @@ class ClassifyStage:
             recognized.append(self.ocr.recognize(page=page.page_no, png=png))
             page.ocr_key = self.ocr.key_for(png)
 
-        result, usage = self.llm.extract(
-            prompt_id=PROMPT_ID,
-            prompt_version=PROMPT_VERSION,
-            pages=images,
-            ocr_text=ocr_text(recognized),
-            output_schema=PacketClassification,
-        )
-        if len(result.pages) != len(pages):
-            raise LLMOutputError("label count does not match page count")
-
-        segments, page_map = split_packet(result.pages)
-        labels = {label.page: label for label in result.pages}
+        packet = classify_packet(self.llm, images, recognized)
+        usage = packet.usage
+        labels = {label.page: label for label in packet.labels.pages}
         for page in pages:
             label = labels[page.page_no]
             page.doc_type = label.doc_type.value
             page.doc_type_confidence = label.confidence
-            page.segment_no = page_map[page.page_no]
+            page.segment_no = packet.page_segments[page.page_no]
         session.flush()
 
-        referrals = sum(1 for s in segments if s.is_referral)
+        referrals = len(packet.referral_segments)
         log.info(
             "classified",
             extra={
                 "document_id": str(doc.id),
                 "pages": len(pages),
-                "segments": len(segments),
+                "segments": len(packet.segments),
                 "referral_segments": referrals,
                 "input_tokens": usage.input_tokens,
                 "output_tokens": usage.output_tokens,
