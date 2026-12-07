@@ -486,6 +486,7 @@ dependencies = [
     { name = "faxfhir-core" },
     { name = "faxfhir-platform" },
     { name = "pydantic-settings" },
+    { name = "pyjwt", extra = ["crypto"] },
     { name = "uvicorn" },
 ]
 
@@ -495,6 +496,7 @@ requires-dist = [
     { name = "faxfhir-core", editable = "packages/core" },
     { name = "faxfhir-platform", editable = "packages/platform" },
     { name = "pydantic-settings", specifier = "==2.16.4" },
+    { name = "pyjwt", extras = ["crypto"], specifier = "==2.15.1" },
     { name = "uvicorn", specifier = "==0.55.0" },
 ]
 

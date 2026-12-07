@@ -171,7 +171,9 @@ class FakeMedplum:
 
     def __init__(self, *, project_exists: bool, client_exists: bool) -> None:
         self.project_exists = project_exists
-        self.client_exists = client_exists
+        self.clients: dict[str, dict[str, object]] = {}
+        if client_exists:
+            self.clients[boot.CLIENT_NAME] = {"id": "c1", "secret": "s1"}
         self.calls: list[str] = []
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
@@ -212,15 +214,22 @@ class FakeMedplum:
                 200, json={"access_token": "a", "project": {"reference": "Project/p9"}}
             )
         if path == "/fhir/R4/ClientApplication":
-            entries = [{"resource": {"id": "c1", "secret": "s1"}}] if self.client_exists else []
+            found = self.clients.get(request.url.params["name:exact"])
+            entries = [{"resource": found}] if found else []
             return httpx.Response(200, json={"resourceType": "Bundle", "entry": entries})
         if path == "/admin/projects/p9/client":
-            self.client_exists = True
-            return httpx.Response(201, json={"id": "c1", "secret": "s1"})
+            ident = "c1" if body["name"] == boot.CLIENT_NAME else "w1"
+            self.clients[body["name"]] = {**body, "id": ident, "secret": f"secret-{ident}"}
+            if ident == "c1":
+                self.clients[body["name"]]["secret"] = "s1"
+            return httpx.Response(201, json=self.clients[body["name"]])
+        if path == "/fhir/R4/ClientApplication/w1" and request.method == "PUT":
+            self.clients[boot.WEB_CLIENT_NAME] = json.loads(request.content)
+            return httpx.Response(200, json=self.clients[boot.WEB_CLIENT_NAME])
         return httpx.Response(404)
 
 
-def run_bootstrap(fake: FakeMedplum) -> tuple[str, str]:
+def run_bootstrap(fake: FakeMedplum) -> boot.BootstrapResult:
     return boot.bootstrap(
         "http://medplum.test/", email="e", password="p", transport=httpx.MockTransport(fake)
     )
@@ -228,14 +237,20 @@ def run_bootstrap(fake: FakeMedplum) -> tuple[str, str]:
 
 def test_bootstrap_creates_project_and_client_once() -> None:
     fake = FakeMedplum(project_exists=False, client_exists=False)
-    assert run_bootstrap(fake) == ("c1", "s1")
+    expected = boot.BootstrapResult("c1", "s1", "w1")
+    assert run_bootstrap(fake) == expected
     assert "/auth/newproject" in fake.calls
-    assert "/admin/projects/p9/client" in fake.calls
+    assert fake.calls.count("/admin/projects/p9/client") == 2
+    web = fake.clients[boot.WEB_CLIENT_NAME]
+    assert web["redirectUri"] == boot.WEB_REDIRECT_URI
+    assert web["accessTokenLifetime"] == "15m"
+    assert web["pkceOptional"] is False
 
     fake.calls.clear()
-    assert run_bootstrap(fake) == ("c1", "s1")
+    assert run_bootstrap(fake) == expected
     assert "/auth/newproject" not in fake.calls
     assert "/admin/projects/p9/client" not in fake.calls
+    assert "/fhir/R4/ClientApplication/w1" not in fake.calls  # already configured
 
 
 def test_bootstrap_surfaces_http_failures() -> None:

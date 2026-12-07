@@ -6,8 +6,11 @@ Routes (Phase 1):
     GET  /readyz                  database and object storage reachable
     POST /v1/webhooks/fax         signed (HMAC) fax delivery, raw PDF or TIFF body
     POST /v1/webhooks/email       signed (HMAC) raw RFC 822 message; PDF/TIFF attachments
-    POST /v1/documents            direct upload; disabled unless explicitly allowed
-                                  (it has no auth until task 3.1 adds RBAC)
+    POST /v1/documents            direct upload by staff (permission document:upload)
+    GET  /v1/me                   the signed-in staff member, role and permissions
+
+Staff routes take a Medplum access token (``Authorization: Bearer``); see
+``faxfhir_api.auth``. They answer 503 when auth is not configured.
 
 Ingest responses: 202 for a new document, 200 when the file was already
 received (same SHA-256). Error bodies carry a reason code, never input values.
@@ -19,16 +22,17 @@ import logging
 import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Any
+from typing import Annotated, Any
 
 import uvicorn
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.orm import Session, sessionmaker
 
 from faxfhir_api import __doc__ as api_doc
+from faxfhir_api.auth import JWKSKeySource, Principal, TokenVerifier, require
 from faxfhir_api.ingest import (
     IngestRejectedError,
     IngestResult,
@@ -45,6 +49,7 @@ from faxfhir_core.ingest import (
     verify,
 )
 from faxfhir_core.providers import ObjectStore
+from faxfhir_core.rbac import Permission, permissions_for
 from faxfhir_core.schemas import SCHEMA_VERSION
 from faxfhir_platform.db.engine import make_engine, make_session_factory
 from faxfhir_platform.db.migrate import upgrade
@@ -52,6 +57,9 @@ from faxfhir_platform.logs import configure_logging
 from faxfhir_platform.storage import S3ObjectStore, S3Settings
 
 log = logging.getLogger("faxfhir.api")
+
+AnyStaff = Annotated[Principal, Depends(require(None))]
+CanUpload = Annotated[Principal, Depends(require(Permission.DOCUMENT_UPLOAD))]
 
 _REJECT_STATUS = {
     RejectReason.EMPTY: 400,
@@ -78,8 +86,9 @@ def create_app(
     *,
     session_factory: sessionmaker[Session] | None = None,
     store: ObjectStore | None = None,
+    token_verifier: TokenVerifier | None = None,
 ) -> FastAPI:
-    """Build the app. Tests inject ``session_factory`` and ``store``."""
+    """Build the app. Tests inject ``session_factory``, ``store`` and ``token_verifier``."""
     cfg = settings or Settings()
     database_url = cfg.database_url.get_secret_value()
 
@@ -103,6 +112,7 @@ def create_app(
     app.state.settings = cfg
     app.state.session_factory = session_factory
     app.state.store = store
+    app.state.token_verifier = token_verifier or _default_verifier(cfg)
 
     @app.get("/healthz", tags=["ops"])
     def healthz() -> dict[str, str]:
@@ -159,14 +169,31 @@ def create_app(
         )
 
     @app.post("/v1/documents", tags=["ingest"])
-    async def upload(request: Request) -> JSONResponse:
-        if not cfg.allow_unauthenticated_upload:
-            raise HTTPException(status_code=404)
+    async def upload(request: Request, principal: CanUpload) -> JSONResponse:
         body = await _read_limited(request, cfg.max_upload_bytes)
-        result = await _ingest(request, body, source="upload", actor="user:anonymous-upload")
+        result = await _ingest(request, body, source="upload", actor=principal.actor)
         return _ingest_response(result)
 
+    @app.get("/v1/me", tags=["staff"])
+    def me(principal: AnyStaff) -> dict[str, Any]:
+        return _me_body(principal)
+
     return app
+
+
+def _default_verifier(cfg: Settings) -> TokenVerifier | None:
+    clients = cfg.auth_client_id_set()
+    if not cfg.auth_issuer or not clients:
+        return None
+    return TokenVerifier(JWKSKeySource(cfg.jwks_url()), issuer=cfg.auth_issuer, client_ids=clients)
+
+
+def _me_body(principal: Principal) -> dict[str, Any]:
+    return {
+        "practitioner": principal.actor,
+        "role": principal.role.value,
+        "permissions": sorted(p.value for p in permissions_for(principal.role)),
+    }
 
 
 async def _read_limited(request: Request, limit: int) -> bytes:

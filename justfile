@@ -42,10 +42,14 @@ ps:
 health:
     uv run python infra/scripts/check_health.py
 
-# Create the local Medplum project and worker client (idempotent), then restart the worker
+# Create the local Medplum project, worker and staff sign-in clients (idempotent), restart users
 medplum-bootstrap:
     uv run faxfhir-medplum-bootstrap
-    {{compose}} up -d --wait worker
+    {{compose}} up -d --wait worker api
+
+# Staff roles: `just staff grant <practitioner-id> coordinator|supervisor|admin`, `revoke <id>`, `list`
+staff *args:
+    {{compose}} exec api faxfhir-staff {{args}}
 
 # ---------------------------------------------------------------- quality
 
