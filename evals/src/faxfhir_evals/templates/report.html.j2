@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FaxToFHIR eval: {{ run.split }} ({{ run.mode }})</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 70rem; color: #1a1a1a; }
+ h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+ table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; }
+ th, td { border-bottom: 1px solid #ddd; padding: .35rem .5rem; text-align: left; }
+ th { background: #f4f4f4; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+ .miss { color: #a40000; font-weight: 600; } .meet { color: #0a6b2d; font-weight: 600; }
+ .meta { color: #555; } code { background: #f4f4f4; padding: 0 .2rem; }
+</style>
+</head>
+<body>
+<h1>FaxToFHIR eval report</h1>
+<p class="meta">Split <code>{{ run.split }}</code>, mode <code>{{ run.mode }}</code>,
+{{ metrics.overall.documents }} documents, git <code>{{ run.git_sha }}</code>,
+prompts {% for p in run.prompts %}<code>{{ p }}</code> {% endfor %}.
+Synthetic data only. HIPAA-aware architecture on synthetic data.</p>
+
+<h2>Headline</h2>
+<table>
+<thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Target</th><th scope="col">Status</th></tr></thead>
+<tbody>
+{% for key, value in headline.items() %}
+<tr><td>{{ labels.get(key, key) }}</td><td class="num">{{ fmt(value, key) }}</td>
+{% if key in targets %}<td>{{ targets[key][0] }} {{ pct(targets[key][1]) }}</td>
+<td>{% if value is none %}n/a{% elif value >= targets[key][1] %}<span class="meet">meets</span>{% else %}<span class="miss">below target</span>{% endif %}</td>
+{% else %}<td></td><td></td>{% endif %}</tr>
+{% endfor %}
+</tbody></table>
+
+<h2>By tier</h2>
+<table>
+<thead><tr><th scope="col">Tier</th><th scope="col">Documents</th><th scope="col">Critical fields</th><th scope="col">All fields</th><th scope="col">Zero critical errors</th><th scope="col">Classification</th><th scope="col">Split</th><th scope="col">Needs attention</th><th scope="col">Failed</th></tr></thead>
+<tbody>
+{% for tier, t in tiers.items() %}
+<tr><td>{{ tier }}</td><td class="num">{{ t.documents }}</td>
+<td class="num">{{ pct(t.critical_fields.rate) }}</td><td class="num">{{ pct(t.all_fields.rate) }}</td>
+<td class="num">{{ pct(t.zero_critical_error.rate) }}</td><td class="num">{{ pct(t.classification.rate) }}</td>
+<td class="num">{{ pct(t.split.rate) }}</td><td class="num">{{ pct(t.needs_attention.rate) }}</td>
+<td class="num">{{ t.failed }}</td></tr>
+{% endfor %}
+</tbody></table>
+
+<h2>Fields (overall)</h2>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Exact</th><th scope="col">Normalized</th><th scope="col">Missed</th><th scope="col">Hallucinated</th></tr></thead>
+<tbody>
+{% for path, f in overall.fields.items() %}
+<tr><td><code>{{ path }}</code>{% if path in critical %} (critical){% endif %}</td>
+<td class="num">{{ pct(f.exact.rate) }}</td><td class="num">{{ pct(f.normalized.rate) }}</td>
+<td class="num">{{ f.missed }}</td><td class="num">{{ f.hallucinated }}</td></tr>
+{% endfor %}
+</tbody></table>
+
+<h2>Patient matching</h2>
+<table><tbody>
+{% for k, v in overall.match.items() %}<tr><td>{{ k }}</td><td class="num">{{ v if v is not none else "n/a" }}</td></tr>{% endfor %}
+</tbody></table>
+
+<h2>Calibration (field confidence vs correctness)</h2>
+<table>
+<thead><tr><th scope="col">Confidence</th><th scope="col">Fields</th><th scope="col">Correct</th></tr></thead>
+<tbody>
+{% for row in overall.calibration %}
+<tr><td>{{ row.low }} to {{ row.high }}</td><td class="num">{{ row.total }}</td><td class="num">{{ pct(row.rate) }}</td></tr>
+{% endfor %}
+</tbody></table>
+
+<h2>Latency and cost</h2>
+<p>Document total p50 {{ ms(overall.latency_ms.p50) }}, p95 {{ ms(overall.latency_ms.p95) }}.
+Cost {{ overall.cost_usd.total }} USD in total, {{ overall.cost_usd.per_referral if overall.cost_usd.per_referral is not none else "n/a" }} USD per referral.
+{% if run.mode == "replay" %}Replay reuses recorded model and OCR times.{% endif %}</p>
+<table>
+<thead><tr><th scope="col">Stage</th><th scope="col">p50</th><th scope="col">p95</th></tr></thead>
+<tbody>
+{% for stage, v in stages.items() %}<tr><td>{{ stage }}</td><td class="num">{{ ms(v.p50) }}</td><td class="num">{{ ms(v.p95) }}</td></tr>{% endfor %}
+</tbody></table>
+</body>
+</html>

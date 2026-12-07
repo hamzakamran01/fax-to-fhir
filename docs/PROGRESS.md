@@ -14,6 +14,29 @@ Next:
 
 ---
 
+## 2026-12-07: Eval runner, metrics, report and replay gate (Phase 2, task 2.8)
+
+Done:
+
+- Worker decision steps shared with the evals (`faxfhir_worker.steps`), so the eval runs production code (PR #33).
+- Outcome model and metrics: exact and normalized field accuracy, critical-field accuracy, zero-critical-error rate, classification, packet split, end-to-end match precision and recall, silent critical errors, calibration, latency per stage, cost per referral; overall and per tier (PR #34).
+- Runner with replay, record and live modes; per-document recordings; synthetic EHR with withheld patients and lookalikes; HTML, JSON and JSONL report; zero-tolerance baseline gate; `just eval-image`, `eval-record`, `eval-full`; ADR 0011.
+
+Verified:
+
+- Record then replay of a synthetic document gives an identical outcome; an oracle model scores 100% critical fields, proving the harness ceiling; prompt changes miss; the CLI gate passes on an unchanged baseline and fails on a regression.
+- Eval image on real smoke documents: prepare and Tesseract OCR run, the model step stops with `ReplayMissError` (no key yet).
+
+Not done / blocked:
+
+- Smoke recordings and `evals/baselines/smoke.json` need `OPENAI_API_KEY` and `FAXFHIR_OPENAI_MODEL` in `infra/.env`, then `just eval-record smoke` and `uv run faxfhir-eval run --split smoke --replay --update-baseline`. Until then CI prints "gate not armed".
+- On this Windows host the Docker VM clock can step back by seconds (measured 4.1 s twice in a minute), which can make a local integration test see a just-queued job as not yet due. CI on Linux is unaffected.
+
+Next:
+
+- Record the smoke split and arm the gate (owner key), then 2.9 held-out release run.
+- Meanwhile: Phase 3 (3.1 auth and RBAC).
+
 ## 2026-12-07: Patient matching stage and Medplum adapter (Phase 2, task 2.7)
 
 Done:

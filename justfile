@@ -89,9 +89,17 @@ precommit:
 eval-smoke:
     uv run faxfhir-eval run --split smoke --replay
 
-# Full held-out run for a release (live providers, costs money)
-eval-full:
-    uv run faxfhir-eval run --split held_out --release
+# Eval image: the evals package plus Tesseract, so recordings are made on Linux like CI
+eval-image:
+    docker build -f infra/docker/python-app.Dockerfile --build-arg PACKAGE=faxfhir-evals --build-arg "SYSTEM_PACKAGES=tesseract-ocr tesseract-ocr-eng" -t faxfhir/eval:dev .
+
+# Record a split with live OCR and model (costs money; OPENAI_API_KEY and FAXFHIR_OPENAI_MODEL in infra/.env)
+eval-record split="smoke" *args: eval-image
+    docker run --rm --env-file infra/.env -e FAXFHIR_LLM_PROVIDER=openai -e FAXFHIR_OCR_PROVIDER=local -v "{{justfile_directory()}}/data:/app/data" -v "{{justfile_directory()}}/evals:/app/evals" faxfhir/eval:dev faxfhir-eval run --split {{split}} --mode record {{args}}
+
+# Full held-out run for a release (live providers, costs money, never used for tuning)
+eval-full *args: eval-image
+    docker run --rm --env-file infra/.env -e FAXFHIR_LLM_PROVIDER=openai -e FAXFHIR_OCR_PROVIDER=local -v "{{justfile_directory()}}/data:/app/data" -v "{{justfile_directory()}}/evals:/app/evals" faxfhir/eval:dev faxfhir-eval run --split held_out --release --mode live --out evals/reports/out/held_out {{args}}
 
 # Generate referral cases and ground truth from Synthea (host, needs Java)
 data-gen:

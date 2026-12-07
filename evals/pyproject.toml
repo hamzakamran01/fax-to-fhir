@@ -9,6 +9,8 @@ authors = [{ name = "Hamza Kamran" }]
 # in the generator image (infra/docker/generator.Dockerfile, `just data-render`).
 dependencies = [
     "faxfhir-core",
+    "faxfhir-platform",
+    "faxfhir-worker",
     "jinja2==3.1.6",
 ]
 
@@ -25,6 +27,8 @@ render = [
 
 [tool.uv.sources]
 faxfhir-core = { workspace = true }
+faxfhir-platform = { workspace = true }
+faxfhir-worker = { workspace = true }
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14"]

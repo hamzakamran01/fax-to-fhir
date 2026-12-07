@@ -66,9 +66,10 @@ These are targets. The README reports the real numbers, by tier, even when lower
 
 ## 5. CI gate
 
-- `just eval-smoke` runs on every PR in **replay mode**: OCR and model responses are recorded fixtures, so the gate needs no secrets, costs nothing and works for pull requests from forks.
-- The gate fails on a regression beyond tolerance against the last accepted baseline (`evals/baselines/smoke.json`, Phase 2).
-- `just eval-full` runs live providers on `held_out` for a release, writes `evals/reports/<version>/index.html`, and the README links it.
+- `just eval-smoke` runs on every PR in **replay mode**: per-document recordings in `evals/recordings/smoke/` (ground truth, OCR, model answers) are replayed through the worker's own steps, so the gate needs no documents, no secrets, costs nothing and works for pull requests from forks ([ADR 0011](adr/0011-eval-recordings-and-gate.md)).
+- The gate compares the headline metrics with `evals/baselines/smoke.json` at zero tolerance (replay is deterministic). Improvements pass; refresh the baseline with `--update-baseline` and record the delta in DECISIONS.md. Until recordings and a baseline are committed it prints "gate not armed".
+- `just eval-record` re-records a split with live OCR and model in the eval image (needed after any prompt or schema version bump). `just eval-full` runs live providers on `held_out` for a release and writes a report; published reports go in `evals/reports/<version>/` and the README links them.
+- Every run writes `index.html`, `metrics.json` and `outcomes.jsonl`. Headline metrics: critical-field and all-field accuracy (normalized, after validation), zero-critical-error rate, page classification, packet split, patient-match precision and recall against a synthetic EHR (20% of patients withheld, two lookalikes each), **silent critical errors** (a wrong critical field sent to review without a highlight) and failed documents; per tier, per field, calibration, latency per stage and cost per referral.
 - Reviewer edits from the demo are exported as new labeled dev cases (learning loop without retraining).
 
 PRD correction (see PLAN.md): the PRD implies live model calls on every PR. Replay mode is used instead for cost, secrets and fork safety.
