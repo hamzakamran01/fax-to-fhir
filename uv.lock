@@ -515,6 +515,8 @@ version = "0.0.0"
 source = { editable = "evals" }
 dependencies = [
     { name = "faxfhir-core" },
+    { name = "faxfhir-platform" },
+    { name = "faxfhir-worker" },
     { name = "jinja2" },
 ]
 
@@ -530,6 +532,8 @@ render = [
 requires-dist = [
     { name = "augraphy", marker = "extra == 'render'", specifier = "==8.2.6" },
     { name = "faxfhir-core", editable = "packages/core" },
+    { name = "faxfhir-platform", editable = "packages/platform" },
+    { name = "faxfhir-worker", editable = "apps/worker" },
     { name = "jinja2", specifier = "==3.1.6" },
     { name = "pillow", marker = "extra == 'render'", specifier = "==13.0.0" },
     { name = "pypdfium2", marker = "extra == 'render'", specifier = "==5.15.2" },

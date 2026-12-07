@@ -4,7 +4,8 @@ faxfhir-eval generate --seed 42                   Synthea patients -> referral c
 faxfhir-eval generate --csv-dir data/synthea/42/csv   reuse an existing Synthea run
 faxfhir-eval dataset --seed 42                    cases -> 340 documents + truth (generator image)
 faxfhir-eval attach DOC_ID scan.pdf              register an owner capture (task 1.11)
-faxfhir-eval run --split smoke --replay          eval runner (task 2.8)
+faxfhir-eval run --split smoke --replay          CI gate: replay committed recordings
+faxfhir-eval run --split smoke --mode record     live OCR and model, write recordings
 """
 
 from __future__ import annotations
@@ -17,11 +18,6 @@ from pathlib import Path
 from faxfhir_evals.splits import Split, assert_split_allowed
 
 DATA_DIR = Path("data")
-
-
-def _not_ready(what: str) -> int:
-    sys.stdout.write(f"[faxfhir-eval] {what}: not implemented yet (see docs/PLAN.md).\n")
-    return 0
 
 
 def generate(args: argparse.Namespace) -> int:
@@ -106,6 +102,29 @@ def match_eval(args: argparse.Namespace) -> int:
     return 0 if metrics.precision >= args.min_precision else 1
 
 
+def run_command(args: argparse.Namespace) -> int:
+    from faxfhir_evals.evaluate import RunOptions, read_env_file, run_eval
+    from faxfhir_evals.runner import Mode
+
+    mode = Mode.REPLAY if args.replay else Mode(args.mode)
+    out_dir = args.out or Path("evals/reports/out") / f"{args.split.value}-{mode.value}"
+    return run_eval(
+        RunOptions(
+            split=args.split,
+            mode=mode,
+            release=args.release,
+            dataset_dir=args.dataset,
+            recordings_dir=args.recordings,
+            out_dir=out_dir,
+            baseline_path=args.baseline or Path("evals/baselines") / f"{args.split.value}.json",
+            update_baseline=args.update_baseline,
+            tolerance=args.tolerance,
+            limit=args.limit,
+            env=read_env_file(args.env_file),
+        )
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     from faxfhir_evals.generator.synthea import DEFAULT_JAR
 
@@ -115,7 +134,16 @@ def main(argv: list[str] | None = None) -> int:
     run = sub.add_parser("run", help="run the pipeline over a dataset split")
     run.add_argument("--split", type=Split, choices=list(Split), default=Split.SMOKE)
     run.add_argument("--release", action="store_true", help="required to read the held-out split")
-    run.add_argument("--replay", action="store_true", help="use recorded model and OCR responses")
+    run.add_argument("--replay", action="store_true", help="same as --mode replay")
+    run.add_argument("--mode", choices=["replay", "record", "live"], default="replay")
+    run.add_argument("--dataset", type=Path, default=DATA_DIR / "docs" / "42")
+    run.add_argument("--recordings", type=Path, default=Path("evals/recordings"))
+    run.add_argument("--out", type=Path, default=None, help="report folder")
+    run.add_argument("--baseline", type=Path, default=None)
+    run.add_argument("--update-baseline", action="store_true")
+    run.add_argument("--tolerance", type=float, default=0.0)
+    run.add_argument("--limit", type=int, default=None, help="first N documents only")
+    run.add_argument("--env-file", type=Path, default=None, help="KEY=VALUE file (infra/.env)")
 
     gen = sub.add_parser("generate", help="generate synthetic referral cases and ground truth")
     gen.add_argument("--seed", type=int, default=42)
@@ -152,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         return match_eval(args)
     if args.command == "run":
         assert_split_allowed(args.split, release=args.release)
-        return _not_ready(f"eval run on split '{args.split}'")
+        return run_command(args)
     return generate(args)
 
 

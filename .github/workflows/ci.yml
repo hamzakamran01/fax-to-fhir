@@ -111,5 +111,6 @@ jobs:
           version: ${{ env.UV_VERSION }}
           enable-cache: true
       - run: uv sync --all-packages --frozen
-      # Placeholder until Phase 2 (task 2.8): the command exists and exits 0.
+      # Replays evals/recordings/smoke against evals/baselines/smoke.json; prints
+      # "gate not armed" and passes while no recordings or baseline are committed.
       - run: uv run faxfhir-eval run --split smoke --replay
