@@ -18,6 +18,8 @@ Source: [PRD section 12](PRD.md). To report a vulnerability, see the root [SECUR
 
 A test (Phase 1, runs in CI) pushes a document whose fields contain unique canary values (prefix `CANARY-PHI-`) through the whole pipeline with every log level at DEBUG, captures all log and trace output from every service, and fails if any canary appears. The `repo_guard` pre-commit hook also blocks the canary prefix outside tests.
 
+Traces have their own canary test (`apps/worker/tests/test_tracing_and_cost.py`): synthetic values go into API paths, query strings and bodies, a stage exception message and FHIR search parameters, and an approval is written. The raw spans must contain them (so the test can see a leak) and the exported spans must not. Masking happens in one exporter wrapper with an attribute allow-list ([ADR 0016](adr/0016-tracing-and-cost.md)); FastAPI's OpenTelemetry logs, which carry exception text, are off.
+
 ## 2. Secrets
 
 - Never in git. `.env` files are gitignored; only `*.env.example` with placeholders is committed.
@@ -27,13 +29,13 @@ A test (Phase 1, runs in CI) pushes a document whose fields contain unique canar
 
 ## 3. Access control (RBAC)
 
-| Role                 | Can                                                       |
-| -------------------- | --------------------------------------------------------- |
-| `coordinator`        | View queue, review, edit, approve, reject                 |
-| `supervisor`         | Coordinator rights plus reassign, kill switch, view audit |
-| `admin`              | Configuration, users, thresholds                          |
-| `pipeline` (service) | Read and write app tables; FHIR search only               |
-| `writer` (service)   | FHIR transaction writes only, via the outbox relay        |
+| Role                 | Can                                                                   |
+| -------------------- | --------------------------------------------------------------------- |
+| `coordinator`        | View queue, review, edit, approve, reject                             |
+| `supervisor`         | Coordinator rights plus reassign, kill switch, view audit and metrics |
+| `admin`              | Configuration, users, thresholds, view metrics                        |
+| `pipeline` (service) | Read and write app tables; FHIR search only                           |
+| `writer` (service)   | FHIR transaction writes only, via the outbox relay                    |
 
 Staff sign in with Medplum (OAuth authorization code with PKCE, public client `faxfhir-web`, 15-minute access tokens). The API verifies each token against Medplum's JWKS and reads the role from `staff_roles` on every request, so a revocation applies at once; role changes are audited. Routes check permissions (`faxfhir_core.rbac`), and admin cannot review, approve or upload. Medplum access policies restrict each client to the resource types it needs. See [ADR 0012](adr/0012-staff-auth-medplum-identity.md). The web app keeps tokens server-side in a sealed httpOnly cookie and calls the API through its own server, so browser scripts never see a token ([ADR 0013](adr/0013-web-sign-in-bff.md)).
 

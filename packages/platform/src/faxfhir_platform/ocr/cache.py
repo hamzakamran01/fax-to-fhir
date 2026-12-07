@@ -14,6 +14,7 @@ from typing import Any, Protocol
 
 from faxfhir_core.providers import ObjectStore, OCRPage, OCRProvider, OCRWord
 from faxfhir_core.storage_keys import ocr_key
+from faxfhir_platform.telemetry import record_ocr_page
 
 SCHEMA_VERSION = 1
 
@@ -65,9 +66,13 @@ def page_from_json(data: bytes, *, page: int) -> OCRPage:
 class CachedOCR:
     """Wraps a provider with a read-through cache. Itself an :class:`OCRProvider`."""
 
-    def __init__(self, inner: VersionedOCR, store: ObjectStore) -> None:
+    def __init__(
+        self, inner: VersionedOCR, store: ObjectStore, *, price_per_page: float = 0.0
+    ) -> None:
         self._inner = inner
         self._store = store
+        self.price_per_page = price_per_page
+        """Engine cost of one page, reported to the stage usage meter on a miss."""
         self.name = inner.name
         self.hits = 0
         self.misses = 0
@@ -83,5 +88,6 @@ class CachedOCR:
             return page_from_json(self._store.get(key=key), page=page)
         self.misses += 1
         result = self._inner.recognize(page=page, png=png)
+        record_ocr_page(cost_usd=self.price_per_page)
         self._store.put(key=key, data=page_to_json(result), content_type="application/json")
         return result

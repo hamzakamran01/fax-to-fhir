@@ -14,6 +14,33 @@ Next:
 
 ---
 
+## 2026-12-07: Tracing and cost per referral (Phase 3, task 3.8)
+
+Done:
+
+- `faxfhir_platform.telemetry`: OpenTelemetry SDK with an OTLP/HTTP exporter (new dependencies `opentelemetry-sdk` and `opentelemetry-exporter-otlp-proto-http` 1.45.3, standing approval). Off until `OTEL_EXPORTER_OTLP_ENDPOINT` is set. Every span passes `MaskingSpanExporter`: allow-listed attribute keys, known span names only, exception events reduced to the type, status descriptions dropped. FastAPI's own server spans go through the same mask; its OpenTelemetry logs (exception text) are off.
+- Spans: `stage` per job attempt, `fhir.write` per relay attempt, `fhir.search` and `fhir.transaction` per Medplum call (resource type and status, never parameters).
+- `stage_runs` (migration 0011): one row per stage attempt, failed ones included, with duration, tokens, model cost, OCR pages and OCR cost, written in the job outcome's transaction. Classification cost is now recorded (it was not before); OCR is priced per engine run, cache hits free.
+- `GET /v1/metrics/pipeline?days=N` (new permission `metrics:view`, supervisor and admin): per-stage p50 and p95, failed runs, cost per document (mean, p50, p95, total), approval-to-write p50 and p95.
+- Opt-in Jaeger 2.13.0 (`observability` compose profile); Langfuse not bundled (C13 closed). ADR 0016.
+
+Verified:
+
+- Trace canary test: synthetic values in API paths, query strings and bodies, a stage exception message, FHIR search parameters and a full approval write; present in raw spans, absent from every exported span.
+- Metrics test: exact cost per document (two OCR pages, two model calls), latency percentiles, permission checks (coordinator 403, signed out 401).
+- The metrics test caught a clock bug: approval-to-write came out at -3.4 s because `approved_at` is the API host's clock. It now uses two database timestamps.
+- Live OTLP export into a throwaway Jaeger 2.13.0: one trace with `stage` and `fhir.search`, only allow-listed tags, no canary.
+- `just check` equivalent green (491 unit tests, mypy 125 files, ESLint, Prettier, tsc, 37 Vitest tests). Full integration suite 95 passed with live Medplum, both crash targets included. One earlier full run had a single failure in `test_validate_integration`; it passed alone three times and in the full rerun (the Docker VM clock-step flake noted on 2026-12-06).
+
+Not done / blocked:
+
+- Not yet seen on the running compose stack (it stays on the old images until both open branches merge; see the 3.7 entry).
+- The F16 dashboard (4.4) will read `/v1/metrics/pipeline`; there is no web view yet, to stay clear of the UI redesign in progress.
+
+Next:
+
+- 3.9 demo deploy (one VM, TLS, synthetic data). Needs the owner: VM provider, domain and DNS.
+
 ## 2026-12-07: Crash tests and exactly-once write (Phase 3, task 3.7)
 
 Done:

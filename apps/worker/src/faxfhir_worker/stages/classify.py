@@ -30,6 +30,7 @@ from faxfhir_platform.db.models import InboundDocument, Page
 from faxfhir_platform.documents import transition
 from faxfhir_platform.ocr import CachedOCR
 from faxfhir_platform.queue import ClaimedJob, enqueue
+from faxfhir_platform.telemetry import record_model_usage
 from faxfhir_worker.steps import classify_packet
 
 STAGE = "classify"
@@ -69,6 +70,11 @@ class ClassifyStage:
 
         packet = classify_packet(self.llm, images, recognized)
         usage = packet.usage
+        record_model_usage(
+            input_tokens=usage.input_tokens,
+            output_tokens=usage.output_tokens,
+            cost_usd=usage.cost_usd,
+        )
         labels = {label.page: label for label in packet.labels.pages}
         for page in pages:
             label = labels[page.page_no]

@@ -25,9 +25,11 @@ from dataclasses import dataclass
 from typing import Any
 
 import httpx
+from opentelemetry.trace import StatusCode
 
 from faxfhir_core.fhir_bundle import parse_transaction_response
 from faxfhir_core.providers import FHIRWriteResult
+from faxfhir_platform.telemetry import tracer
 
 log = logging.getLogger("faxfhir.fhir.medplum")
 
@@ -150,7 +152,14 @@ class MedplumClient:
     def search_page(self, resource_type: str, params: Mapping[str, str]) -> SearchPage:
         """One page of a search, with every entry (matches and includes)."""
         started = time.perf_counter()
-        response = self._get(FHIR_PATH + resource_type, params)
+        # Search parameters can hold PHI: the span names the resource type only.
+        with tracer().start_as_current_span(
+            "fhir.search", attributes={"faxfhir.resource_type": resource_type}
+        ) as span:
+            response = self._get(FHIR_PATH + resource_type, params)
+            span.set_attribute("http.response.status_code", response.status_code)
+            if response.status_code >= 400:
+                span.set_status(StatusCode.ERROR)
         _raise_for_status(response)
         bundle = response.json()
         resources = tuple(
@@ -181,9 +190,19 @@ class MedplumClient:
         Only the status code and counts are logged, never the OperationOutcome.
         """
         started = time.perf_counter()
-        response = self._request(
-            "POST", FHIR_PATH.rstrip("/"), json_body=bundle, content_type="application/fhir+json"
-        )
+        with tracer().start_as_current_span(
+            "fhir.transaction", attributes={"faxfhir.idempotency_key": idempotency_key}
+        ) as span:
+            response = self._request(
+                "POST",
+                FHIR_PATH.rstrip("/"),
+                json_body=bundle,
+                content_type="application/fhir+json",
+            )
+            span.set_attribute("http.response.status_code", response.status_code)
+            span.set_attribute("faxfhir.count", len(bundle.get("entry") or ()))
+            if response.status_code >= 400:
+                span.set_status(StatusCode.ERROR)
         _raise_for_status(response)
         body = response.json()
         _raise_for_entry_status(body)

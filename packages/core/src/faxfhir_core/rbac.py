@@ -33,6 +33,8 @@ class Permission(StrEnum):
     WRITES_PAUSE = "writes:pause"
     """Kill switch (F10)."""
     AUDIT_VIEW = "audit:view"
+    METRICS_VIEW = "metrics:view"
+    """Pipeline latency, cost per referral and write latency (F12). Counts and money only."""
     CONFIG_EDIT = "config:edit"
     STAFF_MANAGE = "staff:manage"
 
@@ -51,9 +53,19 @@ ROLE_PERMISSIONS: MappingProxyType[Role, frozenset[Permission]] = MappingProxyTy
     {
         Role.COORDINATOR: _COORDINATOR,
         Role.SUPERVISOR: _COORDINATOR
-        | {Permission.DOCUMENT_REASSIGN, Permission.WRITES_PAUSE, Permission.AUDIT_VIEW},
+        | {
+            Permission.DOCUMENT_REASSIGN,
+            Permission.WRITES_PAUSE,
+            Permission.AUDIT_VIEW,
+            Permission.METRICS_VIEW,
+        },
         Role.ADMIN: frozenset(
-            {Permission.CONFIG_EDIT, Permission.STAFF_MANAGE, Permission.AUDIT_VIEW}
+            {
+                Permission.CONFIG_EDIT,
+                Permission.STAFF_MANAGE,
+                Permission.AUDIT_VIEW,
+                Permission.METRICS_VIEW,
+            }
         ),
     }
 )

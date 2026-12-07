@@ -13,17 +13,24 @@ Transaction layout (why each step commits where it does):
    rolled back. When the job is dead-lettered the document moves to
    ``DEAD_LETTER`` with an audit event in that same transaction.
 
-Logging: ids, stage names, attempt numbers and exception class names only.
+Every attempt, succeeded or not, also writes a ``stage_runs`` row (duration,
+model tokens and cost, OCR pages) in the transaction that records its outcome,
+and is one ``stage`` span (PRD F12).
+
+Logging and tracing: ids, stage names, attempt numbers and exception class names only.
 """
 
 from __future__ import annotations
 
+import datetime as dt
 import logging
+import time
 import uuid
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
 
+from opentelemetry.trace import Span, StatusCode
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -31,7 +38,9 @@ from faxfhir_core.state import TERMINAL_STATES, DocumentState
 from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import InboundDocument
 from faxfhir_platform.documents import StaleStateError, transition
+from faxfhir_platform.metrics import record_stage_run
 from faxfhir_platform.queue import ClaimedJob, FailOutcome, claim, complete, fail, reap_expired
+from faxfhir_platform.telemetry import StageUsage, metered, tracer
 
 log = logging.getLogger("faxfhir.worker.runner")
 
@@ -69,23 +78,74 @@ class Runner:
             "job claimed",
             extra={"job_id": str(job.id), "stage": job.stage, "attempt": job.attempt},
         )
-        try:
-            with session_scope(self.session_factory) as session:
-                self.handlers[job.stage](session, job)
-                if not complete(session, job):
-                    raise LeaseLostError
-        except LeaseLostError:
-            log.warning("job lease lost", extra={"job_id": str(job.id)})
-            return RunResult.LEASE_LOST
-        except Exception as exc:
-            return self._record_failure(job, exc)
+        attributes: dict[str, str | int] = {
+            "faxfhir.document_id": str(job.document_id),
+            "faxfhir.job_id": str(job.id),
+            "faxfhir.stage": job.stage,
+            "faxfhir.stage_version": job.stage_version,
+            "faxfhir.attempt": job.attempt,
+        }
+        started_at = dt.datetime.now(dt.UTC)
+        clock = time.perf_counter()
+        with (
+            tracer().start_as_current_span("stage", attributes=attributes) as span,
+            metered() as usage,
+        ):
+            try:
+                with session_scope(self.session_factory) as session:
+                    self.handlers[job.stage](session, job)
+                    if not complete(session, job):
+                        raise LeaseLostError
+                    record_stage_run(
+                        session,
+                        job,
+                        outcome=RunResult.SUCCEEDED.value,
+                        started_at=started_at,
+                        duration_ms=_elapsed_ms(clock),
+                        usage=usage,
+                    )
+                result = RunResult.SUCCEEDED
+            except LeaseLostError:
+                log.warning("job lease lost", extra={"job_id": str(job.id)})
+                with session_scope(self.session_factory) as session:
+                    record_stage_run(
+                        session,
+                        job,
+                        outcome=RunResult.LEASE_LOST.value,
+                        started_at=started_at,
+                        duration_ms=_elapsed_ms(clock),
+                        usage=usage,
+                    )
+                result = RunResult.LEASE_LOST
+            except Exception as exc:
+                result = self._record_failure(job, exc, usage, started_at, clock)
+                span.set_attribute("error.type", type(exc).__name__)
+                span.set_status(StatusCode.ERROR)
+            _annotate(span, result, usage)
 
-        log.info("job succeeded", extra={"job_id": str(job.id), "stage": job.stage})
-        return RunResult.SUCCEEDED
+        if result is RunResult.SUCCEEDED:
+            log.info("job succeeded", extra={"job_id": str(job.id), "stage": job.stage})
+        return result
 
-    def _record_failure(self, job: ClaimedJob, exc: Exception) -> RunResult:
+    def _record_failure(
+        self,
+        job: ClaimedJob,
+        exc: Exception,
+        usage: StageUsage,
+        started_at: dt.datetime,
+        clock: float,
+    ) -> RunResult:
         with session_scope(self.session_factory) as session:
             outcome = fail(session, job, error=exc)
+            record_stage_run(
+                session,
+                job,
+                outcome=outcome.value,
+                started_at=started_at,
+                duration_ms=_elapsed_ms(clock),
+                usage=usage,
+                error_class=type(exc).__name__,
+            )
             if outcome is FailOutcome.DEAD:
                 dead_letter_document(session, job.document_id, actor=self.actor)
         log.warning(
@@ -135,3 +195,15 @@ def dead_letter_document(session: Session, document_id: uuid.UUID, *, actor: str
         # States after extraction (review, writing) have no DEAD_LETTER edge: a human owns them.
         return False
     return True
+
+
+def _elapsed_ms(clock: float) -> int:
+    return round((time.perf_counter() - clock) * 1000)
+
+
+def _annotate(span: Span, result: RunResult, usage: StageUsage) -> None:
+    span.set_attribute("faxfhir.outcome", result.value)
+    span.set_attribute("gen_ai.usage.input_tokens", usage.input_tokens)
+    span.set_attribute("gen_ai.usage.output_tokens", usage.output_tokens)
+    span.set_attribute("faxfhir.ocr_pages", usage.ocr_pages)
+    span.set_attribute("faxfhir.cost_usd", float(usage.cost_usd))

@@ -36,6 +36,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Any, Protocol
 
+from opentelemetry.trace import StatusCode
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -60,6 +61,7 @@ from faxfhir_platform.db.models import FhirWrite, InboundDocument
 from faxfhir_platform.documents import transition
 from faxfhir_platform.fhir import FHIRError, FHIRUnavailableError
 from faxfhir_platform.flags import writes_paused
+from faxfhir_platform.telemetry import tracer
 
 log = logging.getLogger("faxfhir.worker.relay")
 
@@ -129,6 +131,21 @@ class WriteRelay:
             claimed = self._claim(session)
         if claimed is None:
             return RelayResult.IDLE
+        attributes: dict[str, str | int] = {
+            "faxfhir.idempotency_key": str(claimed.key),
+            "faxfhir.document_id": str(claimed.document_id),
+            "faxfhir.attempt": claimed.attempt,
+            "faxfhir.fhir_server": self.fhir.name,
+            "faxfhir.bundle_version": BUNDLE_VERSION,
+        }
+        with tracer().start_as_current_span("fhir.write", attributes=attributes) as span:
+            outcome = self._send(claimed)
+            span.set_attribute("faxfhir.outcome", outcome.value)
+            if outcome in (RelayResult.FAILED, RelayResult.RETRY_SCHEDULED):
+                span.set_status(StatusCode.ERROR)
+        return outcome
+
+    def _send(self, claimed: _Claim) -> RelayResult:
         log.info(
             "write claimed",
             extra={

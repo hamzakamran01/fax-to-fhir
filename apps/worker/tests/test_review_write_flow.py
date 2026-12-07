@@ -8,19 +8,12 @@ from __future__ import annotations
 
 import datetime as dt
 import uuid
-from collections.abc import Iterator
 from typing import Any
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from faxfhir_api.auth import StaticKeySource, TokenVerifier
-from faxfhir_api.main import create_app
-from faxfhir_api.settings import Settings
-from faxfhir_core.providers import FHIRWriteResult
-from faxfhir_core.rbac import Role
 from faxfhir_platform.audit import verify_chain
 from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import (
@@ -31,10 +24,9 @@ from faxfhir_platform.db.models import (
 )
 from faxfhir_platform.fhir import FHIRError, FHIRUnavailableError
 from faxfhir_platform.flags import WRITES_PAUSED, set_flag
-from faxfhir_platform.staff import grant_role
-from faxfhir_platform.storage import InMemoryObjectStore
 from faxfhir_worker.relay import RelayResult, WriteRelay
 
+from .fhir_fakes import ConditionalFHIR
 from .review_seed import ORIGINAL, PNG, result_json, seed
 
 pytestmark = pytest.mark.integration
@@ -43,96 +35,7 @@ pytestmark = pytest.mark.integration
 # --------------------------------------------------------------------------- fakes
 
 
-class ConditionalFHIR:
-    """Conditional create semantics: one resource per ifNoneExist, replays return it."""
-
-    name = "fake-fhir"
-
-    def __init__(self) -> None:
-        self.by_condition: dict[str, str] = {}
-        self.transactions = 0
-        self.last_bundle: dict[str, Any] | None = None
-        self.fail_next: list[Exception] = []
-        self.lose_response_once = False
-
-    def transact(self, *, bundle: dict[str, Any], idempotency_key: str) -> FHIRWriteResult:
-        if self.fail_next:
-            raise self.fail_next.pop(0)
-        self.transactions += 1
-        self.last_bundle = bundle
-        ids: dict[str, str] = {}
-        created = 0
-        for entry in bundle["entry"]:
-            resource = entry["resource"]["resourceType"]
-            condition = f"{resource}?{entry['request']['ifNoneExist']}"
-            if condition not in self.by_condition:
-                self.by_condition[condition] = f"{resource}/{len(self.by_condition) + 1}"
-                created += 1
-            ids[entry["fullUrl"]] = self.by_condition[condition]
-        if self.lose_response_once:
-            self.lose_response_once = False
-            raise FHIRUnavailableError("ReadTimeout")  # committed, but the reply was lost
-        return FHIRWriteResult(
-            idempotency_key=idempotency_key,
-            resource_ids=ids,
-            created=created > 0,
-            created_count=created,
-            existing_count=len(ids) - created,
-        )
-
-    def count(self, resource_type: str) -> int:
-        return sum(1 for c in self.by_condition if c.startswith(f"{resource_type}?"))
-
-
 # --------------------------------------------------------------------------- fixtures
-
-
-@pytest.fixture
-def env(session_factory: sessionmaker[Session]) -> Iterator[dict[str, Any]]:
-    import time
-
-    import jwt
-    from cryptography.hazmat.primitives.asymmetric import ec
-
-    key = ec.generate_private_key(ec.SECP384R1())
-    verifier = TokenVerifier(
-        StaticKeySource({"k": key.public_key()}), issuer="http://m/", client_ids=frozenset({"web"})
-    )
-
-    def token(pid: str) -> dict[str, str]:
-        now = int(time.time())
-        claims = {
-            "iss": "http://m/",
-            "sub": "s",
-            "client_id": "web",
-            "profile": f"Practitioner/{pid}",
-            "iat": now,
-            "exp": now + 600,
-        }
-        return {
-            "Authorization": "Bearer "
-            + jwt.encode(claims, key, algorithm="ES384", headers={"kid": "k"})
-        }
-
-    store = InMemoryObjectStore()
-    with session_scope(session_factory) as session:
-        for pid, role in (
-            ("rev", Role.COORDINATOR),
-            ("rev2", Role.COORDINATOR),
-            ("sup", Role.SUPERVISOR),
-        ):
-            grant_role(session, pid, role, actor="test")
-        set_flag(session, WRITES_PAUSED, False, actor="test")
-    app = create_app(
-        Settings(migrate_on_start=False),
-        session_factory=session_factory,
-        store=store,
-        token_verifier=verifier,
-    )
-    fhir = ConditionalFHIR()
-    relay = WriteRelay(session_factory=session_factory, fhir=fhir, store=store, worker_id="w1")
-    with TestClient(app) as http:
-        yield {"http": http, "token": token, "store": store, "fhir": fhir, "relay": relay}
 
 
 def version(factory: sessionmaker[Session], doc_id: uuid.UUID) -> int:

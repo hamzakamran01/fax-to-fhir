@@ -77,7 +77,7 @@ Goal: fax in, review, approve, resources visible in Medplum; 50 crash tests with
 - [x] 3.5 **F9 outbox relay**: idempotency key per approval, retries with backoff, failure states
 - [x] 3.6 **F10 Provenance, audit wiring and kill switch** (stops new writes within 1 s)
 - [x] 3.7 **Crash tests**: 50 forced worker kills mid-write, zero duplicate resources (ADR 0015)
-- [ ] 3.8 **F12 tracing and cost**: OpenTelemetry with PHI masking, per-stage latency, cost per referral
+- [x] 3.8 **F12 tracing and cost**: OpenTelemetry with PHI masking, per-stage latency, cost per referral (ADR 0016)
 - [ ] 3.9 **Demo deploy**: one VM, TLS, synthetic data seeded
 
 Acceptance:
@@ -125,5 +125,5 @@ Decided items are mirrored in [DECISIONS.md](DECISIONS.md). Status: **proposed**
 | C10 | ICD-10-CM "against the CMS code set"                        | Code set is maintained by CDC/NCHS (distributed by CMS); use the current fiscal year files                                                 | proposed           |
 | C11 | Handwritten and real-world tiers need physical work         | Owner task 1.11                                                                                                                            | accepted           |
 | C12 | Local OCR fallback (docTR or PaddleOCR) is heavy (PyTorch)  | Pick in task 2.1 via ADR; Tesseract considered for size                                                                                    | open               |
-| C13 | Langfuse self-hosting needs ClickHouse                      | Optional profile only; decide in 3.8                                                                                                       | open               |
+| C13 | Langfuse self-hosting needs ClickHouse                      | Not bundled; OTLP export works with Langfuse, Jaeger is the opt-in profile ([ADR 0016](adr/0016-tracing-and-cost.md))                      | accepted           |
 | C14 | PRD lists "DocumentReference + Binary" for the original fax | No Binary: DocumentReference links to the original in FaxToFHIR's store ([ADR 0015](adr/0015-exactly-once-write-original-in-own-store.md)) | accepted           |
