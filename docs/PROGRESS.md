@@ -14,6 +14,31 @@ Next:
 
 ---
 
+## 2026-12-07: Patient matching stage and Medplum adapter (Phase 2, task 2.7)
+
+Done:
+
+- Candidate search in core (`patient_search`): facts from the extraction, four blocking queries (birth date, swapped day and month, name prefix, swapped names) with coverages included, FHIR Patient and Coverage to candidates.
+- Medplum adapter (`faxfhir_platform.fhir`): client credentials with token cache and refresh on 401, timeouts, 429 and 5xx as retryable errors, logs without search values. `just medplum-bootstrap` creates a dedicated project and worker client and writes `infra/.env.medplum`.
+- Match stage between validate and route, per segment, idempotent, audited; `patient_matches` table (migration 0006); new `insufficient_data` decision. Route now reads the match row and refuses a segment without one.
+- ADR 0010; ARCHITECTURE and DATA_MODEL updated.
+
+Verified:
+
+- `just check` green: 388 Python tests, 3 web tests, ruff, mypy (99 files).
+- 60 integration tests green on the compose Postgres, including the migration drift check and a live contract test against Medplum 5.2.18 (synthetic patient found by the blocking queries, decided `existing`).
+- `just up`: migration 0006 applied, worker healthy with the match stage enabled.
+
+Not done / blocked:
+
+- Model stages still need `OPENAI_API_KEY` and `FAXFHIR_OPENAI_MODEL` in `infra/.env`.
+- Matcher thresholds are code defaults; moving them into the versioned thresholds file comes with tuning in 2.8.
+- Local integration runs use a `faxfhir_test` superuser role on the compose Postgres, `FAXFHIR_TEST_DATABASE_URL=postgresql://faxfhir_test:faxfhir_test@127.0.0.1:5433/postgres` (use 127.0.0.1: `localhost` tries IPv6 first on Windows and stalls).
+
+Next:
+
+- 2.8 eval runner: metrics, per-tier breakdown, HTML report, smoke baseline, CI gate.
+
 ## 2026-12-06: OCR, LLM providers, classify, extract, validate (Phase 2, tasks 2.1 to 2.5)
 
 Done:

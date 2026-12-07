@@ -104,7 +104,7 @@ Rules:
 
 - Only `APPROVED` (or a retry from `WRITE_FAILED`) reaches `WRITING`. A test asserts no other path exists.
 - `DEAD_LETTER` is added to the PRD's list to satisfy the reliability requirement (poison documents never loop).
-- Matching happens inside the validate and route stages; there is no separate `MATCHED` state.
+- Matching is its own read-only stage between validate and route ([ADR 0010](adr/0010-patient-matching-stage.md)); there is no separate `MATCHED` state, the document stays `VALIDATED`.
 
 ## 4. A fax from receipt to FHIR write
 
