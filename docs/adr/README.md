@@ -17,3 +17,4 @@ Short records of significant decisions. Create one with the template [0000-templ
 | [0011](0011-eval-recordings-and-gate.md)                | Eval recordings and a zero-tolerance replay gate       | accepted |
 | [0012](0012-staff-auth-medplum-identity.md)             | Staff identity from Medplum, roles in the app database | accepted |
 | [0013](0013-web-sign-in-bff.md)                         | Web sign-in as a backend for frontend                  | accepted |
+| [0014](0014-write-back-outbox-relay.md)                 | Approval write-back through an outbox relay            | accepted |

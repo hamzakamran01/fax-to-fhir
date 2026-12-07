@@ -148,9 +148,66 @@ def test_search_logs_carry_no_search_values(caplog: pytest.LogCaptureFixture) ->
         assert "1961-04-02" not in flat
 
 
-def test_transact_is_not_available_yet() -> None:
-    with pytest.raises(NotImplementedError):
-        make_client(lambda _: token_response()).transact(bundle={}, idempotency_key="k")
+TX_BUNDLE = {
+    "resourceType": "Bundle",
+    "type": "transaction",
+    "entry": [
+        {"fullUrl": "urn:uuid:a", "resource": {"resourceType": "Patient"}, "request": {}},
+        {"fullUrl": "urn:uuid:b", "resource": {"resourceType": "Task"}, "request": {}},
+    ],
+}
+
+
+def test_transact_posts_bundle_and_maps_ids() -> None:
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/oauth2/token"):
+            return token_response()
+        seen.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "resourceType": "Bundle",
+                "type": "transaction-response",
+                "entry": [
+                    {"response": {"status": "201 Created", "location": "Patient/p1/_history/1"}},
+                    {"response": {"status": "200 OK", "location": "Task/t1/_history/3"}},
+                ],
+            },
+        )
+
+    result = make_client(handler).transact(bundle=TX_BUNDLE, idempotency_key="k")
+    assert seen[0].url.path == "/fhir/R4"
+    assert seen[0].headers["content-type"] == "application/fhir+json"
+    assert dict(result.resource_ids) == {"urn:uuid:a": "Patient/p1", "urn:uuid:b": "Task/t1"}
+    assert (result.created, result.created_count, result.existing_count) == (True, 1, 1)
+
+
+@pytest.mark.parametrize(
+    ("status", "error"),
+    [(503, FHIRUnavailableError), (429, FHIRUnavailableError), (400, FHIRError)],
+)
+def test_transact_classifies_failures(status: int, error: type[Exception]) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/oauth2/token"):
+            return token_response()
+        return httpx.Response(status, json={"issue": [{"diagnostics": "Quillfeather"}]})
+
+    with pytest.raises(error) as caught:
+        make_client(handler).transact(bundle=TX_BUNDLE, idempotency_key="k")
+    assert "Quillfeather" not in str(caught.value)
+
+
+def test_upload_binary_returns_reference() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/oauth2/token"):
+            return token_response()
+        assert request.headers["content-type"] == "application/pdf"
+        return httpx.Response(201, json={"resourceType": "Binary", "id": "b7"})
+
+    ref = make_client(handler).upload_binary(content_type="application/pdf", data=b"%PDF-")
+    assert ref == "Binary/b7"
 
 
 def test_build_adapter_needs_both_credentials() -> None:

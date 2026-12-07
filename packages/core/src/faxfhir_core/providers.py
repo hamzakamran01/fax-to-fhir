@@ -105,6 +105,8 @@ class FHIRWriteResult:
     resource_ids: Mapping[str, str]
     created: bool
     """False when every entry already existed (a safe replay)."""
+    created_count: int = 0
+    existing_count: int = 0
 
 
 @runtime_checkable
@@ -119,6 +121,15 @@ class FHIRAdapter(Protocol):
 
     def transact(self, *, bundle: dict[str, Any], idempotency_key: str) -> FHIRWriteResult:
         """Submit a FHIR transaction bundle. Must be safe to call again with the same key."""
+        ...
+
+
+@runtime_checkable
+class FHIRBinaryStore(Protocol):
+    """Upload of the original fax as a FHIR Binary (referenced by DocumentReference)."""
+
+    def upload_binary(self, *, content_type: str, data: bytes) -> str:
+        """Store bytes; return ``Binary/<id>``."""
         ...
 
 

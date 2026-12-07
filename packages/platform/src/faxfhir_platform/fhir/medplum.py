@@ -25,6 +25,7 @@ from typing import Any
 
 import httpx
 
+from faxfhir_core.fhir_bundle import parse_transaction_response
 from faxfhir_core.providers import FHIRWriteResult
 
 log = logging.getLogger("faxfhir.fhir.medplum")
@@ -115,18 +116,33 @@ class MedplumClient:
                 return self._fetch_token()
             return self._token
 
-    def _get(self, path: str, params: Mapping[str, str]) -> httpx.Response:
+    def _request(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: Mapping[str, str] | None = None,
+        content: bytes | None = None,
+        json_body: Any = None,
+        content_type: str | None = None,
+    ) -> httpx.Response:
         for attempt in (1, 2):
             token = self._bearer(refresh=attempt == 2)
+            headers = {"Authorization": f"Bearer {token}"}
+            if content_type:
+                headers["Content-Type"] = content_type
             try:
-                response = self._http.get(
-                    path, params=params, headers={"Authorization": f"Bearer {token}"}
+                response = self._http.request(
+                    method, path, params=params, content=content, json=json_body, headers=headers
                 )
             except httpx.HTTPError as exc:
                 raise FHIRUnavailableError(type(exc).__name__) from None
             if response.status_code != 401:
                 return response
         raise FHIRAuthError("access token rejected after refresh")
+
+    def _get(self, path: str, params: Mapping[str, str]) -> httpx.Response:
+        return self._request("GET", path, params=params)
 
     # ------------------------------------------------------------------ FHIRAdapter
 
@@ -155,7 +171,41 @@ class MedplumClient:
         return self.search_page(resource_type, params).resources
 
     def transact(self, *, bundle: dict[str, Any], idempotency_key: str) -> FHIRWriteResult:
-        raise NotImplementedError("FHIR writes arrive with the outbox relay (PLAN.md 3.5)")
+        """POST a transaction bundle. Every entry is conditional, so a replay is safe.
+
+        429, 5xx and transport errors raise :class:`FHIRUnavailableError` (retry);
+        other 4xx raise :class:`FHIRError` (the bundle itself is wrong: do not retry).
+        Only the status code and counts are logged, never the OperationOutcome.
+        """
+        started = time.perf_counter()
+        response = self._request(
+            "POST", FHIR_PATH.rstrip("/"), json_body=bundle, content_type="application/fhir+json"
+        )
+        _raise_for_status(response)
+        outcome = parse_transaction_response(bundle, response.json())
+        log.info(
+            "fhir transaction",
+            extra={
+                "status_code": response.status_code,
+                "count": len(outcome.resource_ids),
+                "created_count": outcome.created,
+                "duration_ms": round((time.perf_counter() - started) * 1000),
+            },
+        )
+        return FHIRWriteResult(
+            idempotency_key=idempotency_key,
+            resource_ids=outcome.resource_ids,
+            created=outcome.created > 0,
+            created_count=outcome.created,
+            existing_count=outcome.existing,
+        )
+
+    def upload_binary(self, *, content_type: str, data: bytes) -> str:
+        response = self._request(
+            "POST", FHIR_PATH + "Binary", content=data, content_type=content_type
+        )
+        _raise_for_status(response)
+        return f"Binary/{response.json()['id']}"
 
     def close(self) -> None:
         self._http.close()

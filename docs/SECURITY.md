@@ -42,6 +42,15 @@ Staff sign in with Medplum (OAuth authorization code with PKCE, public client `f
 - Every state transition, approval, edit, write and configuration change is an `audit_events` row.
 - Append-only (no UPDATE or DELETE grants; a trigger rejects them) and hash-chained (see [DATA_MODEL.md](DATA_MODEL.md)).
 - FHIR Provenance on every written resource names the AI pipeline (Device, with version) and the approving user.
+- Review audit events: `review.field_edited` (field path and segment only, the values sit in `reviewer_edits`), `review.approved` (idempotency key), `document.state_changed` with a coded reject reason, `fhir.written` (key, resource count, server), `fhir.write_failed` (error class), `fhir.write_retry_requested`, and every kill switch change.
+
+### Write safety
+
+- Only a staff approval inserts a write; no model output, job or API route other than approve can create one.
+- The approval stores the exact values approved; the relay rebuilds the bundle from that snapshot, never from current data.
+- The kill switch (`PUT /v1/writes/paused`, supervisor only, audited) is checked before claiming and right before sending; it stops new writes within about a second, and held writes keep their attempts.
+- The page image endpoint answers `Cache-Control: private, no-store`; state-changing calls from the browser need a same-origin `Origin` (ADR 0013).
+- See [ADR 0014](adr/0014-write-back-outbox-relay.md).
 
 ## 5. Threat model (one page)
 

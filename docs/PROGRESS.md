@@ -14,6 +14,32 @@ Next:
 
 ---
 
+## 2026-12-07: Evidence viewer and FHIR write-back (Phase 3, tasks 3.3 to 3.6)
+
+Done:
+
+- 3.3 evidence viewer at `/documents/{id}`: page images with SVG evidence boxes, click a field to jump to its evidence (and a box to its field), j and k walk the fields with flagged ones first, inline edit validated per field kind, patient choice (required for a possible duplicate), approve, reject with a coded reason, supervisor reassign and write retry, live write status. API: document detail, page image, field edit, approve (Idempotency-Key), reject, retry-write, staff list. Migration 0009 (review columns, `reviewer_edits`, `fhir_writes`).
+- 3.4 bundle builder (`faxfhir_core.fhir_bundle`): one deterministic transaction bundle per approval, conditional create on every entry, Provenance conditional on an approval tag; Medplum adapter `transact` and `upload_binary`.
+- 3.5 outbox relay (`faxfhir_worker.relay`): claim with SKIP LOCKED and a lease, Binary uploaded once, jitter backoff on 429, 5xx and network errors, immediate failure on other 4xx, WRITE_FAILED after the last attempt, supervisor retry.
+- 3.6 Provenance on every write, audit events for edit, approve, write, failure and retry, kill switch API and queue page control (checked before claim and right before send).
+- ADR 0014; DATA_MODEL, SECURITY and ARCHITECTURE updated.
+
+Verified:
+
+- Core tests for edit parsing, approval rules and bundle mapping; adapter tests for transact and Binary; 10 integration tests for the whole flow with a conditional-create fake (lost response replay, kill switch before and during an attempt, permanent failure and retry, exhaustion, lease takeover, duplicate patient choice, stale and ownership guards).
+- Live contract test against Medplum: the same bundle sent twice creates nothing the second time and keeps one Provenance.
+- Live end to end on the stack: PKCE sign-in, viewer page, page image, edit, edit refused without Origin, approve, worker wrote to Medplum within a second (one ServiceRequest, one Provenance with Device and Practitioner agents). Kill switch held a second approval with no attempt used; after resume it was written in 1.1 s. No synthetic values found in api, worker or web logs.
+- `just check` green; full integration suite 91 passed (two timing flakes on one run, a Medplum search and a classify test, passed on rerun and alone).
+
+Not done / blocked:
+
+- The viewer was exercised through HTTP, not visually in a browser; an accessibility pass with a screen reader is still worth doing.
+- Model stages still wait for `OPENAI_API_KEY`, so real uploads stop before extraction; the live run used a seeded synthetic document.
+
+Next:
+
+- Phase 3 remainder per PLAN.md.
+
 ## 2026-12-07: Web sign-in and review queue (Phase 3, tasks 3.1 and 3.2)
 
 Done:

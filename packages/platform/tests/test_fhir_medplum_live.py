@@ -93,3 +93,60 @@ def test_blocking_queries_find_a_synthetic_patient(medplum: MedplumClient) -> No
     full = dataclasses.replace(query, birth_date=found[patient_id].facts.birth_date)
     result = match_patient(full, [found[patient_id]])
     assert result.decision is MatchDecision.EXISTING
+
+
+def test_transaction_replay_creates_nothing_new(medplum: MedplumClient) -> None:
+    """The F9 write contract: an approval bundle sent twice yields one set of resources."""
+    import base64
+    import datetime as dt
+    import hashlib
+    import uuid
+
+    from faxfhir_core.fhir_bundle import ApprovalWrite, SegmentWrite, build_bundle
+    from faxfhir_core.review import PatientChoice
+
+    original = b"%PDF-1.7\n% synthetic contract test " + secrets.token_hex(8).encode()
+    binary = medplum.upload_binary(content_type="application/pdf", data=original)
+    assert binary.startswith("Binary/")
+    family = "Zz" + "".join(secrets.choice(string.ascii_lowercase) for _ in range(10))
+    key = uuid.uuid4()
+    now = dt.datetime.now(dt.UTC)
+    approval = ApprovalWrite(
+        idempotency_key=key,
+        approver_practitioner_id="contract-test",
+        approved_at=now,
+        received_at=now,
+        document_sha256=hashlib.sha256(original).hexdigest(),
+        content_type="application/pdf",
+        size_bytes=len(original),
+        binary_reference=binary,
+        binary_sha1_b64=base64.b64encode(hashlib.sha1(original).digest()).decode(),  # noqa: S324
+        pipeline_version="contract",
+        segments=[
+            SegmentWrite(
+                1,
+                {
+                    "patient.given_name": "Contract",
+                    "patient.family_name": family,
+                    "patient.birth_date": "1970-01-01",
+                    "coverage.payer_name": "Aetna",
+                    "coverage.member_id": "M" + secrets.token_hex(5),
+                    "referrer.name": "Dr Contract",
+                    "referrer.npi": "1234567893",
+                    "referrer.practice": "Contract Practice",
+                    "referral.service": "Consult",
+                    "referral.reason_icd10": ["R00.2"],
+                },
+                PatientChoice(),
+                uuid.uuid4(),
+            )
+        ],
+    )
+    bundle = build_bundle(approval)
+    first = medplum.transact(bundle=bundle, idempotency_key=str(key))
+    second = medplum.transact(bundle=bundle, idempotency_key=str(key))
+    assert first.created_count > 0
+    assert second.created_count == 0
+    assert dict(second.resource_ids) == dict(first.resource_ids)
+    tagged = medplum.search("Provenance", {"_tag": f"urn:faxfhir:approval|{key}"})
+    assert len(tagged) == 1
