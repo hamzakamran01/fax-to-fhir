@@ -14,6 +14,7 @@ import socket
 import threading
 
 from faxfhir_platform.db.engine import make_engine, make_session_factory
+from faxfhir_platform.fhir import build_fhir_adapter
 from faxfhir_platform.llm import build_llm_provider
 from faxfhir_platform.logs import configure_logging
 from faxfhir_platform.ocr import build_ocr_provider
@@ -54,6 +55,9 @@ def run() -> None:
         model_stages = bool(os.environ.get("FAXFHIR_LLM_PROVIDER"))
         if not model_stages:
             log.warning("FAXFHIR_LLM_PROVIDER not set; model stages disabled")
+        fhir = build_fhir_adapter(os.environ)
+        if fhir is None:
+            log.warning("FAXFHIR_MEDPLUM_CLIENT_ID not set; match stage disabled")
         runner = Runner(
             session_factory=make_session_factory(engine),
             handlers=build_handlers(
@@ -62,10 +66,13 @@ def run() -> None:
                 llm=build_llm_provider(os.environ) if model_stages else None,
                 icd10_codes=load_icd10_codes(os.environ),
                 npi_registry=build_npi_registry(os.environ),
+                fhir=fhir,
             ),
             worker_id=f"{socket.gethostname()}:{os.getpid()}",
         )
         loop(runner, stop)
+        if fhir is not None:
+            fhir.close()
         engine.dispose()
     server.shutdown()
     log.info("worker stopped")

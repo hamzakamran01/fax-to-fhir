@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from collections.abc import Collection, Mapping
 
-from faxfhir_core.providers import LLMProvider, ObjectStore
+from faxfhir_core.providers import FHIRAdapter, LLMProvider, ObjectStore
 from faxfhir_core.validation import NpiRegistryCheck
 from faxfhir_platform.ocr import CachedOCR
 from faxfhir_worker.runner import Handler
@@ -17,6 +17,8 @@ from faxfhir_worker.stages.classify import STAGE as CLASSIFY
 from faxfhir_worker.stages.classify import ClassifyStage
 from faxfhir_worker.stages.extract import STAGE as EXTRACT
 from faxfhir_worker.stages.extract import ExtractStage
+from faxfhir_worker.stages.match import STAGE as MATCH
+from faxfhir_worker.stages.match import MatchStage
 from faxfhir_worker.stages.prepare import STAGE as PREPARE
 from faxfhir_worker.stages.prepare import PrepareStage
 from faxfhir_worker.stages.route import STAGE as ROUTE
@@ -32,11 +34,13 @@ def build_handlers(
     llm: LLMProvider | None = None,
     icd10_codes: Collection[str] | None = None,
     npi_registry: NpiRegistryCheck | None = None,
+    fhir: FHIRAdapter | None = None,
 ) -> Mapping[str, Handler]:
     """Wire every implemented stage to its dependencies.
 
-    Model stages are registered only when OCR and a model provider are configured;
-    without them documents wait in the queue at that stage.
+    Model stages are registered only when OCR and a model provider are configured,
+    and the match stage only when a FHIR server is; without them documents wait
+    in the queue at that stage.
     """
     handlers: dict[str, Handler] = {
         PREPARE: PrepareStage(store),
@@ -46,4 +50,6 @@ def build_handlers(
     if ocr is not None and llm is not None:
         handlers[CLASSIFY] = ClassifyStage(store, ocr, llm)
         handlers[EXTRACT] = ExtractStage(store, llm)
+    if fhir is not None:
+        handlers[MATCH] = MatchStage(fhir)
     return handlers

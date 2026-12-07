@@ -124,6 +124,7 @@ def test_non_critical_invalid_is_reported_but_does_not_block() -> None:
     ("kwargs", "reason"),
     [
         ({"match_decision": MatchDecision.POSSIBLE_DUPLICATE}, "patient_match:possible_duplicate"),
+        ({"match_decision": MatchDecision.INSUFFICIENT_DATA}, "patient_match:insufficient_data"),
         (
             {"classification_confidence": 0.5, "match_decision": None},
             "classification:low_confidence",

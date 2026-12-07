@@ -22,6 +22,7 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     Integer,
     MetaData,
@@ -49,6 +50,7 @@ NAMING_CONVENTION = {
 
 DOCUMENT_SOURCES = ("upload", "webhook", "email", "simulator")
 JOB_STATES = ("queued", "running", "succeeded", "dead")
+MATCH_DECISIONS = ("existing", "possible_duplicate", "new", "insufficient_data")
 
 
 def _in(column: str, values: tuple[str, ...] | list[str]) -> str:
@@ -157,6 +159,38 @@ class Extraction(Base):
     """Per-field outcome counts of the evidence checks (no values)."""
     validation: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     """Validator checks and OCR agreement per field (F5). Holds normalized PHI."""
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class PatientMatch(Base):
+    """Patient match for one extraction segment (F7). FHIR ids and similarities only."""
+
+    __tablename__ = "patient_matches"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["document_id", "segment_no"],
+            ["extractions.document_id", "extractions.segment_no"],
+            ondelete="CASCADE",
+        ),
+        CheckConstraint(_in("decision", MATCH_DECISIONS), name="patient_match_decision"),
+        CheckConstraint(
+            "decision <> 'existing' OR best_fhir_id IS NOT NULL",
+            name="patient_match_existing_has_id",
+        ),
+    )
+
+    document_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    segment_no: Mapped[int] = mapped_column(Integer, primary_key=True)
+    matcher_version: Mapped[str] = mapped_column(String(16), nullable=False)
+    fhir_server: Mapped[str] = mapped_column(String(32), nullable=False)
+    decision: Mapped[str] = mapped_column(String(32), nullable=False)
+    best_fhir_id: Mapped[str | None] = mapped_column(String(64))
+    best_score: Mapped[float | None] = mapped_column(Float)
+    candidates: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False)
+    """Every scored candidate, best first: ``{"fhir_id", "score", "features"}``."""
+    candidate_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    query_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    search_truncated: Mapped[bool] = mapped_column(Boolean, nullable=False)
     created_at: Mapped[dt.datetime] = _now()
 
 

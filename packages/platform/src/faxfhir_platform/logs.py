@@ -35,6 +35,7 @@ ALLOWED_EXTRA_KEYS: frozenset[str] = frozenset(
         "document_id",
         "job_id",
         "page_no",
+        "segment_no",
         "run_id",
         "task_id",
         "request_id",
@@ -53,6 +54,9 @@ ALLOWED_EXTRA_KEYS: frozenset[str] = frozenset(
         "reason_code",
         "duplicate",
         "content_type",
+        "resource_type",
+        "decision",
+        "truncated",
         # measurements
         "count",
         "page_count",

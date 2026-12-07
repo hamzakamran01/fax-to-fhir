@@ -1,7 +1,8 @@
 """Patient matching (PRD F7): is the fax about a patient the EHR already has?
 
 Outcome per document: ``existing`` (one clear match), ``possible_duplicate``
-(close candidates a human must pick from) or ``new``. The bundle builder never
+(close candidates a human must pick from), ``new``, or ``insufficient_data`` when
+the fax gives nothing to search on (a human must identify the patient). The bundle builder never
 guesses: only ``existing`` references a Patient id, and only after a human
 approves (docs/adr/0007).
 
@@ -177,6 +178,8 @@ class MatchDecision(StrEnum):
     EXISTING = "existing"
     POSSIBLE_DUPLICATE = "possible_duplicate"
     NEW = "new"
+    INSUFFICIENT_DATA = "insufficient_data"
+    """Not searched: the fax has neither a birth date nor a usable family name."""
 
 
 @dataclass(frozen=True, slots=True)

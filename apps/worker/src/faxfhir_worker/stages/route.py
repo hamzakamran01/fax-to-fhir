@@ -21,7 +21,7 @@ from faxfhir_core.routing import PacketDecision, SegmentInput, route_packet
 from faxfhir_core.schemas import DocType, ExtractionResult
 from faxfhir_core.state import DocumentState
 from faxfhir_core.validation import inputs_from_json
-from faxfhir_platform.db.models import Extraction, InboundDocument, Page
+from faxfhir_platform.db.models import Extraction, InboundDocument, Page, PatientMatch
 from faxfhir_platform.documents import transition
 from faxfhir_platform.queue import ClaimedJob
 
@@ -35,6 +35,10 @@ log = logging.getLogger("faxfhir.worker.route")
 
 class MissingValidationError(RuntimeError):
     """An extraction has no validation yet (validate did not finish for it)."""
+
+
+class MissingMatchError(RuntimeError):
+    """An extraction has no patient match yet (match did not finish for it)."""
 
 
 def decision_to_json(decision: PacketDecision) -> dict[str, Any]:
@@ -77,6 +81,12 @@ class RouteStage:
             for p in pages
             if p.doc_type == DocType.REFERRAL_FORM.value and p.doc_type_confidence is not None
         ]
+        matches = {
+            m.segment_no: MatchDecision(m.decision)
+            for m in session.execute(
+                select(PatientMatch).where(PatientMatch.document_id == doc.id)
+            ).scalars()
+        }
         segments: list[SegmentInput] = []
         rows = session.execute(
             select(Extraction)
@@ -86,14 +96,15 @@ class RouteStage:
         for row in rows:
             if row.validation is None:
                 raise MissingValidationError("extraction without validation")
+            if row.segment_no not in matches:
+                raise MissingMatchError("extraction without patient match")
             result = ExtractionResult.model_validate(row.result)
-            match = row.validation.get("match_decision")
             segments.append(
                 SegmentInput(
                     segment_no=row.segment_no,
                     fields=inputs_from_json(row.validation),
                     priority=result.referral.priority.value,
-                    match_decision=MatchDecision(match) if match else None,
+                    match_decision=matches[row.segment_no],
                 )
             )
 
