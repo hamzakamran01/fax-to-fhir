@@ -156,7 +156,7 @@ Every number below is measured on synthetic data and links to how it was measure
 
 **How the data is made:** Synthea patients rendered into referral forms, letters and packets, then degraded like real faxes. The ground truth comes from the same source, so labels are exact, and every document's checksum is committed.
 
-**Known limits:** synthetic documents only, and handwriting is drawn with fonts. The 70 hand-filled and phone-captured documents are not made yet.
+**Known limits:** synthetic documents only. The handwriting in these results is drawn with fonts. 30 forms in [real handwriting](docs/adr/0026-real-handwriting-from-nist-sd19.md) (NIST SD19) were added after this run and are not in the numbers. The 40 phone-captured documents are not made yet.
 
 **Check it yourself:** `just eval-smoke` replays 40 recorded development documents in seconds, with no key. `just eval-full` repeats the held-out run (needs a key, about 0.22 USD).
 
@@ -165,7 +165,7 @@ Every number below is measured on synthetic data and links to how it was measure
 | Measured                                                                                                     | Not yet measured                                                    |
 | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
 | Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-1/README.md)) | Other models on held-out; the optional second read on held-out      |
-| Wrong critical fields shown without a highlight: 5 in 110 documents (model)                                  | Physical handwritten and phone-captured faxes (PLAN 1.11)           |
+| Wrong critical fields shown without a highlight: 5 in 110 documents (model)                                  | The model on real handwriting; phone-captured faxes (PLAN 1.11)     |
 | Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load beyond a single worker; a real EHR other than Medplum and HAPI |
 | Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)                 |
 

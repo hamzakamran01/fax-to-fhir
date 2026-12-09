@@ -201,7 +201,7 @@ data-build *args: generator-image
 icd10-download year="2027":
     uv run python infra/scripts/fetch_icd10.py {{year}}
 
-# Register an owner scan or photo for a pending document (task 1.11): just data-attach doc-42-handwritten-0030 scan.pdf
+# Register an owner scan or photo for a pending document (task 1.11): just data-attach doc-42-real_world_capture-0000 scan.pdf
 data-attach document_id file:
     uv run faxfhir-eval attach {{document_id}} {{file}}
 
