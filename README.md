@@ -158,7 +158,7 @@ Every number below is measured on synthetic data and links to how it was measure
 
 **Known limits:** synthetic documents only. The handwriting in these results is drawn with fonts. 30 forms in [real handwriting](docs/adr/0026-real-handwriting-from-nist-sd19.md) (NIST SD19) were added after this run and are not in the numbers. The 40 phone-captured documents are not made yet.
 
-**Check it yourself:** `just eval-smoke` replays 40 recorded development documents in seconds, with no key. `just eval-full` repeats the held-out run (needs a key, about 0.22 USD).
+**Check it yourself:** `just eval-smoke` replays 40 recorded development documents in seconds, with no key. `just eval-full --source generated` repeats the held-out run (needs a key, about 0.22 USD).
 
 ### Measured and not yet measured
 
