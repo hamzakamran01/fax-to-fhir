@@ -213,7 +213,7 @@ def checksums(entries: Sequence[ManifestEntry]) -> dict[str, str]:
 
 def write_checksums(path: Path, entries: Sequence[ManifestEntry]) -> Path:
     path.write_text(
-        json.dumps(checksums(entries), indent=1, sort_keys=True) + "\n",
+        json.dumps(checksums(entries), indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
         newline="\n",
     )
