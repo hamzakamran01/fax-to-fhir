@@ -244,14 +244,17 @@ def read_manifest(dataset_dir: Path) -> list[ManifestEntry]:
     return [ManifestEntry.from_json(line) for line in lines if line.strip()]
 
 
-def select(entries: Sequence[ManifestEntry], split: Split, *, release: bool) -> list[ManifestEntry]:
-    """Ready documents of a split. Reading held-out requires a release run."""
+def select(
+    entries: Sequence[ManifestEntry], split: Split, *, release: bool, source: str | None = None
+) -> list[ManifestEntry]:
+    """Ready documents of a split, optionally of one source. Held-out needs a release run."""
     assert_split_allowed(split, release=release)
     if split is Split.SMOKE:
         chosen = [e for e in entries if e.smoke]
     else:
         chosen = [e for e in entries if e.split == split.value]
-    return [e for e in chosen if e.status == Status.READY.value]
+    ready = [e for e in chosen if e.status == Status.READY.value]
+    return [e for e in ready if source in (None, e.source)]
 
 
 def summary(entries: Sequence[ManifestEntry]) -> dict[str, object]:

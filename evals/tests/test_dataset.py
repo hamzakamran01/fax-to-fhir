@@ -407,6 +407,19 @@ def test_select_guards_held_out_and_skips_pending() -> None:
     assert all(e.tier != "clean" for e in select(pending, Split.DEV, release=False))
 
 
+def test_select_by_source_splits_font_from_real_handwriting(built_dataset: Path) -> None:
+    entries = read_manifest(built_dataset)
+    everything = select(entries, Split.HELD_OUT, release=True)
+    ink = select(entries, Split.HELD_OUT, release=True, source="nist_ink")
+    fonts = select(entries, Split.HELD_OUT, release=True, source="generated")
+    assert ink == [e for e in everything if e.layout == INK_LAYOUT]
+    assert {e.source for e in fonts} == {"generated"}
+    assert ink
+    assert len(fonts) == sum(e.source == "generated" for e in everything)
+    with pytest.raises(HeldOutAccessError):
+        select(entries, Split.HELD_OUT, release=False, source="nist_ink")
+
+
 def test_split_check_catches_drift(workdir: Path) -> None:
     result = assign_splits(synthetic_entries(), SEED)
     committed = write_splits(workdir / "splits.json", result)
