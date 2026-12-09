@@ -29,9 +29,20 @@ Write the values with characters from [NIST Special Database 19](https://doi.org
 - **Handwriting synthesis models**: any text in any style, but a model can write a wrong character, and then the label is wrong too.
 - **More fonts**: free and simple, but the same weakness as before.
 
+## First result
+
+Rules baseline with Tesseract on the development documents only, 18 of each kind:
+
+| Handwriting | Critical fields correct | All fields correct | Silent critical errors |
+| ----------- | ----------------------- | ------------------ | ---------------------- |
+| Fonts       | 34.3% (37 of 108)       | 29.8%              | 0                      |
+| Real ink    | 24.1% (26 of 108)       | 23.5%              | 0                      |
+
+Fonts were the easier test for this baseline. The samples are small and use different patients and forms, so the size of the gap is uncertain. The vision model has not been run on these documents yet.
+
 ## Consequences
 
-- This is real ink in assembled words, not forms that people filled in. Joined (cursive) writing is not covered. Spacing, punctuation, accents and missing dots on `i` and `j` are drawn by our code. People also cross things out, write outside the box and run out of room; these documents do not.
+- This is real ink in assembled words, not forms that people filled in. Joined (cursive) writing is not covered. Spacing, punctuation, accents and missing dots on `i` and `j` are drawn by our code. People also cross things out and squeeze words in; these documents do not.
 - The writers are Americans of the early 1990s who were asked to print neatly.
 - The dataset has 300 finished documents instead of 270. The 270 keep their checksums, so `release-1` can still be repeated on its own documents. Its 110 held-out documents do not include the 12 new ones.
 - The 40 `real_world_capture` documents still need a printer and a phone (PLAN 1.11).
