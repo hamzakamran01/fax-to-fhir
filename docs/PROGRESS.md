@@ -14,6 +14,29 @@ Next:
 
 ---
 
+## 2026-12-21: Real handwriting without a person to write it (Phase 1, task 1.12)
+
+Done:
+
+- The 30 forms reserved for filling in by hand are now written with real ink from NIST SD19, one of 48 pinned writers per document (ADR 0026). No NIST image is in the repository.
+- `faxfhir-eval run --source` picks documents by how they were made, so `release-1` can be repeated on its own 110 documents.
+- The owner kit only holds pages to photograph.
+
+Verified:
+
+- Full rebuild from scratch: the 270 earlier documents are byte-identical, the splits are unchanged, and two separate renders of the 30 new documents match.
+- 136 odd-looking characters out of 15,230 checked by eye; one wrong label removed.
+- Rules baseline on development handwriting: critical fields 34.3% with fonts, 24.1% with real ink, no silent critical errors. No paid calls.
+
+Not done / blocked:
+
+- The vision model has not been run on the new documents. That costs money and waits for the owner.
+- 40 phone captures (1.11) wait for the owner.
+
+Next:
+
+- 7.6 re-fax check, 7.7 look-alike characters, 7.8 duplicate warnings. Tune on development documents only.
+
 ## 2026-12-21: First held-out model run (Phase 2 complete, Phase 7.4 and 7.5)
 
 Done:
