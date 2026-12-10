@@ -1,5 +1,5 @@
 {
-  "version": "2",
+  "version": "3",
   "routing": {
     "critical_min_confidence": 0.8,
     "highlight_below": 0.9,
@@ -11,6 +11,7 @@
       "missing": 0.0
     },
     "agreement_factor_no_ocr": 0.5,
+    "agreement_factor_mismatch": 0.75,
     "classification_min_confidence": 0.85
   },
   "matching": {

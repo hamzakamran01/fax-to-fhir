@@ -78,10 +78,10 @@ def assess_field(field: FieldInput, cfg: Thresholds | None = None) -> FieldAsses
         agreement_factor = 1.0
     elif not field.agreement.ocr_found:
         agreement_factor = routing.agreement_factor_no_ocr
-    elif field.agreement.score >= config.ocr_agreement.agree_at:
+    elif field.agreement.agrees and field.agreement.score >= config.ocr_agreement.agree_at:
         agreement_factor = 1.0
-    else:
-        agreement_factor = field.agreement.score
+    else:  # includes an identifier that is one character off, however similar it looks
+        agreement_factor = min(field.agreement.score, routing.agreement_factor_mismatch)
 
     confidence = round(field.model_confidence * validator_factor * agreement_factor, 4)
     reason: str | None = None

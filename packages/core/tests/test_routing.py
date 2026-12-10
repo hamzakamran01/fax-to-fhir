@@ -36,7 +36,7 @@ def replace(fields: list[FieldInput], path: str, new: FieldInput) -> list[FieldI
 
 def test_config_loads_and_matches_module_constants() -> None:
     cfg = load_thresholds()
-    assert cfg.version == "2"
+    assert cfg.version == "3"
     assert cfg.ocr_agreement.agree_at == agreement.AGREE_THRESHOLD
     defaults = Thresholds()
     assert (cfg.matching.existing, cfg.matching.possible, cfg.matching.margin) == (
@@ -53,7 +53,7 @@ def test_clean_document_is_ready_for_review() -> None:
     assert decision.target is DocumentState.READY_FOR_REVIEW
     assert decision.reasons == ()
     assert decision.priority is Priority.ROUTINE
-    assert decision.thresholds_version == "2"
+    assert decision.thresholds_version == "3"
     assert not any(f.highlight for f in decision.fields)
 
 
@@ -84,6 +84,15 @@ def test_invalid_validator_result_needs_attention() -> None:
     )
     assert decision.reasons == ("referrer.npi:invalid:bad_check_digit",)
     assert decision.target is DocumentState.NEEDS_ATTENTION
+
+
+def test_a_near_match_that_does_not_agree_is_highlighted() -> None:
+    near = Agreement(score=0.92, agrees=False, ocr_found=True)
+    assessed = assess_field(
+        FieldInput("coverage.member_id", True, 0.99, Check(Status.OK, "ok"), near)
+    )
+    assert assessed.highlight
+    assert assessed.reason == "low_confidence"
 
 
 def test_ocr_disagreement_lowers_confidence() -> None:

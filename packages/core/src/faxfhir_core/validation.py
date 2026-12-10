@@ -22,7 +22,7 @@ from faxfhir_core.providers import OCRPage
 from faxfhir_core.reference.payers import Payer, normalize_payer
 from faxfhir_core.routing import FieldInput
 from faxfhir_core.schemas.extraction import Extracted, ExtractionResult
-from faxfhir_core.validators.agreement import Agreement, ocr_agreement
+from faxfhir_core.validators.agreement import Agreement, exact_agreement, ocr_agreement
 from faxfhir_core.validators.base import Check, Status, ok
 from faxfhir_core.validators.fields import (
     check_birth_date,
@@ -39,6 +39,36 @@ NpiRegistryCheck = Callable[[str, str | None], Check]
 
 VALIDATION_FORMAT = 1
 _SECTIONS = ("patient", "coverage", "referrer", "referral")
+_BIRTH_DATE = "patient.birth_date"
+EXACT_FIELDS = frozenset(
+    {
+        _BIRTH_DATE,
+        "patient.phone",
+        "patient.address.postal_code",
+        "coverage.member_id",
+        "coverage.group_number",
+        "referrer.npi",
+        "referrer.phone",
+        "referrer.fax",
+    }
+)
+"""One wrong character makes these wrong, so "similar to the OCR" is not agreement."""
+
+
+def is_exact_field(path: str) -> bool:
+    return path in EXACT_FIELDS or path.startswith("referral.reason_icd10")
+
+
+def _agreement(path: str, field: Extracted[Any], page: OCRPage) -> Agreement | None:
+    evidence = field.evidence
+    if evidence is None:
+        return None
+    if not is_exact_field(path):
+        return ocr_agreement(evidence.raw_text, page.words, evidence.bbox)
+    # The stored value is what gets written, so it is compared, not the model's quote. Only
+    # the birth date differs by design: ISO in the value, as printed in the quote.
+    text = evidence.raw_text if path == _BIRTH_DATE else str(field.value)
+    return exact_agreement(text, page.words, evidence.bbox)
 
 
 def iter_fields(result: ExtractionResult) -> Iterator[tuple[str, Extracted[Any]]]:
@@ -118,7 +148,7 @@ def validate_extraction(
         if field.value is not None and field.evidence is not None:
             page = ocr_pages.get(field.evidence.page)
             if page is not None:
-                agreement = ocr_agreement(field.evidence.raw_text, page.words, field.evidence.bbox)
+                agreement = _agreement(path, field, page)
         inputs.append(
             FieldInput(
                 field_path=path,

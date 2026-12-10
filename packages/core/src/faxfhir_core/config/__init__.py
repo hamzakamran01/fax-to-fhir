@@ -31,6 +31,8 @@ class RoutingConfig(_Frozen):
     highlight_below: float = Field(ge=0, le=1)
     validator_factor: ValidatorFactors
     agreement_factor_no_ocr: float = Field(ge=0, le=1)
+    agreement_factor_mismatch: float = Field(ge=0, le=1)
+    """Upper limit when the two readers disagree; low enough to highlight the field."""
     classification_min_confidence: float = Field(ge=0, le=1)
 
 
