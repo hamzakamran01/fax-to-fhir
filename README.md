@@ -86,15 +86,16 @@ docs/           PRD, architecture, data model, AI design, evals, security, plan,
 
 ## Documentation
 
-| Read this                                                               | For                                                    |
-| ----------------------------------------------------------------------- | ------------------------------------------------------ |
-| [PRD](docs/PRD.md)                                                      | Scope, users, requirements, acceptance targets         |
-| [Architecture](docs/ARCHITECTURE.md), [Data model](docs/DATA_MODEL.md)  | Components, state machine, FHIR mapping                |
-| [AI design](docs/AI_DESIGN.md), [Evals](docs/EVALS.md)                  | Prompts, schemas, bounded AI, how accuracy is measured |
-| [Security](docs/SECURITY.md), [Threat model](docs/THREAT_MODEL.md)      | PHI rules, RBAC, audit, STRIDE by trust boundary       |
-| [Runbook](docs/RUNBOOK.md), [Deploy](docs/DEPLOY.md)                    | Operating, recovering and deploying the stack          |
-| [Demo](docs/DEMO.md)                                                    | The 3-minute walkthrough                               |
-| [Plan](docs/PLAN.md), [Decisions](docs/DECISIONS.md), [ADRs](docs/adr/) | Roadmap and every decision with its reason             |
+| Read this                                                               | For                                                     |
+| ----------------------------------------------------------------------- | ------------------------------------------------------- |
+| [PRD](docs/PRD.md)                                                      | Scope, users, requirements, acceptance targets          |
+| [Architecture](docs/ARCHITECTURE.md), [Data model](docs/DATA_MODEL.md)  | Components, state machine, FHIR mapping                 |
+| [AI design](docs/AI_DESIGN.md), [Evals](docs/EVALS.md)                  | Prompts, schemas, bounded AI, how accuracy is measured  |
+| [Security](docs/SECURITY.md), [Threat model](docs/THREAT_MODEL.md)      | PHI rules, RBAC, audit, STRIDE by trust boundary        |
+| [Runbook](docs/RUNBOOK.md), [Deploy](docs/DEPLOY.md)                    | Operating, recovering and deploying the stack           |
+| [Design system](docs/DESIGN_SYSTEM.md)                                  | Tokens, components, shell; live at `/design` in the app |
+| [Demo](docs/DEMO.md)                                                    | The 3-minute walkthrough                                |
+| [Plan](docs/PLAN.md), [Decisions](docs/DECISIONS.md), [ADRs](docs/adr/) | Roadmap and every decision with its reason              |
 
 ## Results
 
