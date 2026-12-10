@@ -166,7 +166,7 @@ eval-image:
 
 # The key is passed to docker by name only (-e OPENAI_API_KEY), read from an untracked env file.
 live_env := if path_exists(".env") == "true" { ".env" } else { "infra/.env" }
-eval_docker := "docker run --rm -e OPENAI_API_KEY -e FAXFHIR_OPENAI_MODEL -e FAXFHIR_OPENAI_REASONING_EFFORT -e FAXFHIR_OPENAI_IMAGE_DETAIL -e FAXFHIR_OCR_PROVIDER=local"
+eval_docker := "docker run --rm -e OPENAI_API_KEY -e FAXFHIR_OPENAI_MODEL -e FAXFHIR_OPENAI_REASONING_EFFORT -e FAXFHIR_OPENAI_IMAGE_DETAIL -e FAXFHIR_SECOND_READ -e FAXFHIR_OCR_PROVIDER=local"
 eval_mounts := "-v \"" + justfile_directory() + "/data:/app/data\" -v \"" + justfile_directory() + "/evals:/app/evals\""
 
 # Record a split with live OCR and model (costs money, stops at --max-cost USD; default 1)
