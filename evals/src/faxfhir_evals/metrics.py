@@ -41,6 +41,7 @@ from faxfhir_core.reference.payers import normalize_payer, normalize_text
 from faxfhir_core.schemas import CRITICAL_FIELD_PATHS, ExtractionResult
 from faxfhir_core.state import DocumentState
 from faxfhir_core.validation import iter_fields
+from faxfhir_evals.bounds import upper_limit
 from faxfhir_evals.fhir_validity import ValidityCounts, add_outcome
 from faxfhir_evals.ground_truth import DocumentTruth, ReferralCase
 from faxfhir_evals.outcomes import DocumentOutcome, FieldFlag, SegmentOutcome
@@ -480,6 +481,8 @@ class Aggregate:
     output_tokens: int = 0
     zero_edit: Ratio = field(default_factory=Ratio)
     """Documents where every field is right: the reviewer would only press approve."""
+    hidden_error: Ratio = field(default_factory=Ratio)
+    """Documents showing at least one wrong value without a highlight (failed ones excluded)."""
     errors_flagged: Ratio = field(default_factory=Ratio)
     """Of the fields that are not correct, how many the reviewer is pointed at."""
     icd10: list[int] = field(default_factory=lambda: [0, 0, 0])
@@ -517,6 +520,14 @@ class Aggregate:
             and score.pages_correct == score.pages_total
             and all(c.normalized for c in score.fields)
         )
+        if not score.failed:
+            # An empty field is visibly empty; a wrong value looks like a right one.
+            self.hidden_error.add(
+                any(
+                    c.outcome in (Outcome.WRONG, Outcome.HALLUCINATED) and not c.highlighted
+                    for c in score.fields
+                )
+            )
         self.input_tokens += score.tokens[0]
         self.output_tokens += score.tokens[1]
         self.silent_critical_errors += score.silent_critical_errors
@@ -565,6 +576,8 @@ class Aggregate:
             "zero_critical_error": self.zero_critical_error.to_json(),
             "silent_critical_errors": self.silent_critical_errors,
             "zero_edit": self.zero_edit.to_json(),
+            "hidden_error": self.hidden_error.to_json()
+            | {"upper_95": _round(upper_limit(self.hidden_error.hits, self.hidden_error.total))},
             "errors_flagged": self.errors_flagged.to_json(),
             "icd10": self._icd10_json(),
             "fhir": self.fhir.to_json(),

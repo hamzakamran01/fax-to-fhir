@@ -85,6 +85,8 @@ def test_counts_breakdowns_and_flagged_errors() -> None:
     assert (fields["patient.phone"]["wrong"], fields["coverage.member_id"]["missed"]) == (1, 1)
     # The phone was highlighted, the missing member id was not.
     assert body["overall"]["errors_flagged"] == {"hits": 1, "total": 2, "rate": 0.5}
+    # The missing member id is visibly empty, so this document hides no wrong value.
+    assert body["overall"]["hidden_error"]["hits"] == 0
     assert body["overall"]["zero_edit"]["hits"] == 0
     assert body["overall"]["tokens"] == {"input": 1000, "output": 200}
     assert list(body["by_profile"]) == ["fax_fine"]
@@ -92,6 +94,13 @@ def test_counts_breakdowns_and_flagged_errors() -> None:
     worst = body["worst_failures"]
     assert [w["field"] for w in worst] == ["coverage.member_id", "patient.phone"]  # unflagged first
     assert worst[0]["outcome"] == "missing"
+
+
+def test_a_wrong_value_without_a_highlight_is_a_hidden_error() -> None:
+    body = metrics_for(outcome(**{"referrer.practice": "Another Clinic"}))
+    hidden = body["overall"]["hidden_error"]
+    assert (hidden["hits"], hidden["total"]) == (1, 1)
+    assert hidden["upper_95"] == 1.0  # one document proves nothing
 
 
 def test_icd10_codes_score_as_a_set() -> None:

@@ -111,8 +111,15 @@ def render_markdown(metrics: EvalMetrics, run: Mapping[str, Any]) -> str:
     rows += [
         ["Documents needing zero edits", _pct(overall["zero_edit"]["rate"]), "", ""],
         [
-            "Wrong fields the reviewer is pointed at",
+            "Field errors highlighted for the reviewer",
             _pct(overall["errors_flagged"]["rate"]),
+            "",
+            "",
+        ],
+        [
+            "Documents showing a wrong value without a highlight",
+            f"{_pct(overall['hidden_error']['rate'])} "
+            f"(at most {_pct(overall['hidden_error']['upper_95'])} with 95% confidence)",
             "",
             "",
         ],
