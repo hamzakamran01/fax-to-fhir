@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import io
 import json
+import time
 from collections.abc import Sequence
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -21,8 +23,9 @@ from faxfhir_evals.cli import main
 from faxfhir_evals.ehr import InMemoryEHR, build_ehr, is_withheld
 from faxfhir_evals.ground_truth import DocumentTruth, PageTruth, ReferralCase
 from faxfhir_evals.metrics import compute_metrics, truth_values
+from faxfhir_evals.outcomes import DocumentOutcome
 from faxfhir_evals.recordings import EvalRecording, recording_path
-from faxfhir_evals.runner import record_document, replay_document
+from faxfhir_evals.runner import record_document, replay_document, run_all, timed_ocr
 from faxfhir_platform.ocr import CachedOCR
 from faxfhir_platform.storage import InMemoryObjectStore
 
@@ -269,3 +272,22 @@ def test_held_out_replay_needs_release(tmp_path: Path) -> None:
 
     with pytest.raises(HeldOutAccessError):
         main(["run", "--split", "held_out", "--replay", "--recordings", str(tmp_path)])
+
+
+def test_cached_ocr_keeps_the_engine_time(tmp_path: Path) -> None:
+    ocr = CachedOCR(TruthOCR(CASE), InMemoryObjectStore())
+    _, first = timed_ocr(ocr, 1, b"png")
+    _, second = timed_ocr(ocr, 1, b"png")
+    assert (ocr.misses, ocr.hits) == (1, 1)
+    assert second == pytest.approx(first, abs=0.001)
+
+
+def test_parallel_runs_keep_the_input_order() -> None:
+    truths = [truth_for(CASE, f"doc-t-{n}") for n in range(6)]
+
+    def run(n: int) -> DocumentOutcome:
+        time.sleep(0.01 * (6 - n))  # later documents finish first
+        return DocumentOutcome(document_id=f"doc-t-{n}", tier="clean")
+
+    results = run_all([(t, partial(run, n)) for n, t in enumerate(truths)], workers=3)
+    assert [o.document_id for _, o in results] == [t.document_id for t in truths]

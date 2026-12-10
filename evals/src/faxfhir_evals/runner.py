@@ -23,16 +23,19 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import threading
 import time
 from collections.abc import Callable, Iterator, Sequence
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
+from typing import Any
 
 from faxfhir_core.classification import Segment
 from faxfhir_core.matching import MatchDecision
-from faxfhir_core.providers import FHIRAdapter, LLMProvider, OCRPage, PageImage
+from faxfhir_core.providers import FHIRAdapter, LLMProvider, LLMUsage, OCRPage, PageImage
 from faxfhir_core.routing import PacketDecision, SegmentInput, route_packet
 from faxfhir_core.schemas import DocType
 from faxfhir_core.state import DocumentState
@@ -46,6 +49,10 @@ from faxfhir_worker.steps import classify_packet, extract_segment, match_segment
 
 EVAL_DATE = dt.date(2026, 12, 1)
 RECEIVED_AT = dt.datetime(2026, 12, 1, 9, 0, tzinfo=dt.UTC)
+
+
+_PDFIUM = threading.Lock()
+"""pdfium is not thread-safe; documents are decoded one at a time."""
 
 
 class Mode(StrEnum):
@@ -84,11 +91,28 @@ def content_type_for(path: Path) -> str:
     return "image/tiff" if path.suffix.lower() in (".tif", ".tiff") else "application/pdf"
 
 
+def timed_ocr(ocr: CachedOCR, page: int, png: bytes) -> tuple[OCRPage, float]:
+    """OCR one page and how long the engine took.
+
+    A cache hit reports the time of the run that filled the cache, stored next to
+    it, so a resumed run does not publish a latency the pipeline cannot reach.
+    """
+    timing_key = f"{ocr.key_for(png)}.ms"
+    misses = ocr.misses
+    started = time.perf_counter()
+    result = ocr.recognize(page=page, png=png)
+    elapsed = (time.perf_counter() - started) * 1000
+    if ocr.misses == misses and ocr.store.exists(key=timing_key):
+        return result, float(ocr.store.get(key=timing_key))
+    ocr.store.put(key=timing_key, data=f"{elapsed:.3f}".encode(), content_type="text/plain")
+    return result, elapsed
+
+
 def prepare_from_file(
     data: bytes, content_type: str, ocr: CachedOCR, timer: Timer
 ) -> tuple[PreparedInput, list[RecordedPage]]:
     """Load, prepare and OCR every page like the prepare and classify stages do."""
-    with timer.stage("prepare"):
+    with _PDFIUM, timer.stage("prepare"):
         raw_pages = load_pages(data, content_type)
     images: list[PageImage] = []
     pages: list[OCRPage] = []
@@ -99,9 +123,7 @@ def prepare_from_file(
         png = to_png(prepared.image)
         prepare_ms = (time.perf_counter() - started) * 1000
         timer.add("prepare", prepare_ms)
-        started = time.perf_counter()
-        ocr_page = ocr.recognize(page=index, png=png)
-        ocr_ms = (time.perf_counter() - started) * 1000
+        ocr_page, ocr_ms = timed_ocr(ocr, index, png)
         timer.add("ocr", ocr_ms)
         images.append(PageImage(page=index, png=png))
         pages.append(ocr_page)
@@ -140,6 +162,14 @@ def _flags(decision: PacketDecision, segment_no: int) -> dict[str, FieldFlag]:
     return {}
 
 
+def _usage_totals(usages: Sequence[LLMUsage]) -> dict[str, Any]:
+    return {
+        "cost_usd": sum(u.cost_usd for u in usages),
+        "input_tokens": sum(u.input_tokens for u in usages),
+        "output_tokens": sum(u.output_tokens for u in usages),
+    }
+
+
 def run_pipeline(
     document_id: str,
     tier: str,
@@ -164,11 +194,10 @@ def run_pipeline(
             stage_ms=timer.stage_ms,
         )
 
-    cost = 0.0
     with timer.stage("classify"):
         packet = classify_packet(llm, prepared.images, prepared.ocr)
     timer.add("classify", packet.usage.latency_ms)
-    cost += packet.usage.cost_usd
+    usages = [packet.usage]
     labels = {label.page: label for label in packet.labels.pages}
     page_outcomes = [
         PageOutcome(
@@ -188,7 +217,7 @@ def run_pipeline(
             target=DocumentState.NEEDS_ATTENTION,
             reasons=("no_referral",),
             stage_ms=timer.stage_ms,
-            cost_usd=cost,
+            **_usage_totals(usages),
         )
 
     ocr_by_page = {p.page: p for p in prepared.ocr}
@@ -204,7 +233,7 @@ def run_pipeline(
                 {n: doc_types[n] for n in segment.pages},
             )
         timer.add("extract", extracted.usage.latency_ms)
-        cost += extracted.usage.cost_usd
+        usages.append(extracted.usage)
         with timer.stage("validate"):
             fields = validate_extraction(
                 extracted.result,
@@ -252,7 +281,7 @@ def run_pipeline(
         target=decision.target,
         reasons=decision.reasons,
         stage_ms=timer.stage_ms,
-        cost_usd=cost,
+        **_usage_totals(usages),
     )
 
 
@@ -263,7 +292,7 @@ def replay_document(recording: EvalRecording, *, ehr: FHIRAdapter) -> DocumentOu
     timer = Timer()
     try:
         prepared = prepare_from_recording(recording, timer)
-        return run_pipeline(
+        outcome = run_pipeline(
             recording.document_id,
             recording.tier,
             prepared,
@@ -272,7 +301,8 @@ def replay_document(recording: EvalRecording, *, ehr: FHIRAdapter) -> DocumentOu
             timer=timer,
         )
     except Exception as exc:
-        return DocumentOutcome.failed(recording.document_id, recording.tier, exc)
+        outcome = DocumentOutcome.failed(recording.document_id, recording.tier, exc)
+    return outcome.model_copy(update={"profile": recording.profile})
 
 
 def record_document(
@@ -282,11 +312,13 @@ def record_document(
     ocr: CachedOCR,
     llm: LLMProvider,
     ehr: FHIRAdapter,
+    profile: str = "",
 ) -> tuple[DocumentOutcome, EvalRecording]:
     data = path.read_bytes()
     recording = EvalRecording(
         document_id=truth.document_id,
         tier=truth.tier,
+        profile=profile,
         document_sha256=hashlib.sha256(data).hexdigest(),
         truth=truth,
     )
@@ -304,7 +336,7 @@ def record_document(
         )
     except Exception as exc:
         outcome = DocumentOutcome.failed(truth.document_id, truth.tier, exc)
-    return outcome, recording
+    return outcome.model_copy(update={"profile": profile}), recording
 
 
 ProgressFn = Callable[[str], None]
@@ -313,12 +345,17 @@ ProgressFn = Callable[[str], None]
 def run_all(
     items: Sequence[tuple[DocumentTruth, Callable[[], DocumentOutcome]]],
     progress: ProgressFn | None = None,
+    *,
+    workers: int = 1,
 ) -> list[tuple[DocumentTruth, DocumentOutcome]]:
-    results: list[tuple[DocumentTruth, DocumentOutcome]] = []
-    for index, (truth, run) in enumerate(items, start=1):
-        outcome = run()
-        if progress is not None:
-            status = outcome.error or (outcome.target.value if outcome.target else "?")
-            progress(f"[{index}/{len(items)}] {truth.document_id}: {status}")
-        results.append((truth, outcome))
-    return results
+    """Run every document with a bounded pool. Results keep the input order."""
+    outcomes: dict[int, DocumentOutcome] = {}
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        futures = {pool.submit(run): index for index, (_, run) in enumerate(items)}
+        for done, future in enumerate(as_completed(futures), start=1):
+            index = futures[future]
+            outcome = outcomes[index] = future.result()
+            if progress is not None:
+                status = outcome.error or (outcome.target.value if outcome.target else "?")
+                progress(f"[{done}/{len(items)}] {items[index][0].document_id}: {status}")
+    return [(truth, outcomes[index]) for index, (truth, _) in enumerate(items)]

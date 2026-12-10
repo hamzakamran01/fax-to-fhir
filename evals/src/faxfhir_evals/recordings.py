@@ -65,6 +65,7 @@ class EvalRecording(BaseModel):
     format: str = BUNDLE_FORMAT
     document_id: str
     tier: str
+    profile: str = ""
     document_sha256: str
     truth: DocumentTruth
     pages: list[RecordedPage] = Field(default_factory=list)

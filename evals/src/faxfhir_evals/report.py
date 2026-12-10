@@ -1,4 +1,4 @@
-"""Eval report: ``metrics.json``, ``outcomes.jsonl`` and a self-contained ``index.html``.
+"""Eval report: ``metrics.json``, ``outcomes.jsonl``, ``report.md`` and ``index.html``.
 
 The HTML shows the headline numbers next to the PRD targets, then the same
 metrics per tier, per field, calibration and latency per stage. Numbers are
@@ -79,6 +79,111 @@ def render_html(metrics: EvalMetrics, run: Mapping[str, Any]) -> str:
     )
 
 
+def _table(header: Sequence[str], rows: Sequence[Sequence[object]]) -> list[str]:
+    lines = [f"| {' | '.join(header)} |", f"| {' | '.join('---' for _ in header)} |"]
+    for row in rows:
+        cells = [str(c).replace("|", "\\|").replace("\n", " ") for c in row]
+        lines.append(f"| {' | '.join(cells)} |")
+    return [*lines, ""]
+
+
+def render_markdown(metrics: EvalMetrics, run: Mapping[str, Any]) -> str:
+    """The same numbers as the HTML report, readable on GitHub."""
+    body = metrics.to_json()
+    overall = body["overall"]
+    lines = [
+        f"# Eval report: {run.get('label', run['mode'])} on `{run['split']}`",
+        "",
+        f"{overall['documents']} synthetic documents, mode `{run['mode']}`, "
+        f"git `{run['git_sha']}`, prompts {', '.join(f'`{p}`' for p in run['prompts'])}.",
+        "",
+        "## Headline",
+        "",
+    ]
+    rows = []
+    for key, value in metrics.headline().items():
+        target = TARGETS.get(key)
+        status = ""
+        if target and value is not None:
+            status = "meets" if value >= target[1] else "below target"
+        goal = f"{target[0]} {_pct(target[1])}" if target else ""
+        rows.append([LABELS.get(key, key), _fmt(value, key), goal, status])
+    rows += [
+        ["Documents needing zero edits", _pct(overall["zero_edit"]["rate"]), "", ""],
+        [
+            "Wrong fields the reviewer is pointed at",
+            _pct(overall["errors_flagged"]["rate"]),
+            "",
+            "",
+        ],
+        ["ICD-10 codes F1", _pct(overall["icd10"]["f1"]), "", ""],
+        ["FHIR R4 valid bundles", _pct(overall["fhir"]["rate"]), "", ""],
+        ["Latency p50 / p95", _latency(overall), "", ""],
+        ["Cost per referral (USD)", overall["cost_usd"]["per_referral"], "", ""],
+    ]
+    lines += _table(["Metric", "Value", "Target", "Status"], rows)
+    header = ["Group", "Documents", "Critical fields", "All fields", "Zero critical errors"]
+    for title, key in (("tier", "by_tier"), ("degradation", "by_profile"), ("layout", "by_layout")):
+        lines += [f"## By {title}", ""]
+        lines += _table(
+            header,
+            [
+                [
+                    f"`{name}`",
+                    g["documents"],
+                    _pct(g["critical_fields"]["rate"]),
+                    _pct(g["all_fields"]["rate"]),
+                    _pct(g["zero_critical_error"]["rate"]),
+                ]
+                for name, g in body[key].items()
+            ],
+        )
+    lines += ["## Fields", ""]
+    lines += _table(
+        ["Field", "Exact", "Normalized", "Fuzzy", "Wrong", "Missing", "Hallucinated"],
+        [
+            [
+                f"`{path}`",
+                _pct(f["exact"]["rate"]),
+                _pct(f["normalized"]["rate"]),
+                _pct(f["fuzzy"]["rate"]) if f["fuzzy"] else "",
+                f["wrong"],
+                f["missed"],
+                f["hallucinated"],
+            ]
+            for path, f in overall["fields"].items()
+        ],
+    )
+    lines += ["## Calibration", ""]
+    lines += _table(
+        ["Confidence", "Fields", "Correct"],
+        [
+            [f"{r['low']} to {r['high']}", r["total"], _pct(r["rate"])]
+            for r in overall["calibration"]
+        ],
+    )
+    lines += ["## Worst failures (unflagged first, then critical)", ""]
+    lines += _table(
+        ["Document", "Field", "Outcome", "Expected", "Got", "Flagged"],
+        [
+            [
+                f["document_id"],
+                f"`{f['field']}`",
+                f["outcome"],
+                f["expected"] or "",
+                f["got"] or "",
+                "yes" if f["flagged"] else "no",
+            ]
+            for f in body["worst_failures"]
+        ],
+    )
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def _latency(overall: Mapping[str, Any]) -> str:
+    return f"{_ms(overall['latency_ms']['p50'])} / {_ms(overall['latency_ms']['p95'])}"
+
+
 def write_report(
     out_dir: Path,
     metrics: EvalMetrics,
@@ -93,6 +198,7 @@ def write_report(
     with (out_dir / "outcomes.jsonl").open("w", encoding="utf-8") as handle:
         for _, outcome in results:
             handle.write(outcome.model_dump_json() + "\n")
+    (out_dir / "report.md").write_text(render_markdown(metrics, run), encoding="utf-8")
     index = out_dir / "index.html"
     index.write_text(render_html(metrics, run), encoding="utf-8")
     return index

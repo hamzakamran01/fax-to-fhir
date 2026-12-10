@@ -8,8 +8,13 @@ a reader can check the arithmetic. Field values are compared two ways:
   (digits for phones and NPIs, five-digit ZIP, payer id for payer names, and so
   on). The PRD target "critical fields correct after validation" uses this one.
 
-A ``None`` on both sides is correct (the field is not on the fax). A value where
-the truth has none is a hallucination and counts as wrong.
+A ``None`` on both sides is correct (the field is not on the fax). Every field gets
+exactly one :class:`Outcome`: correct, wrong, missing (expected, not extracted) or
+hallucinated (nothing on the fax, something extracted). Only "correct" scores.
+
+Names, addresses and free text also get a fuzzy rate (token-sorted similarity of at
+least :data:`FUZZY_THRESHOLD`). It is reported beside the strict rates and never used
+in a headline number, so a near miss cannot hide an error.
 
 Packets: each truth referral is paired with the predicted referral segment that
 shares most of its pages; an unpaired truth referral scores every field as missed.
@@ -26,8 +31,9 @@ import math
 import re
 from collections import defaultdict
 from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
-from enum import Enum
+from dataclasses import dataclass, field, replace
+from difflib import SequenceMatcher
+from enum import Enum, StrEnum
 from typing import Any
 
 from faxfhir_core.matching import MatchDecision
@@ -35,12 +41,30 @@ from faxfhir_core.reference.payers import normalize_payer, normalize_text
 from faxfhir_core.schemas import CRITICAL_FIELD_PATHS, ExtractionResult
 from faxfhir_core.state import DocumentState
 from faxfhir_core.validation import iter_fields
+from faxfhir_evals.fhir_validity import ValidityCounts, add_outcome
 from faxfhir_evals.ground_truth import DocumentTruth, ReferralCase
-from faxfhir_evals.outcomes import DocumentOutcome, SegmentOutcome
+from faxfhir_evals.outcomes import DocumentOutcome, FieldFlag, SegmentOutcome
 
 METRICS_FORMAT = "1"
 ICD10_PATH = "referral.reason_icd10"
 CALIBRATION_BINS = (0.0, 0.5, 0.7, 0.8, 0.9, 0.95, 1.0001)
+FUZZY_THRESHOLD = 0.9
+FUZZY_PATHS = frozenset(
+    {
+        "patient.given_name",
+        "patient.family_name",
+        "patient.address.line",
+        "patient.address.city",
+        "coverage.payer_name",
+        "referrer.name",
+        "referrer.practice",
+        "referral.specialty",
+        "referral.service",
+        "referral.reason_text",
+    }
+)
+"""Fields a person would accept with a small spelling difference. Never ids, dates or codes."""
+WORST_FAILURES = 10
 
 # --------------------------------------------------------------------------- normalization
 
@@ -86,6 +110,13 @@ def normalize_value(path: str, value: str | None) -> str | None:
         return None
     normalized = _NORMALIZERS.get(path, normalize_text)(value)
     return normalized or None
+
+
+def similarity(a: str, b: str) -> float:
+    """Token-sorted similarity in [0, 1]: word order and case do not matter."""
+    left = " ".join(sorted(normalize_text(a).split()))
+    right = " ".join(sorted(normalize_text(b).split()))
+    return SequenceMatcher(None, left, right).ratio()
 
 
 def _plain(value: object) -> str | None:
@@ -149,6 +180,11 @@ class FieldScore:
     """Truth has no value, the pipeline produced one."""
     missed: int = 0
     """Truth has a value, the pipeline produced none."""
+    wrong: int = 0
+    """Both have a value and they differ after normalization."""
+    expected: int = 0
+    """Documents where the truth has a value (the denominator for misses)."""
+    fuzzy: Ratio = field(default_factory=Ratio)
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -156,7 +192,17 @@ class FieldScore:
             "normalized": self.normalized.to_json(),
             "hallucinated": self.hallucinated,
             "missed": self.missed,
+            "wrong": self.wrong,
+            "expected": self.expected,
+            "fuzzy": self.fuzzy.to_json() if self.fuzzy.total else None,
         }
+
+
+class Outcome(StrEnum):
+    CORRECT = "correct"
+    WRONG = "wrong"
+    MISSING = "missing"
+    HALLUCINATED = "hallucinated"
 
 
 @dataclass(frozen=True, slots=True)
@@ -166,17 +212,41 @@ class FieldComparison:
     normalized: bool
     hallucinated: bool
     missed: bool
+    expected: str | None = None
+    got: str | None = None
+    fuzzy: bool | None = None
+    """None for fields where only an exact value is acceptable."""
+    highlighted: bool = False
+    """The reviewer is pointed at this field."""
+
+    @property
+    def outcome(self) -> Outcome:
+        if self.normalized:
+            return Outcome.CORRECT
+        if self.missed:
+            return Outcome.MISSING
+        return Outcome.HALLUCINATED if self.hallucinated else Outcome.WRONG
 
 
 def compare_field(path: str, predicted: str | None, truth: str | None) -> FieldComparison:
     exact = predicted == truth
     normalized = normalize_value(path, predicted) == normalize_value(path, truth)
+    fuzzy: bool | None = None
+    if path in FUZZY_PATHS:
+        fuzzy = normalized or (
+            predicted is not None
+            and truth is not None
+            and similarity(predicted, truth) >= FUZZY_THRESHOLD
+        )
     return FieldComparison(
         path=path,
         exact=exact,
         normalized=normalized,
         hallucinated=truth is None and predicted is not None,
         missed=truth is not None and predicted is None,
+        expected=truth,
+        got=predicted,
+        fuzzy=fuzzy,
     )
 
 
@@ -247,9 +317,25 @@ class DocumentScore:
     needs_attention: bool
     total_ms: float
     cost_usd: float
+    tokens: tuple[int, int]
+    """(input, output) model tokens."""
     referral_segments: int
     calibration: tuple[tuple[float, bool], ...]
     """(confidence, normalized-correct) for every field with a printed value."""
+
+
+def _flag(segment: SegmentOutcome | None, path: str) -> FieldFlag | None:
+    """The router's flag for a field; the code list is as sure as its weakest code."""
+    if segment is None:
+        return None
+    if path != ICD10_PATH:
+        return segment.fields.get(path)
+    flags = [f for p, f in segment.fields.items() if p.startswith(f"{ICD10_PATH}[")]
+    return min(flags, key=lambda f: f.confidence) if flags else None
+
+
+def _codes(value: str | None) -> set[str]:
+    return {_compact(c) for c in (value or "").split(",") if c.strip()}
 
 
 def score_document(
@@ -272,8 +358,9 @@ def score_document(
         predicted = predicted_values(segment.result) if segment else {}
         for path, truth_value in expected.items():
             cmp = compare_field(path, predicted.get(path), truth_value)
-            comparisons.append(cmp)
-            flag = segment.fields.get(path) if segment else None
+            flag = _flag(segment, path)
+            highlighted = segment is None or bool(flag and flag.highlight)
+            comparisons.append(replace(cmp, highlighted=highlighted))
             if path in CRITICAL_FIELD_PATHS and not cmp.normalized:
                 critical_errors += 1
                 if sent_to_review and not (flag and flag.highlight):
@@ -306,6 +393,7 @@ def score_document(
         needs_attention=outcome.target is DocumentState.NEEDS_ATTENTION,
         total_ms=outcome.total_ms,
         cost_usd=outcome.cost_usd,
+        tokens=(outcome.input_tokens, outcome.output_tokens),
         referral_segments=sum(1 for s in outcome.segments),
         calibration=tuple(calibration),
     )
@@ -386,6 +474,15 @@ class Aggregate:
     match: MatchCounts = field(default_factory=MatchCounts)
     latency_ms: list[float] = field(default_factory=list)
     cost_usd: float = 0.0
+    input_tokens: int = 0
+    output_tokens: int = 0
+    zero_edit: Ratio = field(default_factory=Ratio)
+    """Documents where every field is right: the reviewer would only press approve."""
+    errors_flagged: Ratio = field(default_factory=Ratio)
+    """Of the fields that are not correct, how many the reviewer is pointed at."""
+    icd10: list[int] = field(default_factory=lambda: [0, 0, 0])
+    """Codes: true positives, false positives, false negatives."""
+    fhir: ValidityCounts = field(default_factory=ValidityCounts)
     referral_segments: int = 0
     calibration: list[tuple[float, bool]] = field(default_factory=list)
 
@@ -398,10 +495,28 @@ class Aggregate:
             fs.normalized.add(cmp.normalized)
             fs.hallucinated += int(cmp.hallucinated)
             fs.missed += int(cmp.missed)
+            fs.wrong += int(cmp.outcome is Outcome.WRONG)
+            fs.expected += int(cmp.expected is not None)
+            if cmp.fuzzy is not None:
+                fs.fuzzy.add(cmp.fuzzy)
+            if cmp.outcome is not Outcome.CORRECT:
+                self.errors_flagged.add(cmp.highlighted)
+            if cmp.path == ICD10_PATH:
+                want, got = _codes(cmp.expected), _codes(cmp.got)
+                for slot, count in enumerate((want & got, got - want, want - got)):
+                    self.icd10[slot] += len(count)
             self.all_fields.add(cmp.normalized)
             if cmp.path in CRITICAL_FIELD_PATHS:
                 self.critical.add(cmp.normalized)
         self.zero_critical_error.add(score.critical_errors == 0 and not score.failed)
+        self.zero_edit.add(
+            not score.failed
+            and score.split_correct
+            and score.pages_correct == score.pages_total
+            and all(c.normalized for c in score.fields)
+        )
+        self.input_tokens += score.tokens[0]
+        self.output_tokens += score.tokens[1]
         self.silent_critical_errors += score.silent_critical_errors
         self.classification.hits += score.pages_correct
         self.classification.total += score.pages_total
@@ -427,6 +542,18 @@ class Aggregate:
             rows.append({"low": low, "high": min(high, 1.0), **ratio.to_json()})
         return rows
 
+    def _icd10_json(self) -> dict[str, Any]:
+        tp, fp, fn = self.icd10
+        precision = tp / (tp + fp) if tp + fp else None
+        recall = tp / (tp + fn) if tp + fn else None
+        f1 = 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else None
+        return {
+            "precision": _round(precision),
+            "recall": _round(recall),
+            "f1": _round(f1),
+            "codes_expected": tp + fn,
+        }
+
     def to_json(self) -> dict[str, Any]:
         return {
             "documents": self.documents,
@@ -435,6 +562,11 @@ class Aggregate:
             "all_fields": self.all_fields.to_json(),
             "zero_critical_error": self.zero_critical_error.to_json(),
             "silent_critical_errors": self.silent_critical_errors,
+            "zero_edit": self.zero_edit.to_json(),
+            "errors_flagged": self.errors_flagged.to_json(),
+            "icd10": self._icd10_json(),
+            "fhir": self.fhir.to_json(),
+            "tokens": {"input": self.input_tokens, "output": self.output_tokens},
             "classification": self.classification.to_json(),
             "split": self.split.to_json(),
             "needs_attention": self.needs_attention.to_json(),
@@ -460,6 +592,9 @@ class Aggregate:
 class EvalMetrics:
     overall: Aggregate
     by_tier: Mapping[str, Aggregate]
+    by_profile: Mapping[str, Aggregate]
+    by_layout: Mapping[str, Aggregate]
+    worst: Sequence[Mapping[str, Any]]
     stage_latency_ms: Mapping[str, Mapping[str, float | None]]
 
     def headline(self) -> dict[str, float | None]:
@@ -483,8 +618,46 @@ class EvalMetrics:
             "headline": {k: _round(v) for k, v in self.headline().items()},
             "overall": self.overall.to_json(),
             "by_tier": {tier: agg.to_json() for tier, agg in sorted(self.by_tier.items())},
+            "by_profile": _breakdown(self.by_profile),
+            "by_layout": _breakdown(self.by_layout),
+            "worst_failures": list(self.worst),
             "stage_latency_ms": self.stage_latency_ms,
         }
+
+
+def _breakdown(groups: Mapping[str, Aggregate]) -> dict[str, Any]:
+    return {
+        name: {
+            "documents": agg.documents,
+            "critical_fields": agg.critical.to_json(),
+            "all_fields": agg.all_fields.to_json(),
+            "zero_critical_error": agg.zero_critical_error.to_json(),
+        }
+        for name, agg in sorted(groups.items())
+    }
+
+
+def worst_failures(scores: Sequence[DocumentScore]) -> list[dict[str, Any]]:
+    """The errors a reviewer would care about most: unflagged first, then critical."""
+    failures = [
+        (cmp.highlighted, cmp.path not in CRITICAL_FIELD_PATHS, score, cmp)
+        for score in scores
+        for cmp in score.fields
+        if cmp.outcome is not Outcome.CORRECT
+    ]
+    failures.sort(key=lambda f: (f[0], f[1], f[2].document_id, f[3].path))
+    return [
+        {
+            "document_id": score.document_id,
+            "tier": score.tier,
+            "field": cmp.path,
+            "outcome": cmp.outcome.value,
+            "expected": cmp.expected,
+            "got": cmp.got,
+            "flagged": highlighted,
+        }
+        for highlighted, _, score, cmp in failures[:WORST_FAILURES]
+    ]
 
 
 def compute_metrics(
@@ -492,18 +665,32 @@ def compute_metrics(
 ) -> EvalMetrics:
     overall = Aggregate()
     by_tier: dict[str, Aggregate] = defaultdict(Aggregate)
+    by_profile: dict[str, Aggregate] = defaultdict(Aggregate)
+    by_layout: dict[str, Aggregate] = defaultdict(Aggregate)
+    scores: list[DocumentScore] = []
     stage_times: dict[str, list[float]] = defaultdict(list)
     for truth, outcome in pairs:
         score = score_document(truth, outcome, ehr_patient_ids=ehr_patient_ids)
+        scores.append(score)
         overall.add(score)
+        add_outcome(overall.fhir, outcome)
         by_tier[truth.tier].add(score)
+        by_profile[outcome.profile or "unknown"].add(score)
+        by_layout[truth.layout].add(score)
         for stage, ms in outcome.stage_ms.items():
             stage_times[stage].append(ms)
     stage_latency = {
         stage: {"p50": _round(percentile(v, 50)), "p95": _round(percentile(v, 95))}
         for stage, v in sorted(stage_times.items())
     }
-    return EvalMetrics(overall=overall, by_tier=dict(by_tier), stage_latency_ms=stage_latency)
+    return EvalMetrics(
+        overall=overall,
+        by_tier=dict(by_tier),
+        by_profile=dict(by_profile),
+        by_layout=dict(by_layout),
+        worst=worst_failures(scores),
+        stage_latency_ms=stage_latency,
+    )
 
 
 __all__ = [

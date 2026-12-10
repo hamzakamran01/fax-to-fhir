@@ -9,6 +9,8 @@ Exit codes: 0 success (or gate not armed yet), 1 gate regression, 2 usage error.
 
 from __future__ import annotations
 
+import datetime as dt
+import hashlib
 import os
 import sys
 from collections.abc import Callable, Mapping
@@ -21,11 +23,19 @@ from faxfhir_core.classification import PROMPT_ID as CLASSIFY_PROMPT_ID
 from faxfhir_core.classification import PROMPT_VERSION as CLASSIFY_PROMPT_VERSION
 from faxfhir_core.extraction_draft import PROMPT_ID as EXTRACT_PROMPT_ID
 from faxfhir_core.extraction_draft import PROMPT_VERSION as EXTRACT_PROMPT_VERSION
+from faxfhir_core.prompts import load_prompt
 from faxfhir_core.schemas import SCHEMA_VERSION
-from faxfhir_evals.dataset import read_manifest, select
+from faxfhir_evals.dataset import MANIFEST_NAME, read_manifest, select
 from faxfhir_evals.ehr import InMemoryEHR, build_ehr
 from faxfhir_evals.gate import compare, read_baseline, write_baseline
 from faxfhir_evals.ground_truth import DocumentTruth
+from faxfhir_evals.live import (
+    BudgetExceededError,
+    DirectoryObjectStore,
+    MeteredLLM,
+    price_env,
+    run_label,
+)
 from faxfhir_evals.metrics import compute_metrics
 from faxfhir_evals.outcomes import DocumentOutcome
 from faxfhir_evals.recordings import EvalRecording, recording_path
@@ -52,6 +62,10 @@ class RunOptions:
     tolerance: float
     limit: int | None
     env: Mapping[str, str]
+    tier: str | None = None
+    workers: int = 1
+    max_cost_usd: float = 1.0
+    cache_dir: Path = Path("data/eval-cache")
 
 
 def read_env_file(path: Path | None) -> dict[str, str]:
@@ -75,10 +89,27 @@ def run_info(options: RunOptions, documents: int) -> dict[str, Any]:
         "documents": documents,
         "git_sha": options.env.get("GITHUB_SHA") or options.env.get("FAXFHIR_GIT_SHA") or "local",
         "schema_version": SCHEMA_VERSION,
-        "prompts": [
-            f"{CLASSIFY_PROMPT_ID}/{CLASSIFY_PROMPT_VERSION}",
-            f"{EXTRACT_PROMPT_ID}/{EXTRACT_PROMPT_VERSION}",
-        ],
+        "prompts": [f"{prompt}/{version}" for prompt, version in PROMPTS],
+        "prompt_sha256": {
+            f"{prompt}/{version}": hashlib.sha256(load_prompt(prompt, version).encode()).hexdigest()
+            for prompt, version in PROMPTS
+        },
+    }
+
+
+PROMPTS = (
+    (CLASSIFY_PROMPT_ID, CLASSIFY_PROMPT_VERSION),
+    (EXTRACT_PROMPT_ID, EXTRACT_PROMPT_VERSION),
+)
+
+
+def live_run_info(options: RunOptions) -> dict[str, Any]:
+    manifest = (options.dataset_dir / MANIFEST_NAME).read_bytes()
+    return {
+        "label": run_label(options.env),
+        "dataset_sha256": hashlib.sha256(manifest).hexdigest(),
+        "started_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "workers": options.workers,
     }
 
 
@@ -89,7 +120,10 @@ DocumentRun = Callable[[InMemoryEHR], DocumentOutcome]
 def _replay_items(options: RunOptions) -> tuple[list[DocumentTruth], list[DocumentRun]]:
     folder = options.recordings_dir / options.split.value
     paths = sorted(folder.glob("*.json")) if folder.is_dir() else []
-    recordings = [EvalRecording.load(p) for p in paths][: options.limit]
+    recordings = [EvalRecording.load(p) for p in paths]
+    if options.tier:
+        recordings = [r for r in recordings if r.tier == options.tier]
+    recordings = recordings[: options.limit]
     runs: list[DocumentRun] = [
         partial(lambda rec, ehr: replay_document(rec, ehr=ehr), r) for r in recordings
     ]
@@ -100,15 +134,21 @@ def _replay_items(options: RunOptions) -> tuple[list[DocumentTruth], list[Docume
 class _LiveRun:
     document: Path
     truth: DocumentTruth
+    profile: str
     options: RunOptions
     ocr: Any
     llm: Any
 
     def __call__(self, ehr: InMemoryEHR) -> DocumentOutcome:
         outcome, recording = record_document(
-            self.document, self.truth, ocr=self.ocr, llm=self.llm, ehr=ehr
+            self.document,
+            self.truth,
+            ocr=self.ocr,
+            llm=self.llm,
+            ehr=ehr,
+            profile=self.profile,
         )
-        if self.options.mode is Mode.RECORD:
+        if self.options.mode is Mode.RECORD and outcome.error is None:
             target = recording_path(
                 self.options.recordings_dir, self.options.split.value, self.truth.document_id
             )
@@ -116,15 +156,23 @@ class _LiveRun:
         return outcome
 
 
-def _live_items(options: RunOptions) -> tuple[list[DocumentTruth], list[DocumentRun]]:
+def _live_items(
+    options: RunOptions,
+) -> tuple[list[DocumentTruth], list[DocumentRun], MeteredLLM]:
     from faxfhir_platform.llm import build_llm_provider
     from faxfhir_platform.ocr import build_ocr_provider
-    from faxfhir_platform.storage import InMemoryObjectStore
 
     entries = select(read_manifest(options.dataset_dir), options.split, release=options.release)
+    if options.tier:
+        entries = [e for e in entries if e.tier == options.tier]
     entries = entries[: options.limit]
-    ocr = build_ocr_provider(options.env, InMemoryObjectStore())
-    llm = build_llm_provider(options.env, ocr=ocr)
+    env = price_env(options.env)
+    ocr = build_ocr_provider(env, DirectoryObjectStore(options.cache_dir))
+    llm = MeteredLLM(
+        build_llm_provider(env, ocr=ocr),
+        cache_dir=options.cache_dir / "llm" / run_label(env),
+        max_cost_usd=options.max_cost_usd,
+    )
     truths: list[DocumentTruth] = []
     runs: list[DocumentRun] = []
     for entry in entries:
@@ -134,12 +182,13 @@ def _live_items(options: RunOptions) -> tuple[list[DocumentTruth], list[Document
         truth_file = document.with_name(document.name.split(".")[0] + ".truth.json")
         truth = DocumentTruth.model_validate_json(truth_file.read_text(encoding="utf-8"))
         truths.append(truth)
-        runs.append(_LiveRun(document, truth, options, ocr, llm))
-    return truths, runs
+        runs.append(_LiveRun(document, truth, entry.profile, options, ocr, llm))
+    return truths, runs, llm
 
 
 def run_eval(options: RunOptions) -> int:
     assert_split_allowed(options.split, release=options.release)
+    llm: MeteredLLM | None = None
     if options.mode is Mode.REPLAY:
         truths, runs = _replay_items(options)
         if not truths:
@@ -149,7 +198,7 @@ def run_eval(options: RunOptions) -> int:
             )
             return 0
     else:
-        truths, runs = _live_items(options)
+        truths, runs, llm = _live_items(options)
         if not truths:
             _say("no ready documents in the dataset for this split")
             return 2
@@ -163,9 +212,17 @@ def run_eval(options: RunOptions) -> int:
     results = run_all(
         [(truth, partial(run, ehr)) for truth, run in zip(truths, runs, strict=True)],
         progress=_say,
+        workers=options.workers,
     )
+    if llm is not None:
+        _say(llm.summary())
+        if any(outcome.error == BudgetExceededError.__name__ for _, outcome in results):
+            _say("budget reached before every document ran: no report written, rerun to resume")
+            return 2
     metrics = compute_metrics(results, ehr_patient_ids=ehr_data.known_patient_ids)
     info = run_info(options, len(results))
+    if llm is not None:
+        info |= live_run_info(options)
     index = write_report(options.out_dir, metrics, results, info)
     _say(f"report: {index}")
     headline = metrics.headline()
