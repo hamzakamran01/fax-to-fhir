@@ -213,7 +213,7 @@ export function OpsDashboard({
         </CardHeader>
         <CardContent>
           {pipeline.stages.length ? (
-            <table className="w-full text-sm tabular-nums">
+            <table className="density-rows w-full text-sm tabular-nums">
               <thead className="text-muted-foreground text-left text-xs">
                 <tr>
                   <th className="py-1.5 font-medium">Stage</th>

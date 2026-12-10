@@ -209,7 +209,7 @@ export function WritesConsole({
             </CardContent>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="density-rows w-full text-left text-sm">
                 <caption className="sr-only">Failed EHR writes, newest first</caption>
                 <thead className="bg-surface-muted text-muted-foreground text-xs">
                   <tr className="border-border border-b">

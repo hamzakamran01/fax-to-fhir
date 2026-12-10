@@ -267,6 +267,19 @@
   }
 }
 
+@layer components {
+  /* Data tables opt in to the density setting; cells keep their own horizontal padding. */
+  [data-density='compact'] .density-rows > tbody > tr > td {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+
+  [data-density='compact'] .density-rows > thead > tr > th {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

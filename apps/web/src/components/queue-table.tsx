@@ -232,11 +232,11 @@ export function QueueTable({
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm">
+          <table className="density-rows w-full border-collapse text-left text-sm">
             <caption className="sr-only">
               Review queue, sorted by priority then SLA. Press question mark for keyboard shortcuts.
             </caption>
-            <thead className="bg-surface-muted text-muted-foreground sticky top-0 text-xs">
+            <thead className="bg-surface-muted/95 text-muted-foreground sticky top-0 z-(--z-sticky) text-xs backdrop-blur-sm">
               <tr className="border-border border-b">
                 <th scope="col" className="py-2 pr-3 pl-5 font-medium">
                   Priority
