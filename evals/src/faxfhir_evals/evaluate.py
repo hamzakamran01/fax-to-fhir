@@ -25,7 +25,15 @@ from faxfhir_core.extraction_draft import PROMPT_ID as EXTRACT_PROMPT_ID
 from faxfhir_core.extraction_draft import PROMPT_VERSION as EXTRACT_PROMPT_VERSION
 from faxfhir_core.prompts import load_prompt
 from faxfhir_core.schemas import SCHEMA_VERSION
-from faxfhir_evals.dataset import MANIFEST_NAME, read_manifest, select
+from faxfhir_evals.dataset import (
+    MANIFEST_NAME,
+    DatasetDriftError,
+    SplitMismatchError,
+    check_checksums,
+    check_splits,
+    read_manifest,
+    select,
+)
 from faxfhir_evals.ehr import InMemoryEHR, build_ehr
 from faxfhir_evals.gate import compare, read_baseline, write_baseline
 from faxfhir_evals.ground_truth import DocumentTruth
@@ -66,6 +74,9 @@ class RunOptions:
     workers: int = 1
     max_cost_usd: float = 1.0
     cache_dir: Path = Path("data/eval-cache")
+    splits_dir: Path = Path("evals/splits")
+    allow_drift: bool = False
+    """Run on a dataset that is not the committed one; the report then says so."""
 
 
 def read_env_file(path: Path | None) -> dict[str, str]:
@@ -111,6 +122,25 @@ def live_run_info(options: RunOptions) -> dict[str, Any]:
         "started_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "workers": options.workers,
     }
+
+
+def dataset_status(options: RunOptions) -> str:
+    """``verified``, ``unverified`` (nothing committed for this seed) or ``drifted``."""
+    seed = options.dataset_dir.name
+    splits = options.splits_dir / f"seed-{seed}.json"
+    digests = options.splits_dir / f"seed-{seed}.sha256.json"
+    if not splits.is_file() or not digests.is_file():
+        return "unverified"
+    entries = read_manifest(options.dataset_dir)
+    try:
+        check_splits(entries, splits)
+        selected = select(entries, options.split, release=options.release)
+        check_checksums(options.dataset_dir, selected, digests)
+    except (SplitMismatchError, DatasetDriftError):
+        if options.allow_drift:
+            return "drifted"
+        raise
+    return "verified"
 
 
 DocumentRun = Callable[[InMemoryEHR], DocumentOutcome]
@@ -189,6 +219,7 @@ def _live_items(
 def run_eval(options: RunOptions) -> int:
     assert_split_allowed(options.split, release=options.release)
     llm: MeteredLLM | None = None
+    dataset = ""
     if options.mode is Mode.REPLAY:
         truths, runs = _replay_items(options)
         if not truths:
@@ -198,6 +229,12 @@ def run_eval(options: RunOptions) -> int:
             )
             return 0
     else:
+        try:
+            dataset = dataset_status(options)
+        except (SplitMismatchError, DatasetDriftError) as error:
+            _say(str(error))
+            return 2
+        _say(f"dataset: {dataset}")
         truths, runs, llm = _live_items(options)
         if not truths:
             _say("no ready documents in the dataset for this split")
@@ -222,7 +259,7 @@ def run_eval(options: RunOptions) -> int:
     metrics = compute_metrics(results, ehr_patient_ids=ehr_data.known_patient_ids)
     info = run_info(options, len(results))
     if llm is not None:
-        info |= live_run_info(options)
+        info |= live_run_info(options) | {"dataset": dataset}
     index = write_report(options.out_dir, metrics, results, info)
     _say(f"report: {index}")
     headline = metrics.headline()

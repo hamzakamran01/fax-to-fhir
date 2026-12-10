@@ -126,6 +126,8 @@ def run_command(args: argparse.Namespace) -> int:
             workers=args.workers,
             max_cost_usd=args.max_cost,
             cache_dir=args.cache,
+            splits_dir=args.splits_dir,
+            allow_drift=args.allow_drift,
         )
     )
 
@@ -166,6 +168,10 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=DATA_DIR / "eval-cache",
         help="OCR and model answers already paid for (live, record)",
+    )
+    run.add_argument("--splits-dir", type=Path, default=Path("evals/splits"))
+    run.add_argument(
+        "--allow-drift", action="store_true", help="run on a dataset that is not the committed one"
     )
     run.add_argument("--env-file", type=Path, default=None, help="KEY=VALUE file (infra/.env)")
 
