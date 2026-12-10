@@ -25,7 +25,7 @@ Done:
 
 Verified:
 
-- ruff, mypy (164 files), 739 unit tests, 128 integration tests on Postgres, web lint, types, tests and production build.
+- ruff, mypy (164 files), 742 unit tests, 129 integration tests on Postgres, web lint, types, tests and production build.
 - 40 development documents: `gpt-6-luna` 96.6% of critical fields against 84.6% for the rules baseline. Tuning data, not a release number.
 - All 5 unhighlighted errors in that run were OCR mistakes the model had copied.
 
