@@ -64,7 +64,7 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="scroll-mt-20 space-y-4">
-      <SectionHeader id={id} as="h2" title={title} description={description} />
+      <SectionHeader id={id} as="h2" size="lg" title={title} description={description} />
       {children}
     </section>
   );
