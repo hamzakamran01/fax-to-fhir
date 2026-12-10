@@ -83,6 +83,16 @@ Each row names the threat, the control in this repo, and where it is tested.
 | I      | PHI in access logs through query strings | Uvicorn access logs off; Caddy access log drops query strings                                    | `infra/caddy` config, logging canary                |
 | E      | Upload route used as an open intake      | `POST /v1/documents` needs a staff token with `document:upload`; webhooks need a valid signature | Ingest route tests                                  |
 
+### B1b: SMS provider and reply webhook (F19)
+
+| STRIDE | Threat                                         | Control                                                                                                        | Evidence                                  |
+| ------ | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| S      | Forged reply (fake YES or STOP)                | Twilio HMAC-SHA1 signature over the configured URL and fields, constant-time compare; closed unless configured | Webhook signature tests                   |
+| I      | Referral disclosed to whoever holds the number | Message names the clinic and callback only; numbers masked in the app; reply text never stored                 | Template and view tests                   |
+| T      | Patient texted twice                           | At-most-once relay: `sending` committed before the call, unknown outcomes parked for a person, never resent    | Crash mid-send and timeout tests          |
+| E      | Texts sent without a person deciding           | Only approved referrals qualify; each text needs `patient:confirm` and an idempotency key                      | Role and eligibility tests                |
+| D      | Texts during an incident                       | The kill switch holds queued texts                                                                             | Kill switch test in the confirmation flow |
+
 ### B2: Staff sign-in, review app and API
 
 | STRIDE | Threat                                            | Control                                                                                                                                              | Evidence                                    |

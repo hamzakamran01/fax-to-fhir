@@ -57,6 +57,12 @@ Staff sign in with Medplum (OAuth authorization code with PKCE, public client `f
 - Determinations are parsed from OCR words by fixed patterns, not a model, so fax text cannot steer them; unread fields stay empty.
 - Only staff with `document:review` link a determination to a referral; the system only suggests. Audit events `prior_auth.linked` and `prior_auth.unlinked` carry ids, segment numbers and the outcome code ([ADR 0021](adr/0021-prior-auth-packet.md)).
 
+### Patient confirmation (F19)
+
+- A text needs an approved referral, a valid US number from the approval snapshot, no prior opt-out, and a person with `patient:confirm`. The message carries no patient data.
+- Sent at most once: unclear outcomes become `unknown` for a person to resolve. Inbound replies are signature-checked; only their class is kept ([ADR 0022](adr/0022-patient-confirmation-at-most-once.md)).
+- Use Twilio test credentials in development. The default provider is simulated.
+
 ### Write safety
 
 - Only a staff approval inserts a write; no model output, job or API route other than approve can create one.
