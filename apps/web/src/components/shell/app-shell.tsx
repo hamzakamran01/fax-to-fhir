@@ -7,7 +7,9 @@ import type { Session } from '@/lib/auth/session';
 import type { QueuePage } from '@/lib/queue/types';
 import { DENSITY_COOKIE, parseDensity, parseTheme, THEME_COOKIE } from '@/lib/ui/theme';
 import { cn } from '@/lib/utils';
+import { CommandPalette } from './command-palette';
 import { NavLink } from './nav-link';
+import { TopBar } from './top-bar';
 import { UserMenu } from './user-menu';
 
 export const ROLE_LABELS: Record<Me['role'], string> = {
@@ -30,10 +32,13 @@ export async function AppShell({
   me,
   children,
   fullHeight = false,
+  documentLabel,
 }: {
   session: Session;
   me: Me;
   children: ReactNode;
+  /** Last breadcrumb on a document page. */
+  documentLabel?: string;
   /** Pages that manage their own scrolling (the review workspace). */
   fullHeight?: boolean;
 }) {
@@ -131,6 +136,7 @@ export async function AppShell({
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <SyntheticDataBanner />
+        <TopBar documentLabel={documentLabel} />
         <main
           id="main"
           tabIndex={-1}
@@ -142,6 +148,7 @@ export async function AppShell({
           {children}
         </main>
       </div>
+      <CommandPalette permissions={me.permissions} />
     </div>
   );
 }
