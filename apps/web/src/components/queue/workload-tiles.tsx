@@ -34,8 +34,8 @@ function Tile({
       href={href}
       aria-current={active ? 'true' : undefined}
       className={cn(
-        'bg-surface border-border hover:border-border-strong group flex items-start gap-3 rounded-lg border p-3.5 shadow-sm transition-colors',
-        active && 'border-primary ring-primary ring-1',
+        'bg-surface border-border hover:border-border-strong group flex items-start gap-3 rounded-lg border p-3.5 shadow-sm transition-[border-color,box-shadow,transform] duration-(--duration-base) ease-(--ease-standard) hover:-translate-y-px hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:hover:translate-y-0',
+        active && 'border-primary ring-primary bg-primary-subtle/40 ring-1',
       )}
     >
       <span
