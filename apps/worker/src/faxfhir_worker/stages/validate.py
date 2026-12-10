@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 
 from faxfhir_core.providers import ObjectStore, OCRPage
 from faxfhir_core.schemas import ExtractionResult
+from faxfhir_core.second_read import from_json
 from faxfhir_core.state import DocumentState
 from faxfhir_core.validation import (
     NpiRegistryCheck,
@@ -78,6 +79,7 @@ class ValidateStage:
                 today=self.today(),
                 icd10_codes=self.icd10_codes,
                 npi_registry=self.npi_registry,
+                second_read=from_json(row.second_read),
             )
             row.validation = inputs_to_json(inputs)
             log.info(

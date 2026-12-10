@@ -17,7 +17,7 @@ from typing import Protocol
 
 from faxfhir_platform.db.engine import make_engine, make_session_factory
 from faxfhir_platform.fhir import build_fhir_adapter
-from faxfhir_platform.llm import build_llm_provider
+from faxfhir_platform.llm import build_llm_provider, second_read_enabled
 from faxfhir_platform.logs import configure_logging
 from faxfhir_platform.ocr import build_ocr_provider
 from faxfhir_platform.sms import build_sms_provider
@@ -108,6 +108,7 @@ def run() -> None:
                 icd10_codes=load_icd10_codes(os.environ),
                 npi_registry=build_npi_registry(os.environ),
                 fhir=fhir,
+                second_read=second_read_enabled(os.environ),
             ),
             worker_id=worker_id,
         )
