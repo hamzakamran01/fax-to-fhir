@@ -45,7 +45,12 @@ from faxfhir_evals.outcomes import DocumentOutcome, FieldFlag, PageOutcome, Segm
 from faxfhir_evals.recordings import EvalRecording, RecordedPage, RecordingLLM, ReplayLLM
 from faxfhir_platform.ocr import CachedOCR
 from faxfhir_worker.imaging import load_pages, prepare_page, to_png
-from faxfhir_worker.steps import classify_packet, extract_segment, match_segment
+from faxfhir_worker.steps import (
+    classify_packet,
+    extract_segment,
+    illegible_pages,
+    match_segment,
+)
 
 EVAL_DATE = dt.date(2026, 12, 1)
 RECEIVED_AT = dt.datetime(2026, 12, 1, 9, 0, tzinfo=dt.UTC)
@@ -76,6 +81,13 @@ class Timer:
 
     def add(self, name: str, ms: float) -> None:
         self.stage_ms[name] = self.stage_ms.get(name, 0.0) + ms
+
+    def at_least(self, name: str, ms: float) -> None:
+        """A replayed or cached answer returns at once; count the latency of the original call.
+
+        A live call already spent that time inside the stage, so it is not added again.
+        """
+        self.stage_ms[name] = max(self.stage_ms.get(name, 0.0), ms)
 
 
 @dataclass(frozen=True, slots=True)
@@ -196,7 +208,8 @@ def run_pipeline(
 
     with timer.stage("classify"):
         packet = classify_packet(llm, prepared.images, prepared.ocr)
-    timer.add("classify", packet.usage.latency_ms)
+    timer.at_least("classify", packet.usage.latency_ms)
+    illegible = illegible_pages(packet, prepared.ocr)
     usages = [packet.usage]
     labels = {label.page: label for label in packet.labels.pages}
     page_outcomes = [
@@ -205,7 +218,7 @@ def run_pipeline(
             doc_type=labels[p.page_no].doc_type,
             confidence=labels[p.page_no].confidence,
             segment_no=packet.page_segments[p.page_no],
-            needs_refax=p.needs_refax,
+            needs_refax=p.needs_refax or p.page_no in illegible,
         )
         for p in page_outcomes
     ]
@@ -225,14 +238,16 @@ def run_pipeline(
     doc_types = {n: label.doc_type for n, label in labels.items()}
     segments: list[tuple[Segment, SegmentOutcome, SegmentInput]] = []
     for segment in packet.referral_segments:
-        with timer.stage("extract"):
+        extract_timer = Timer()
+        with extract_timer.stage("extract"):
             extracted = extract_segment(
                 llm,
                 [image_by_page[n] for n in segment.pages],
                 {n: ocr_by_page[n] for n in segment.pages},
                 {n: doc_types[n] for n in segment.pages},
             )
-        timer.add("extract", extracted.usage.latency_ms)
+        extract_timer.at_least("extract", extracted.usage.latency_ms)
+        timer.add("extract", extract_timer.stage_ms["extract"])
         usages.append(extracted.usage)
         with timer.stage("validate"):
             fields = validate_extraction(
@@ -268,7 +283,7 @@ def run_pipeline(
             [s[2] for s in segments],
             received_at=RECEIVED_AT,
             classification_confidence=min(referral_confidences, default=None),
-            needs_refax=False,
+            needs_refax=bool(illegible),
         )
     return DocumentOutcome(
         document_id=document_id,
