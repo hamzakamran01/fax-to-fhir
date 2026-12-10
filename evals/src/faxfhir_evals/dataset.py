@@ -5,7 +5,6 @@ Layout under ``data/docs/<seed>/``::
     <tier>/<document_id>.(pdf|tiff)       the document
     <tier>/<document_id>.truth.json       exact ground truth
     manifest.jsonl                        one entry per document (all 340)
-    owner_kit/handwritten/...             blank forms + fill sheets (task 1.11)
     owner_kit/real_world_capture/...      print-ready pages (task 1.11)
 
 **Splits.** All documents of one patient share a split, so a patient seen while
@@ -46,6 +45,10 @@ class Status(StrEnum):
     PENDING_OWNER = "pending_owner"
 
 
+REBUILT_SOURCES = ("generated", "nist_ink")
+"""Documents anyone can rebuild byte for byte, so their checksums are committed."""
+
+
 @dataclass(frozen=True)
 class ManifestEntry:
     document_id: str
@@ -54,7 +57,7 @@ class ManifestEntry:
     """``dev`` or ``held_out``; smoke documents are a subset of dev."""
     smoke: bool
     source: str
-    """``generated``, ``owner_handwritten`` or ``owner_capture``."""
+    """``generated``, ``nist_ink`` (real handwriting) or ``owner_capture``."""
     status: str
     layout: str
     profile: str
@@ -204,7 +207,7 @@ def checksums(entries: Sequence[ManifestEntry]) -> dict[str, str]:
     return {
         e.document_id: e.sha256
         for e in sorted(entries, key=lambda e: e.document_id)
-        if e.source == "generated" and e.sha256 is not None
+        if e.source in REBUILT_SOURCES and e.sha256 is not None
     }
 
 
@@ -223,7 +226,7 @@ def check_checksums(dataset_dir: Path, entries: Sequence[ManifestEntry], committ
     differing = [
         e.document_id
         for e in entries
-        if e.source == "generated"
+        if e.source in REBUILT_SOURCES
         and e.file is not None
         and hashlib.sha256((dataset_dir / e.file).read_bytes()).hexdigest()
         != expected.get(e.document_id)
@@ -282,7 +285,7 @@ def attach_capture(dataset_dir: Path, document_id: str, capture: Path) -> Manife
     if index is None:
         raise AttachError(f"unknown document id {document_id}")
     entry = entries[index]
-    if entry.source == "generated":
+    if entry.source in REBUILT_SOURCES:
         raise AttachError(f"{document_id} is generated, not an owner document")
     body = capture.read_bytes()
     if not body.startswith((b"%PDF", b"II*\x00", b"MM\x00*")):

@@ -54,16 +54,21 @@ def dataset(args: argparse.Namespace) -> int:
     from faxfhir_evals.generator.cases import read_cases
     from faxfhir_evals.render.assemble import write_dataset
     from faxfhir_evals.render.degrade import degrade_page
+    from faxfhir_evals.render.ink import INK_DIR, ensure_ink
     from faxfhir_evals.render.pdf import render_pdf
     from faxfhir_evals.render.tiers import plan_dataset
-
-    cases_file: Path = args.cases_file or args.out / "cases" / str(args.seed) / "cases.jsonl"
-    plan = plan_dataset(read_cases(cases_file), args.seed)
-    target = args.out / "docs" / str(args.seed)
 
     def progress(message: str) -> None:
         sys.stdout.write(f"[faxfhir-eval] {message}\n")
         sys.stdout.flush()
+
+    cases_file: Path = args.cases_file or args.out / "cases" / str(args.seed) / "cases.jsonl"
+    ink_dir: Path = args.out / INK_DIR
+    fetched = ensure_ink(ink_dir)
+    if fetched:
+        progress(f"downloaded the handwriting of {fetched} writers (NIST SD19)")
+    plan = plan_dataset(read_cases(cases_file), args.seed, str(ink_dir))
+    target = args.out / "docs" / str(args.seed)
 
     entries = write_dataset(
         plan,
