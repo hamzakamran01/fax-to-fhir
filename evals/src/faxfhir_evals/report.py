@@ -34,7 +34,7 @@ LABELS: dict[str, str] = {
     "split_accuracy": "Packet split accuracy",
     "match_precision": "Patient match precision",
     "match_recall": "Patient match recall",
-    "silent_critical_errors": "Silent critical errors (wrong, unflagged, sent to review)",
+    "silent_critical_errors": "Silent critical errors (wrong and not highlighted)",
     "failed_documents": "Documents the pipeline failed on",
 }
 

@@ -307,7 +307,7 @@ class DocumentScore:
     fields: tuple[FieldComparison, ...]
     critical_errors: int
     silent_critical_errors: int
-    """Critical fields that are wrong, in a document sent to review without a highlight on them."""
+    """Critical fields that are wrong and shown to the reviewer without a highlight."""
     pages_correct: int
     pages_total: int
     split_correct: bool
@@ -363,7 +363,9 @@ def score_document(
             comparisons.append(replace(cmp, highlighted=highlighted))
             if path in CRITICAL_FIELD_PATHS and not cmp.normalized:
                 critical_errors += 1
-                if sent_to_review and not (flag and flag.highlight):
+                # Counted in every document. A referral flagged for another reason still shows
+                # this field as fine, and that is where a reviewer would miss it.
+                if (flag is None and sent_to_review) or (flag and not flag.highlight):
                     silent += 1
             if flag is not None and truth_value is not None:
                 calibration.append((flag.confidence, cmp.normalized))

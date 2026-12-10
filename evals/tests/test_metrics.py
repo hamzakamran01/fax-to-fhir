@@ -184,7 +184,7 @@ def test_wrong_critical_field_without_highlight_is_silent() -> None:
         outcome_for(truth, [wrong], target=DocumentState.NEEDS_ATTENTION),
         ehr_patient_ids=set(),
     )
-    assert attention.silent_critical_errors == 0
+    assert attention.silent_critical_errors == 1  # flagged for another reason, field shown as fine
 
 
 def test_missing_segment_scores_every_field_as_missed() -> None:
