@@ -46,6 +46,10 @@ class AgreementConfig(_Frozen):
 
 class PageQualityConfig(_Frozen):
     refax_below: float = Field(ge=0, le=1)
+    legible_word_confidence: float = Field(ge=0, le=1)
+    """OCR confidence from which a word counts as read (:mod:`faxfhir_core.legibility`)."""
+    legible_share_min: float = Field(ge=0, le=1)
+    """A referral page with a smaller share of such words is flagged for a re-fax."""
 
 
 class SlaHours(_Frozen):
