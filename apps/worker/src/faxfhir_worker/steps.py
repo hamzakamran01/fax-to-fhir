@@ -19,6 +19,7 @@ from faxfhir_core.classification import PacketClassification, Segment, split_pac
 from faxfhir_core.extraction_draft import PROMPT_ID as EXTRACT_PROMPT_ID
 from faxfhir_core.extraction_draft import PROMPT_VERSION as EXTRACT_PROMPT_VERSION
 from faxfhir_core.extraction_draft import FieldCheck, ReferralDraft, draft_to_result
+from faxfhir_core.legibility import is_legible
 from faxfhir_core.matching import MatchDecision, MatchResult, match_patient
 from faxfhir_core.patient_search import (
     SearchOutcome,
@@ -72,6 +73,15 @@ def classify_packet(
     return ClassifiedPacket(
         labels=result, segments=tuple(segments), page_segments=page_map, usage=usage
     )
+
+
+def illegible_pages(packet: ClassifiedPacket, ocr_pages: Sequence[OCRPage]) -> frozenset[int]:
+    """Referral form pages that should be faxed again (:mod:`faxfhir_core.legibility`).
+
+    Other page types (an insurance card photo, a lab chart) may have little text by nature.
+    """
+    forms = {p.page for p in packet.labels.pages if p.doc_type is DocType.REFERRAL_FORM}
+    return frozenset(p.page for p in ocr_pages if p.page in forms and not is_legible(p))
 
 
 # --------------------------------------------------------------------------- extract
