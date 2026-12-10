@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import { toast } from 'sonner';
 import { PriorityBadge, SlaBadge, StateBadge } from '@/components/status';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Dialog, DialogBody, DialogContent } from '@/components/ui/dialog';
 import { Kbd } from '@/components/ui/kbd';
 import { Tooltip } from '@/components/ui/tooltip';
@@ -221,15 +222,9 @@ export function QueueTable({
         </div>
       </div>
       {items.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-2 px-6 py-16 text-center">
-          <span className="bg-success-subtle text-success-foreground flex size-12 items-center justify-center rounded-full">
-            <Inbox className="size-6" aria-hidden />
-          </span>
-          <p className="text-base font-semibold">Nothing here</p>
-          <p className="text-muted-foreground max-w-sm text-sm">
-            {emptyHint ?? 'No documents match these filters.'}
-          </p>
-        </div>
+        <EmptyState className="py-16" icon={<Inbox />} title="Nothing here">
+          {emptyHint ?? 'No documents match these filters.'}
+        </EmptyState>
       ) : (
         <div className="overflow-x-auto">
           <table className="density-rows w-full border-collapse text-left text-sm">
