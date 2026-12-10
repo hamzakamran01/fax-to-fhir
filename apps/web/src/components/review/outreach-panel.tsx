@@ -1,11 +1,14 @@
 'use client';
 
-import { CircleCheck, FileText, LoaderCircle, Printer, Send } from 'lucide-react';
+import { CircleCheck, FileText, Printer, Send } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/input';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Label, Textarea } from '@/components/ui/input';
+import { SectionHeader } from '@/components/ui/section-header';
+import { LoadingState } from '@/components/ui/spinner';
 import {
   itemLabel,
   outreachStatus,
@@ -14,6 +17,7 @@ import {
   type OutreachView,
 } from '@/lib/review/outreach';
 import { relativeTime, shortId } from '@/lib/ui/format';
+import { PanelError } from './panel-states';
 
 const ERRORS: Record<string, string> = {
   assigned_to_other: 'Another reviewer has this document.',
@@ -156,23 +160,8 @@ export function OutreachPanel({
     if (!edited) void redraft(next);
   }
 
-  if (failed) {
-    return (
-      <p className="text-muted-foreground p-6 text-sm">
-        Missing-information requests could not be loaded.{' '}
-        <Button variant="link" onClick={() => void load()}>
-          Try again
-        </Button>
-      </p>
-    );
-  }
-  if (!view) {
-    return (
-      <p className="text-muted-foreground flex items-center gap-2 p-6 text-sm">
-        <LoaderCircle className="size-4 animate-spin" aria-hidden /> Checking the referral
-      </p>
-    );
-  }
+  if (failed) return <PanelError what="Missing-information requests" onRetry={() => void load()} />;
+  if (!view) return <LoadingState label="Checking the referral" />;
 
   const segment = view.segments.find((s) => s.segment_no === segmentNo);
   const detected = new Set(segment?.items.map((i) => i.item) ?? []);
@@ -208,14 +197,15 @@ export function OutreachPanel({
   return (
     <div className="space-y-6 p-4">
       <section aria-labelledby="outreach-new">
-        <h3 id="outreach-new" className="text-sm font-semibold">
-          Request missing information
-        </h3>
-        <p className="text-muted-foreground mt-1 text-[13px]">
-          {detected.size
-            ? `The intake rules found ${detected.size} missing item${detected.size === 1 ? '' : 's'}. Nothing is sent until you approve, print and fax the letter.`
-            : 'The intake rules found nothing missing. You can still ask for an item.'}
-        </p>
+        <SectionHeader
+          id="outreach-new"
+          title="Request missing information"
+          description={
+            detected.size
+              ? `The intake rules found ${detected.size} missing item${detected.size === 1 ? '' : 's'}. Nothing is sent until you approve, print and fax the letter.`
+              : 'The intake rules found nothing missing. You can still ask for an item.'
+          }
+        />
         <fieldset className="mt-3 space-y-1.5" disabled={!canRequest || busy}>
           <legend className="sr-only">Items to request</legend>
           {view.all_items.map((info) => (
@@ -255,7 +245,7 @@ export function OutreachPanel({
               </Button>
             ) : null}
           </div>
-          <textarea
+          <Textarea
             id="outreach-letter"
             value={letter}
             onChange={(e) => {
@@ -266,7 +256,7 @@ export function OutreachPanel({
             rows={14}
             maxLength={4000}
             placeholder="Choose at least one item to draft the letter."
-            className="border-border-strong bg-surface focus-visible:border-ring focus-visible:outline-ring/40 w-full rounded-md border p-2.5 font-mono text-xs leading-relaxed shadow-sm focus-visible:outline-2 disabled:opacity-60"
+            className="font-mono text-xs"
           />
           <p className="text-muted-foreground text-xs">Reference {view.reference}</p>
         </div>
@@ -275,9 +265,10 @@ export function OutreachPanel({
             className="mt-3"
             variant="primary"
             onClick={() => void approve()}
-            disabled={busy || !chosen.length || !letter.trim()}
+            loading={busy}
+            disabled={!chosen.length || !letter.trim()}
           >
-            <CircleCheck aria-hidden /> Approve request
+            {busy ? null : <CircleCheck aria-hidden />} Approve request
           </Button>
         ) : (
           <p className="text-muted-foreground mt-3 text-xs">
@@ -287,9 +278,7 @@ export function OutreachPanel({
       </section>
 
       <section aria-labelledby="outreach-made">
-        <h3 id="outreach-made" className="text-sm font-semibold">
-          Requests for this referral
-        </h3>
+        <SectionHeader id="outreach-made" title="Requests for this referral" />
         {requests.length ? (
           <ul className="border-border divide-border mt-2 divide-y rounded-lg border">
             {requests.map((r) => {
@@ -332,7 +321,14 @@ export function OutreachPanel({
             })}
           </ul>
         ) : (
-          <p className="text-muted-foreground mt-1 text-[13px]">No requests yet.</p>
+          <EmptyState
+            size="sm"
+            icon={<FileText />}
+            title="No requests yet"
+            className="border-border mt-2 rounded-lg border border-dashed"
+          >
+            Approved requests appear here with their letters.
+          </EmptyState>
         )}
       </section>
     </div>
