@@ -54,6 +54,8 @@ def system_prompt(prompt_id: str, prompt_version: str, loader: PromptLoader = lo
 
 def user_text(ocr_text: str, page_numbers: list[int]) -> str:
     pages = ", ".join(str(p) for p in page_numbers) or "none"
+    if not ocr_text:  # an image-only prompt, such as the independent second read
+        return f"Page images attached: {pages}."
     return f"Page images attached: {pages}.\n<ocr_text>\n{ocr_text}\n</ocr_text>"
 
 
