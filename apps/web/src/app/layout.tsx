@@ -5,7 +5,7 @@ import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from '@/components/ui/toaster';
-import { parseTheme, THEME_COOKIE } from '@/lib/ui/theme';
+import { DENSITY_COOKIE, parseDensity, parseTheme, THEME_COOKIE } from '@/lib/ui/theme';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -22,9 +22,16 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
+  const jar = await cookies();
+  const theme = parseTheme(jar.get(THEME_COOKIE)?.value);
+  const density = parseDensity(jar.get(DENSITY_COOKIE)?.value);
   return (
-    <html lang="en" data-theme={theme} className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html
+      lang="en"
+      data-theme={theme}
+      data-density={density}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+    >
       <body className="min-h-dvh text-sm antialiased">
         <TooltipProvider delayDuration={300}>{children}</TooltipProvider>
         <Toaster theme={theme} />
