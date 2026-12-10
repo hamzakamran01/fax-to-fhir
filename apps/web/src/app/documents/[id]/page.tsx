@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ReviewWorkspace } from '@/components/review/review-workspace';
 import { AppShell } from '@/components/shell/app-shell';
+import { shortId } from '@/lib/ui/format';
 import { Button } from '@/components/ui/button';
 import { ApiError, apiGet, type Me, requireSession } from '@/lib/auth/server';
 import type { ReviewDetail } from '@/lib/review/types';
@@ -81,7 +82,12 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
     staff = list.items.map((s) => s.practitioner_id);
   }
   return (
-    <AppShell session={session} me={me} fullHeight>
+    <AppShell
+      session={session}
+      me={me}
+      fullHeight
+      documentLabel={`Fax #${shortId(detail.document_id)}`}
+    >
       <ReviewWorkspace
         initial={detail}
         me={me.practitioner.replace(/^Practitioner\//, '')}
