@@ -73,6 +73,6 @@ Per field, tier, degradation profile and layout: accuracy, wrong, missing, hallu
 ## 6. Known limits
 
 - Synthetic faxes from six layouts. Real referral faxes vary more, so treat every number as an upper bound for the real world.
-- The handwritten tier uses handwriting fonts, which are more regular than people. Hand-filled forms (PLAN 1.11) are still to come.
+- Half of the handwritten tier uses fonts, which are more regular than people. The other half is real ink from NIST SD19, but hand-printed characters set into words, not cursive and not forms people filled in ([ADR 0026](adr/0026-real-handwriting-from-nist-sd19.md)).
 - Referral reasons come from a fixed catalog of short phrases.
 - Cost ignores cached-input discounts, so it is an upper bound.
