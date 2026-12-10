@@ -34,6 +34,9 @@ WRITERS = 48
 SEED = "nist-ink:1"
 CLASSES = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 MIN_PER_DIGIT = 4
+WRONG_LABELS = {"hsf_6/f3229_48": {"d77"}}
+"""A "2" labelled "3". Found by comparing all 15,230 sampled characters with other writers'
+and looking at the 136 odd ones; the other 135 are unusual writing with a correct label."""
 
 
 class Entry(NamedTuple):
@@ -140,7 +143,7 @@ def main() -> None:
         known = {key(f.name) for f in files}
         by_character: dict[str, list[str]] = defaultdict(list)
         for name, character in named[writer.split("/")[1]].items():
-            if name in known:
+            if name in known and name not in WRONG_LABELS.get(writer, ()):
                 by_character[character].append(name)
         writers[writer] = {
             "offset": start,
