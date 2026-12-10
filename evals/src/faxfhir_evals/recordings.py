@@ -76,6 +76,10 @@ class EvalRecording(BaseModel):
         body = self.model_dump(mode="json")
         path.write_text(json.dumps(body, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
+    def has_prompt(self, prompt_id: str) -> bool:
+        """Was this prompt part of the recorded run? Optional steps replay only then."""
+        return any(str(c["prompt"]).startswith(f"{prompt_id}/") for c in self.calls.values())
+
     @classmethod
     def load(cls, path: Path) -> EvalRecording:
         return cls.model_validate_json(path.read_text(encoding="utf-8"))

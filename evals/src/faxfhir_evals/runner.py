@@ -38,6 +38,7 @@ from faxfhir_core.matching import MatchDecision
 from faxfhir_core.providers import FHIRAdapter, LLMProvider, LLMUsage, OCRPage, PageImage
 from faxfhir_core.routing import PacketDecision, SegmentInput, route_packet
 from faxfhir_core.schemas import DocType
+from faxfhir_core.second_read import PROMPT_ID as SECOND_READ_PROMPT_ID
 from faxfhir_core.state import DocumentState
 from faxfhir_core.validation import validate_extraction
 from faxfhir_evals.ground_truth import DocumentTruth
@@ -190,6 +191,7 @@ def run_pipeline(
     llm: LLMProvider,
     ehr: FHIRAdapter,
     timer: Timer,
+    second_read: bool = False,
 ) -> DocumentOutcome:
     """Classify, extract, validate, match and route one prepared document."""
     page_outcomes = [
@@ -245,6 +247,7 @@ def run_pipeline(
                 [image_by_page[n] for n in segment.pages],
                 {n: ocr_by_page[n] for n in segment.pages},
                 {n: doc_types[n] for n in segment.pages},
+                second_read=second_read,
             )
         extract_timer.at_least("extract", extracted.usage.latency_ms)
         timer.add("extract", extract_timer.stage_ms["extract"])
@@ -254,6 +257,7 @@ def run_pipeline(
                 extracted.result,
                 ocr_pages={n: ocr_by_page[n] for n in segment.pages},
                 today=EVAL_DATE,
+                second_read=extracted.second_read,
             )
         with timer.stage("match"):
             matched = match_segment(ehr, extracted.result)
@@ -314,6 +318,7 @@ def replay_document(recording: EvalRecording, *, ehr: FHIRAdapter) -> DocumentOu
             llm=ReplayLLM(recording),
             ehr=ehr,
             timer=timer,
+            second_read=recording.has_prompt(SECOND_READ_PROMPT_ID),
         )
     except Exception as exc:
         outcome = DocumentOutcome.failed(recording.document_id, recording.tier, exc)
@@ -328,6 +333,7 @@ def record_document(
     llm: LLMProvider,
     ehr: FHIRAdapter,
     profile: str = "",
+    second_read: bool = False,
 ) -> tuple[DocumentOutcome, EvalRecording]:
     data = path.read_bytes()
     recording = EvalRecording(
@@ -348,6 +354,7 @@ def record_document(
             llm=RecordingLLM(llm, recording),
             ehr=ehr,
             timer=timer,
+            second_read=second_read,
         )
     except Exception as exc:
         outcome = DocumentOutcome.failed(truth.document_id, truth.tier, exc)

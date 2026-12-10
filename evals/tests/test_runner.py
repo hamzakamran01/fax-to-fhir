@@ -19,6 +19,7 @@ from faxfhir_core.extraction_draft import ReferralDraft
 from faxfhir_core.matching import MatchDecision
 from faxfhir_core.providers import LLMUsage, OCRPage, OCRWord, PageImage
 from faxfhir_core.schemas import DocType
+from faxfhir_core.second_read import SECOND_READ_FIELDS, IdentifierRead
 from faxfhir_evals.cli import main
 from faxfhir_evals.ehr import InMemoryEHR, build_ehr, is_withheld
 from faxfhir_evals.ground_truth import DocumentTruth, PageTruth, ReferralCase
@@ -91,6 +92,7 @@ class OracleLLM:
     def __init__(self, case: ReferralCase) -> None:
         self.case = case
         self.calls = 0
+        self.second_read_errors: dict[str, str] = {}
 
     def extract[M: BaseModel](
         self,
@@ -116,6 +118,11 @@ class OracleLLM:
             return output_schema.model_validate(
                 PacketClassification(pages=labels).model_dump()
             ), usage
+        if output_schema is IdentifierRead:
+            assert ocr_text == ""
+            values = truth_values(self.case)
+            answer = {name: values.get(path) for path, name in SECOND_READ_FIELDS.items()}
+            return output_schema.model_validate(answer | self.second_read_errors), usage
         assert output_schema is ReferralDraft
         return output_schema.model_validate(self._draft(pages[0].page)), usage
 
@@ -169,6 +176,27 @@ class OracleLLM:
                 "priority": f("referral.priority"),
             },
         }
+
+
+def test_second_read_is_recorded_replayed_and_flags_a_difference(tmp_path: Path) -> None:
+    document = tmp_path / "doc-t-1.pdf"
+    document.write_bytes(pdf_bytes())
+    model = OracleLLM(CASE)
+    model.second_read_errors = {"member_id": "000000000"}
+    ehr = InMemoryEHR(build_ehr([CASE]))
+    outcome, recording = record_document(
+        document,
+        truth_for(CASE),
+        ocr=CachedOCR(TruthOCR(CASE), InMemoryObjectStore()),
+        llm=model,
+        ehr=ehr,
+        second_read=True,
+    )
+    flag = outcome.segments[0].fields["coverage.member_id"]
+    assert (flag.highlight, flag.reason) == (True, "readers_disagree")
+    assert outcome.segments[0].fields["referrer.npi"].reason is None
+    replayed = replay_document(recording, ehr=ehr)
+    assert _without_timing(replayed) == _without_timing(outcome)
 
 
 def record(tmp_path: Path) -> tuple[DocumentTruth, EvalRecording, Any, InMemoryEHR]:

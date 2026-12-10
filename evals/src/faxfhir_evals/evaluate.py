@@ -50,6 +50,7 @@ from faxfhir_evals.recordings import EvalRecording, recording_path
 from faxfhir_evals.report import write_report
 from faxfhir_evals.runner import Mode, record_document, replay_document, run_all
 from faxfhir_evals.splits import Split, assert_split_allowed
+from faxfhir_platform.llm import second_read_enabled
 
 
 def _say(message: str) -> None:
@@ -121,6 +122,7 @@ def live_run_info(options: RunOptions) -> dict[str, Any]:
         "dataset_sha256": hashlib.sha256(manifest).hexdigest(),
         "started_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "workers": options.workers,
+        "second_read": second_read_enabled(options.env),
     }
 
 
@@ -177,6 +179,7 @@ class _LiveRun:
             llm=self.llm,
             ehr=ehr,
             profile=self.profile,
+            second_read=second_read_enabled(self.options.env),
         )
         if self.options.mode is Mode.RECORD and outcome.error is None:
             target = recording_path(
