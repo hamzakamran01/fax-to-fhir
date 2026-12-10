@@ -11,6 +11,7 @@ a hint and never replaces the first: a person decides which one is right.
 from __future__ import annotations
 
 import datetime as dt
+import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import StrEnum
@@ -19,7 +20,6 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
 from faxfhir_core.schemas import ExtractionResult
-from faxfhir_core.validators.agreement import normalize
 
 PROMPT_ID = "verify_identifiers"
 PROMPT_VERSION = "v1"
@@ -39,6 +39,11 @@ class IdentifierRead(BaseModel):
     referrer_npi: str | None
     referrer_phone: str | None
     referrer_fax: str | None
+
+
+def nothing_read() -> IdentifierRead:
+    """The answer of a reader that could not read: every field stays unconfirmed."""
+    return IdentifierRead.model_validate(dict.fromkeys(IdentifierRead.model_fields))
 
 
 SECOND_READ_FIELDS: Mapping[str, str] = {
@@ -72,7 +77,9 @@ class SecondRead:
 
 
 def _key(path: str, value: str) -> str:
-    key = normalize(value)
+    """Comparable form: accents folded, every letter and digit of any script kept."""
+    decomposed = unicodedata.normalize("NFKD", value.casefold())
+    key = "".join(c for c in decomposed if c.isalnum())
     return key[-10:] if path in _PHONES else key
 
 
@@ -94,7 +101,7 @@ def compare_reads(result: ExtractionResult, read: IdentifierRead) -> dict[str, S
         if first is None:
             continue  # an empty field is already visible to the reviewer
         second = (getattr(read, name) or "").strip()
-        if not normalize(second):
+        if not _key(path, second):
             verdicts[path] = SecondRead(Verdict.UNREAD, None)
         elif _key(path, first) == _key(path, second):
             verdicts[path] = SecondRead(Verdict.AGREES, None)
@@ -104,8 +111,13 @@ def compare_reads(result: ExtractionResult, read: IdentifierRead) -> dict[str, S
 
 
 def to_json(verdicts: Mapping[str, SecondRead]) -> dict[str, Any]:
-    return {p: {"verdict": v.verdict.value, "value": v.value} for p, v in verdicts.items()}
+    """Stored form; names the prompt, so a verdict can always be traced to what was asked."""
+    return {
+        "prompt": f"{PROMPT_ID}/{PROMPT_VERSION}",
+        "fields": {p: {"verdict": v.verdict.value, "value": v.value} for p, v in verdicts.items()},
+    }
 
 
 def from_json(data: Mapping[str, Any] | None) -> dict[str, SecondRead]:
-    return {p: SecondRead(Verdict(v["verdict"]), v["value"]) for p, v in (data or {}).items()}
+    fields = (data or {}).get("fields", {})
+    return {p: SecondRead(Verdict(v["verdict"]), v["value"]) for p, v in fields.items()}

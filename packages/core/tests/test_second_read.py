@@ -75,7 +75,17 @@ def test_verdicts_ignore_formatting_but_not_characters() -> None:
     assert verdicts["coverage.member_id"].value == "231491357759"
     assert verdicts["referrer.npi"].value is None
     assert from_json(to_json(verdicts)) == verdicts
+    assert to_json(verdicts)["prompt"] == "verify_identifiers/v1"
     assert from_json(None) == {}
+
+
+def test_accents_are_folded_but_different_letters_still_differ() -> None:
+    patient = RESULT.patient.model_copy(update={"family_name": ex("M\u00fcller")})
+    result = RESULT.model_copy(update={"patient": patient})
+    path = "patient.family_name"
+    assert compare_reads(result, read(patient_family_name="Muller"))[path].verdict == "agrees"
+    other = compare_reads(result, read(patient_family_name="M\u00f6ller"))
+    assert other[path].verdict == "differs"
 
 
 def test_a_copied_ocr_mistake_is_highlighted() -> None:
