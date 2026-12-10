@@ -6,11 +6,18 @@ import { apiGet, type Me } from '@/lib/auth/server';
 import type { Session } from '@/lib/auth/session';
 import type { QueuePage } from '@/lib/queue/types';
 import { DENSITY_COOKIE, parseDensity, parseTheme, THEME_COOKIE } from '@/lib/ui/theme';
+import { sectionsFor } from '@/lib/ui/nav';
 import { cn } from '@/lib/utils';
 import { CommandPalette } from './command-palette';
 import { NavLink } from './nav-link';
 import { TopBar } from './top-bar';
 import { UserMenu } from './user-menu';
+
+const NAV_ICONS: Record<string, ReactNode> = {
+  '/queue': <FileStack />,
+  '/operations': <Activity />,
+  '/dashboard': <ChartColumn />,
+};
 
 export const ROLE_LABELS: Record<Me['role'], string> = {
   coordinator: 'Intake coordinator',
@@ -84,21 +91,22 @@ export async function AppShell({
           <p className="text-nav-muted hidden px-2.5 pb-1 text-[11px] font-semibold tracking-wider uppercase lg:block">
             Workspace
           </p>
-          {can('queue:view') ? (
-            <NavLink href="/queue" icon={<FileStack />} label="Review queue" count={waiting} />
-          ) : null}
-          {can('queue:view') ? (
+          {sectionsFor(me.permissions).map((section) => (
             <NavLink
-              href="/operations"
-              icon={<Activity />}
-              label="Write operations"
-              count={writes?.counts.failed}
-              countTone="danger"
+              key={section.href}
+              href={section.href}
+              icon={NAV_ICONS[section.href]}
+              label={section.label}
+              count={
+                section.href === '/queue'
+                  ? waiting
+                  : section.href === '/operations'
+                    ? writes?.counts.failed
+                    : undefined
+              }
+              countTone={section.href === '/operations' ? 'danger' : 'neutral'}
             />
-          ) : null}
-          {can('metrics:view') ? (
-            <NavLink href="/dashboard" icon={<ChartColumn />} label="Dashboard" />
-          ) : null}
+          ))}
         </nav>
         {writes ? (
           <div className="px-3 pb-2">
