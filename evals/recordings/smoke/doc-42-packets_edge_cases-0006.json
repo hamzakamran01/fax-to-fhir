@@ -1,0 +1,1713 @@
+{
+ "calls": {
+  "043d806569bab26b36b42caea7ec881668ce17d21fd0cbbba738b3af0a2d7c88": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000407,
+    "input_tokens": 3897,
+    "latency_ms": 1738,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "31fb090ebefac583364d65b462d44db4bcb73e40eb92272295dc232ae780882c": {
+   "format": 1,
+   "output": {
+    "group_number": null,
+    "member_id": null,
+    "patient_birth_date": "1987-06-18",
+    "patient_family_name": "Altenwerth",
+    "patient_given_name": "Pok",
+    "patient_phone": "(351) 555-0159",
+    "referrer_fax": "(351) 555-0156",
+    "referrer_npi": "1662994684",
+    "referrer_phone": "(774) 555-0159"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000398,
+    "input_tokens": 3520,
+    "latency_ms": 5580,
+    "model": "gpt-6-luna",
+    "output_tokens": 93
+   }
+  },
+  "496fb620fbbfab696caa42efb7399faf29bb00cfcbe97093d753ba90ebdff570": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "member_id": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "payer_name": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.456,
+        "x1": 0.518,
+        "y0": 0.211,
+        "y1": 0.224
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Brockton",
+       "value": "Brockton"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.074,
+        "x1": 0.23,
+        "y0": 0.211,
+        "y1": 0.224
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "724 Nolan Camp Unit 48",
+       "value": "724 Nolan Camp Unit 48"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.806,
+        "x1": 0.848,
+        "y0": 0.211,
+        "y1": 0.224
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "02301",
+       "value": "02301"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.617,
+        "x1": 0.64,
+        "y0": 0.211,
+        "y1": 0.224
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.617,
+       "x1": 0.7,
+       "y0": 0.169,
+       "y1": 0.183
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1987-06-18",
+      "value": "1987-06-18"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.073,
+       "x1": 0.16,
+       "y0": 0.169,
+       "y1": 0.183
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Altenwerth",
+      "value": "Altenwerth"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.456,
+       "x1": 0.495,
+       "y0": 0.169,
+       "y1": 0.183
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Pok",
+      "value": "Pok"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.074,
+       "x1": 0.196,
+       "y0": 0.256,
+       "y1": 0.269
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(351) 555-0159",
+      "value": "(351) 555-0159"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.806,
+       "x1": 0.855,
+       "y0": 0.169,
+       "y1": 0.183
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Female",
+      "value": "female"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.815,
+       "x1": 0.87,
+       "y0": 0.388,
+       "y1": 0.401
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Urgent",
+      "value": "urgent"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.555,
+        "x1": 0.592,
+        "y0": 0.43,
+        "y1": 0.444
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "E11.9",
+       "value": "E11.9"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.074,
+       "x1": 0.331,
+       "y0": 0.43,
+       "y1": 0.444
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Type 2 diabetes, A1c above goal",
+      "value": "Type 2 diabetes, A1c above goal"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.555,
+       "x1": 0.604,
+       "y0": 0.388,
+       "y1": 0.401
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Consult",
+      "value": "Consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.074,
+       "x1": 0.184,
+       "y0": 0.388,
+       "y1": 0.401
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "Endocrinology",
+      "value": "Endocrinology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.742,
+       "x1": 0.856,
+       "y0": 0.543,
+       "y1": 0.556
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(351) 555-0156",
+      "value": "(351) 555-0156"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.074,
+       "x1": 0.278,
+       "y0": 0.501,
+       "y1": 0.515
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Jasmine Goldberg, PA-C",
+      "value": "Jasmine Goldberg, PA-C"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.543,
+       "x1": 0.642,
+       "y0": 0.501,
+       "y1": 0.515
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1662994684",
+      "value": "1662994684"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.543,
+       "x1": 0.658,
+       "y0": 0.543,
+       "y1": 0.556
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(774) 555-0159",
+      "value": "(774) 555-0159"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.074,
+       "x1": 0.347,
+       "y0": 0.543,
+       "y1": 0.556
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Riverside Internal Medicine Associates",
+      "value": "Riverside Internal Medicine Associates"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001114,
+    "input_tokens": 4993,
+    "latency_ms": 9255,
+    "model": "gpt-6-luna",
+    "output_tokens": 1230
+   }
+  }
+ },
+ "document_id": "doc-42-packets_edge_cases-0006",
+ "document_sha256": "f83abc9d8a7894b5e692f645906c5b1dd2e615be50d2538dd2f93cd1921f4c0e",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.068886,
+       0.043438,
+       0.145235,
+       0.051294
+      ],
+      "confidence": 0.9017,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.154994,
+       0.0439,
+       0.191734,
+       0.050832
+      ],
+      "confidence": 0.9642,
+      "text": "11:06"
+     },
+     {
+      "bbox": [
+       0.227325,
+       0.0439,
+       0.262342,
+       0.051294
+      ],
+      "confidence": 0.9655,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.275545,
+       0.043438,
+       0.309989,
+       0.053142
+      ],
+      "confidence": 0.9255,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.32147,
+       0.044362,
+       0.381745,
+       0.051294
+      ],
+      "confidence": 0.7546,
+      "text": "555-0156"
+     },
+     {
+      "bbox": [
+       0.39093,
+       0.0439,
+       0.459816,
+       0.051294
+      ],
+      "confidence": 0.9623,
+      "text": "Riverside"
+     },
+     {
+      "bbox": [
+       0.469575,
+       0.0439,
+       0.530425,
+       0.051294
+      ],
+      "confidence": 0.9623,
+      "text": "Internal"
+     },
+     {
+      "bbox": [
+       0.539036,
+       0.043438,
+       0.600459,
+       0.051294
+      ],
+      "confidence": 0.9656,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.608496,
+       0.0439,
+       0.685419,
+       0.051294
+      ],
+      "confidence": 0.9645,
+      "text": "Associates"
+     },
+     {
+      "bbox": [
+       0.721584,
+       0.044362,
+       0.741102,
+       0.051756
+      ],
+      "confidence": 0.9488,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.754305,
+       0.0439,
+       0.788749,
+       0.053604
+      ],
+      "confidence": 0.486,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.799082,
+       0.044362,
+       0.861079,
+       0.051756
+      ],
+      "confidence": 0.8812,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.895522,
+       0.0439,
+       0.93341,
+       0.051756
+      ],
+      "confidence": 0.5251,
+      "text": "P.a/1"
+     },
+     {
+      "bbox": [
+       0.068886,
+       0.071627,
+       0.230195,
+       0.090573
+      ],
+      "confidence": 0.9556,
+      "text": "OUTPATIENT"
+     },
+     {
+      "bbox": [
+       0.238232,
+       0.073937,
+       0.378875,
+       0.088262
+      ],
+      "confidence": 0.9637,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.386912,
+       0.073937,
+       0.420207,
+       0.088725
+      ],
+      "confidence": 0.9546,
+      "text": "FO"
+     },
+     {
+      "bbox": [
+       0.423651,
+       0.074399,
+       0.460964,
+       0.088725
+      ],
+      "confidence": 0.9668,
+      "text": "RM"
+     },
+     {
+      "bbox": [
+       0.698622,
+       0.078558,
+       0.754305,
+       0.086414
+      ],
+      "confidence": 0.9631,
+      "text": "Riverside"
+     },
+     {
+      "bbox": [
+       0.759472,
+       0.078558,
+       0.804248,
+       0.091959
+      ],
+      "confidence": 0.9599,
+      "text": "Internal"
+     },
+     {
+      "bbox": [
+       0.809414,
+       0.07902,
+       0.863375,
+       0.086414
+      ],
+      "confidence": 0.961,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.86682,
+       0.07902,
+       0.93341,
+       0.086414
+      ],
+      "confidence": 0.9615,
+      "text": "Associates"
+     },
+     {
+      "bbox": [
+       0.663031,
+       0.090573,
+       0.700918,
+       0.098429
+      ],
+      "confidence": 0.8797,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.706659,
+       0.090573,
+       0.737084,
+       0.102588
+      ],
+      "confidence": 0.8797,
+      "text": "(774)"
+     },
+     {
+      "bbox": [
+       0.742824,
+       0.090111,
+       0.799656,
+       0.098429
+      ],
+      "confidence": 0.3999,
+      "text": "555-0159"
+     },
+     {
+      "bbox": [
+       0.800804,
+       0.088262,
+       0.808266,
+       0.104436
+      ],
+      "confidence": 0.2845,
+      "text": "_-"
+     },
+     {
+      "bbox": [
+       0.813433,
+       0.090573,
+       0.834099,
+       0.098429
+      ],
+      "confidence": 0.8555,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.844432,
+       0.090573,
+       0.870838,
+       0.102588
+      ],
+      "confidence": 0.8555,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.876005,
+       0.090111,
+       0.93341,
+       0.098891
+      ],
+      "confidence": 0.9607,
+      "text": "555-0156"
+     },
+     {
+      "bbox": [
+       0.068312,
+       0.114603,
+       0.098737,
+       0.122458
+      ],
+      "confidence": 0.8714,
+      "text": "Date:"
+     },
+     {
+      "bbox": [
+       0.105052,
+       0.114603,
+       0.173938,
+       0.121996
+      ],
+      "confidence": 0.8285,
+      "text": "2026-12-01"
+     },
+     {
+      "bbox": [
+       0.190586,
+       0.115065,
+       0.206659,
+       0.122458
+      ],
+      "confidence": 0.8285,
+      "text": "To:"
+     },
+     {
+      "bbox": [
+       0.212974,
+       0.11414,
+       0.273823,
+       0.122458
+      ],
+      "confidence": 0.9636,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.279564,
+       0.11414,
+       0.334673,
+       0.124769
+      ],
+      "confidence": 0.7931,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.339839,
+       0.114603,
+       0.371986,
+       0.122458
+      ],
+      "confidence": 0.8449,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.388634,
+       0.115065,
+       0.412744,
+       0.122458
+      ],
+      "confidence": 0.8449,
+      "text": "Fax:"
+     },
+     {
+      "bbox": [
+       0.419633,
+       0.11414,
+       0.450057,
+       0.124307
+      ],
+      "confidence": 0.9683,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.455798,
+       0.115065,
+       0.512629,
+       0.122458
+      ],
+      "confidence": 0.968,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.06946,
+       0.139556,
+       0.136625,
+       0.148336
+      ],
+      "confidence": 0.6104,
+      "text": "\u201cPATIENT"
+     },
+     {
+      "bbox": [
+       0.141791,
+       0.139094,
+       0.246269,
+       0.148336
+      ],
+      "confidence": 0.6104,
+      "text": "INFORMATION"
+     },
+     {
+      "bbox": [
+       0.299082,
+       0.141867,
+       0.365098,
+       0.142791
+      ],
+      "confidence": 0.1819,
+      "text": "em"
+     },
+     {
+      "bbox": [
+       0.074627,
+       0.157579,
+       0.104478,
+       0.164972
+      ],
+      "confidence": 0.9626,
+      "text": "LAST"
+     },
+     {
+      "bbox": [
+       0.10907,
+       0.158041,
+       0.142939,
+       0.16451
+      ],
+      "confidence": 0.965,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.456372,
+       0.158041,
+       0.490815,
+       0.164972
+      ],
+      "confidence": 0.9509,
+      "text": "FIRST"
+     },
+     {
+      "bbox": [
+       0.495408,
+       0.158503,
+       0.528703,
+       0.164972
+      ],
+      "confidence": 0.9605,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.615385,
+       0.158041,
+       0.645235,
+       0.164972
+      ],
+      "confidence": 0.9201,
+      "text": "DATE"
+     },
+     {
+      "bbox": [
+       0.649828,
+       0.158503,
+       0.665327,
+       0.164972
+      ],
+      "confidence": 0.955,
+      "text": "OF"
+     },
+     {
+      "bbox": [
+       0.670494,
+       0.158503,
+       0.706085,
+       0.165434
+      ],
+      "confidence": 0.955,
+      "text": "BIRTH"
+     },
+     {
+      "bbox": [
+       0.074627,
+       0.169131,
+       0.158439,
+       0.185305
+      ],
+      "confidence": 0.9231,
+      "text": "Altenwerth"
+     },
+     {
+      "bbox": [
+       0.45752,
+       0.17098,
+       0.487371,
+       0.181146
+      ],
+      "confidence": 0.9284,
+      "text": "Pok"
+     },
+     {
+      "bbox": [
+       0.615959,
+       0.171442,
+       0.706085,
+       0.181146
+      ],
+      "confidence": 0.9674,
+      "text": "1987-06-18"
+     },
+     {
+      "bbox": [
+       0.807692,
+       0.171442,
+       0.865672,
+       0.181608
+      ],
+      "confidence": 0.9594,
+      "text": "Female"
+     },
+     {
+      "bbox": [
+       0.075201,
+       0.19963,
+       0.122273,
+       0.206562
+      ],
+      "confidence": 0.9635,
+      "text": "STREET"
+     },
+     {
+      "bbox": [
+       0.125718,
+       0.19963,
+       0.183697,
+       0.2061
+      ],
+      "confidence": 0.8068,
+      "text": "ADDRESS."
+     },
+     {
+      "bbox": [
+       0.456946,
+       0.200092,
+       0.483352,
+       0.206562
+      ],
+      "confidence": 0.5,
+      "text": "city"
+     },
+     {
+      "bbox": [
+       0.615959,
+       0.200092,
+       0.652124,
+       0.206562
+      ],
+      "confidence": 0.9591,
+      "text": "STATE"
+     },
+     {
+      "bbox": [
+       0.807118,
+       0.200555,
+       0.824914,
+       0.206562
+      ],
+      "confidence": 0.9478,
+      "text": "ZIP"
+     },
+     {
+      "bbox": [
+       0.075201,
+       0.212569,
+       0.103904,
+       0.222736
+      ],
+      "confidence": 0.9669,
+      "text": "724"
+     },
+     {
+      "bbox": [
+       0.110792,
+       0.212569,
+       0.154994,
+       0.222736
+      ],
+      "confidence": 0.9619,
+      "text": "Nolan"
+     },
+     {
+      "bbox": [
+       0.162457,
+       0.212569,
+       0.208381,
+       0.225508
+      ],
+      "confidence": 0.9619,
+      "text": "Camp"
+     },
+     {
+      "bbox": [
+       0.21527,
+       0.212569,
+       0.245121,
+       0.223198
+      ],
+      "confidence": 0.9654,
+      "text": "Unit"
+     },
+     {
+      "bbox": [
+       0.250861,
+       0.212569,
+       0.269805,
+       0.223198
+      ],
+      "confidence": 0.965,
+      "text": "48"
+     },
+     {
+      "bbox": [
+       0.45752,
+       0.213031,
+       0.525832,
+       0.223198
+      ],
+      "confidence": 0.9629,
+      "text": "Brockton"
+     },
+     {
+      "bbox": [
+       0.616533,
+       0.213031,
+       0.641791,
+       0.223198
+      ],
+      "confidence": 0.9694,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.807118,
+       0.213031,
+       0.855339,
+       0.223198
+      ],
+      "confidence": 0.9631,
+      "text": "02301"
+     },
+     {
+      "bbox": [
+       0.074627,
+       0.24122,
+       0.117107,
+       0.248614
+      ],
+      "confidence": 0.9649,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.074627,
+       0.254159,
+       0.114811,
+       0.267098
+      ],
+      "confidence": 0.6396,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.121699,
+       0.254621,
+       0.195752,
+       0.264325
+      ],
+      "confidence": 0.8986,
+      "text": "555-0159"
+     },
+     {
+      "bbox": [
+       0.075201,
+       0.309612,
+       0.145809,
+       0.317006
+      ],
+      "confidence": 0.9628,
+      "text": "INSURANCE"
+     },
+     {
+      "bbox": [
+       0.149828,
+       0.310074,
+       0.203789,
+       0.317006
+      ],
+      "confidence": 0.4225,
+      "text": "CARRIER"
+     },
+     {
+      "bbox": [
+       0.498278,
+       0.310536,
+       0.549369,
+       0.317006
+      ],
+      "confidence": 0.9501,
+      "text": "MEMBER"
+     },
+     {
+      "bbox": [
+       0.554535,
+       0.310998,
+       0.565442,
+       0.317468
+      ],
+      "confidence": 0.9459,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.074053,
+       0.360906,
+       0.156716,
+       0.369224
+      ],
+      "confidence": 0.9545,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.074627,
+       0.37939,
+       0.140643,
+       0.38586
+      ],
+      "confidence": 0.9495,
+      "text": "REFERRED"
+     },
+     {
+      "bbox": [
+       0.144661,
+       0.37939,
+       0.160161,
+       0.38586
+      ],
+      "confidence": 0.9376,
+      "text": "TO"
+     },
+     {
+      "bbox": [
+       0.164753,
+       0.378928,
+       0.237658,
+       0.38817
+      ],
+      "confidence": 0.9376,
+      "text": "(SPECIALTY)"
+     },
+     {
+      "bbox": [
+       0.556257,
+       0.379852,
+       0.607348,
+       0.386322
+      ],
+      "confidence": 0.9626,
+      "text": "SERVICE"
+     },
+     {
+      "bbox": [
+       0.613088,
+       0.379852,
+       0.687715,
+       0.38817
+      ],
+      "confidence": 0.9576,
+      "text": "REQUESTED"
+     },
+     {
+      "bbox": [
+       0.814581,
+       0.380314,
+       0.870838,
+       0.386322
+      ],
+      "confidence": 0.9527,
+      "text": "PRIORITY"
+     },
+     {
+      "bbox": [
+       0.075201,
+       0.390481,
+       0.187715,
+       0.407116
+      ],
+      "confidence": 0.7993,
+      "text": "Endocrinclogy"
+     },
+     {
+      "bbox": [
+       0.555683,
+       0.390943,
+       0.615959,
+       0.407579
+      ],
+      "confidence": 0.7075,
+      "text": "Consult"
+     },
+     {
+      "bbox": [
+       0.815155,
+       0.393253,
+       0.86682,
+       0.40573
+      ],
+      "confidence": 0.9571,
+      "text": "Urgent"
+     },
+     {
+      "bbox": [
+       0.074053,
+       0.42098,
+       0.124569,
+       0.427911
+      ],
+      "confidence": 0.9683,
+      "text": "REASON"
+     },
+     {
+      "bbox": [
+       0.129162,
+       0.42098,
+       0.15442,
+       0.427911
+      ],
+      "confidence": 0.9667,
+      "text": "FOR"
+     },
+     {
+      "bbox": [
+       0.158439,
+       0.42098,
+       0.222158,
+       0.427911
+      ],
+      "confidence": 0.9631,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.555683,
+       0.421442,
+       0.622273,
+       0.428373
+      ],
+      "confidence": 0.9326,
+      "text": "DIAGNOSIS"
+     },
+     {
+      "bbox": [
+       0.626292,
+       0.421442,
+       0.67279,
+       0.42976
+      ],
+      "confidence": 0.8971,
+      "text": "(ICD-10)"
+     },
+     {
+      "bbox": [
+       0.074627,
+       0.433919,
+       0.11194,
+       0.446858
+      ],
+      "confidence": 0.9658,
+      "text": "Type"
+     },
+     {
+      "bbox": [
+       0.118829,
+       0.434381,
+       0.12744,
+       0.443623
+      ],
+      "confidence": 0.9669,
+      "text": "2"
+     },
+     {
+      "bbox": [
+       0.132606,
+       0.433919,
+       0.203789,
+       0.445471
+      ],
+      "confidence": 0.9557,
+      "text": "diabetes,"
+     },
+     {
+      "bbox": [
+       0.210103,
+       0.434381,
+       0.239954,
+       0.444085
+      ],
+      "confidence": 0.5438,
+      "text": "Alc"
+     },
+     {
+      "bbox": [
+       0.245695,
+       0.433919,
+       0.293341,
+       0.444085
+      ],
+      "confidence": 0.9658,
+      "text": "above"
+     },
+     {
+      "bbox": [
+       0.299082,
+       0.433919,
+       0.331803,
+       0.446858
+      ],
+      "confidence": 0.9658,
+      "text": "goal"
+     },
+     {
+      "bbox": [
+       0.556257,
+       0.434381,
+       0.599885,
+       0.444547
+      ],
+      "confidence": 0.8895,
+      "text": "E11.9"
+     },
+     {
+      "bbox": [
+       0.074053,
+       0.471811,
+       0.162457,
+       0.480591
+      ],
+      "confidence": 0.9618,
+      "text": "REFERRING"
+     },
+     {
+      "bbox": [
+       0.168197,
+       0.472274,
+       0.248565,
+       0.480591
+      ],
+      "confidence": 0.9595,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.074627,
+       0.489834,
+       0.137199,
+       0.497227
+      ],
+      "confidence": 0.9642,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.142365,
+       0.490296,
+       0.175086,
+       0.497227
+      ],
+      "confidence": 0.9585,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.074053,
+       0.503235,
+       0.139495,
+       0.513863
+      ],
+      "confidence": 0.9624,
+      "text": "Jasmine"
+     },
+     {
+      "bbox": [
+       0.145809,
+       0.503697,
+       0.222732,
+       0.516636
+      ],
+      "confidence": 0.9328,
+      "text": "Goldberg,"
+     },
+     {
+      "bbox": [
+       0.230195,
+       0.503235,
+       0.269805,
+       0.513863
+      ],
+      "confidence": 0.9264,
+      "text": "PA-C"
+     },
+     {
+      "bbox": [
+       0.543054,
+       0.490758,
+       0.561424,
+       0.497689
+      ],
+      "confidence": 0.954,
+      "text": "NPI"
+     },
+     {
+      "bbox": [
+       0.543628,
+       0.503697,
+       0.640643,
+       0.514325
+      ],
+      "confidence": 0.9679,
+      "text": "1662994684"
+     },
+     {
+      "bbox": [
+       0.741102,
+       0.532348,
+       0.762916,
+       0.538817
+      ],
+      "confidence": 0.9547,
+      "text": "FAX"
+     },
+     {
+      "bbox": [
+       0.741102,
+       0.545287,
+       0.781286,
+       0.558688
+      ],
+      "confidence": 0.9634,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.788749,
+       0.545749,
+       0.861653,
+       0.555915
+      ],
+      "confidence": 0.9668,
+      "text": "555-0156"
+     },
+     {
+      "bbox": [
+       0.074053,
+       0.531885,
+       0.134902,
+       0.538817
+      ],
+      "confidence": 0.9596,
+      "text": "PRACTICE"
+     },
+     {
+      "bbox": [
+       0.074627,
+       0.544824,
+       0.146958,
+       0.554991
+      ],
+      "confidence": 0.9616,
+      "text": "Riverside"
+     },
+     {
+      "bbox": [
+       0.154994,
+       0.545287,
+       0.211825,
+       0.555453
+      ],
+      "confidence": 0.9678,
+      "text": "Internal"
+     },
+     {
+      "bbox": [
+       0.219288,
+       0.544824,
+       0.288749,
+       0.555453
+      ],
+      "confidence": 0.9673,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.293915,
+       0.545287,
+       0.378875,
+       0.555453
+      ],
+      "confidence": 0.964,
+      "text": "Associates"
+     },
+     {
+      "bbox": [
+       0.54248,
+       0.532348,
+       0.584386,
+       0.539279
+      ],
+      "confidence": 0.9661,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.543054,
+       0.545287,
+       0.582664,
+       0.558226
+      ],
+      "confidence": 0.9459,
+      "text": "(774)"
+     },
+     {
+      "bbox": [
+       0.588978,
+       0.545749,
+       0.663605,
+       0.555453
+      ],
+      "confidence": 0.8363,
+      "text": "555-0159"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.591959,
+       0.116533,
+       0.599353
+      ],
+      "confidence": 0.9623,
+      "text": "Provider"
+     },
+     {
+      "bbox": [
+       0.122273,
+       0.592421,
+       0.181401,
+       0.601664
+      ],
+      "confidence": 0.8776,
+      "text": "signature:"
+     },
+     {
+      "bbox": [
+       0.428817,
+       0.591959,
+       0.456372,
+       0.599815
+      ],
+      "confidence": 0.9596,
+      "text": "Date:"
+     },
+     {
+      "bbox": [
+       0.466131,
+       0.591959,
+       0.535591,
+       0.599815
+      ],
+      "confidence": 0.9601,
+      "text": "2026-12-01"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.61414,
+       0.107348,
+       0.621996
+      ],
+      "confidence": 0.4311,
+      "text": "Plevese"
+     },
+     {
+      "bbox": [
+       0.113088,
+       0.615527,
+       0.14868,
+       0.621996
+      ],
+      "confidence": 0.5236,
+      "text": "atten"
+     },
+     {
+      "bbox": [
+       0.154994,
+       0.61414,
+       0.228473,
+       0.621996
+      ],
+      "confidence": 0.024,
+      "text": "receoatafficn"
+     },
+     {
+      "bbox": [
+       0.233639,
+       0.615989,
+       0.265212,
+       0.622458
+      ],
+      "confidence": 0.6437,
+      "text": "mates"
+     },
+     {
+      "bbox": [
+       0.277842,
+       0.614603,
+       0.298507,
+       0.621996
+      ],
+      "confidence": 0.6643,
+      "text": "abs"
+     },
+     {
+      "bbox": [
+       0.304248,
+       0.614603,
+       0.377727,
+       0.623845
+      ],
+      "confidence": 0.0,
+      "text": "ardbiracirg,"
+     },
+     {
+      "bbox": [
+       0.387486,
+       0.614603,
+       0.405855,
+       0.622458
+      ],
+      "confidence": 0.7908,
+      "text": "Cal"
+     },
+     {
+      "bbox": [
+       0.414466,
+       0.614603,
+       0.432262,
+       0.622458
+      ],
+      "confidence": 0.0,
+      "text": "then"
+     },
+     {
+      "bbox": [
+       0.437428,
+       0.61414,
+       0.477038,
+       0.621996
+      ],
+      "confidence": 0.0,
+      "text": "referce"
+     },
+     {
+      "bbox": [
+       0.485649,
+       0.616913,
+       0.517796,
+       0.622458
+      ],
+      "confidence": 0.4338,
+      "text": "couse"
+     },
+     {
+      "bbox": [
+       0.523536,
+       0.616451,
+       0.552239,
+       0.622458
+      ],
+      "confidence": 0.4317,
+      "text": "nator"
+     },
+     {
+      "bbox": [
+       0.559701,
+       0.616913,
+       0.565442,
+       0.622458
+      ],
+      "confidence": 0.5464,
+      "text": "a"
+     },
+     {
+      "bbox": [
+       0.566016,
+       0.615989,
+       0.581515,
+       0.622458
+      ],
+      "confidence": 0.7309,
+      "text": "0)"
+     },
+     {
+      "bbox": [
+       0.587256,
+       0.615989,
+       0.645235,
+       0.623845
+      ],
+      "confidence": 0.4208,
+      "text": "Gacstors"
+     }
+    ]
+   },
+   "ocr_ms": 1830.326,
+   "page_no": 1,
+   "prepare_ms": 494.567
+  }
+ ],
+ "profile": "fax_fine",
+ "tier": "packets_edge_cases",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0307",
+    "coverage": {
+     "group_number": null,
+     "member_id": null,
+     "payer_id": null,
+     "payer_name": null
+    },
+    "patient": {
+     "address_line": "724 Nolan Camp Unit 48",
+     "birth_date": "1987-06-18",
+     "city": "Brockton",
+     "family_name": "Altenwerth",
+     "given_name": "Pok",
+     "phone": "(351) 555-0159",
+     "postal_code": "02301",
+     "sex": "female",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "urgent",
+     "reason_icd10": [
+      "E11.9"
+     ],
+     "reason_text": "Type 2 diabetes, A1c above goal",
+     "service": "Consult",
+     "specialty": "Endocrinology"
+    },
+    "referrer": {
+     "fax": "(351) 555-0156",
+     "name": "Jasmine Goldberg, PA-C",
+     "npi": "1662994684",
+     "phone": "(774) 555-0159",
+     "practice": "Riverside Internal Medicine Associates"
+    },
+    "synthea_patient_id": "a296a2ba-b1ad-a3c5-d172-aa3dfdbcdab9"
+   }
+  ],
+  "document_id": "doc-42-packets_edge_cases-0006",
+  "expected_missing": [
+   "coverage.member_id"
+  ],
+  "layout": "edge:missing_insurance",
+  "pages": [
+   {
+    "case_id": "case-42-0307",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "packets_edge_cases",
+  "version": "1"
+ }
+}

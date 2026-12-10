@@ -1,0 +1,1428 @@
+{
+ "calls": {
+  "4bc3db0be3603660ee4cbfdc4392c8508add9259dfac1bbd9db7be3daf92d24c": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "member_id": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.416,
+       "y0": 0.303,
+       "y1": 0.313
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(none on file)",
+      "value": "(none on file)"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.29,
+        "x1": 0.353,
+        "y0": 0.258,
+        "y1": 0.268
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Taunton",
+       "value": "Taunton"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.29,
+        "x1": 0.505,
+        "y0": 0.243,
+        "y1": 0.253
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "839 Dietrich Rue Apt 17",
+       "value": "839 Dietrich Rue Apt 17"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.385,
+        "x1": 0.43,
+        "y0": 0.258,
+        "y1": 0.268
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "02718",
+       "value": "02718"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.359,
+        "x1": 0.38,
+        "y0": 0.258,
+        "y1": 0.268
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.381,
+       "y0": 0.198,
+       "y1": 0.208
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1952-08-02",
+      "value": "1952-08-02"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.327,
+       "y0": 0.18,
+       "y1": 0.19
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Mann",
+      "value": "Mann"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.336,
+       "x1": 0.388,
+       "y0": 0.18,
+       "y1": 0.19
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Darius",
+      "value": "Darius"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.411,
+       "y0": 0.228,
+       "y1": 0.238
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(774) 555-0162",
+      "value": "(774) 555-0162"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.326,
+       "y0": 0.212,
+       "y1": 0.222
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Male",
+      "value": "male"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.346,
+       "y0": 0.375,
+       "y1": 0.385
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Routine",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.29,
+        "x1": 0.335,
+        "y0": 0.405,
+        "y1": 0.415
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "I50.9",
+       "value": "I50.9"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.773,
+       "y0": 0.389,
+       "y1": 0.399
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Heart failure follow-up, reduced exercise tolerance",
+      "value": "Heart failure follow-up, reduced exercise tolerance"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.425,
+       "y0": 0.36,
+       "y1": 0.37
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Echocardiogram",
+      "value": "Echocardiogram"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.374,
+       "y0": 0.344,
+       "y1": 0.354
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Cardiology",
+      "value": "Cardiology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.411,
+       "y0": 0.512,
+       "y1": 0.522
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0181",
+      "value": "(508) 555-0181"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.48,
+       "y0": 0.45,
+       "y1": 0.46
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Isaac Quintero, PA-C",
+      "value": "Isaac Quintero, PA-C"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.38,
+       "y0": 0.466,
+       "y1": 0.476
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1824493534",
+      "value": "1824493534"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.411,
+       "y0": 0.497,
+       "y1": 0.507
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(413) 555-0106",
+      "value": "(413) 555-0106"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.506,
+       "y0": 0.481,
+       "y1": 0.491
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Greenfield Medical Group",
+      "value": "Greenfield Medical Group"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001411,
+    "input_tokens": 4940,
+    "latency_ms": 16817,
+    "model": "gpt-6-luna",
+    "output_tokens": 1833
+   }
+  },
+  "758547bad0e63ffcbe5522815b5783d921aead3051ca4f8654d53f78c422927b": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000402,
+    "input_tokens": 3844,
+    "latency_ms": 8335,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "d462a391c510c4a37fa03819a676867c82805efe9f4af31f84ec46e235619c9a": {
+   "format": 1,
+   "output": {
+    "group_number": null,
+    "member_id": null,
+    "patient_birth_date": "1952-08-02",
+    "patient_family_name": "Mann",
+    "patient_given_name": "Darius",
+    "patient_phone": "(774) 555-0162",
+    "referrer_fax": "(508) 555-0181",
+    "referrer_npi": "1824493534",
+    "referrer_phone": "(413) 555-0106"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000398,
+    "input_tokens": 3520,
+    "latency_ms": 2376,
+    "model": "gpt-6-luna",
+    "output_tokens": 92
+   }
+  }
+ },
+ "document_id": "doc-42-packets_edge_cases-0025",
+ "document_sha256": "1845a3fd98cb0e370f16ca7496a8fa1709deb22a652cd00626a6e3ca50937239",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.067738,
+       0.043438,
+       0.145235,
+       0.051294
+      ],
+      "confidence": 0.9436,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.153846,
+       0.0439,
+       0.191734,
+       0.051294
+      ],
+      "confidence": 0.8682,
+      "text": "08:41"
+     },
+     {
+      "bbox": [
+       0.262916,
+       0.0439,
+       0.299082,
+       0.051294
+      ],
+      "confidence": 0.8891,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.311137,
+       0.043438,
+       0.346728,
+       0.053142
+      ],
+      "confidence": 0.9541,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.356487,
+       0.0439,
+       0.417336,
+       0.051294
+      ],
+      "confidence": 0.4083,
+      "text": "555-0181"
+     },
+     {
+      "bbox": [
+       0.426521,
+       0.043438,
+       0.503444,
+       0.051756
+      ],
+      "confidence": 0.9608,
+      "text": "Greenfield"
+     },
+     {
+      "bbox": [
+       0.512629,
+       0.043438,
+       0.566016,
+       0.051756
+      ],
+      "confidence": 0.9608,
+      "text": "Medical"
+     },
+     {
+      "bbox": [
+       0.575201,
+       0.0439,
+       0.613088,
+       0.053142
+      ],
+      "confidence": 0.9606,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.684271,
+       0.044362,
+       0.704937,
+       0.051294
+      ],
+      "confidence": 0.9247,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.717566,
+       0.0439,
+       0.752583,
+       0.053604
+      ],
+      "confidence": 0.9283,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.76349,
+       0.044362,
+       0.82434,
+       0.051756
+      ],
+      "confidence": 0.9608,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.894948,
+       0.0439,
+       0.93341,
+       0.051756
+      ],
+      "confidence": 0.0,
+      "text": "P.a/2"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.074399,
+       0.140069,
+       0.083179
+      ],
+      "confidence": 0.9513,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.150976,
+       0.074861,
+       0.197474,
+       0.083179
+      ],
+      "confidence": 0.9513,
+      "text": "ORDER"
+     },
+     {
+      "bbox": [
+       0.208381,
+       0.073937,
+       0.296785,
+       0.085028
+      ],
+      "confidence": 0.9167,
+      "text": "(OUTGOING)"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.104436,
+       0.11194,
+       0.113216
+      ],
+      "confidence": 0.9608,
+      "text": "Order"
+     },
+     {
+      "bbox": [
+       0.122847,
+       0.104436,
+       0.165327,
+       0.113216
+      ],
+      "confidence": 0.9636,
+      "text": "date:"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.119686,
+       0.11194,
+       0.128928
+      ],
+      "confidence": 0.9663,
+      "text": "Order"
+     },
+     {
+      "bbox": [
+       0.123421,
+       0.120148,
+       0.184845,
+       0.128466
+      ],
+      "confidence": 0.9625,
+      "text": "status:"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.134473,
+       0.112514,
+       0.144177
+      ],
+      "confidence": 0.9618,
+      "text": "Refer"
+     },
+     {
+      "bbox": [
+       0.123995,
+       0.13586,
+       0.147532,
+       0.143715
+      ],
+      "confidence": 0.968,
+      "text": "to:"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.161275,
+       0.138921,
+       0.170518
+      ],
+      "confidence": 0.951,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.7124,
+       0.073937,
+       0.801952,
+       0.083641
+      ],
+      "confidence": 0.9625,
+      "text": "Greenfield"
+     },
+     {
+      "bbox": [
+       0.814007,
+       0.074399,
+       0.877153,
+       0.083179
+      ],
+      "confidence": 0.6195,
+      "text": "Medical"
+     },
+     {
+      "bbox": [
+       0.88806,
+       0.075323,
+       0.93341,
+       0.08549
+      ],
+      "confidence": 0.9672,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.291045,
+       0.104898,
+       0.381171,
+       0.113216
+      ],
+      "confidence": 0.9616,
+      "text": "2026-12-01"
+     },
+     {
+      "bbox": [
+       0.290471,
+       0.119686,
+       0.343858,
+       0.131238
+      ],
+      "confidence": 0.9635,
+      "text": "Signed"
+     },
+     {
+      "bbox": [
+       0.290471,
+       0.135397,
+       0.370838,
+       0.144177
+      ],
+      "confidence": 0.9588,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.382319,
+       0.135397,
+       0.464409,
+       0.146488
+      ],
+      "confidence": 0.9554,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.475316,
+       0.135397,
+       0.529277,
+       0.144177
+      ],
+      "confidence": 0.9658,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.212107,
+       0.100459,
+       0.220425
+      ],
+      "confidence": 0.9603,
+      "text": "Sex:"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.228281,
+       0.102181,
+       0.236137
+      ],
+      "confidence": 0.9589,
+      "text": "Home"
+     },
+     {
+      "bbox": [
+       0.113662,
+       0.226895,
+       0.165327,
+       0.238447
+      ],
+      "confidence": 0.9627,
+      "text": "phone:"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.242606,
+       0.137773,
+       0.251848
+      ],
+      "confidence": 0.9604,
+      "text": "Address:"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.284658,
+       0.149254,
+       0.2939
+      ],
+      "confidence": 0.9651,
+      "text": "COVERAGE"
+     },
+     {
+      "bbox": [
+       0.290471,
+       0.181608,
+       0.330654,
+       0.191774
+      ],
+      "confidence": 0.9613,
+      "text": "Mann,"
+     },
+     {
+      "bbox": [
+       0.34558,
+       0.181146,
+       0.399541,
+       0.189926
+      ],
+      "confidence": 0.9636,
+      "text": "Darius"
+     },
+     {
+      "bbox": [
+       0.291045,
+       0.196858,
+       0.381171,
+       0.205176
+      ],
+      "confidence": 0.5965,
+      "text": "1952-08-02"
+     },
+     {
+      "bbox": [
+       0.291045,
+       0.211645,
+       0.325488,
+       0.220425
+      ],
+      "confidence": 0.9645,
+      "text": "Male"
+     },
+     {
+      "bbox": [
+       0.292193,
+       0.226895,
+       0.332951,
+       0.238447
+      ],
+      "confidence": 0.9491,
+      "text": "(774)"
+     },
+     {
+      "bbox": [
+       0.34558,
+       0.227357,
+       0.418485,
+       0.236137
+      ],
+      "confidence": 0.951,
+      "text": "555-0162"
+     },
+     {
+      "bbox": [
+       0.290471,
+       0.24353,
+       0.316303,
+       0.251848
+      ],
+      "confidence": 0.9666,
+      "text": "839"
+     },
+     {
+      "bbox": [
+       0.32721,
+       0.243068,
+       0.398393,
+       0.251848
+      ],
+      "confidence": 0.9626,
+      "text": "Dietrich"
+     },
+     {
+      "bbox": [
+       0.410448,
+       0.24353,
+       0.43628,
+       0.251848
+      ],
+      "confidence": 0.9621,
+      "text": "Rue"
+     },
+     {
+      "bbox": [
+       0.446613,
+       0.24353,
+       0.472445,
+       0.254159
+      ],
+      "confidence": 0.962,
+      "text": "Apt"
+     },
+     {
+      "bbox": [
+       0.485075,
+       0.24353,
+       0.501148,
+       0.251848
+      ],
+      "confidence": 0.9687,
+      "text": "17"
+     },
+     {
+      "bbox": [
+       0.289897,
+       0.25878,
+       0.358783,
+       0.269409
+      ],
+      "confidence": 0.9552,
+      "text": "Taunton,"
+     },
+     {
+      "bbox": [
+       0.373134,
+       0.259242,
+       0.390356,
+       0.267098
+      ],
+      "confidence": 0.9592,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.400689,
+       0.25878,
+       0.445465,
+       0.26756
+      ],
+      "confidence": 0.9069,
+      "text": "02718"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.303604,
+       0.130884,
+       0.315157
+      ],
+      "confidence": 0.964,
+      "text": "Primary"
+     },
+     {
+      "bbox": [
+       0.141217,
+       0.305915,
+       0.193456,
+       0.315157
+      ],
+      "confidence": 0.9637,
+      "text": "payer:"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.330407,
+       0.117107,
+       0.339187
+      ],
+      "confidence": 0.9638,
+      "text": "ORDER"
+     },
+     {
+      "bbox": [
+       0.129162,
+       0.330407,
+       0.200344,
+       0.339187
+      ],
+      "confidence": 0.9659,
+      "text": "DETAILS"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.348891,
+       0.156142,
+       0.360444
+      ],
+      "confidence": 0.9615,
+      "text": "Specialty:"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.364603,
+       0.137773,
+       0.374307
+      ],
+      "confidence": 0.9552,
+      "text": "Service:"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.379852,
+       0.146958,
+       0.391405
+      ],
+      "confidence": 0.9623,
+      "text": "Priority:"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.396488,
+       0.128014,
+       0.405268
+      ],
+      "confidence": 0.945,
+      "text": "Reason:"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.410813,
+       0.156142,
+       0.422828
+      ],
+      "confidence": 0.7884,
+      "text": "Diagnoses:"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.438078,
+       0.148106,
+       0.446858
+      ],
+      "confidence": 0.9612,
+      "text": "ORDERING"
+     },
+     {
+      "bbox": [
+       0.159587,
+       0.438078,
+       0.24225,
+       0.446396
+      ],
+      "confidence": 0.9642,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.290471,
+       0.349353,
+       0.381171,
+       0.360444
+      ],
+      "confidence": 0.0449,
+      "text": "Cardiology"
+     },
+     {
+      "bbox": [
+       0.290471,
+       0.365065,
+       0.418485,
+       0.376617
+      ],
+      "confidence": 0.9628,
+      "text": "Echocardiogram"
+     },
+     {
+      "bbox": [
+       0.290471,
+       0.380314,
+       0.353042,
+       0.389556
+      ],
+      "confidence": 0.9697,
+      "text": "Routine"
+     },
+     {
+      "bbox": [
+       0.290471,
+       0.39695,
+       0.332951,
+       0.404806
+      ],
+      "confidence": 0.96,
+      "text": "Heart"
+     },
+     {
+      "bbox": [
+       0.34558,
+       0.396026,
+       0.408726,
+       0.405268
+      ],
+      "confidence": 0.9671,
+      "text": "failure"
+     },
+     {
+      "bbox": [
+       0.419633,
+       0.395564,
+       0.506315,
+       0.407116
+      ],
+      "confidence": 0.9301,
+      "text": "follow-up,"
+     },
+     {
+      "bbox": [
+       0.522388,
+       0.396026,
+       0.584386,
+       0.405268
+      ],
+      "confidence": 0.9644,
+      "text": "reduced"
+     },
+     {
+      "bbox": [
+       0.594719,
+       0.396026,
+       0.667623,
+       0.405268
+      ],
+      "confidence": 0.9621,
+      "text": "exercise"
+     },
+     {
+      "bbox": [
+       0.679679,
+       0.396026,
+       0.761194,
+       0.405268
+      ],
+      "confidence": 0.9679,
+      "text": "tolerance"
+     },
+     {
+      "bbox": [
+       0.291045,
+       0.4122,
+       0.334099,
+       0.420518
+      ],
+      "confidence": 0.6551,
+      "text": "150.9"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.457024,
+       0.147532,
+       0.466266
+      ],
+      "confidence": 0.963,
+      "text": "Provider:"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.472736,
+       0.100459,
+       0.481516
+      ],
+      "confidence": 0.9565,
+      "text": "NPI:"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.487985,
+       0.146958,
+       0.496765
+      ],
+      "confidence": 0.9668,
+      "text": "Practice:"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.503235,
+       0.118829,
+       0.512477
+      ],
+      "confidence": 0.9646,
+      "text": "Phone:"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.518946,
+       0.099885,
+       0.527726
+      ],
+      "confidence": 0.9603,
+      "text": "Fax:"
+     },
+     {
+      "bbox": [
+       0.291045,
+       0.457948,
+       0.333525,
+       0.466266
+      ],
+      "confidence": 0.9504,
+      "text": "Isaac"
+     },
+     {
+      "bbox": [
+       0.345006,
+       0.457486,
+       0.423651,
+       0.468115
+      ],
+      "confidence": 0.933,
+      "text": "Quintero,"
+     },
+     {
+      "bbox": [
+       0.438576,
+       0.457948,
+       0.474168,
+       0.465804
+      ],
+      "confidence": 0.911,
+      "text": "PA-C"
+     },
+     {
+      "bbox": [
+       0.290471,
+       0.473198,
+       0.381171,
+       0.481516
+      ],
+      "confidence": 0.9638,
+      "text": "1824493534"
+     },
+     {
+      "bbox": [
+       0.290471,
+       0.487985,
+       0.380023,
+       0.496765
+      ],
+      "confidence": 0.9661,
+      "text": "Greenfield"
+     },
+     {
+      "bbox": [
+       0.39093,
+       0.487985,
+       0.45465,
+       0.497227
+      ],
+      "confidence": 0.9626,
+      "text": "Medical"
+     },
+     {
+      "bbox": [
+       0.465557,
+       0.488447,
+       0.510907,
+       0.499076
+      ],
+      "confidence": 0.9669,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.291619,
+       0.503235,
+       0.332377,
+       0.514787
+      ],
+      "confidence": 0.96,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.345006,
+       0.503697,
+       0.41791,
+       0.512477
+      ],
+      "confidence": 0.96,
+      "text": "555-0106"
+     },
+     {
+      "bbox": [
+       0.291619,
+       0.518946,
+       0.332377,
+       0.530037
+      ],
+      "confidence": 0.9555,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.345006,
+       0.519409,
+       0.41791,
+       0.527726
+      ],
+      "confidence": 0.9555,
+      "text": "555-0181"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.55915,
+       0.17566,
+       0.568854
+      ],
+      "confidence": 0.9503,
+      "text": "Electronically"
+     },
+     {
+      "bbox": [
+       0.184845,
+       0.559612,
+       0.229621,
+       0.568854
+      ],
+      "confidence": 0.967,
+      "text": "signed"
+     },
+     {
+      "bbox": [
+       0.23938,
+       0.560074,
+       0.253731,
+       0.569316
+      ],
+      "confidence": 0.9677,
+      "text": "by"
+     },
+     {
+      "bbox": [
+       0.26349,
+       0.560074,
+       0.30023,
+       0.567006
+      ],
+      "confidence": 0.9675,
+      "text": "Isaac"
+     },
+     {
+      "bbox": [
+       0.308266,
+       0.559612,
+       0.375431,
+       0.568854
+      ],
+      "confidence": 0.9325,
+      "text": "Quintero,"
+     },
+     {
+      "bbox": [
+       0.387486,
+       0.560074,
+       0.417336,
+       0.567006
+      ],
+      "confidence": 0.9193,
+      "text": "PA-C"
+     },
+     {
+      "bbox": [
+       0.425947,
+       0.560998,
+       0.440873,
+       0.567006
+      ],
+      "confidence": 0.9445,
+      "text": "on"
+     },
+     {
+      "bbox": [
+       0.450057,
+       0.560074,
+       0.532721,
+       0.567006
+      ],
+      "confidence": 0.9562,
+      "text": "2026-12-01."
+     },
+     {
+      "bbox": [
+       0.543054,
+       0.559612,
+       0.596441,
+       0.567468
+      ],
+      "confidence": 0.9643,
+      "text": "Printed"
+     },
+     {
+      "bbox": [
+       0.606774,
+       0.559612,
+       0.683123,
+       0.567468
+      ],
+      "confidence": 0.952,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.691734,
+       0.560536,
+       0.735362,
+       0.567468
+      ],
+      "confidence": 0.9469,
+      "text": "08:41."
+     },
+     {
+      "bbox": [
+       0.746269,
+       0.560074,
+       0.844432,
+       0.567468
+      ],
+      "confidence": 0.9626,
+      "text": "CONFIDENTIAL:"
+     },
+     {
+      "bbox": [
+       0.855913,
+       0.559612,
+       0.916762,
+       0.567468
+      ],
+      "confidence": 0.9614,
+      "text": "contains"
+     },
+     {
+      "bbox": [
+       0.067164,
+       0.570702,
+       0.136625,
+       0.579945
+      ],
+      "confidence": 0.9659,
+      "text": "protected"
+     },
+     {
+      "bbox": [
+       0.145235,
+       0.570702,
+       0.190586,
+       0.578558
+      ],
+      "confidence": 0.9642,
+      "text": "health"
+     },
+     {
+      "bbox": [
+       0.200344,
+       0.570702,
+       0.289897,
+       0.578558
+      ],
+      "confidence": 0.9456,
+      "text": "information."
+     }
+    ]
+   },
+   "ocr_ms": 1667.712,
+   "page_no": 1,
+   "prepare_ms": 3706.545
+  }
+ ],
+ "profile": "fax_fine",
+ "tier": "packets_edge_cases",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0332",
+    "coverage": {
+     "group_number": null,
+     "member_id": null,
+     "payer_id": null,
+     "payer_name": null
+    },
+    "patient": {
+     "address_line": "839 Dietrich Rue Apt 17",
+     "birth_date": "1952-08-02",
+     "city": "Taunton",
+     "family_name": "Mann",
+     "given_name": "Darius",
+     "phone": "(774) 555-0162",
+     "postal_code": "02718",
+     "sex": "male",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "I50.9"
+     ],
+     "reason_text": "Heart failure follow-up, reduced exercise tolerance",
+     "service": "Echocardiogram",
+     "specialty": "Cardiology"
+    },
+    "referrer": {
+     "fax": "(508) 555-0181",
+     "name": "Isaac Quintero, PA-C",
+     "npi": "1824493534",
+     "phone": "(413) 555-0106",
+     "practice": "Greenfield Medical Group"
+    },
+    "synthea_patient_id": "9a6523f8-c08c-d0fb-52cb-aaebfb554777"
+   }
+  ],
+  "document_id": "doc-42-packets_edge_cases-0025",
+  "expected_missing": [
+   "coverage.member_id"
+  ],
+  "layout": "edge:missing_insurance",
+  "pages": [
+   {
+    "case_id": "case-42-0332",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "packets_edge_cases",
+  "version": "1"
+ }
+}

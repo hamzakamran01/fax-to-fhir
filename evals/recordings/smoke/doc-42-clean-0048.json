@@ -1,0 +1,1776 @@
+{
+ "calls": {
+  "13c0cdb5516e86505a816553fdc8fd19f95b6e186c7e8fc55c5970a20626daf1": {
+   "format": 1,
+   "output": {
+    "group_number": "20384-119",
+    "member_id": "U22047277",
+    "patient_birth_date": "2002-04-17",
+    "patient_family_name": "Stoltenberg",
+    "patient_given_name": "Sheldon",
+    "patient_phone": "(413) 555-0127",
+    "referrer_fax": "(617) 555-0114",
+    "referrer_npi": "1423884968",
+    "referrer_phone": "(351) 555-0111"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.0004,
+    "input_tokens": 3505,
+    "latency_ms": 1826,
+    "model": "gpt-6-luna",
+    "output_tokens": 100
+   }
+  },
+  "a03ebf586f411ab9828e77c3e1a084549dbcaee65d377ffd14ba480acabf77d7": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.697,
+       "x1": 0.765,
+       "y0": 0.324,
+       "y1": 0.34
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "20384-119",
+      "value": "20384-119"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.432,
+       "x1": 0.504,
+       "y0": 0.324,
+       "y1": 0.34
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "U22047277",
+      "value": "U22047277"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.072,
+       "x1": 0.157,
+       "y0": 0.324,
+       "y1": 0.34
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Cigna Health",
+      "value": "Cigna Health"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.48,
+        "x1": 0.545,
+        "y0": 0.211,
+        "y1": 0.227
+       },
+       "confidence": 1.0,
+       "page": 1,
+       "raw_text": "Fairhaven",
+       "value": "Fairhaven"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.072,
+        "x1": 0.291,
+        "y0": 0.211,
+        "y1": 0.227
+       },
+       "confidence": 1.0,
+       "page": 1,
+       "raw_text": "889 Roberts Gardens Apt 3",
+       "value": "889 Roberts Gardens Apt 3"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.832,
+        "x1": 0.873,
+        "y0": 0.211,
+        "y1": 0.227
+       },
+       "confidence": 1.0,
+       "page": 1,
+       "raw_text": "02711",
+       "value": "02711"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.646,
+        "x1": 0.672,
+        "y0": 0.211,
+        "y1": 0.227
+       },
+       "confidence": 1.0,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.646,
+       "x1": 0.736,
+       "y0": 0.169,
+       "y1": 0.185
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "04/17/2002",
+      "value": "2002-04-17"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.072,
+       "x1": 0.166,
+       "y0": 0.169,
+       "y1": 0.185
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Stoltenberg",
+      "value": "Stoltenberg"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.48,
+       "x1": 0.57,
+       "y0": 0.169,
+       "y1": 0.185
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Sheldon",
+      "value": "Sheldon"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.072,
+       "x1": 0.197,
+       "y0": 0.254,
+       "y1": 0.27
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "(413) 555-0127",
+      "value": "(413) 555-0127"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.832,
+       "x1": 0.866,
+       "y0": 0.169,
+       "y1": 0.185
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Male",
+      "value": "male"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.816,
+       "x1": 0.873,
+       "y0": 0.391,
+       "y1": 0.407
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Routine",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.571,
+        "x1": 0.618,
+        "y0": 0.433,
+        "y1": 0.449
+       },
+       "confidence": 1.0,
+       "page": 1,
+       "raw_text": "D48.5",
+       "value": "D48.5"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.072,
+       "x1": 0.303,
+       "y0": 0.433,
+       "y1": 0.449
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Changing pigmented lesion on back",
+      "value": "Changing pigmented lesion on back"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.571,
+       "x1": 0.617,
+       "y0": 0.391,
+       "y1": 0.407
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Biopsy",
+      "value": "Biopsy"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.072,
+       "x1": 0.158,
+       "y0": 0.391,
+       "y1": 0.407
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Dermatology",
+      "value": "Dermatology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.685,
+       "x1": 0.797,
+       "y0": 0.546,
+       "y1": 0.562
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "(617) 555-0114",
+      "value": "(617) 555-0114"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.072,
+       "x1": 0.193,
+       "y0": 0.504,
+       "y1": 0.52
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Leila Haddad, DO",
+      "value": "Leila Haddad, DO"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.428,
+       "x1": 0.51,
+       "y0": 0.504,
+       "y1": 0.52
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "1423884968",
+      "value": "1423884968"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.429,
+       "x1": 0.54,
+       "y0": 0.546,
+       "y1": 0.562
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "(351) 555-0111",
+      "value": "(351) 555-0111"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.072,
+       "x1": 0.227,
+       "y0": 0.546,
+       "y1": 0.562
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Old Colony Pediatrics",
+      "value": "Old Colony Pediatrics"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001154,
+    "input_tokens": 4981,
+    "latency_ms": 7968,
+    "model": "gpt-6-luna",
+    "output_tokens": 1311
+   }
+  },
+  "b2f5b36022aa27ff064047fda7d889c0c447c2216d1ccec01050774537a2d4cf": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000406,
+    "input_tokens": 3885,
+    "latency_ms": 1972,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  }
+ },
+ "document_id": "doc-42-clean-0048",
+ "document_sha256": "5e26be675306b06532834621d4814e89354f4d14cf89aa948a737d1c7ca1759d",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.065882,
+       0.042273,
+       0.142353,
+       0.049545
+      ],
+      "confidence": 0.9652,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.152353,
+       0.042727,
+       0.189412,
+       0.049545
+      ],
+      "confidence": 0.9687,
+      "text": "15:38"
+     },
+     {
+      "bbox": [
+       0.27,
+       0.042727,
+       0.304706,
+       0.049545
+      ],
+      "confidence": 0.9603,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.318235,
+       0.042273,
+       0.352941,
+       0.051818
+      ],
+      "confidence": 0.9587,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.364118,
+       0.042727,
+       0.424706,
+       0.049545
+      ],
+      "confidence": 0.9648,
+      "text": "555-0114"
+     },
+     {
+      "bbox": [
+       0.434118,
+       0.042273,
+       0.455294,
+       0.049545
+      ],
+      "confidence": 0.9675,
+      "text": "Old"
+     },
+     {
+      "bbox": [
+       0.465294,
+       0.042273,
+       0.511176,
+       0.051818
+      ],
+      "confidence": 0.9674,
+      "text": "Colony"
+     },
+     {
+      "bbox": [
+       0.520588,
+       0.042273,
+       0.596471,
+       0.049545
+      ],
+      "confidence": 0.9643,
+      "text": "Pediatrics"
+     },
+     {
+      "bbox": [
+       0.677059,
+       0.042727,
+       0.697059,
+       0.049545
+      ],
+      "confidence": 0.9637,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.71,
+       0.042273,
+       0.745294,
+       0.051818
+      ],
+      "confidence": 0.9672,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.755882,
+       0.042727,
+       0.817059,
+       0.049545
+      ],
+      "confidence": 0.9672,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.897059,
+       0.042273,
+       0.934706,
+       0.049545
+      ],
+      "confidence": 0.4754,
+      "text": "P.a/1"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.072727,
+       0.227647,
+       0.086818
+      ],
+      "confidence": 0.9666,
+      "text": "OUTPATIENT"
+     },
+     {
+      "bbox": [
+       0.236471,
+       0.072727,
+       0.377059,
+       0.086818
+      ],
+      "confidence": 0.9603,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.385882,
+       0.072727,
+       0.459412,
+       0.086818
+      ],
+      "confidence": 0.963,
+      "text": "FORM"
+     },
+     {
+      "bbox": [
+       0.802353,
+       0.076818,
+       0.822353,
+       0.084545
+      ],
+      "confidence": 0.9622,
+      "text": "Old"
+     },
+     {
+      "bbox": [
+       0.827647,
+       0.076818,
+       0.869412,
+       0.086818
+      ],
+      "confidence": 0.9458,
+      "text": "Colony"
+     },
+     {
+      "bbox": [
+       0.875294,
+       0.076818,
+       0.934706,
+       0.084545
+      ],
+      "confidence": 0.941,
+      "text": "Pediatrics"
+     },
+     {
+      "bbox": [
+       0.064706,
+       0.088636,
+       0.935294,
+       0.100455
+      ],
+      "confidence": 0.3815,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.708235,
+       0.086818,
+       0.741765,
+       0.107273
+      ],
+      "confidence": 0.5053,
+      "text": "(851)"
+     },
+     {
+      "bbox": [
+       0.745882,
+       0.086818,
+       0.803529,
+       0.107273
+      ],
+      "confidence": 0.6385,
+      "text": "555-0111"
+     },
+     {
+      "bbox": [
+       0.816471,
+       0.086818,
+       0.834706,
+       0.107273
+      ],
+      "confidence": 0.8889,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.840588,
+       0.086818,
+       0.874118,
+       0.107273
+      ],
+      "confidence": 0.8832,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.878235,
+       0.086818,
+       0.935882,
+       0.107273
+      ],
+      "confidence": 0.9379,
+      "text": "555-0114"
+     },
+     {
+      "bbox": [
+       0.666471,
+       0.088636,
+       0.704118,
+       0.096364
+      ],
+      "confidence": 0.9685,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.714118,
+       0.089091,
+       0.735882,
+       0.096364
+      ],
+      "confidence": 0.9557,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.745882,
+       0.089091,
+       0.800588,
+       0.096364
+      ],
+      "confidence": 0.9245,
+      "text": "555-0111"
+     },
+     {
+      "bbox": [
+       0.807059,
+       0.092727,
+       0.808235,
+       0.094091
+      ],
+      "confidence": 0.8414,
+      "text": "-"
+     },
+     {
+      "bbox": [
+       0.815294,
+       0.089091,
+       0.836471,
+       0.096364
+      ],
+      "confidence": 0.9669,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.846471,
+       0.089091,
+       0.868235,
+       0.096364
+      ],
+      "confidence": 0.9662,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.878235,
+       0.089091,
+       0.934706,
+       0.096364
+      ],
+      "confidence": 0.9667,
+      "text": "555-0114"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.113636,
+       0.095882,
+       0.120909
+      ],
+      "confidence": 0.9667,
+      "text": "Date:"
+     },
+     {
+      "bbox": [
+       0.102353,
+       0.113182,
+       0.17,
+       0.120909
+      ],
+      "confidence": 0.7289,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.186471,
+       0.113636,
+       0.202941,
+       0.120909
+      ],
+      "confidence": 0.7289,
+      "text": "To:"
+     },
+     {
+      "bbox": [
+       0.21,
+       0.113182,
+       0.271176,
+       0.120909
+      ],
+      "confidence": 0.9666,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.276471,
+       0.113182,
+       0.331176,
+       0.123182
+      ],
+      "confidence": 0.9673,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.336471,
+       0.113182,
+       0.368824,
+       0.120909
+      ],
+      "confidence": 0.8878,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.386471,
+       0.113636,
+       0.410588,
+       0.120909
+      ],
+      "confidence": 0.8878,
+      "text": "Fax:"
+     },
+     {
+      "bbox": [
+       0.417059,
+       0.113182,
+       0.447647,
+       0.123182
+      ],
+      "confidence": 0.9692,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.453529,
+       0.113636,
+       0.510588,
+       0.120909
+      ],
+      "confidence": 0.9668,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.071765,
+       0.138636,
+       0.134706,
+       0.146818
+      ],
+      "confidence": 0.9593,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.140588,
+       0.138636,
+       0.246471,
+       0.146818
+      ],
+      "confidence": 0.9593,
+      "text": "INFORMATION"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.156818,
+       0.102353,
+       0.163636
+      ],
+      "confidence": 0.9664,
+      "text": "LAST"
+     },
+     {
+      "bbox": [
+       0.107059,
+       0.157273,
+       0.140588,
+       0.163636
+      ],
+      "confidence": 0.9622,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.17,
+       0.162941,
+       0.182727
+      ],
+      "confidence": 0.9662,
+      "text": "Stoltenberg"
+     },
+     {
+      "bbox": [
+       0.481765,
+       0.156818,
+       0.515294,
+       0.163636
+      ],
+      "confidence": 0.9698,
+      "text": "FIRST"
+     },
+     {
+      "bbox": [
+       0.52,
+       0.157273,
+       0.554118,
+       0.163636
+      ],
+      "confidence": 0.969,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.646471,
+       0.157273,
+       0.675882,
+       0.163636
+      ],
+      "confidence": 0.9656,
+      "text": "DATE"
+     },
+     {
+      "bbox": [
+       0.680588,
+       0.156818,
+       0.696471,
+       0.163636
+      ],
+      "confidence": 0.9679,
+      "text": "OF"
+     },
+     {
+      "bbox": [
+       0.701765,
+       0.157273,
+       0.736471,
+       0.163636
+      ],
+      "confidence": 0.9651,
+      "text": "BIRTH"
+     },
+     {
+      "bbox": [
+       0.832353,
+       0.156818,
+       0.855882,
+       0.163636
+      ],
+      "confidence": 0.9693,
+      "text": "SEX"
+     },
+     {
+      "bbox": [
+       0.481765,
+       0.17,
+       0.545294,
+       0.18
+      ],
+      "confidence": 0.9622,
+      "text": "Sheldon"
+     },
+     {
+      "bbox": [
+       0.645882,
+       0.17,
+       0.734118,
+       0.18
+      ],
+      "confidence": 0.9641,
+      "text": "04/17/2002"
+     },
+     {
+      "bbox": [
+       0.481176,
+       0.198636,
+       0.507647,
+       0.205455
+      ],
+      "confidence": 0.957,
+      "text": "CITY"
+     },
+     {
+      "bbox": [
+       0.645882,
+       0.198636,
+       0.682353,
+       0.205455
+      ],
+      "confidence": 0.9644,
+      "text": "STATE"
+     },
+     {
+      "bbox": [
+       0.481765,
+       0.211818,
+       0.558824,
+       0.221818
+      ],
+      "confidence": 0.9645,
+      "text": "Fairhaven"
+     },
+     {
+      "bbox": [
+       0.646471,
+       0.212273,
+       0.671765,
+       0.221818
+      ],
+      "confidence": 0.9699,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.072353,
+       0.198636,
+       0.12,
+       0.205455
+      ],
+      "confidence": 0.9502,
+      "text": "STREET"
+     },
+     {
+      "bbox": [
+       0.127647,
+       0.198636,
+       0.181765,
+       0.205455
+      ],
+      "confidence": 0.9673,
+      "text": "ADDRESS"
+     },
+     {
+      "bbox": [
+       0.072353,
+       0.212273,
+       0.101176,
+       0.221818
+      ],
+      "confidence": 0.9693,
+      "text": "889"
+     },
+     {
+      "bbox": [
+       0.108235,
+       0.211818,
+       0.169412,
+       0.221818
+      ],
+      "confidence": 0.9663,
+      "text": "Roberts"
+     },
+     {
+      "bbox": [
+       0.175882,
+       0.211818,
+       0.242941,
+       0.221818
+      ],
+      "confidence": 0.9639,
+      "text": "Gardens"
+     },
+     {
+      "bbox": [
+       0.247647,
+       0.212273,
+       0.274706,
+       0.224545
+      ],
+      "confidence": 0.9675,
+      "text": "Apt"
+     },
+     {
+      "bbox": [
+       0.280588,
+       0.212273,
+       0.289412,
+       0.221818
+      ],
+      "confidence": 0.9685,
+      "text": "3"
+     },
+     {
+      "bbox": [
+       0.832353,
+       0.212273,
+       0.88,
+       0.221818
+      ],
+      "confidence": 0.9623,
+      "text": "02711"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.240455,
+       0.115294,
+       0.247273
+      ],
+      "confidence": 0.9547,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.253636,
+       0.112941,
+       0.266364
+      ],
+      "confidence": 0.9498,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.119412,
+       0.254091,
+       0.193529,
+       0.263636
+      ],
+      "confidence": 0.9673,
+      "text": "555-0127"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.309545,
+       0.143529,
+       0.316364
+      ],
+      "confidence": 0.9559,
+      "text": "INSURANCE"
+     },
+     {
+      "bbox": [
+       0.148235,
+       0.309545,
+       0.202353,
+       0.316364
+      ],
+      "confidence": 0.9677,
+      "text": "CARRIER"
+     },
+     {
+      "bbox": [
+       0.432941,
+       0.31,
+       0.484706,
+       0.316364
+      ],
+      "confidence": 0.9579,
+      "text": "MEMBER"
+     },
+     {
+      "bbox": [
+       0.49,
+       0.31,
+       0.500588,
+       0.316364
+      ],
+      "confidence": 0.9368,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.697647,
+       0.309545,
+       0.741176,
+       0.316364
+      ],
+      "confidence": 0.8962,
+      "text": "GROUP"
+     },
+     {
+      "bbox": [
+       0.745294,
+       0.31,
+       0.752353,
+       0.316364
+      ],
+      "confidence": 0.9305,
+      "text": "#"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.323182,
+       0.118824,
+       0.335909
+      ],
+      "confidence": 0.9607,
+      "text": "Cigna"
+     },
+     {
+      "bbox": [
+       0.125294,
+       0.323182,
+       0.174706,
+       0.333182
+      ],
+      "confidence": 0.9666,
+      "text": "Health"
+     },
+     {
+      "bbox": [
+       0.432941,
+       0.323636,
+       0.523529,
+       0.333182
+      ],
+      "confidence": 0.9283,
+      "text": "U22047277"
+     },
+     {
+      "bbox": [
+       0.698235,
+       0.323636,
+       0.781176,
+       0.333182
+      ],
+      "confidence": 0.9132,
+      "text": "20384-119"
+     },
+     {
+      "bbox": [
+       0.071765,
+       0.360909,
+       0.154706,
+       0.369091
+      ],
+      "confidence": 0.9679,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.379545,
+       0.138824,
+       0.385909
+      ],
+      "confidence": 0.9664,
+      "text": "REFERRED"
+     },
+     {
+      "bbox": [
+       0.142353,
+       0.379091,
+       0.158235,
+       0.385909
+      ],
+      "confidence": 0.9423,
+      "text": "TO"
+     },
+     {
+      "bbox": [
+       0.162941,
+       0.379091,
+       0.237059,
+       0.387727
+      ],
+      "confidence": 0.9643,
+      "text": "(SPECIALTY)"
+     },
+     {
+      "bbox": [
+       0.571765,
+       0.379091,
+       0.623529,
+       0.385909
+      ],
+      "confidence": 0.9632,
+      "text": "SERVICE"
+     },
+     {
+      "bbox": [
+       0.628824,
+       0.379091,
+       0.703529,
+       0.387727
+      ],
+      "confidence": 0.9608,
+      "text": "REQUESTED"
+     },
+     {
+      "bbox": [
+       0.817059,
+       0.379091,
+       0.872941,
+       0.385909
+      ],
+      "confidence": 0.963,
+      "text": "PRIORITY"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.390455,
+       0.173529,
+       0.406818
+      ],
+      "confidence": 0.966,
+      "text": "Dermatology"
+     },
+     {
+      "bbox": [
+       0.572353,
+       0.392273,
+       0.624706,
+       0.405
+      ],
+      "confidence": 0.9648,
+      "text": "Biopsy"
+     },
+     {
+      "bbox": [
+       0.817059,
+       0.392273,
+       0.877059,
+       0.402273
+      ],
+      "confidence": 0.9672,
+      "text": "Routine"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.420909,
+       0.122353,
+       0.427727
+      ],
+      "confidence": 0.969,
+      "text": "REASON"
+     },
+     {
+      "bbox": [
+       0.128235,
+       0.420909,
+       0.152353,
+       0.427727
+      ],
+      "confidence": 0.9612,
+      "text": "FOR"
+     },
+     {
+      "bbox": [
+       0.157647,
+       0.421364,
+       0.221765,
+       0.427727
+      ],
+      "confidence": 0.6778,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.572353,
+       0.420909,
+       0.638235,
+       0.427727
+      ],
+      "confidence": 0.9327,
+      "text": "DIAGNOSIS"
+     },
+     {
+      "bbox": [
+       0.642353,
+       0.420909,
+       0.688824,
+       0.429545
+      ],
+      "confidence": 0.9227,
+      "text": "(ICD-10)"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.434091,
+       0.147647,
+       0.446818
+      ],
+      "confidence": 0.968,
+      "text": "Changing"
+     },
+     {
+      "bbox": [
+       0.155294,
+       0.434091,
+       0.236471,
+       0.446818
+      ],
+      "confidence": 0.9638,
+      "text": "pigmented"
+     },
+     {
+      "bbox": [
+       0.244118,
+       0.434091,
+       0.288824,
+       0.444091
+      ],
+      "confidence": 0.9581,
+      "text": "lesion"
+     },
+     {
+      "bbox": [
+       0.295294,
+       0.436818,
+       0.313529,
+       0.444091
+      ],
+      "confidence": 0.965,
+      "text": "on"
+     },
+     {
+      "bbox": [
+       0.321176,
+       0.434091,
+       0.357647,
+       0.444091
+      ],
+      "confidence": 0.9665,
+      "text": "back"
+     },
+     {
+      "bbox": [
+       0.572353,
+       0.434545,
+       0.618235,
+       0.444091
+      ],
+      "confidence": 0.9172,
+      "text": "D48.5"
+     },
+     {
+      "bbox": [
+       0.071765,
+       0.472273,
+       0.160588,
+       0.480455
+      ],
+      "confidence": 0.9603,
+      "text": "REFERRING"
+     },
+     {
+      "bbox": [
+       0.167059,
+       0.472273,
+       0.247059,
+       0.480455
+      ],
+      "confidence": 0.9658,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.490455,
+       0.135294,
+       0.497273
+      ],
+      "confidence": 0.9659,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.140588,
+       0.490909,
+       0.174118,
+       0.497273
+      ],
+      "confidence": 0.9662,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.429412,
+       0.490909,
+       0.447059,
+       0.497273
+      ],
+      "confidence": 0.9567,
+      "text": "NPI"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.503636,
+       0.11,
+       0.513636
+      ],
+      "confidence": 0.9647,
+      "text": "Leila"
+     },
+     {
+      "bbox": [
+       0.116471,
+       0.503636,
+       0.181765,
+       0.515455
+      ],
+      "confidence": 0.9624,
+      "text": "Haddad,"
+     },
+     {
+      "bbox": [
+       0.189412,
+       0.504091,
+       0.214118,
+       0.513636
+      ],
+      "confidence": 0.9609,
+      "text": "DO"
+     },
+     {
+      "bbox": [
+       0.429412,
+       0.504091,
+       0.527059,
+       0.513636
+      ],
+      "confidence": 0.9657,
+      "text": "1423884968"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.528636,
+       0.133529,
+       0.543636
+      ],
+      "confidence": 0.9638,
+      "text": "PRACTICE"
+     },
+     {
+      "bbox": [
+       0.429412,
+       0.532273,
+       0.471176,
+       0.539091
+      ],
+      "confidence": 0.9679,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.684706,
+       0.532727,
+       0.705882,
+       0.539091
+      ],
+      "confidence": 0.9668,
+      "text": "FAX"
+     },
+     {
+      "bbox": [
+       0.072353,
+       0.545455,
+       0.098824,
+       0.555455
+      ],
+      "confidence": 0.9699,
+      "text": "Old"
+     },
+     {
+      "bbox": [
+       0.105882,
+       0.545455,
+       0.160588,
+       0.558182
+      ],
+      "confidence": 0.9699,
+      "text": "Colony"
+     },
+     {
+      "bbox": [
+       0.167059,
+       0.545455,
+       0.244118,
+       0.555455
+      ],
+      "confidence": 0.9671,
+      "text": "Pediatrics"
+     },
+     {
+      "bbox": [
+       0.429412,
+       0.545455,
+       0.468824,
+       0.558182
+      ],
+      "confidence": 0.9678,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.475294,
+       0.545909,
+       0.547647,
+       0.555455
+      ],
+      "confidence": 0.961,
+      "text": "555-0111"
+     },
+     {
+      "bbox": [
+       0.684706,
+       0.545455,
+       0.724118,
+       0.558182
+      ],
+      "confidence": 0.9693,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.730588,
+       0.545909,
+       0.804118,
+       0.555455
+      ],
+      "confidence": 0.9683,
+      "text": "555-0114"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.592273,
+       0.115294,
+       0.6
+      ],
+      "confidence": 0.9668,
+      "text": "Provider"
+     },
+     {
+      "bbox": [
+       0.120588,
+       0.592273,
+       0.179412,
+       0.602273
+      ],
+      "confidence": 0.9657,
+      "text": "signature:"
+     },
+     {
+      "bbox": [
+       0.428824,
+       0.592727,
+       0.459412,
+       0.6
+      ],
+      "confidence": 0.9619,
+      "text": "Date:"
+     },
+     {
+      "bbox": [
+       0.466471,
+       0.592273,
+       0.534118,
+       0.6
+      ],
+      "confidence": 0.9619,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.615,
+       0.105882,
+       0.622727
+      ],
+      "confidence": 0.9686,
+      "text": "Please"
+     },
+     {
+      "bbox": [
+       0.111176,
+       0.615,
+       0.147059,
+       0.622727
+      ],
+      "confidence": 0.9618,
+      "text": "attach"
+     },
+     {
+      "bbox": [
+       0.153529,
+       0.615909,
+       0.190588,
+       0.622727
+      ],
+      "confidence": 0.9662,
+      "text": "recent"
+     },
+     {
+      "bbox": [
+       0.195294,
+       0.615,
+       0.227059,
+       0.622727
+      ],
+      "confidence": 0.9642,
+      "text": "office"
+     },
+     {
+      "bbox": [
+       0.232941,
+       0.615909,
+       0.267647,
+       0.624091
+      ],
+      "confidence": 0.9663,
+      "text": "notes,"
+     },
+     {
+      "bbox": [
+       0.274706,
+       0.615,
+       0.298235,
+       0.622727
+      ],
+      "confidence": 0.9632,
+      "text": "labs"
+     },
+     {
+      "bbox": [
+       0.303529,
+       0.615,
+       0.324706,
+       0.622727
+      ],
+      "confidence": 0.9679,
+      "text": "and"
+     },
+     {
+      "bbox": [
+       0.331176,
+       0.615,
+       0.380588,
+       0.625
+      ],
+      "confidence": 0.9619,
+      "text": "imaging."
+     },
+     {
+      "bbox": [
+       0.386471,
+       0.615,
+       0.408824,
+       0.622727
+      ],
+      "confidence": 0.9685,
+      "text": "Call"
+     },
+     {
+      "bbox": [
+       0.413529,
+       0.615909,
+       0.432353,
+       0.622727
+      ],
+      "confidence": 0.9694,
+      "text": "the"
+     },
+     {
+      "bbox": [
+       0.437647,
+       0.615,
+       0.48,
+       0.622727
+      ],
+      "confidence": 0.9679,
+      "text": "referral"
+     },
+     {
+      "bbox": [
+       0.485294,
+       0.615,
+       0.553529,
+       0.622727
+      ],
+      "confidence": 0.9656,
+      "text": "coordinator"
+     },
+     {
+      "bbox": [
+       0.558235,
+       0.615,
+       0.581765,
+       0.622727
+      ],
+      "confidence": 0.9702,
+      "text": "with"
+     },
+     {
+      "bbox": [
+       0.587647,
+       0.615,
+       0.648824,
+       0.625
+      ],
+      "confidence": 0.9697,
+      "text": "questions."
+     }
+    ]
+   },
+   "ocr_ms": 2305.837,
+   "page_no": 1,
+   "prepare_ms": 387.346
+  }
+ ],
+ "profile": "none",
+ "tier": "clean",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0048",
+    "coverage": {
+     "group_number": "20384-119",
+     "member_id": "U22047277",
+     "payer_id": "payer:cigna",
+     "payer_name": "Cigna Health"
+    },
+    "patient": {
+     "address_line": "889 Roberts Gardens Apt 3",
+     "birth_date": "2002-04-17",
+     "city": "Fairhaven",
+     "family_name": "Stoltenberg",
+     "given_name": "Sheldon",
+     "phone": "(413) 555-0127",
+     "postal_code": "02711",
+     "sex": "male",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "D48.5"
+     ],
+     "reason_text": "Changing pigmented lesion on back",
+     "service": "Biopsy",
+     "specialty": "Dermatology"
+    },
+    "referrer": {
+     "fax": "(617) 555-0114",
+     "name": "Leila Haddad, DO",
+     "npi": "1423884968",
+     "phone": "(351) 555-0111",
+     "practice": "Old Colony Pediatrics"
+    },
+    "synthea_patient_id": "d25deaa9-e42d-6346-f328-481a382e8e88"
+   }
+  ],
+  "document_id": "doc-42-clean-0048",
+  "expected_missing": [],
+  "layout": "boxed_form",
+  "pages": [
+   {
+    "case_id": "case-42-0048",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "clean",
+  "version": "1"
+ }
+}

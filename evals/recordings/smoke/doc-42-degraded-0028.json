@@ -1,0 +1,1536 @@
+{
+ "calls": {
+  "134e15b51430e2fc248ecab498552165a4d3d16cbe0aceabcd9f7b7992952190": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.567,
+       "x1": 0.641,
+       "y0": 0.452,
+       "y1": 0.469
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "49289-595",
+      "value": "49289-595"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.431,
+       "x1": 0.52,
+       "y0": 0.452,
+       "y1": 0.469
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "6FE4JI7EC26",
+      "value": "6FE4JI7EC26"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.173,
+       "x1": 0.243,
+       "y0": 0.452,
+       "y1": 0.469
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Medicare",
+      "value": "Medicare"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.072,
+        "x1": 0.137,
+        "y0": 0.43,
+        "y1": 0.446
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Needham",
+       "value": "Needham"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.501,
+        "x1": 0.849,
+        "y0": 0.406,
+        "y1": 0.422
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "438 Schowalter Bypass",
+       "value": "438 Schowalter Bypass"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.184,
+        "x1": 0.23,
+        "y0": 0.43,
+        "y1": 0.446
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "02494",
+       "value": "02494"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.155,
+        "x1": 0.174,
+        "y0": 0.43,
+        "y1": 0.446
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.322,
+       "x1": 0.424,
+       "y0": 0.273,
+       "y1": 0.29
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "03/28/1945",
+      "value": "1945-03-28"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.321,
+       "x1": 0.362,
+       "y0": 0.251,
+       "y1": 0.268
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Ortiz",
+      "value": "Ortiz"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.405,
+       "x1": 0.469,
+       "y0": 0.251,
+       "y1": 0.268
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Rosario",
+      "value": "Rosario"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.345,
+       "x1": 0.466,
+       "y0": 0.406,
+       "y1": 0.422
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0146",
+      "value": "(508) 555-0146"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.505,
+       "x1": 0.54,
+       "y0": 0.273,
+       "y1": 0.29
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Male",
+      "value": "male"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.322,
+       "x1": 0.392,
+       "y0": 0.295,
+       "y1": 0.311
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Routine",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.589,
+        "x1": 0.647,
+        "y0": 0.383,
+        "y1": 0.399
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "N18.30",
+       "value": "N18.30"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.25,
+       "x1": 0.526,
+       "y0": 0.383,
+       "y1": 0.399
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "CKD stage 3, rising creatinine",
+      "value": "CKD stage 3, rising creatinine"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.839,
+       "x1": 0.897,
+       "y0": 0.36,
+       "y1": 0.376
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "consult",
+      "value": "consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.206,
+       "x1": 0.3,
+       "y0": 0.198,
+       "y1": 0.213
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Nephrology",
+      "value": "Nephrology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.52,
+       "x1": 0.626,
+       "y0": 0.106,
+       "y1": 0.12
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(339) 555-0189",
+      "value": "(339) 555-0189"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.072,
+       "x1": 0.231,
+       "y0": 0.575,
+       "y1": 0.592
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Amara Mbeki, NP",
+      "value": "Amara Mbeki, NP"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.113,
+       "x1": 0.2,
+       "y0": 0.595,
+       "y1": 0.612
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1326773607",
+      "value": "1326773607"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.343,
+       "x1": 0.453,
+       "y0": 0.106,
+       "y1": 0.12
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(351) 555-0136",
+      "value": "(351) 555-0136"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.072,
+       "x1": 0.283,
+       "y0": 0.616,
+       "y1": 0.633
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Maple Street Pediatrics",
+      "value": "Maple Street Pediatrics"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001154,
+    "input_tokens": 4946,
+    "latency_ms": 8446,
+    "model": "gpt-6-luna",
+    "output_tokens": 1319
+   }
+  },
+  "b85544f72ac9787274f0d2a6f3b93c4cde257dba273f2e3d72cb09e2eda3e930": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000403,
+    "input_tokens": 3850,
+    "latency_ms": 1841,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "db6f406b6a4f03f5e88623d1983d454a852ced1f39741b87d45e62d21a7a44c4": {
+   "format": 1,
+   "output": {
+    "group_number": "49289-595",
+    "member_id": "6FE4J17EC26",
+    "patient_birth_date": "1945-03-28",
+    "patient_family_name": "Ortiz",
+    "patient_given_name": "Rosario",
+    "patient_phone": "(508) 555-0146",
+    "referrer_fax": "(339) 555-0189",
+    "referrer_npi": "1326773607",
+    "referrer_phone": "(351) 555-0136"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000403,
+    "input_tokens": 3520,
+    "latency_ms": 2117,
+    "model": "gpt-6-luna",
+    "output_tokens": 101
+   }
+  }
+ },
+ "document_id": "doc-42-degraded-0028",
+ "document_sha256": "1428e71bec0ced46902d807e3751bf83bd6550e825336fd07cad9ba3ae18d6e0",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.072562,
+       0.049038,
+       0.148526,
+       0.056829
+      ],
+      "confidence": 0.8962,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.157029,
+       0.049496,
+       0.194444,
+       0.056829
+      ],
+      "confidence": 0.9576,
+      "text": "16:46"
+     },
+     {
+      "bbox": [
+       0.267574,
+       0.049496,
+       0.302721,
+       0.056829
+      ],
+      "confidence": 0.9676,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.314626,
+       0.049038,
+       0.349206,
+       0.057745
+      ],
+      "confidence": 0.9683,
+      "text": "(339)"
+     },
+     {
+      "bbox": [
+       0.359977,
+       0.049496,
+       0.420068,
+       0.056829
+      ],
+      "confidence": 0.9639,
+      "text": "555-0189"
+     },
+     {
+      "bbox": [
+       0.429138,
+       0.049038,
+       0.466553,
+       0.058662
+      ],
+      "confidence": 0.9567,
+      "text": "Maple"
+     },
+     {
+      "bbox": [
+       0.475624,
+       0.049496,
+       0.519274,
+       0.056829
+      ],
+      "confidence": 0.9672,
+      "text": "Street"
+     },
+     {
+      "bbox": [
+       0.529478,
+       0.049038,
+       0.604875,
+       0.056829
+      ],
+      "confidence": 0.9613,
+      "text": "Pediatrics"
+     },
+     {
+      "bbox": [
+       0.679138,
+       0.049496,
+       0.69898,
+       0.05637
+      ],
+      "confidence": 0.9276,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.710884,
+       0.049038,
+       0.746032,
+       0.058203
+      ],
+      "confidence": 0.783,
+      "text": "(413}"
+     },
+     {
+      "bbox": [
+       0.755669,
+       0.049496,
+       0.816327,
+       0.056829
+      ],
+      "confidence": 0.929,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.888889,
+       0.049038,
+       0.926871,
+       0.05637
+      ],
+      "confidence": 0.0,
+      "text": "P.a/1"
+     },
+     {
+      "bbox": [
+       0.314059,
+       0.080202,
+       0.404762,
+       0.096242
+      ],
+      "confidence": 0.9556,
+      "text": "MAPLE"
+     },
+     {
+      "bbox": [
+       0.418367,
+       0.079743,
+       0.518141,
+       0.096242
+      ],
+      "confidence": 0.9556,
+      "text": "STREET"
+     },
+     {
+      "bbox": [
+       0.528912,
+       0.080202,
+       0.683673,
+       0.095784
+      ],
+      "confidence": 0.9606,
+      "text": "PEDIATRICS"
+     },
+     {
+      "bbox": [
+       0.344671,
+       0.108158,
+       0.386054,
+       0.116865
+      ],
+      "confidence": 0.9661,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.392857,
+       0.108616,
+       0.426871,
+       0.117782
+      ],
+      "confidence": 0.9664,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.433107,
+       0.108616,
+       0.496599,
+       0.116865
+      ],
+      "confidence": 0.9633,
+      "text": "555-0136"
+     },
+     {
+      "bbox": [
+       0.50737,
+       0.108158,
+       0.50907,
+       0.118698
+      ],
+      "confidence": 0.9625,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.520408,
+       0.108616,
+       0.544218,
+       0.116865
+      ],
+      "confidence": 0.9625,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.549887,
+       0.108616,
+       0.5839,
+       0.117782
+      ],
+      "confidence": 0.951,
+      "text": "(339)"
+     },
+     {
+      "bbox": [
+       0.590703,
+       0.108616,
+       0.654195,
+       0.116865
+      ],
+      "confidence": 0.951,
+      "text": "555-0189"
+     },
+     {
+      "bbox": [
+       0.074263,
+       0.148488,
+       0.172336,
+       0.160403
+      ],
+      "confidence": 0.9666,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.072562,
+       0.176902,
+       0.162698,
+       0.188359
+      ],
+      "confidence": 0.9645,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.169501,
+       0.176902,
+       0.251134,
+       0.191109
+      ],
+      "confidence": 0.9673,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.258503,
+       0.176902,
+       0.30839,
+       0.188359
+      ],
+      "confidence": 0.9673,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.073129,
+       0.197525,
+       0.143991,
+       0.208524
+      ],
+      "confidence": 0.9668,
+      "text": "Referral"
+     },
+     {
+      "bbox": [
+       0.151927,
+       0.197067,
+       0.211451,
+       0.209899
+      ],
+      "confidence": 0.9641,
+      "text": "Intake,"
+     },
+     {
+      "bbox": [
+       0.219955,
+       0.197525,
+       0.32483,
+       0.211274
+      ],
+      "confidence": 0.9655,
+      "text": "Nephrology"
+     },
+     {
+      "bbox": [
+       0.072562,
+       0.217232,
+       0.102608,
+       0.228231
+      ],
+      "confidence": 0.964,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.109977,
+       0.21769,
+       0.155329,
+       0.230064
+      ],
+      "confidence": 0.9473,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.163265,
+       0.217232,
+       0.246032,
+       0.228231
+      ],
+      "confidence": 0.9473,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.072562,
+       0.252062,
+       0.104875,
+       0.262145
+      ],
+      "confidence": 0.9501,
+      "text": "RE:"
+     },
+     {
+      "bbox": [
+       0.322562,
+       0.251604,
+       0.370181,
+       0.26352
+      ],
+      "confidence": 0.9646,
+      "text": "Ortiz,"
+     },
+     {
+      "bbox": [
+       0.379252,
+       0.251604,
+       0.446145,
+       0.261687
+      ],
+      "confidence": 0.9662,
+      "text": "Rosario"
+     },
+     {
+      "bbox": [
+       0.073129,
+       0.270852,
+       0.122449,
+       0.288268
+      ],
+      "confidence": 0.9628,
+      "text": "DOB:"
+     },
+     {
+      "bbox": [
+       0.323129,
+       0.273144,
+       0.422902,
+       0.28506
+      ],
+      "confidence": 0.8867,
+      "text": "03/28/1945"
+     },
+     {
+      "bbox": [
+       0.447846,
+       0.273602,
+       0.485261,
+       0.284143
+      ],
+      "confidence": 0.8004,
+      "text": "Sex:"
+     },
+     {
+      "bbox": [
+       0.493764,
+       0.272686,
+       0.536848,
+       0.284143
+      ],
+      "confidence": 0.9649,
+      "text": "Male"
+     },
+     {
+      "bbox": [
+       0.073129,
+       0.293309,
+       0.152494,
+       0.310266
+      ],
+      "confidence": 0.9615,
+      "text": "Priority:"
+     },
+     {
+      "bbox": [
+       0.323129,
+       0.295142,
+       0.391156,
+       0.306141
+      ],
+      "confidence": 0.962,
+      "text": "Routine"
+     },
+     {
+      "bbox": [
+       0.073129,
+       0.329056,
+       0.114512,
+       0.339597
+      ],
+      "confidence": 0.966,
+      "text": "Dear"
+     },
+     {
+      "bbox": [
+       0.122449,
+       0.328598,
+       0.214286,
+       0.342346
+      ],
+      "confidence": 0.9601,
+      "text": "Colleague,"
+     },
+     {
+      "bbox": [
+       0.073129,
+       0.358387,
+       0.077664,
+       0.368928
+      ],
+      "confidence": 0.6903,
+      "text": "I"
+     },
+     {
+      "bbox": [
+       0.085034,
+       0.361595,
+       0.110544,
+       0.368928
+      ],
+      "confidence": 0.6903,
+      "text": "am"
+     },
+     {
+      "bbox": [
+       0.117347,
+       0.358387,
+       0.197279,
+       0.372136
+      ],
+      "confidence": 0.953,
+      "text": "referring"
+     },
+     {
+      "bbox": [
+       0.204649,
+       0.358845,
+       0.270975,
+       0.368928
+      ],
+      "confidence": 0.9662,
+      "text": "Rosario"
+     },
+     {
+      "bbox": [
+       0.278912,
+       0.358387,
+       0.326531,
+       0.371219
+      ],
+      "confidence": 0.9627,
+      "text": "Ortiz,"
+     },
+     {
+      "bbox": [
+       0.335034,
+       0.361595,
+       0.344104,
+       0.368928
+      ],
+      "confidence": 0.9684,
+      "text": "a"
+     },
+     {
+      "bbox": [
+       0.351474,
+       0.357929,
+       0.45068,
+       0.372136
+      ],
+      "confidence": 0.9596,
+      "text": "81-year-old"
+     },
+     {
+      "bbox": [
+       0.457483,
+       0.358845,
+       0.524376,
+       0.371677
+      ],
+      "confidence": 0.9649,
+      "text": "patient,"
+     },
+     {
+      "bbox": [
+       0.532313,
+       0.359303,
+       0.548753,
+       0.368928
+      ],
+      "confidence": 0.9629,
+      "text": "to"
+     },
+     {
+      "bbox": [
+       0.554989,
+       0.361137,
+       0.595238,
+       0.371677
+      ],
+      "confidence": 0.9667,
+      "text": "your"
+     },
+     {
+      "bbox": [
+       0.602041,
+       0.357929,
+       0.705782,
+       0.372136
+      ],
+      "confidence": 0.9578,
+      "text": "Nephrology"
+     },
+     {
+      "bbox": [
+       0.712585,
+       0.358845,
+       0.774943,
+       0.368928
+      ],
+      "confidence": 0.9641,
+      "text": "service"
+     },
+     {
+      "bbox": [
+       0.782313,
+       0.357929,
+       0.807256,
+       0.368928
+      ],
+      "confidence": 0.9655,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.814059,
+       0.357929,
+       0.882086,
+       0.368928
+      ],
+      "confidence": 0.9442,
+      "text": "consult."
+     },
+     {
+      "bbox": [
+       0.073129,
+       0.378093,
+       0.135488,
+       0.389551
+      ],
+      "confidence": 0.963,
+      "text": "Reason"
+     },
+     {
+      "bbox": [
+       0.142857,
+       0.377635,
+       0.1678,
+       0.389093
+      ],
+      "confidence": 0.9668,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.174036,
+       0.377635,
+       0.246599,
+       0.389093
+      ],
+      "confidence": 0.9587,
+      "text": "referral:"
+     },
+     {
+      "bbox": [
+       0.254535,
+       0.378093,
+       0.294218,
+       0.389093
+      ],
+      "confidence": 0.9688,
+      "text": "CKD"
+     },
+     {
+      "bbox": [
+       0.301587,
+       0.37901,
+       0.348639,
+       0.391842
+      ],
+      "confidence": 0.9662,
+      "text": "stage"
+     },
+     {
+      "bbox": [
+       0.355442,
+       0.378093,
+       0.369615,
+       0.390467
+      ],
+      "confidence": 0.9693,
+      "text": "3,"
+     },
+     {
+      "bbox": [
+       0.378118,
+       0.378093,
+       0.428005,
+       0.391842
+      ],
+      "confidence": 0.9638,
+      "text": "rising"
+     },
+     {
+      "bbox": [
+       0.434807,
+       0.378093,
+       0.524943,
+       0.389093
+      ],
+      "confidence": 0.9234,
+      "text": "creatinine"
+     },
+     {
+      "bbox": [
+       0.53288,
+       0.378093,
+       0.600907,
+       0.390467
+      ],
+      "confidence": 0.915,
+      "text": "(ICD-10"
+     },
+     {
+      "bbox": [
+       0.608277,
+       0.378093,
+       0.68424,
+       0.390467
+      ],
+      "confidence": 0.9044,
+      "text": "N18.30)."
+     },
+     {
+      "bbox": [
+       0.071995,
+       0.407424,
+       0.104308,
+       0.418423
+      ],
+      "confidence": 0.9677,
+      "text": "The"
+     },
+     {
+      "bbox": [
+       0.111111,
+       0.407883,
+       0.174603,
+       0.421173
+      ],
+      "confidence": 0.9672,
+      "text": "patient"
+     },
+     {
+      "bbox": [
+       0.180839,
+       0.410632,
+       0.211451,
+       0.418423
+      ],
+      "confidence": 0.9652,
+      "text": "can"
+     },
+     {
+      "bbox": [
+       0.217687,
+       0.407424,
+       0.238662,
+       0.418423
+      ],
+      "confidence": 0.9651,
+      "text": "be"
+     },
+     {
+      "bbox": [
+       0.245465,
+       0.407424,
+       0.316893,
+       0.418423
+      ],
+      "confidence": 0.9643,
+      "text": "reached"
+     },
+     {
+      "bbox": [
+       0.324263,
+       0.408799,
+       0.34127,
+       0.417965
+      ],
+      "confidence": 0.9664,
+      "text": "at"
+     },
+     {
+      "bbox": [
+       0.347506,
+       0.407424,
+       0.392857,
+       0.419798
+      ],
+      "confidence": 0.9515,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.401361,
+       0.407424,
+       0.488095,
+       0.418423
+      ],
+      "confidence": 0.9605,
+      "text": "555-0146."
+     },
+     {
+      "bbox": [
+       0.495465,
+       0.407883,
+       0.547619,
+       0.418423
+      ],
+      "confidence": 0.9647,
+      "text": "Home"
+     },
+     {
+      "bbox": [
+       0.553855,
+       0.407424,
+       0.629252,
+       0.418423
+      ],
+      "confidence": 0.9589,
+      "text": "address:"
+     },
+     {
+      "bbox": [
+       0.636621,
+       0.407424,
+       0.668367,
+       0.418423
+      ],
+      "confidence": 0.9315,
+      "text": "438"
+     },
+     {
+      "bbox": [
+       0.675737,
+       0.407424,
+       0.776077,
+       0.418423
+      ],
+      "confidence": 0.9245,
+      "text": "Schowalter"
+     },
+     {
+      "bbox": [
+       0.783447,
+       0.407883,
+       0.849206,
+       0.421173
+      ],
+      "confidence": 0.9565,
+      "text": "Bypass,"
+     },
+     {
+      "bbox": [
+       0.073129,
+       0.427131,
+       0.162132,
+       0.439505
+      ],
+      "confidence": 0.9683,
+      "text": "Needham,"
+     },
+     {
+      "bbox": [
+       0.170635,
+       0.427589,
+       0.20068,
+       0.43813
+      ],
+      "confidence": 0.9502,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.206916,
+       0.427131,
+       0.26644,
+       0.43813
+      ],
+      "confidence": 0.9502,
+      "text": "02494."
+     },
+     {
+      "bbox": [
+       0.073129,
+       0.456462,
+       0.164966,
+       0.467003
+      ],
+      "confidence": 0.9611,
+      "text": "Insurance:"
+     },
+     {
+      "bbox": [
+       0.174036,
+       0.456004,
+       0.261338,
+       0.468378
+      ],
+      "confidence": 0.9647,
+      "text": "Medicare,"
+     },
+     {
+      "bbox": [
+       0.269274,
+       0.456004,
+       0.342971,
+       0.467003
+      ],
+      "confidence": 0.9591,
+      "text": "member"
+     },
+     {
+      "bbox": [
+       0.349206,
+       0.456462,
+       0.368481,
+       0.467003
+      ],
+      "confidence": 0.9329,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.376984,
+       0.456462,
+       0.501134,
+       0.469294
+      ],
+      "confidence": 0.5698,
+      "text": "GFE4JI7EC26,"
+     },
+     {
+      "bbox": [
+       0.508503,
+       0.459212,
+       0.560658,
+       0.469753
+      ],
+      "confidence": 0.9309,
+      "text": "group"
+     },
+     {
+      "bbox": [
+       0.568027,
+       0.456462,
+       0.667234,
+       0.467003
+      ],
+      "confidence": 0.9237,
+      "text": "49289-595."
+     },
+     {
+      "bbox": [
+       0.073129,
+       0.485793,
+       0.150794,
+       0.49725
+      ],
+      "confidence": 0.9646,
+      "text": "Relevant"
+     },
+     {
+      "bbox": [
+       0.157029,
+       0.485793,
+       0.204649,
+       0.496792
+      ],
+      "confidence": 0.9672,
+      "text": "office"
+     },
+     {
+      "bbox": [
+       0.210884,
+       0.487168,
+       0.258503,
+       0.49725
+      ],
+      "confidence": 0.9567,
+      "text": "notes"
+     },
+     {
+      "bbox": [
+       0.26644,
+       0.488543,
+       0.293651,
+       0.49725
+      ],
+      "confidence": 0.9616,
+      "text": "are"
+     },
+     {
+      "bbox": [
+       0.301587,
+       0.485335,
+       0.379252,
+       0.49725
+      ],
+      "confidence": 0.9616,
+      "text": "available"
+     },
+     {
+      "bbox": [
+       0.386621,
+       0.488543,
+       0.407029,
+       0.49725
+      ],
+      "confidence": 0.9631,
+      "text": "on"
+     },
+     {
+      "bbox": [
+       0.413832,
+       0.486709,
+       0.485828,
+       0.499542
+      ],
+      "confidence": 0.963,
+      "text": "request."
+     },
+     {
+      "bbox": [
+       0.493197,
+       0.485793,
+       0.548753,
+       0.496792
+      ],
+      "confidence": 0.9517,
+      "text": "Thank"
+     },
+     {
+      "bbox": [
+       0.554989,
+       0.488543,
+       0.585601,
+       0.499542
+      ],
+      "confidence": 0.9593,
+      "text": "you"
+     },
+     {
+      "bbox": [
+       0.592971,
+       0.485335,
+       0.617347,
+       0.49725
+      ],
+      "confidence": 0.9664,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.62415,
+       0.486251,
+       0.681406,
+       0.499542
+      ],
+      "confidence": 0.9633,
+      "text": "seeing"
+     },
+     {
+      "bbox": [
+       0.687642,
+       0.485793,
+       0.719388,
+       0.496792
+      ],
+      "confidence": 0.9638,
+      "text": "this"
+     },
+     {
+      "bbox": [
+       0.727324,
+       0.486251,
+       0.794218,
+       0.499542
+      ],
+      "confidence": 0.9544,
+      "text": "patient."
+     },
+     {
+      "bbox": [
+       0.074263,
+       0.529789,
+       0.157596,
+       0.543538
+      ],
+      "confidence": 0.96,
+      "text": "Sincerely,"
+     },
+     {
+      "bbox": [
+       0.071995,
+       0.578827,
+       0.129819,
+       0.588909
+      ],
+      "confidence": 0.964,
+      "text": "Amara"
+     },
+     {
+      "bbox": [
+       0.137188,
+       0.57791,
+       0.196145,
+       0.590742
+      ],
+      "confidence": 0.9557,
+      "text": "Mbeki,"
+     },
+     {
+      "bbox": [
+       0.205215,
+       0.578368,
+       0.230726,
+       0.588909
+      ],
+      "confidence": 0.9616,
+      "text": "NP"
+     },
+     {
+      "bbox": [
+       0.073696,
+       0.598075,
+       0.105442,
+       0.608616
+      ],
+      "confidence": 0.885,
+      "text": "NPI"
+     },
+     {
+      "bbox": [
+       0.114512,
+       0.597617,
+       0.223356,
+       0.608616
+      ],
+      "confidence": 0.9433,
+      "text": "1326773607"
+     },
+     {
+      "bbox": [
+       0.073696,
+       0.617324,
+       0.126984,
+       0.630614
+      ],
+      "confidence": 0.9615,
+      "text": "Maple"
+     },
+     {
+      "bbox": [
+       0.135488,
+       0.617324,
+       0.189342,
+       0.628323
+      ],
+      "confidence": 0.9635,
+      "text": "Street"
+     },
+     {
+      "bbox": [
+       0.196145,
+       0.617324,
+       0.283447,
+       0.628323
+      ],
+      "confidence": 0.9648,
+      "text": "Pediatrics"
+     }
+    ]
+   },
+   "ocr_ms": 1930.536,
+   "page_no": 1,
+   "prepare_ms": 645.685
+  }
+ ],
+ "profile": "fax_fine",
+ "tier": "degraded",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0108",
+    "coverage": {
+     "group_number": "49289-595",
+     "member_id": "6FE4JI7EC26",
+     "payer_id": "payer:medicare",
+     "payer_name": "Medicare"
+    },
+    "patient": {
+     "address_line": "438 Schowalter Bypass",
+     "birth_date": "1945-03-28",
+     "city": "Needham",
+     "family_name": "Ortiz",
+     "given_name": "Rosario",
+     "phone": "(508) 555-0146",
+     "postal_code": "02494",
+     "sex": "male",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "N18.30"
+     ],
+     "reason_text": "CKD stage 3, rising creatinine",
+     "service": "Consult",
+     "specialty": "Nephrology"
+    },
+    "referrer": {
+     "fax": "(339) 555-0189",
+     "name": "Amara Mbeki, NP",
+     "npi": "1326773607",
+     "phone": "(351) 555-0136",
+     "practice": "Maple Street Pediatrics"
+    },
+    "synthea_patient_id": "bff9d9d5-ee3d-d852-9c67-36d8361a4a4a"
+   }
+  ],
+  "document_id": "doc-42-degraded-0028",
+  "expected_missing": [],
+  "layout": "letter",
+  "pages": [
+   {
+    "case_id": "case-42-0108",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "degraded",
+  "version": "1"
+ }
+}

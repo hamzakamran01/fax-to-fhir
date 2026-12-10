@@ -1,0 +1,1441 @@
+{
+ "calls": {
+  "9179611c09af6982fca63667ed4d212548482a1240a3a63d9c99918f64b6e945": {
+   "format": 1,
+   "output": {
+    "group_number": null,
+    "member_id": "U13900532",
+    "patient_birth_date": "2012-09-29",
+    "patient_family_name": "Miller",
+    "patient_given_name": "Ivory",
+    "patient_phone": "(978) 555-0108",
+    "referrer_fax": "(351) 555-0152",
+    "referrer_npi": "1031051836",
+    "referrer_phone": "(351) 555-0131"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000398,
+    "input_tokens": 3505,
+    "latency_ms": 2176,
+    "model": "gpt-6-luna",
+    "output_tokens": 95
+   }
+  },
+  "b4da7736ede34d46cbd63fdb1a6cbf93ea8c15f3dfc69d18a81b643b58cdb6b5": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": null,
+      "confidence": 0.99,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.425,
+       "x1": 0.52,
+       "y0": 0.386,
+       "y1": 0.4
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "U13900532",
+      "value": "U13900532"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.084,
+       "x1": 0.197,
+       "y0": 0.386,
+       "y1": 0.4
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Cigna Healthcare",
+      "value": "Cigna Healthcare"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.076,
+        "x1": 0.155,
+        "y0": 0.298,
+        "y1": 0.31
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Westfield",
+       "value": "Westfield"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.076,
+        "x1": 0.278,
+        "y0": 0.267,
+        "y1": 0.28
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "359 Nitzsche Crossing",
+       "value": "359 Nitzsche Crossing"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.19,
+        "x1": 0.244,
+        "y0": 0.298,
+        "y1": 0.31
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "01086",
+       "value": "01086"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.164,
+        "x1": 0.187,
+        "y0": 0.298,
+        "y1": 0.31
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.076,
+       "x1": 0.177,
+       "y0": 0.174,
+       "y1": 0.187
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "09/29/2012",
+      "value": "2012-09-29"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.127,
+       "x1": 0.177,
+       "y0": 0.143,
+       "y1": 0.156
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Miller",
+      "value": "Miller"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.076,
+       "x1": 0.125,
+       "y0": 0.143,
+       "y1": 0.156
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Ivory",
+      "value": "Ivory"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.076,
+       "x1": 0.213,
+       "y0": 0.236,
+       "y1": 0.249
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(978) 555-0108",
+      "value": "(978) 555-0108"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.076,
+       "x1": 0.108,
+       "y0": 0.205,
+       "y1": 0.218
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Male",
+      "value": "male"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.803,
+       "x1": 0.937,
+       "y0": 0.079,
+       "y1": 0.092
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "URGENT",
+      "value": "urgent"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.076,
+        "x1": 0.156,
+        "y0": 0.56,
+        "y1": 0.574
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "M25.511",
+       "value": "M25.511"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.076,
+       "x1": 0.333,
+       "y0": 0.529,
+       "y1": 0.543
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Right shoulder pain after fall",
+      "value": "Right shoulder pain after fall"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.076,
+       "x1": 0.132,
+       "y0": 0.498,
+       "y1": 0.512
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Consult",
+      "value": "Consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.076,
+       "x1": 0.184,
+       "y0": 0.467,
+       "y1": 0.481
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Orthopedics",
+      "value": "Orthopedics"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.526,
+       "x1": 0.664,
+       "y0": 0.267,
+       "y1": 0.28
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(351) 555-0152",
+      "value": "(351) 555-0152"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.526,
+       "x1": 0.682,
+       "y0": 0.143,
+       "y1": 0.156
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Priya Goldberg, DO",
+      "value": "Priya Goldberg, DO"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.526,
+       "x1": 0.642,
+       "y0": 0.174,
+       "y1": 0.187
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1031051836",
+      "value": "1031051836"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.526,
+       "x1": 0.664,
+       "y0": 0.236,
+       "y1": 0.249
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(351) 555-0131",
+      "value": "(351) 555-0131"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.526,
+       "x1": 0.785,
+       "y0": 0.205,
+       "y1": 0.218
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Pioneer Valley Medical Group",
+      "value": "Pioneer Valley Medical Group"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001126,
+    "input_tokens": 4899,
+    "latency_ms": 8079,
+    "model": "gpt-6-luna",
+    "output_tokens": 1272
+   }
+  },
+  "e2b548210c38422b40c023da3fe5933a48a76b7c81a33edd2a01bb18e85296ca": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000398,
+    "input_tokens": 3803,
+    "latency_ms": 2830,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  }
+ },
+ "document_id": "doc-42-clean-0023",
+ "document_sha256": "c03b848f527632c4574108492eb8d0f13c33da3c93002d1cb308ed06e2dfb97f",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.065882,
+       0.042273,
+       0.142353,
+       0.049545
+      ],
+      "confidence": 0.96,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.152353,
+       0.042727,
+       0.189412,
+       0.049545
+      ],
+      "confidence": 0.9679,
+      "text": "12:34"
+     },
+     {
+      "bbox": [
+       0.251765,
+       0.042727,
+       0.286471,
+       0.049545
+      ],
+      "confidence": 0.9688,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.3,
+       0.042273,
+       0.334706,
+       0.051818
+      ],
+      "confidence": 0.9652,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.345882,
+       0.042727,
+       0.406471,
+       0.049545
+      ],
+      "confidence": 0.9645,
+      "text": "555-0152"
+     },
+     {
+      "bbox": [
+       0.416471,
+       0.042273,
+       0.468824,
+       0.049545
+      ],
+      "confidence": 0.9654,
+      "text": "Pioneer"
+     },
+     {
+      "bbox": [
+       0.477647,
+       0.042273,
+       0.524118,
+       0.051818
+      ],
+      "confidence": 0.9635,
+      "text": "Valley"
+     },
+     {
+      "bbox": [
+       0.533529,
+       0.042273,
+       0.587059,
+       0.049545
+      ],
+      "confidence": 0.9643,
+      "text": "Medical"
+     },
+     {
+      "bbox": [
+       0.595882,
+       0.042727,
+       0.634118,
+       0.051818
+      ],
+      "confidence": 0.9653,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.695294,
+       0.042727,
+       0.715294,
+       0.049545
+      ],
+      "confidence": 0.944,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.728235,
+       0.042273,
+       0.763529,
+       0.051818
+      ],
+      "confidence": 0.9407,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.774118,
+       0.042727,
+       0.835294,
+       0.049545
+      ],
+      "confidence": 0.9678,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.897059,
+       0.042273,
+       0.934706,
+       0.049545
+      ],
+      "confidence": 0.4754,
+      "text": "P.a/1"
+     },
+     {
+      "bbox": [
+       0.067059,
+       0.067273,
+       0.167059,
+       0.081364
+      ],
+      "confidence": 0.9203,
+      "text": "Referral"
+     },
+     {
+      "bbox": [
+       0.176471,
+       0.068182,
+       0.184706,
+       0.082727
+      ],
+      "confidence": 0.9203,
+      "text": "/"
+     },
+     {
+      "bbox": [
+       0.194118,
+       0.067273,
+       0.354706,
+       0.081364
+      ],
+      "confidence": 0.9563,
+      "text": "Consultation"
+     },
+     {
+      "bbox": [
+       0.367059,
+       0.068182,
+       0.470588,
+       0.084545
+      ],
+      "confidence": 0.9583,
+      "text": "Request"
+     },
+     {
+      "bbox": [
+       0.064706,
+       0.087273,
+       0.081765,
+       0.095
+      ],
+      "confidence": 0.969,
+      "text": "To:"
+     },
+     {
+      "bbox": [
+       0.089412,
+       0.086818,
+       0.157647,
+       0.095
+      ],
+      "confidence": 0.9642,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.164118,
+       0.086818,
+       0.226471,
+       0.097273
+      ],
+      "confidence": 0.9649,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.232353,
+       0.086818,
+       0.268235,
+       0.095
+      ],
+      "confidence": 0.9224,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.274706,
+       0.090455,
+       0.276471,
+       0.091818
+      ],
+      "confidence": 0.5174,
+      "text": "-"
+     },
+     {
+      "bbox": [
+       0.284118,
+       0.087273,
+       0.305294,
+       0.095
+      ],
+      "confidence": 0.9689,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.311765,
+       0.086818,
+       0.346471,
+       0.096364
+      ],
+      "confidence": 0.9665,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.353529,
+       0.086818,
+       0.418235,
+       0.095
+      ],
+      "confidence": 0.9647,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.779412,
+       0.066818,
+       0.81,
+       0.074545
+      ],
+      "confidence": 0.9657,
+      "text": "Date"
+     },
+     {
+      "bbox": [
+       0.816471,
+       0.066818,
+       0.848824,
+       0.074545
+      ],
+      "confidence": 0.9683,
+      "text": "sent:"
+     },
+     {
+      "bbox": [
+       0.857059,
+       0.066364,
+       0.934706,
+       0.075455
+      ],
+      "confidence": 0.9628,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.803529,
+       0.079091,
+       0.865294,
+       0.089545
+      ],
+      "confidence": 0.9642,
+      "text": "Priority:"
+     },
+     {
+      "bbox": [
+       0.872353,
+       0.079091,
+       0.935294,
+       0.087273
+      ],
+      "confidence": 0.9586,
+      "text": "URGENT"
+     },
+     {
+      "bbox": [
+       0.077059,
+       0.266818,
+       0.108824,
+       0.277273
+      ],
+      "confidence": 0.9329,
+      "text": "359"
+     },
+     {
+      "bbox": [
+       0.117647,
+       0.266818,
+       0.191176,
+       0.277273
+      ],
+      "confidence": 0.9205,
+      "text": "Nitzsche"
+     },
+     {
+      "bbox": [
+       0.199412,
+       0.266818,
+       0.273529,
+       0.28
+      ],
+      "confidence": 0.962,
+      "text": "Crossing"
+     },
+     {
+      "bbox": [
+       0.076471,
+       0.285909,
+       0.103529,
+       0.294091
+      ],
+      "confidence": 0.2305,
+      "text": "CiTy,"
+     },
+     {
+      "bbox": [
+       0.11,
+       0.287727,
+       0.144118,
+       0.294091
+      ],
+      "confidence": 0.9697,
+      "text": "STATE,"
+     },
+     {
+      "bbox": [
+       0.150588,
+       0.286364,
+       0.17,
+       0.293182
+      ],
+      "confidence": 0.9678,
+      "text": "ZIP"
+     },
+     {
+      "bbox": [
+       0.076471,
+       0.297273,
+       0.162353,
+       0.309545
+      ],
+      "confidence": 0.964,
+      "text": "Westfield,"
+     },
+     {
+      "bbox": [
+       0.171765,
+       0.297727,
+       0.197647,
+       0.307727
+      ],
+      "confidence": 0.964,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.204706,
+       0.297273,
+       0.26,
+       0.307727
+      ],
+      "confidence": 0.9626,
+      "text": "01086"
+     },
+     {
+      "bbox": [
+       0.077059,
+       0.114545,
+       0.154706,
+       0.123636
+      ],
+      "confidence": 0.9645,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.527059,
+       0.114545,
+       0.625294,
+       0.123636
+      ],
+      "confidence": 0.9679,
+      "text": "REFERRED"
+     },
+     {
+      "bbox": [
+       0.634118,
+       0.114545,
+       0.657059,
+       0.123636
+      ],
+      "confidence": 0.9637,
+      "text": "BY"
+     },
+     {
+      "bbox": [
+       0.077059,
+       0.133182,
+       0.12,
+       0.14
+      ],
+      "confidence": 0.9489,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.125882,
+       0.134545,
+       0.154118,
+       0.14
+      ],
+      "confidence": 0.9489,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.527059,
+       0.133182,
+       0.586471,
+       0.14
+      ],
+      "confidence": 0.9619,
+      "text": "REFERRING"
+     },
+     {
+      "bbox": [
+       0.592353,
+       0.134545,
+       0.645294,
+       0.14
+      ],
+      "confidence": 0.9627,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.077647,
+       0.144545,
+       0.12,
+       0.157273
+      ],
+      "confidence": 0.7961,
+      "text": "Ivory"
+     },
+     {
+      "bbox": [
+       0.128235,
+       0.144091,
+       0.175882,
+       0.154545
+      ],
+      "confidence": 0.9638,
+      "text": "Miller"
+     },
+     {
+      "bbox": [
+       0.527647,
+       0.144091,
+       0.568235,
+       0.157273
+      ],
+      "confidence": 0.9613,
+      "text": "Priya"
+     },
+     {
+      "bbox": [
+       0.577059,
+       0.144091,
+       0.661765,
+       0.157273
+      ],
+      "confidence": 0.9584,
+      "text": "Goldberg,"
+     },
+     {
+      "bbox": [
+       0.671176,
+       0.144091,
+       0.696471,
+       0.154545
+      ],
+      "confidence": 0.9618,
+      "text": "DO"
+     },
+     {
+      "bbox": [
+       0.077059,
+       0.163636,
+       0.104706,
+       0.170455
+      ],
+      "confidence": 0.9587,
+      "text": "DATE"
+     },
+     {
+      "bbox": [
+       0.109412,
+       0.165,
+       0.122353,
+       0.170455
+      ],
+      "confidence": 0.9587,
+      "text": "OF"
+     },
+     {
+      "bbox": [
+       0.128235,
+       0.165,
+       0.157059,
+       0.170455
+      ],
+      "confidence": 0.9631,
+      "text": "BIRTH"
+     },
+     {
+      "bbox": [
+       0.527059,
+       0.163636,
+       0.545882,
+       0.170455
+      ],
+      "confidence": 0.9619,
+      "text": "NPI"
+     },
+     {
+      "bbox": [
+       0.077059,
+       0.175,
+       0.177059,
+       0.186818
+      ],
+      "confidence": 0.9667,
+      "text": "09/29/2012"
+     },
+     {
+      "bbox": [
+       0.527647,
+       0.175,
+       0.639412,
+       0.185455
+      ],
+      "confidence": 0.9646,
+      "text": "1031051836"
+     },
+     {
+      "bbox": [
+       0.076471,
+       0.194091,
+       0.097059,
+       0.201364
+      ],
+      "confidence": 0.9616,
+      "text": "SEX"
+     },
+     {
+      "bbox": [
+       0.527059,
+       0.194545,
+       0.577647,
+       0.201364
+      ],
+      "confidence": 0.9546,
+      "text": "PRACTICE"
+     },
+     {
+      "bbox": [
+       0.077647,
+       0.205455,
+       0.117059,
+       0.215909
+      ],
+      "confidence": 0.9686,
+      "text": "Male"
+     },
+     {
+      "bbox": [
+       0.527647,
+       0.205455,
+       0.592941,
+       0.215909
+      ],
+      "confidence": 0.9649,
+      "text": "Pioneer"
+     },
+     {
+      "bbox": [
+       0.598235,
+       0.205455,
+       0.651765,
+       0.218636
+      ],
+      "confidence": 0.9622,
+      "text": "Valley"
+     },
+     {
+      "bbox": [
+       0.66,
+       0.205455,
+       0.725294,
+       0.215909
+      ],
+      "confidence": 0.9628,
+      "text": "Medical"
+     },
+     {
+      "bbox": [
+       0.733529,
+       0.205455,
+       0.786471,
+       0.218636
+      ],
+      "confidence": 0.9672,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.077059,
+       0.225,
+       0.113529,
+       0.231818
+      ],
+      "confidence": 0.9588,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.526471,
+       0.225,
+       0.564706,
+       0.231818
+      ],
+      "confidence": 0.9542,
+      "text": "OFFICE"
+     },
+     {
+      "bbox": [
+       0.57,
+       0.226364,
+       0.605294,
+       0.231818
+      ],
+      "confidence": 0.9283,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.077647,
+       0.235909,
+       0.122353,
+       0.248182
+      ],
+      "confidence": 0.9668,
+      "text": "(978)"
+     },
+     {
+      "bbox": [
+       0.131176,
+       0.235909,
+       0.214706,
+       0.246364
+      ],
+      "confidence": 0.9668,
+      "text": "555-0108"
+     },
+     {
+      "bbox": [
+       0.527647,
+       0.235909,
+       0.572353,
+       0.248182
+      ],
+      "confidence": 0.966,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.581176,
+       0.235909,
+       0.664706,
+       0.246364
+      ],
+      "confidence": 0.9619,
+      "text": "555-0131"
+     },
+     {
+      "bbox": [
+       0.075882,
+       0.255455,
+       0.127059,
+       0.262273
+      ],
+      "confidence": 0.9664,
+      "text": "ADDRESS"
+     },
+     {
+      "bbox": [
+       0.526471,
+       0.255455,
+       0.564706,
+       0.262273
+      ],
+      "confidence": 0.9621,
+      "text": "OFFICE"
+     },
+     {
+      "bbox": [
+       0.57,
+       0.256818,
+       0.588235,
+       0.262273
+      ],
+      "confidence": 0.9621,
+      "text": "FAX"
+     },
+     {
+      "bbox": [
+       0.527647,
+       0.266818,
+       0.572353,
+       0.279091
+      ],
+      "confidence": 0.9691,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.581176,
+       0.266818,
+       0.664118,
+       0.277273
+      ],
+      "confidence": 0.9622,
+      "text": "555-0152"
+     },
+     {
+      "bbox": [
+       0.077647,
+       0.345,
+       0.197059,
+       0.355455
+      ],
+      "confidence": 0.9643,
+      "text": "INSURANCE"
+     },
+     {
+      "bbox": [
+       0.084706,
+       0.366364,
+       0.135294,
+       0.38
+      ],
+      "confidence": 0.9665,
+      "text": "Carrier"
+     },
+     {
+      "bbox": [
+       0.426471,
+       0.368182,
+       0.485294,
+       0.375909
+      ],
+      "confidence": 0.959,
+      "text": "Member"
+     },
+     {
+      "bbox": [
+       0.491176,
+       0.368636,
+       0.504706,
+       0.375909
+      ],
+      "confidence": 0.959,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.667059,
+       0.368182,
+       0.71,
+       0.378182
+      ],
+      "confidence": 0.9549,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.716471,
+       0.368182,
+       0.772353,
+       0.375909
+      ],
+      "confidence": 0.9549,
+      "text": "number"
+     },
+     {
+      "bbox": [
+       0.085294,
+       0.387273,
+       0.129412,
+       0.399545
+      ],
+      "confidence": 0.9676,
+      "text": "Cigna"
+     },
+     {
+      "bbox": [
+       0.137647,
+       0.387273,
+       0.224706,
+       0.396818
+      ],
+      "confidence": 0.9687,
+      "text": "Healthcare"
+     },
+     {
+      "bbox": [
+       0.426471,
+       0.387273,
+       0.518824,
+       0.396818
+      ],
+      "confidence": 0.9146,
+      "text": "U13900532"
+     },
+     {
+      "bbox": [
+       0.076471,
+       0.437273,
+       0.232353,
+       0.447727
+      ],
+      "confidence": 0.9622,
+      "text": "CONSULTATION"
+     },
+     {
+      "bbox": [
+       0.242941,
+       0.437273,
+       0.366471,
+       0.45
+      ],
+      "confidence": 0.9634,
+      "text": "REQUESTED"
+     },
+     {
+      "bbox": [
+       0.076471,
+       0.455909,
+       0.131765,
+       0.463182
+      ],
+      "confidence": 0.9681,
+      "text": "SPECIALTY"
+     },
+     {
+      "bbox": [
+       0.077059,
+       0.467727,
+       0.183529,
+       0.480909
+      ],
+      "confidence": 0.9638,
+      "text": "Orthopedics"
+     },
+     {
+      "bbox": [
+       0.076471,
+       0.486818,
+       0.121176,
+       0.494091
+      ],
+      "confidence": 0.967,
+      "text": "SERVICE"
+     },
+     {
+      "bbox": [
+       0.077059,
+       0.498182,
+       0.142941,
+       0.508636
+      ],
+      "confidence": 0.9654,
+      "text": "Consult"
+     },
+     {
+      "bbox": [
+       0.076471,
+       0.517273,
+       0.125294,
+       0.524545
+      ],
+      "confidence": 0.9612,
+      "text": "CLINICAL"
+     },
+     {
+      "bbox": [
+       0.130588,
+       0.519091,
+       0.171765,
+       0.524545
+      ],
+      "confidence": 0.9639,
+      "text": "REASON"
+     },
+     {
+      "bbox": [
+       0.077647,
+       0.529091,
+       0.122353,
+       0.542273
+      ],
+      "confidence": 0.9654,
+      "text": "Right"
+     },
+     {
+      "bbox": [
+       0.13,
+       0.529091,
+       0.206471,
+       0.539545
+      ],
+      "confidence": 0.9675,
+      "text": "shoulder"
+     },
+     {
+      "bbox": [
+       0.214118,
+       0.529091,
+       0.249412,
+       0.542273
+      ],
+      "confidence": 0.9648,
+      "text": "pain"
+     },
+     {
+      "bbox": [
+       0.257647,
+       0.529091,
+       0.299412,
+       0.539545
+      ],
+      "confidence": 0.9667,
+      "text": "after"
+     },
+     {
+      "bbox": [
+       0.305294,
+       0.529091,
+       0.331176,
+       0.539545
+      ],
+      "confidence": 0.9639,
+      "text": "fall"
+     },
+     {
+      "bbox": [
+       0.077059,
+       0.548182,
+       0.118824,
+       0.555455
+      ],
+      "confidence": 0.866,
+      "text": "ICD-10"
+     },
+     {
+      "bbox": [
+       0.077647,
+       0.559545,
+       0.152941,
+       0.57
+      ],
+      "confidence": 0.913,
+      "text": "M25.511"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.609091,
+       0.126471,
+       0.619545
+      ],
+      "confidence": 0.9687,
+      "text": "Referring"
+     },
+     {
+      "bbox": [
+       0.133529,
+       0.609091,
+       0.19,
+       0.619545
+      ],
+      "confidence": 0.9688,
+      "text": "provider"
+     },
+     {
+      "bbox": [
+       0.195294,
+       0.609091,
+       0.262941,
+       0.619545
+      ],
+      "confidence": 0.9667,
+      "text": "signature:"
+     }
+    ]
+   },
+   "ocr_ms": 1713.623,
+   "page_no": 1,
+   "prepare_ms": 629.037
+  }
+ ],
+ "profile": "none",
+ "tier": "clean",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0023",
+    "coverage": {
+     "group_number": null,
+     "member_id": "U13900532",
+     "payer_id": "payer:cigna",
+     "payer_name": "Cigna Healthcare"
+    },
+    "patient": {
+     "address_line": "359 Nitzsche Crossing",
+     "birth_date": "2012-09-29",
+     "city": "Westfield",
+     "family_name": "Miller",
+     "given_name": "Ivory",
+     "phone": "(978) 555-0108",
+     "postal_code": "01086",
+     "sex": "male",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "urgent",
+     "reason_icd10": [
+      "M25.511"
+     ],
+     "reason_text": "Right shoulder pain after fall",
+     "service": "Consult",
+     "specialty": "Orthopedics"
+    },
+    "referrer": {
+     "fax": "(351) 555-0152",
+     "name": "Priya Goldberg, DO",
+     "npi": "1031051836",
+     "phone": "(351) 555-0131",
+     "practice": "Pioneer Valley Medical Group"
+    },
+    "synthea_patient_id": "18b101ed-6582-7193-5a1a-cac8e8de151c"
+   }
+  ],
+  "document_id": "doc-42-clean-0023",
+  "expected_missing": [],
+  "layout": "two_column",
+  "pages": [
+   {
+    "case_id": "case-42-0023",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "clean",
+  "version": "1"
+ }
+}

@@ -1,0 +1,1621 @@
+{
+ "calls": {
+  "324f24c1f7635623b88e89ab2e22af95ac62e45c5f35565a0e63a035189097ff": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.545,
+       "x1": 0.618,
+       "y0": 0.427,
+       "y1": 0.441
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "91689-796",
+      "value": "91689-796"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.364,
+       "x1": 0.435,
+       "y0": 0.427,
+       "y1": 0.441
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "H58416878",
+      "value": "H58416878"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.168,
+       "x1": 0.229,
+       "y0": 0.427,
+       "y1": 0.441
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Humana",
+      "value": "Humana"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.857,
+        "x1": 0.972,
+        "y0": 0.382,
+        "y1": 0.396
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "East Brookfield",
+       "value": "East Brookfield"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.627,
+        "x1": 0.782,
+        "y0": 0.382,
+        "y1": 0.396
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "846 Goodwin Landing",
+       "value": "846 Goodwin Landing"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.205,
+        "x1": 0.246,
+        "y0": 0.404,
+        "y1": 0.418
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "01515",
+       "value": "01515"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.17,
+        "x1": 0.195,
+        "y0": 0.404,
+        "y1": 0.418
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.27,
+       "x1": 0.389,
+       "y0": 0.269,
+       "y1": 0.283
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Jan 16, 1964",
+      "value": "1964-01-16"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.27,
+       "x1": 0.322,
+       "y0": 0.247,
+       "y1": 0.262
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Fisher",
+      "value": "Fisher"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.339,
+       "x1": 0.388,
+       "y0": 0.247,
+       "y1": 0.262
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Cindi",
+      "value": "Cindi"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.325,
+       "x1": 0.427,
+       "y0": 0.382,
+       "y1": 0.396
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0116",
+      "value": "(508) 555-0116"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.459,
+       "x1": 0.471,
+       "y0": 0.269,
+       "y1": 0.283
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "F",
+      "value": "female"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": null,
+      "confidence": 1.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.692,
+        "x1": 0.742,
+        "y0": 0.356,
+        "y1": 0.37
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "RO7.9",
+       "value": "RO7.9"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.239,
+       "x1": 0.612,
+       "y0": 0.356,
+       "y1": 0.37
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Chest pain on exertion, rule out angina",
+      "value": "Chest pain on exertion, rule out angina"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.793,
+       "x1": 0.859,
+       "y0": 0.335,
+       "y1": 0.349
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "consult",
+      "value": "consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.065,
+       "x1": 0.18,
+       "y0": 0.19,
+       "y1": 0.204
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Cardiology",
+      "value": "Cardiology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.55,
+       "x1": 0.652,
+       "y0": 0.103,
+       "y1": 0.116
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(978) 555-0151",
+      "value": "(978) 555-0151"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.065,
+       "x1": 0.217,
+       "y0": 0.556,
+       "y1": 0.57
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Zoe Haddad, DO",
+      "value": "Zoe Haddad, DO"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.108,
+       "x1": 0.202,
+       "y0": 0.576,
+       "y1": 0.591
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1216073373",
+      "value": "1216073373"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.39,
+       "x1": 0.491,
+       "y0": 0.103,
+       "y1": 0.116
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(617) 555-0184",
+      "value": "(617) 555-0184"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.065,
+       "x1": 0.426,
+       "y0": 0.597,
+       "y1": 0.611
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Cedar Hill Internal Medicine Associates",
+      "value": "Cedar Hill Internal Medicine Associates"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001439,
+    "input_tokens": 4931,
+    "latency_ms": 12417,
+    "model": "gpt-6-luna",
+    "output_tokens": 1892
+   }
+  },
+  "97a9257303894cdcc0521dc216022281054fae82aa130a48582af4f6e963dfe9": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000401,
+    "input_tokens": 3835,
+    "latency_ms": 1641,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "bd9cc8581718d05a127f1124cc9ee63166bb6348c7053693ed620272a7544b03": {
+   "format": 1,
+   "output": {
+    "group_number": "91689-796",
+    "member_id": "H58416878",
+    "patient_birth_date": "1964-01-16",
+    "patient_family_name": "Fisher",
+    "patient_given_name": "Cindi",
+    "patient_phone": "(508) 555-0116",
+    "referrer_fax": "(978) 555-0151",
+    "referrer_npi": "1216073373",
+    "referrer_phone": "(617) 555-0184"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.0004,
+    "input_tokens": 3505,
+    "latency_ms": 9057,
+    "model": "gpt-6-luna",
+    "output_tokens": 98
+   }
+  }
+ },
+ "document_id": "doc-42-clean-0068",
+ "document_sha256": "f34cb0127583de35336b1ee9a8f3ea1a42a7ee78ab2ffc7789d104c44addcf7e",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.065882,
+       0.043636,
+       0.142353,
+       0.050909
+      ],
+      "confidence": 0.9644,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.152353,
+       0.044091,
+       0.189412,
+       0.050909
+      ],
+      "confidence": 0.9635,
+      "text": "13:25"
+     },
+     {
+      "bbox": [
+       0.222941,
+       0.044091,
+       0.257647,
+       0.050909
+      ],
+      "confidence": 0.9677,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.271176,
+       0.043636,
+       0.305882,
+       0.053182
+      ],
+      "confidence": 0.9676,
+      "text": "(978)"
+     },
+     {
+      "bbox": [
+       0.317059,
+       0.044091,
+       0.377647,
+       0.050909
+      ],
+      "confidence": 0.9683,
+      "text": "555-0151"
+     },
+     {
+      "bbox": [
+       0.387059,
+       0.043636,
+       0.424118,
+       0.050909
+      ],
+      "confidence": 0.9647,
+      "text": "Cedar"
+     },
+     {
+      "bbox": [
+       0.434706,
+       0.043636,
+       0.464118,
+       0.050909
+      ],
+      "confidence": 0.9647,
+      "text": "Hill"
+     },
+     {
+      "bbox": [
+       0.473529,
+       0.043636,
+       0.534706,
+       0.050909
+      ],
+      "confidence": 0.9575,
+      "text": "Internal"
+     },
+     {
+      "bbox": [
+       0.543529,
+       0.043636,
+       0.605294,
+       0.050909
+      ],
+      "confidence": 0.9575,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.613529,
+       0.043636,
+       0.691176,
+       0.050909
+      ],
+      "confidence": 0.9619,
+      "text": "Associates"
+     },
+     {
+      "bbox": [
+       0.724118,
+       0.044091,
+       0.744118,
+       0.050909
+      ],
+      "confidence": 0.9608,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.757059,
+       0.043636,
+       0.792353,
+       0.053182
+      ],
+      "confidence": 0.9683,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.802941,
+       0.044091,
+       0.864118,
+       0.050909
+      ],
+      "confidence": 0.9627,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.897059,
+       0.043636,
+       0.934706,
+       0.050909
+      ],
+      "confidence": 0.4754,
+      "text": "P.a/1"
+     },
+     {
+      "bbox": [
+       0.18,
+       0.075,
+       0.271765,
+       0.091364
+      ],
+      "confidence": 0.9652,
+      "text": "CEDAR"
+     },
+     {
+      "bbox": [
+       0.282941,
+       0.075455,
+       0.346471,
+       0.090909
+      ],
+      "confidence": 0.9522,
+      "text": "HILL"
+     },
+     {
+      "bbox": [
+       0.358824,
+       0.075455,
+       0.493529,
+       0.091364
+      ],
+      "confidence": 0.96,
+      "text": "INTERNAL"
+     },
+     {
+      "bbox": [
+       0.504706,
+       0.075455,
+       0.642941,
+       0.091364
+      ],
+      "confidence": 0.9661,
+      "text": "MEDICINE"
+     },
+     {
+      "bbox": [
+       0.654706,
+       0.075455,
+       0.818824,
+       0.091364
+      ],
+      "confidence": 0.9623,
+      "text": "ASSOCIATES"
+     },
+     {
+      "bbox": [
+       0.342353,
+       0.103636,
+       0.384706,
+       0.111818
+      ],
+      "confidence": 0.9619,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.391176,
+       0.103636,
+       0.425882,
+       0.113182
+      ],
+      "confidence": 0.9568,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.432353,
+       0.103636,
+       0.497059,
+       0.111818
+      ],
+      "confidence": 0.9568,
+      "text": "555-0184"
+     },
+     {
+      "bbox": [
+       0.508235,
+       0.103636,
+       0.509412,
+       0.114545
+      ],
+      "confidence": 0.9651,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.521176,
+       0.104091,
+       0.545294,
+       0.111818
+      ],
+      "confidence": 0.964,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.551176,
+       0.103636,
+       0.585882,
+       0.113182
+      ],
+      "confidence": 0.9498,
+      "text": "(978)"
+     },
+     {
+      "bbox": [
+       0.592941,
+       0.103636,
+       0.656471,
+       0.111818
+      ],
+      "confidence": 0.9498,
+      "text": "555-0151"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.144545,
+       0.098824,
+       0.154545
+      ],
+      "confidence": 0.9609,
+      "text": "Dec"
+     },
+     {
+      "bbox": [
+       0.107647,
+       0.144091,
+       0.120588,
+       0.156364
+      ],
+      "confidence": 0.9609,
+      "text": "1,"
+     },
+     {
+      "bbox": [
+       0.129412,
+       0.144091,
+       0.173529,
+       0.154545
+      ],
+      "confidence": 0.9632,
+      "text": "2026"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.173636,
+       0.157647,
+       0.184091
+      ],
+      "confidence": 0.9613,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.165294,
+       0.173636,
+       0.247647,
+       0.187273
+      ],
+      "confidence": 0.9637,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.254706,
+       0.173636,
+       0.305882,
+       0.184091
+      ],
+      "confidence": 0.9635,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.194091,
+       0.138824,
+       0.204545
+      ],
+      "confidence": 0.9661,
+      "text": "Referral"
+     },
+     {
+      "bbox": [
+       0.146471,
+       0.194091,
+       0.207059,
+       0.206364
+      ],
+      "confidence": 0.9637,
+      "text": "Intake,"
+     },
+     {
+      "bbox": [
+       0.215882,
+       0.194091,
+       0.314118,
+       0.207727
+      ],
+      "confidence": 0.9583,
+      "text": "Cardiology"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.214545,
+       0.096471,
+       0.224545
+      ],
+      "confidence": 0.9679,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.103529,
+       0.214091,
+       0.149412,
+       0.226818
+      ],
+      "confidence": 0.9629,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.158235,
+       0.214091,
+       0.241176,
+       0.224545
+      ],
+      "confidence": 0.9663,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.062941,
+       0.246818,
+       0.098235,
+       0.262727
+      ],
+      "confidence": 0.9659,
+      "text": "RE:"
+     },
+     {
+      "bbox": [
+       0.272353,
+       0.248182,
+       0.330588,
+       0.260455
+      ],
+      "confidence": 0.9551,
+      "text": "Fisher,"
+     },
+     {
+      "bbox": [
+       0.339412,
+       0.248182,
+       0.386471,
+       0.258636
+      ],
+      "confidence": 0.9601,
+      "text": "Cindi"
+     },
+     {
+      "bbox": [
+       0.065294,
+       0.268636,
+       0.115882,
+       0.284545
+      ],
+      "confidence": 0.9672,
+      "text": "DOB:"
+     },
+     {
+      "bbox": [
+       0.269412,
+       0.270909,
+       0.3,
+       0.283636
+      ],
+      "confidence": 0.8242,
+      "text": "Jan"
+     },
+     {
+      "bbox": [
+       0.308824,
+       0.270455,
+       0.385294,
+       0.282727
+      ],
+      "confidence": 0.948,
+      "text": "16,1964"
+     },
+     {
+      "bbox": [
+       0.410588,
+       0.270455,
+       0.448824,
+       0.280909
+      ],
+      "confidence": 0.3159,
+      "text": "Sex:"
+     },
+     {
+      "bbox": [
+       0.457647,
+       0.270909,
+       0.468235,
+       0.280909
+      ],
+      "confidence": 0.3159,
+      "text": "F"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.305455,
+       0.108824,
+       0.315455
+      ],
+      "confidence": 0.969,
+      "text": "Dear"
+     },
+     {
+      "bbox": [
+       0.115882,
+       0.305,
+       0.21,
+       0.318636
+      ],
+      "confidence": 0.9568,
+      "text": "Colleague,"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.335,
+       0.104118,
+       0.345
+      ],
+      "confidence": 0.9496,
+      "text": "Iam"
+     },
+     {
+      "bbox": [
+       0.111176,
+       0.334545,
+       0.192353,
+       0.348182
+      ],
+      "confidence": 0.9496,
+      "text": "referring"
+     },
+     {
+      "bbox": [
+       0.2,
+       0.334545,
+       0.246471,
+       0.345
+      ],
+      "confidence": 0.961,
+      "text": "Cindi"
+     },
+     {
+      "bbox": [
+       0.254118,
+       0.334545,
+       0.313529,
+       0.346818
+      ],
+      "confidence": 0.9578,
+      "text": "Fisher,"
+     },
+     {
+      "bbox": [
+       0.321765,
+       0.337727,
+       0.331176,
+       0.345
+      ],
+      "confidence": 0.9699,
+      "text": "a"
+     },
+     {
+      "bbox": [
+       0.338824,
+       0.334545,
+       0.439412,
+       0.348182
+      ],
+      "confidence": 0.9619,
+      "text": "62-year-old"
+     },
+     {
+      "bbox": [
+       0.446471,
+       0.335,
+       0.514706,
+       0.347727
+      ],
+      "confidence": 0.9639,
+      "text": "patient,"
+     },
+     {
+      "bbox": [
+       0.522941,
+       0.335455,
+       0.539412,
+       0.345
+      ],
+      "confidence": 0.9688,
+      "text": "to"
+     },
+     {
+      "bbox": [
+       0.545882,
+       0.337727,
+       0.587059,
+       0.348182
+      ],
+      "confidence": 0.9684,
+      "text": "your"
+     },
+     {
+      "bbox": [
+       0.594118,
+       0.334545,
+       0.691765,
+       0.348182
+      ],
+      "confidence": 0.9578,
+      "text": "Cardiology"
+     },
+     {
+      "bbox": [
+       0.698824,
+       0.335,
+       0.762353,
+       0.345
+      ],
+      "confidence": 0.9638,
+      "text": "service"
+     },
+     {
+      "bbox": [
+       0.769412,
+       0.334545,
+       0.794706,
+       0.345
+      ],
+      "confidence": 0.9638,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.801176,
+       0.334545,
+       0.871176,
+       0.345
+      ],
+      "confidence": 0.9571,
+      "text": "consult."
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.355,
+       0.13,
+       0.365
+      ],
+      "confidence": 0.9684,
+      "text": "Reason"
+     },
+     {
+      "bbox": [
+       0.137059,
+       0.354545,
+       0.162353,
+       0.365
+      ],
+      "confidence": 0.962,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.168824,
+       0.354545,
+       0.242353,
+       0.365
+      ],
+      "confidence": 0.9605,
+      "text": "referral:"
+     },
+     {
+      "bbox": [
+       0.251176,
+       0.354545,
+       0.302353,
+       0.365
+      ],
+      "confidence": 0.9644,
+      "text": "Chest"
+     },
+     {
+      "bbox": [
+       0.308824,
+       0.355,
+       0.347059,
+       0.367727
+      ],
+      "confidence": 0.9621,
+      "text": "pain"
+     },
+     {
+      "bbox": [
+       0.354118,
+       0.357727,
+       0.375294,
+       0.365
+      ],
+      "confidence": 0.9629,
+      "text": "on"
+     },
+     {
+      "bbox": [
+       0.382353,
+       0.355,
+       0.461176,
+       0.366818
+      ],
+      "confidence": 0.9655,
+      "text": "exertion,"
+     },
+     {
+      "bbox": [
+       0.468824,
+       0.354545,
+       0.504118,
+       0.365
+      ],
+      "confidence": 0.964,
+      "text": "rule"
+     },
+     {
+      "bbox": [
+       0.511176,
+       0.355455,
+       0.54,
+       0.365
+      ],
+      "confidence": 0.9687,
+      "text": "out"
+     },
+     {
+      "bbox": [
+       0.546471,
+       0.355,
+       0.607647,
+       0.368182
+      ],
+      "confidence": 0.9329,
+      "text": "angina"
+     },
+     {
+      "bbox": [
+       0.615294,
+       0.354545,
+       0.684118,
+       0.366818
+      ],
+      "confidence": 0.9071,
+      "text": "(ICD-10"
+     },
+     {
+      "bbox": [
+       0.692353,
+       0.354545,
+       0.755882,
+       0.367273
+      ],
+      "confidence": 0.4645,
+      "text": "RO7.9)."
+     },
+     {
+      "bbox": [
+       0.064706,
+       0.384091,
+       0.097647,
+       0.394545
+      ],
+      "confidence": 0.964,
+      "text": "The"
+     },
+     {
+      "bbox": [
+       0.104706,
+       0.384545,
+       0.168824,
+       0.397273
+      ],
+      "confidence": 0.9651,
+      "text": "patient"
+     },
+     {
+      "bbox": [
+       0.175294,
+       0.387273,
+       0.206471,
+       0.394545
+      ],
+      "confidence": 0.9663,
+      "text": "can"
+     },
+     {
+      "bbox": [
+       0.212941,
+       0.384091,
+       0.234118,
+       0.394545
+      ],
+      "confidence": 0.9676,
+      "text": "be"
+     },
+     {
+      "bbox": [
+       0.241176,
+       0.384091,
+       0.314118,
+       0.394545
+      ],
+      "confidence": 0.9633,
+      "text": "reached"
+     },
+     {
+      "bbox": [
+       0.321176,
+       0.385,
+       0.338235,
+       0.394545
+      ],
+      "confidence": 0.9602,
+      "text": "at"
+     },
+     {
+      "bbox": [
+       0.345294,
+       0.384091,
+       0.391176,
+       0.396818
+      ],
+      "confidence": 0.9564,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.4,
+       0.384091,
+       0.487647,
+       0.394545
+      ],
+      "confidence": 0.9547,
+      "text": "555-0116."
+     },
+     {
+      "bbox": [
+       0.496471,
+       0.384545,
+       0.548824,
+       0.394545
+      ],
+      "confidence": 0.962,
+      "text": "Home"
+     },
+     {
+      "bbox": [
+       0.555294,
+       0.384091,
+       0.631176,
+       0.394545
+      ],
+      "confidence": 0.9549,
+      "text": "address:"
+     },
+     {
+      "bbox": [
+       0.64,
+       0.384091,
+       0.671765,
+       0.394545
+      ],
+      "confidence": 0.9664,
+      "text": "846"
+     },
+     {
+      "bbox": [
+       0.68,
+       0.384091,
+       0.757647,
+       0.394545
+      ],
+      "confidence": 0.9644,
+      "text": "Goodwin"
+     },
+     {
+      "bbox": [
+       0.765294,
+       0.384091,
+       0.842941,
+       0.397727
+      ],
+      "confidence": 0.9593,
+      "text": "Landing,"
+     },
+     {
+      "bbox": [
+       0.851765,
+       0.384545,
+       0.890588,
+       0.394545
+      ],
+      "confidence": 0.9645,
+      "text": "East"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.404545,
+       0.162941,
+       0.416818
+      ],
+      "confidence": 0.9638,
+      "text": "Brookfield,"
+     },
+     {
+      "bbox": [
+       0.171176,
+       0.405,
+       0.201765,
+       0.415
+      ],
+      "confidence": 0.9634,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.208824,
+       0.404545,
+       0.268824,
+       0.415
+      ],
+      "confidence": 0.9634,
+      "text": "01515."
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.434545,
+       0.159412,
+       0.444545
+      ],
+      "confidence": 0.9652,
+      "text": "Insurance:"
+     },
+     {
+      "bbox": [
+       0.168235,
+       0.434545,
+       0.248235,
+       0.446364
+      ],
+      "confidence": 0.9623,
+      "text": "Humana,"
+     },
+     {
+      "bbox": [
+       0.256471,
+       0.434091,
+       0.331176,
+       0.444545
+      ],
+      "confidence": 0.9671,
+      "text": "member"
+     },
+     {
+      "bbox": [
+       0.338235,
+       0.434545,
+       0.357647,
+       0.444545
+      ],
+      "confidence": 0.9317,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.365882,
+       0.434091,
+       0.475294,
+       0.446364
+      ],
+      "confidence": 0.8942,
+      "text": "H58416878,"
+     },
+     {
+      "bbox": [
+       0.482941,
+       0.437273,
+       0.535882,
+       0.447727
+      ],
+      "confidence": 0.933,
+      "text": "group"
+     },
+     {
+      "bbox": [
+       0.544118,
+       0.434091,
+       0.644706,
+       0.444545
+      ],
+      "confidence": 0.9279,
+      "text": "91689-796."
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.463636,
+       0.144706,
+       0.474091
+      ],
+      "confidence": 0.9612,
+      "text": "Relevant"
+     },
+     {
+      "bbox": [
+       0.151176,
+       0.463636,
+       0.199412,
+       0.474091
+      ],
+      "confidence": 0.9596,
+      "text": "office"
+     },
+     {
+      "bbox": [
+       0.206471,
+       0.464545,
+       0.254118,
+       0.474091
+      ],
+      "confidence": 0.9668,
+      "text": "notes"
+     },
+     {
+      "bbox": [
+       0.261765,
+       0.466818,
+       0.290588,
+       0.474091
+      ],
+      "confidence": 0.9635,
+      "text": "are"
+     },
+     {
+      "bbox": [
+       0.297647,
+       0.463636,
+       0.377647,
+       0.474091
+      ],
+      "confidence": 0.961,
+      "text": "available"
+     },
+     {
+      "bbox": [
+       0.384706,
+       0.466818,
+       0.405882,
+       0.474091
+      ],
+      "confidence": 0.965,
+      "text": "on"
+     },
+     {
+      "bbox": [
+       0.412941,
+       0.464545,
+       0.485882,
+       0.476818
+      ],
+      "confidence": 0.9671,
+      "text": "request."
+     },
+     {
+      "bbox": [
+       0.492941,
+       0.463636,
+       0.55,
+       0.474091
+      ],
+      "confidence": 0.9584,
+      "text": "Thank"
+     },
+     {
+      "bbox": [
+       0.555882,
+       0.466818,
+       0.587647,
+       0.477273
+      ],
+      "confidence": 0.9678,
+      "text": "you"
+     },
+     {
+      "bbox": [
+       0.594706,
+       0.463636,
+       0.62,
+       0.474091
+      ],
+      "confidence": 0.9687,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.626471,
+       0.464091,
+       0.684706,
+       0.477273
+      ],
+      "confidence": 0.9638,
+      "text": "seeing"
+     },
+     {
+      "bbox": [
+       0.691176,
+       0.463636,
+       0.723529,
+       0.474091
+      ],
+      "confidence": 0.9644,
+      "text": "this"
+     },
+     {
+      "bbox": [
+       0.731176,
+       0.464091,
+       0.799412,
+       0.476818
+      ],
+      "confidence": 0.9657,
+      "text": "patient."
+     },
+     {
+      "bbox": [
+       0.066471,
+       0.508182,
+       0.151765,
+       0.521818
+      ],
+      "confidence": 0.956,
+      "text": "Sincerely,"
+     },
+     {
+      "bbox": [
+       0.065294,
+       0.557273,
+       0.097647,
+       0.567273
+      ],
+      "confidence": 0.9608,
+      "text": "Zoe"
+     },
+     {
+      "bbox": [
+       0.104706,
+       0.556818,
+       0.179412,
+       0.569091
+      ],
+      "confidence": 0.9622,
+      "text": "Haddad,"
+     },
+     {
+      "bbox": [
+       0.188235,
+       0.556818,
+       0.215294,
+       0.567273
+      ],
+      "confidence": 0.9689,
+      "text": "DO"
+     },
+     {
+      "bbox": [
+       0.065294,
+       0.577727,
+       0.098235,
+       0.587727
+      ],
+      "confidence": 0.9578,
+      "text": "NPI"
+     },
+     {
+      "bbox": [
+       0.107647,
+       0.577273,
+       0.218235,
+       0.587727
+      ],
+      "confidence": 0.9636,
+      "text": "1216073373"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.597273,
+       0.119412,
+       0.607727
+      ],
+      "confidence": 0.9638,
+      "text": "Cedar"
+     },
+     {
+      "bbox": [
+       0.126471,
+       0.597273,
+       0.157647,
+       0.607727
+      ],
+      "confidence": 0.9631,
+      "text": "Hill"
+     },
+     {
+      "bbox": [
+       0.164706,
+       0.597273,
+       0.236471,
+       0.607727
+      ],
+      "confidence": 0.9587,
+      "text": "Internal"
+     },
+     {
+      "bbox": [
+       0.243529,
+       0.597273,
+       0.326471,
+       0.607727
+      ],
+      "confidence": 0.9626,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.332941,
+       0.597727,
+       0.428235,
+       0.607727
+      ],
+      "confidence": 0.9643,
+      "text": "Associates"
+     }
+    ]
+   },
+   "ocr_ms": 1856.863,
+   "page_no": 1,
+   "prepare_ms": 598.963
+  }
+ ],
+ "profile": "none",
+ "tier": "clean",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0068",
+    "coverage": {
+     "group_number": "91689-796",
+     "member_id": "H58416878",
+     "payer_id": "payer:humana",
+     "payer_name": "Humana"
+    },
+    "patient": {
+     "address_line": "846 Goodwin Landing",
+     "birth_date": "1964-01-16",
+     "city": "East Brookfield",
+     "family_name": "Fisher",
+     "given_name": "Cindi",
+     "phone": "(508) 555-0116",
+     "postal_code": "01515",
+     "sex": "female",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": null,
+     "reason_icd10": [
+      "R07.9"
+     ],
+     "reason_text": "Chest pain on exertion, rule out angina",
+     "service": "Consult",
+     "specialty": "Cardiology"
+    },
+    "referrer": {
+     "fax": "(978) 555-0151",
+     "name": "Zoe Haddad, DO",
+     "npi": "1216073373",
+     "phone": "(617) 555-0184",
+     "practice": "Cedar Hill Internal Medicine Associates"
+    },
+    "synthea_patient_id": "7b568b3e-d909-9493-a29c-83a13da731cc"
+   }
+  ],
+  "document_id": "doc-42-clean-0068",
+  "expected_missing": [],
+  "layout": "letter",
+  "pages": [
+   {
+    "case_id": "case-42-0068",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "clean",
+  "version": "1"
+ }
+}

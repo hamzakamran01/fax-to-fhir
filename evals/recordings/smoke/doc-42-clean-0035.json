@@ -1,0 +1,1746 @@
+{
+ "calls": {
+  "29f40d50dfdf930e16f3239fea670812e04a27e328f8721d034ff574045b36a6": {
+   "format": 1,
+   "output": {
+    "group_number": "85156-514",
+    "member_id": "516060715",
+    "patient_birth_date": "1991-12-14",
+    "patient_family_name": "Zemlak",
+    "patient_given_name": "Bradly",
+    "patient_phone": "(339) 555-0137",
+    "referrer_fax": "(617) 555-0111",
+    "referrer_npi": "1333872624",
+    "referrer_phone": "(508) 555-0106"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.0004,
+    "input_tokens": 3505,
+    "latency_ms": 2759,
+    "model": "gpt-6-luna",
+    "output_tokens": 98
+   }
+  },
+  "508aafe23599c09350013fa1988dc3ab19910e2fa606a0e8f259ea8bba78bae1": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000406,
+    "input_tokens": 3882,
+    "latency_ms": 2932,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "bcfd9e31c1576e3d0a3537ba272252255c871acf5f814615cdb37aebb6ccf328": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.707,
+       "x1": 0.774,
+       "y0": 0.323,
+       "y1": 0.336
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "85156-514",
+      "value": "85156-514"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.464,
+       "x1": 0.532,
+       "y0": 0.323,
+       "y1": 0.336
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "516060715",
+      "value": "516060715"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.071,
+       "x1": 0.183,
+       "y0": 0.323,
+       "y1": 0.336
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "United Health Care",
+      "value": "United Health Care"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.428,
+        "x1": 0.475,
+        "y0": 0.212,
+        "y1": 0.225
+       },
+       "confidence": 1.0,
+       "page": 1,
+       "raw_text": "Boston",
+       "value": "Boston"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.071,
+        "x1": 0.196,
+        "y0": 0.212,
+        "y1": 0.225
+       },
+       "confidence": 1.0,
+       "page": 1,
+       "raw_text": "595 Parisian Avenue",
+       "value": "595 Parisian Avenue"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.814,
+        "x1": 0.85,
+        "y0": 0.212,
+        "y1": 0.225
+       },
+       "confidence": 1.0,
+       "page": 1,
+       "raw_text": "02120",
+       "value": "02120"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.602,
+        "x1": 0.627,
+        "y0": 0.212,
+        "y1": 0.225
+       },
+       "confidence": 1.0,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.602,
+       "x1": 0.675,
+       "y0": 0.17,
+       "y1": 0.183
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "1991-12-14",
+      "value": "1991-12-14"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.071,
+       "x1": 0.119,
+       "y0": 0.17,
+       "y1": 0.183
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Zemlak",
+      "value": "Zemlak"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.428,
+       "x1": 0.478,
+       "y0": 0.17,
+       "y1": 0.183
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Bradly",
+      "value": "Bradly"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.071,
+       "x1": 0.169,
+       "y0": 0.253,
+       "y1": 0.267
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "(339) 555-0137",
+      "value": "(339) 555-0137"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.814,
+       "x1": 0.85,
+       "y0": 0.17,
+       "y1": 0.183
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Male",
+      "value": "male"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.81,
+       "x1": 0.865,
+       "y0": 0.393,
+       "y1": 0.406
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Routine",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.556,
+        "x1": 0.593,
+        "y0": 0.435,
+        "y1": 0.448
+       },
+       "confidence": 1.0,
+       "page": 1,
+       "raw_text": "E03.9",
+       "value": "E03.9"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.071,
+       "x1": 0.275,
+       "y0": 0.435,
+       "y1": 0.448
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Hypothyroidism, dose adjustment",
+      "value": "Hypothyroidism, dose adjustment"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.556,
+       "x1": 0.607,
+       "y0": 0.393,
+       "y1": 0.406
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Consult",
+      "value": "Consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.071,
+       "x1": 0.165,
+       "y0": 0.393,
+       "y1": 0.406
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Endocrinology",
+      "value": "Endocrinology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.701,
+       "x1": 0.8,
+       "y0": 0.547,
+       "y1": 0.56
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "(617) 555-0111",
+      "value": "(617) 555-0111"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.071,
+       "x1": 0.217,
+       "y0": 0.506,
+       "y1": 0.519
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Hana Castellano, PA-C",
+      "value": "Hana Castellano, PA-C"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.454,
+       "x1": 0.527,
+       "y0": 0.506,
+       "y1": 0.519
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "1333872624",
+      "value": "1333872624"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.454,
+       "x1": 0.554,
+       "y0": 0.547,
+       "y1": 0.56
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "(508) 555-0106",
+      "value": "(508) 555-0106"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.071,
+       "x1": 0.229,
+       "y0": 0.547,
+       "y1": 0.56
+      },
+      "confidence": 1.0,
+      "page": 1,
+      "raw_text": "Pioneer Valley Pediatrics",
+      "value": "Pioneer Valley Pediatrics"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001447,
+    "input_tokens": 4978,
+    "latency_ms": 10860,
+    "model": "gpt-6-luna",
+    "output_tokens": 1899
+   }
+  }
+ },
+ "document_id": "doc-42-clean-0035",
+ "document_sha256": "35eef22e26747f893da49ff716df24c73930c3354f1680bb811894213f4c7e33",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.065882,
+       0.042273,
+       0.142353,
+       0.049545
+      ],
+      "confidence": 0.9642,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.152353,
+       0.042727,
+       0.189412,
+       0.049545
+      ],
+      "confidence": 0.9655,
+      "text": "11:22"
+     },
+     {
+      "bbox": [
+       0.259412,
+       0.042727,
+       0.294118,
+       0.049545
+      ],
+      "confidence": 0.9655,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.307647,
+       0.042273,
+       0.342353,
+       0.051818
+      ],
+      "confidence": 0.9622,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.353529,
+       0.042727,
+       0.414118,
+       0.049545
+      ],
+      "confidence": 0.9622,
+      "text": "555-0111"
+     },
+     {
+      "bbox": [
+       0.424118,
+       0.042273,
+       0.476471,
+       0.049545
+      ],
+      "confidence": 0.963,
+      "text": "Pioneer"
+     },
+     {
+      "bbox": [
+       0.485882,
+       0.042273,
+       0.531765,
+       0.051818
+      ],
+      "confidence": 0.9653,
+      "text": "Valley"
+     },
+     {
+      "bbox": [
+       0.541765,
+       0.042273,
+       0.617647,
+       0.049545
+      ],
+      "confidence": 0.9649,
+      "text": "Pediatrics"
+     },
+     {
+      "bbox": [
+       0.687647,
+       0.042727,
+       0.707059,
+       0.049545
+      ],
+      "confidence": 0.9647,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.720588,
+       0.042273,
+       0.755294,
+       0.051818
+      ],
+      "confidence": 0.9682,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.766471,
+       0.042727,
+       0.827059,
+       0.049545
+      ],
+      "confidence": 0.9619,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.897059,
+       0.042273,
+       0.934706,
+       0.049545
+      ],
+      "confidence": 0.4754,
+      "text": "P.a/1"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.072727,
+       0.227647,
+       0.086818
+      ],
+      "confidence": 0.9653,
+      "text": "OUTPATIENT"
+     },
+     {
+      "bbox": [
+       0.236471,
+       0.072727,
+       0.377059,
+       0.086818
+      ],
+      "confidence": 0.9625,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.385882,
+       0.072727,
+       0.459412,
+       0.086818
+      ],
+      "confidence": 0.9633,
+      "text": "FORM"
+     },
+     {
+      "bbox": [
+       0.782941,
+       0.076818,
+       0.828824,
+       0.084545
+      ],
+      "confidence": 0.831,
+      "text": "Pioneer"
+     },
+     {
+      "bbox": [
+       0.833529,
+       0.076818,
+       0.869412,
+       0.086818
+      ],
+      "confidence": 0.9646,
+      "text": "Valley"
+     },
+     {
+      "bbox": [
+       0.875294,
+       0.076818,
+       0.934706,
+       0.084545
+      ],
+      "confidence": 0.9646,
+      "text": "Pediatrics"
+     },
+     {
+      "bbox": [
+       0.064706,
+       0.088636,
+       0.935294,
+       0.100455
+      ],
+      "confidence": 0.4558,
+      "text": "eee"
+     },
+     {
+      "bbox": [
+       0.665294,
+       0.086818,
+       0.700588,
+       0.105909
+      ],
+      "confidence": 0.5432,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.706471,
+       0.086818,
+       0.74,
+       0.105909
+      ],
+      "confidence": 0.8813,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.745882,
+       0.086818,
+       0.799412,
+       0.105909
+      ],
+      "confidence": 0.5367,
+      "text": "555-0106"
+     },
+     {
+      "bbox": [
+       0.805294,
+       0.086818,
+       0.811765,
+       0.105909
+      ],
+      "confidence": 0.2055,
+      "text": "-"
+     },
+     {
+      "bbox": [
+       0.817647,
+       0.086818,
+       0.836471,
+       0.105909
+      ],
+      "confidence": 0.9245,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.842353,
+       0.086818,
+       0.875882,
+       0.105909
+      ],
+      "confidence": 0.8693,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.881765,
+       0.086818,
+       0.937647,
+       0.105909
+      ],
+      "confidence": 0.7691,
+      "text": "555-0111"
+     },
+     {
+      "bbox": [
+       0.665294,
+       0.088636,
+       0.702941,
+       0.096364
+      ],
+      "confidence": 0.9541,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.712941,
+       0.089091,
+       0.734706,
+       0.096364
+      ],
+      "confidence": 0.9541,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.744706,
+       0.089091,
+       0.801765,
+       0.096364
+      ],
+      "confidence": 0.9314,
+      "text": "555-0106"
+     },
+     {
+      "bbox": [
+       0.808235,
+       0.092727,
+       0.809412,
+       0.094091
+      ],
+      "confidence": 0.861,
+      "text": "-"
+     },
+     {
+      "bbox": [
+       0.816471,
+       0.089091,
+       0.837647,
+       0.096364
+      ],
+      "confidence": 0.9604,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.847647,
+       0.089091,
+       0.869412,
+       0.096364
+      ],
+      "confidence": 0.9673,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.879412,
+       0.089091,
+       0.934706,
+       0.096364
+      ],
+      "confidence": 0.9678,
+      "text": "555-0111"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.113636,
+       0.095882,
+       0.120909
+      ],
+      "confidence": 0.9689,
+      "text": "Date:"
+     },
+     {
+      "bbox": [
+       0.102353,
+       0.113636,
+       0.171765,
+       0.120909
+      ],
+      "confidence": 0.7971,
+      "text": "2026-12-01"
+     },
+     {
+      "bbox": [
+       0.188235,
+       0.113636,
+       0.204706,
+       0.120909
+      ],
+      "confidence": 0.7971,
+      "text": "To:"
+     },
+     {
+      "bbox": [
+       0.211176,
+       0.113182,
+       0.272353,
+       0.120909
+      ],
+      "confidence": 0.963,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.277647,
+       0.113182,
+       0.332941,
+       0.123182
+      ],
+      "confidence": 0.9683,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.338235,
+       0.113182,
+       0.370588,
+       0.120909
+      ],
+      "confidence": 0.9057,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.388235,
+       0.113636,
+       0.411765,
+       0.120909
+      ],
+      "confidence": 0.9057,
+      "text": "Fax:"
+     },
+     {
+      "bbox": [
+       0.418235,
+       0.113182,
+       0.448824,
+       0.123182
+      ],
+      "confidence": 0.9683,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.454706,
+       0.113636,
+       0.512353,
+       0.120909
+      ],
+      "confidence": 0.9678,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.429412,
+       0.156818,
+       0.462941,
+       0.163636
+      ],
+      "confidence": 0.947,
+      "text": "FIRST"
+     },
+     {
+      "bbox": [
+       0.467647,
+       0.157273,
+       0.501765,
+       0.163636
+      ],
+      "confidence": 0.9652,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.604118,
+       0.157273,
+       0.634118,
+       0.163636
+      ],
+      "confidence": 0.9673,
+      "text": "DATE"
+     },
+     {
+      "bbox": [
+       0.638235,
+       0.156818,
+       0.654118,
+       0.163636
+      ],
+      "confidence": 0.9472,
+      "text": "OF"
+     },
+     {
+      "bbox": [
+       0.659412,
+       0.157273,
+       0.694118,
+       0.163636
+      ],
+      "confidence": 0.9651,
+      "text": "BIRTH"
+     },
+     {
+      "bbox": [
+       0.429412,
+       0.17,
+       0.478824,
+       0.182727
+      ],
+      "confidence": 0.912,
+      "text": "Bradly"
+     },
+     {
+      "bbox": [
+       0.604118,
+       0.170455,
+       0.694706,
+       0.18
+      ],
+      "confidence": 0.9656,
+      "text": "1991-12-14"
+     },
+     {
+      "bbox": [
+       0.428824,
+       0.198636,
+       0.455294,
+       0.205455
+      ],
+      "confidence": 0.957,
+      "text": "CITY"
+     },
+     {
+      "bbox": [
+       0.603529,
+       0.198636,
+       0.640588,
+       0.205455
+      ],
+      "confidence": 0.965,
+      "text": "STATE"
+     },
+     {
+      "bbox": [
+       0.429412,
+       0.212273,
+       0.482941,
+       0.221818
+      ],
+      "confidence": 0.9688,
+      "text": "Boston"
+     },
+     {
+      "bbox": [
+       0.604118,
+       0.212273,
+       0.63,
+       0.221818
+      ],
+      "confidence": 0.9672,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.071765,
+       0.138636,
+       0.134706,
+       0.146818
+      ],
+      "confidence": 0.9656,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.140588,
+       0.138636,
+       0.246471,
+       0.146818
+      ],
+      "confidence": 0.9606,
+      "text": "INFORMATION"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.156818,
+       0.102353,
+       0.163636
+      ],
+      "confidence": 0.9664,
+      "text": "LAST"
+     },
+     {
+      "bbox": [
+       0.107059,
+       0.157273,
+       0.140588,
+       0.163636
+      ],
+      "confidence": 0.9622,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.072353,
+       0.17,
+       0.130588,
+       0.18
+      ],
+      "confidence": 0.921,
+      "text": "Zemlak"
+     },
+     {
+      "bbox": [
+       0.072353,
+       0.198636,
+       0.119412,
+       0.205455
+      ],
+      "confidence": 0.9423,
+      "text": "STREET"
+     },
+     {
+      "bbox": [
+       0.126471,
+       0.198636,
+       0.181765,
+       0.205455
+      ],
+      "confidence": 0.9423,
+      "text": "ADDRESS"
+     },
+     {
+      "bbox": [
+       0.072353,
+       0.212273,
+       0.101176,
+       0.221818
+      ],
+      "confidence": 0.9615,
+      "text": "595"
+     },
+     {
+      "bbox": [
+       0.108235,
+       0.211818,
+       0.170588,
+       0.221818
+      ],
+      "confidence": 0.9661,
+      "text": "Parisian"
+     },
+     {
+      "bbox": [
+       0.175882,
+       0.212273,
+       0.235882,
+       0.221818
+      ],
+      "confidence": 0.9661,
+      "text": "Avenue"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.240455,
+       0.115294,
+       0.247273
+      ],
+      "confidence": 0.9547,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.253636,
+       0.112941,
+       0.266364
+      ],
+      "confidence": 0.9693,
+      "text": "(339)"
+     },
+     {
+      "bbox": [
+       0.119412,
+       0.254091,
+       0.193529,
+       0.263636
+      ],
+      "confidence": 0.9662,
+      "text": "555-0137"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.309545,
+       0.143529,
+       0.316364
+      ],
+      "confidence": 0.9559,
+      "text": "INSURANCE"
+     },
+     {
+      "bbox": [
+       0.148235,
+       0.309545,
+       0.202353,
+       0.316364
+      ],
+      "confidence": 0.9677,
+      "text": "CARRIER"
+     },
+     {
+      "bbox": [
+       0.464706,
+       0.31,
+       0.516471,
+       0.316364
+      ],
+      "confidence": 0.9579,
+      "text": "MEMBER"
+     },
+     {
+      "bbox": [
+       0.521765,
+       0.31,
+       0.532353,
+       0.316364
+      ],
+      "confidence": 0.9368,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.707647,
+       0.309545,
+       0.751176,
+       0.316364
+      ],
+      "confidence": 0.8962,
+      "text": "GROUP"
+     },
+     {
+      "bbox": [
+       0.755294,
+       0.31,
+       0.762353,
+       0.316364
+      ],
+      "confidence": 0.9305,
+      "text": "#"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.323182,
+       0.122941,
+       0.333182
+      ],
+      "confidence": 0.9647,
+      "text": "United"
+     },
+     {
+      "bbox": [
+       0.13,
+       0.323182,
+       0.18,
+       0.333182
+      ],
+      "confidence": 0.9608,
+      "text": "Health"
+     },
+     {
+      "bbox": [
+       0.187059,
+       0.323636,
+       0.224118,
+       0.333182
+      ],
+      "confidence": 0.9643,
+      "text": "Care"
+     },
+     {
+      "bbox": [
+       0.464118,
+       0.323636,
+       0.552941,
+       0.333182
+      ],
+      "confidence": 0.9673,
+      "text": "516060715"
+     },
+     {
+      "bbox": [
+       0.707647,
+       0.323636,
+       0.792353,
+       0.333182
+      ],
+      "confidence": 0.928,
+      "text": "85156-514"
+     },
+     {
+      "bbox": [
+       0.071765,
+       0.360909,
+       0.154706,
+       0.369091
+      ],
+      "confidence": 0.9679,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.379545,
+       0.138824,
+       0.385909
+      ],
+      "confidence": 0.9664,
+      "text": "REFERRED"
+     },
+     {
+      "bbox": [
+       0.142353,
+       0.379091,
+       0.158235,
+       0.385909
+      ],
+      "confidence": 0.9423,
+      "text": "TO"
+     },
+     {
+      "bbox": [
+       0.162941,
+       0.379091,
+       0.237059,
+       0.387727
+      ],
+      "confidence": 0.9643,
+      "text": "(SPECIALTY)"
+     },
+     {
+      "bbox": [
+       0.557059,
+       0.379091,
+       0.608824,
+       0.385909
+      ],
+      "confidence": 0.9571,
+      "text": "SERVICE"
+     },
+     {
+      "bbox": [
+       0.614118,
+       0.379091,
+       0.688824,
+       0.387727
+      ],
+      "confidence": 0.9626,
+      "text": "REQUESTED"
+     },
+     {
+      "bbox": [
+       0.811765,
+       0.379091,
+       0.868235,
+       0.385909
+      ],
+      "confidence": 0.9649,
+      "text": "PRIORITY"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.390455,
+       0.185882,
+       0.406818
+      ],
+      "confidence": 0.9616,
+      "text": "Endocrinology"
+     },
+     {
+      "bbox": [
+       0.557647,
+       0.390455,
+       0.617059,
+       0.406818
+      ],
+      "confidence": 0.9616,
+      "text": "Consult"
+     },
+     {
+      "bbox": [
+       0.811765,
+       0.392273,
+       0.871765,
+       0.402273
+      ],
+      "confidence": 0.9672,
+      "text": "Routine"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.420909,
+       0.122353,
+       0.427727
+      ],
+      "confidence": 0.969,
+      "text": "REASON"
+     },
+     {
+      "bbox": [
+       0.128235,
+       0.420909,
+       0.152353,
+       0.427727
+      ],
+      "confidence": 0.9612,
+      "text": "FOR"
+     },
+     {
+      "bbox": [
+       0.157647,
+       0.421364,
+       0.221765,
+       0.427727
+      ],
+      "confidence": 0.6778,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.557647,
+       0.420909,
+       0.622941,
+       0.427727
+      ],
+      "confidence": 0.9326,
+      "text": "DIAGNOSIS"
+     },
+     {
+      "bbox": [
+       0.627647,
+       0.420909,
+       0.674118,
+       0.429545
+      ],
+      "confidence": 0.9168,
+      "text": "(ICD-10)"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.434091,
+       0.199412,
+       0.446818
+      ],
+      "confidence": 0.9649,
+      "text": "Hypothyroidism,"
+     },
+     {
+      "bbox": [
+       0.206471,
+       0.434091,
+       0.244118,
+       0.444091
+      ],
+      "confidence": 0.967,
+      "text": "dose"
+     },
+     {
+      "bbox": [
+       0.25,
+       0.434091,
+       0.337647,
+       0.446818
+      ],
+      "confidence": 0.9671,
+      "text": "adjustment"
+     },
+     {
+      "bbox": [
+       0.557647,
+       0.434545,
+       0.602353,
+       0.444091
+      ],
+      "confidence": 0.9164,
+      "text": "E03.9"
+     },
+     {
+      "bbox": [
+       0.071765,
+       0.472273,
+       0.160588,
+       0.480455
+      ],
+      "confidence": 0.9603,
+      "text": "REFERRING"
+     },
+     {
+      "bbox": [
+       0.167059,
+       0.472273,
+       0.247059,
+       0.480455
+      ],
+      "confidence": 0.9658,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.490455,
+       0.135294,
+       0.497273
+      ],
+      "confidence": 0.9659,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.140588,
+       0.490909,
+       0.174118,
+       0.497273
+      ],
+      "confidence": 0.918,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.455294,
+       0.490909,
+       0.473529,
+       0.497273
+      ],
+      "confidence": 0.9537,
+      "text": "NPI"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.504091,
+       0.115294,
+       0.513636
+      ],
+      "confidence": 0.9579,
+      "text": "Hana"
+     },
+     {
+      "bbox": [
+       0.121176,
+       0.503636,
+       0.208235,
+       0.515455
+      ],
+      "confidence": 0.9328,
+      "text": "Castellano,"
+     },
+     {
+      "bbox": [
+       0.215882,
+       0.504091,
+       0.255882,
+       0.513636
+      ],
+      "confidence": 0.9161,
+      "text": "PA-C"
+     },
+     {
+      "bbox": [
+       0.455294,
+       0.504091,
+       0.553529,
+       0.513636
+      ],
+      "confidence": 0.9663,
+      "text": "1333872624"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.532273,
+       0.133529,
+       0.539091
+      ],
+      "confidence": 0.9653,
+      "text": "PRACTICE"
+     },
+     {
+      "bbox": [
+       0.455294,
+       0.532273,
+       0.497647,
+       0.539091
+      ],
+      "confidence": 0.9683,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.701176,
+       0.532727,
+       0.722941,
+       0.539091
+      ],
+      "confidence": 0.9677,
+      "text": "FAX"
+     },
+     {
+      "bbox": [
+       0.072941,
+       0.545455,
+       0.134118,
+       0.555455
+      ],
+      "confidence": 0.9656,
+      "text": "Pioneer"
+     },
+     {
+      "bbox": [
+       0.138824,
+       0.545455,
+       0.186471,
+       0.558182
+      ],
+      "confidence": 0.9666,
+      "text": "Valley"
+     },
+     {
+      "bbox": [
+       0.192941,
+       0.545455,
+       0.27,
+       0.555455
+      ],
+      "confidence": 0.9662,
+      "text": "Pediatrics"
+     },
+     {
+      "bbox": [
+       0.455294,
+       0.545455,
+       0.494706,
+       0.558182
+      ],
+      "confidence": 0.9659,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.501765,
+       0.545909,
+       0.576471,
+       0.555455
+      ],
+      "confidence": 0.9659,
+      "text": "555-0106"
+     },
+     {
+      "bbox": [
+       0.701176,
+       0.545455,
+       0.741176,
+       0.558182
+      ],
+      "confidence": 0.9655,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.747647,
+       0.545909,
+       0.82,
+       0.555455
+      ],
+      "confidence": 0.9627,
+      "text": "555-0111"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.592273,
+       0.115294,
+       0.6
+      ],
+      "confidence": 0.9668,
+      "text": "Provider"
+     },
+     {
+      "bbox": [
+       0.120588,
+       0.592273,
+       0.179412,
+       0.602273
+      ],
+      "confidence": 0.9657,
+      "text": "signature:"
+     },
+     {
+      "bbox": [
+       0.428824,
+       0.592727,
+       0.459412,
+       0.6
+      ],
+      "confidence": 0.966,
+      "text": "Date:"
+     },
+     {
+      "bbox": [
+       0.465882,
+       0.592727,
+       0.535882,
+       0.6
+      ],
+      "confidence": 0.9676,
+      "text": "2026-12-01"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.615,
+       0.105882,
+       0.622727
+      ],
+      "confidence": 0.9686,
+      "text": "Please"
+     },
+     {
+      "bbox": [
+       0.111176,
+       0.615,
+       0.147059,
+       0.622727
+      ],
+      "confidence": 0.9618,
+      "text": "attach"
+     },
+     {
+      "bbox": [
+       0.153529,
+       0.615909,
+       0.190588,
+       0.622727
+      ],
+      "confidence": 0.9662,
+      "text": "recent"
+     },
+     {
+      "bbox": [
+       0.195294,
+       0.615,
+       0.227059,
+       0.622727
+      ],
+      "confidence": 0.9642,
+      "text": "office"
+     },
+     {
+      "bbox": [
+       0.232941,
+       0.615909,
+       0.267647,
+       0.624091
+      ],
+      "confidence": 0.9663,
+      "text": "notes,"
+     },
+     {
+      "bbox": [
+       0.274706,
+       0.615,
+       0.298235,
+       0.622727
+      ],
+      "confidence": 0.9632,
+      "text": "labs"
+     },
+     {
+      "bbox": [
+       0.303529,
+       0.615,
+       0.324706,
+       0.622727
+      ],
+      "confidence": 0.9679,
+      "text": "and"
+     },
+     {
+      "bbox": [
+       0.331176,
+       0.615,
+       0.380588,
+       0.625
+      ],
+      "confidence": 0.9619,
+      "text": "imaging."
+     },
+     {
+      "bbox": [
+       0.386471,
+       0.615,
+       0.408824,
+       0.622727
+      ],
+      "confidence": 0.9685,
+      "text": "Call"
+     },
+     {
+      "bbox": [
+       0.413529,
+       0.615,
+       0.432353,
+       0.622727
+      ],
+      "confidence": 0.9694,
+      "text": "the"
+     },
+     {
+      "bbox": [
+       0.437647,
+       0.615,
+       0.48,
+       0.622727
+      ],
+      "confidence": 0.9679,
+      "text": "referral"
+     },
+     {
+      "bbox": [
+       0.485294,
+       0.615,
+       0.553529,
+       0.622727
+      ],
+      "confidence": 0.9656,
+      "text": "coordinator"
+     },
+     {
+      "bbox": [
+       0.558235,
+       0.615,
+       0.581765,
+       0.622727
+      ],
+      "confidence": 0.9702,
+      "text": "with"
+     },
+     {
+      "bbox": [
+       0.587647,
+       0.615,
+       0.648824,
+       0.625
+      ],
+      "confidence": 0.9697,
+      "text": "questions."
+     }
+    ]
+   },
+   "ocr_ms": 2322.055,
+   "page_no": 1,
+   "prepare_ms": 622.612
+  }
+ ],
+ "profile": "none",
+ "tier": "clean",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0035",
+    "coverage": {
+     "group_number": "85156-514",
+     "member_id": "516060715",
+     "payer_id": "payer:uhc",
+     "payer_name": "United Health Care"
+    },
+    "patient": {
+     "address_line": "595 Parisian Avenue",
+     "birth_date": "1991-12-14",
+     "city": "Boston",
+     "family_name": "Zemlak",
+     "given_name": "Bradly",
+     "phone": "(339) 555-0137",
+     "postal_code": "02120",
+     "sex": "male",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "E03.9"
+     ],
+     "reason_text": "Hypothyroidism, dose adjustment",
+     "service": "Consult",
+     "specialty": "Endocrinology"
+    },
+    "referrer": {
+     "fax": "(617) 555-0111",
+     "name": "Hana Castellano, PA-C",
+     "npi": "1333872624",
+     "phone": "(508) 555-0106",
+     "practice": "Pioneer Valley Pediatrics"
+    },
+    "synthea_patient_id": "ce2e160d-4a41-c64a-859f-2653d0ec39ad"
+   }
+  ],
+  "document_id": "doc-42-clean-0035",
+  "expected_missing": [],
+  "layout": "boxed_form",
+  "pages": [
+   {
+    "case_id": "case-42-0035",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "clean",
+  "version": "1"
+ }
+}
