@@ -55,7 +55,7 @@ Goal: first honest eval report on the held-out set, with per-tier numbers.
 - [x] 2.6 **F6 confidence and routing**, SLA timers, urgency flags (route stage persists priority, SLA and the decision; packets routed per segment)
 - [x] 2.7 **F7 patient matching** (Jaro-Winkler and weighted features), threshold tuned on dev for precision (precision 1.0, recall 0.94 on 170 generated patients; Medplum client-credentials adapter, `match` stage per segment, `patient_matches` table, ADR 0010)
 - [x] 2.8 **F11 eval runner**: metrics, per-tier breakdown, HTML report, smoke baseline, CI gate wired (ADR 0011; 40 documents recorded with `gpt-6-luna`, gate armed and shown to fail on a damaged recording, 2026-12-20)
-- [ ] 2.9 First held-out release run and report
+- [x] 2.9 First held-out release run and report: [release-1](../evals/reports/release-1/README.md). Critical fields 92.0% and zero critical errors 76.4% are below target; classification, match precision and p95 time meet it.
 
 Acceptance (targets from PRD section 7, measured on held-out):
 
@@ -123,11 +123,10 @@ Unblocked work, in priority order:
 
 Blocked on the owner (in order of value):
 
-1. `OPENAI_API_KEY` (or Bedrock access): finishes 2.8 and 2.9, and the README gets model-versus-baseline numbers. This is the single most valuable remaining step.
-2. Voice-over recording of the 3-minute demo (6.6 makes the silent version).
-3. VM and DNS for the public demo (3.9).
-4. Hand-filled and phone-captured documents (1.11). Until then the handwritten and real-world tiers are generated, not physical.
-5. Confirm or reject the proposed PRD corrections C2 to C10 below.
+1. Voice-over recording of the 3-minute demo (6.6 makes the silent version).
+2. VM and DNS for the public demo (3.9).
+3. Hand-filled and phone-captured documents (1.11). Until then the handwritten and real-world tiers are generated, not physical.
+4. Confirm or reject the proposed PRD corrections C2 to C10 below.
 
 Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
 
@@ -140,6 +139,9 @@ Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
 - [x] 7.3 **Bound the risk**: report the share of referrals with an unhighlighted error together with its 95 percent upper limit (exact binomial, one referral as the unit), so a small sample cannot look like proof.
 - [x] 7.4 **Measure it** on development documents: errors caught, extra highlights, cost, latency. Result: disagreed with 4 of 4 wrong identifiers and 2 of 325 right ones, but every error was already highlighted, so it stays off.
 - [x] 7.5 **Show both readings** in the review app when the readers disagree.
+- [ ] 7.6 **Re-fax check for badly degraded pages**: only 1 of 10 `fax_heavy` held-out documents was flagged. Tune on development documents only.
+- [ ] 7.7 **Look-alike characters in identifiers**: use payer formats (Medicare IDs have a fixed pattern) and highlight or repair `0`/`O` and `1`/`I`.
+- [ ] 7.8 **Fewer needless duplicate warnings**: match recall is 59%, and 12 of 64 flagged documents had no other reason.
 
 Considered and not chosen: prior authorization APIs (a broad integration with nothing to measure against without a payer), a scale test (one clinic's volume is small), more document types (more surface with the same unproven safety claim).
 

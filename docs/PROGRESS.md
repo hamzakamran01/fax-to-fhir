@@ -14,6 +14,27 @@ Next:
 
 ---
 
+## 2026-12-21: First held-out model run (Phase 2 complete, Phase 7.4 and 7.5)
+
+Done:
+
+- Dataset rebuilt with pinned Synthea v4.0.0 and committed checksums (ADR 0025).
+- Smoke split recorded, baseline committed, CI gate armed. A damaged recording makes it fail.
+- Second read measured on 40 development documents: disagreed with 4 of 4 wrong identifiers and 2 of 325 right ones, but all errors were already highlighted. It stays off.
+- The review app shows both readings when they differ; a test proves the second one never reaches the FHIR bundle.
+- Evidence matching skips windows that cannot win: the replay gate went from over a minute to about 4 seconds with identical results.
+- Held-out run `release-1`: critical fields 92.0%, zero critical errors 76.4% (both below target), classification 100%, match precision 100%, p95 41.3 s, 5 silent critical errors.
+
+Spending: 337 model calls, 0.31 USD at list prices for the three runs of this entry.
+
+Not done / blocked:
+
+- The 70 hand-filled and phone-captured documents (1.11) wait for the owner.
+
+Next:
+
+- 7.6 re-fax check, 7.7 look-alike characters, 7.8 duplicate warnings. Tune on development documents only.
+
 ## 2026-12-20: Live eval harness, safety fixes and the second read (Phase 2 task 2.8, Phase 7)
 
 Done:
