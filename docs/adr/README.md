@@ -29,3 +29,4 @@ Short records of significant decisions. Create one with the template [0000-templ
 | [0023](0023-rules-baseline.md)                           | A rule-based baseline behind the model interface                  | accepted |
 | [0024](0024-independent-second-read.md)                  | An independent second read of identifiers                         | accepted |
 | [0025](0025-dataset-rebuilt-with-pinned-synthea.md)      | The eval dataset is rebuilt with a pinned Synthea release         | accepted |
+| [0026](0026-real-handwriting-from-nist-sd19.md)          | Real handwriting comes from NIST Special Database 19              | accepted |
