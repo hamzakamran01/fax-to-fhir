@@ -102,7 +102,7 @@ Cut order if time runs short: F15, then F16, then F14.
 
 - [x] 5.1 F17 HAPI FHIR as a second write target (adapter proof, [ADR 0020](adr/0020-hapi-fhir-second-write-target.md))
 - [x] 5.2 F18 prior auth packet module ([ADR 0021](adr/0021-prior-auth-packet.md))
-- [ ] 5.3 F19 patient confirmation (SMS or voice, test credentials)
+- [x] 5.3 F19 patient confirmation (SMS, test credentials; [ADR 0022](adr/0022-patient-confirmation-at-most-once.md))
 - [ ] 5.4 Terraform module for the demo deploy
 
 ---

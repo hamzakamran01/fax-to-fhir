@@ -14,6 +14,30 @@ Next:
 
 ---
 
+## 2026-12-10: Patient confirmation by SMS (Phase 5, task 5.3)
+
+Done:
+
+- Core: message template v1 (clinic and callback only), number normalization, reply classes, send outcomes, `SMSProvider` protocol (PR #64).
+- Platform: migration 0014 `patient_confirmations`; simulated and Twilio providers; service for eligibility (approved referral, valid number, no opt-out, none active), unknown-send resolution and replies. Worker relay that sends at most once. API routes and the signed Twilio reply webhook. Permission `patient:confirm`.
+- Review app: a Confirm tab on approved referrals (masked number, exact message, approve, history with reply badges, resolve unknown sends).
+- Compose defaults to the simulated provider; `.env.example`, runbook, threat model, security notes, ADR 0022.
+
+Verified:
+
+- 19 core tests, 17 provider tests (Twilio outcome mapping on recorded responses, webhook signatures, factory), 6 flow tests against Postgres (send and replies, opt-out blocks later referrals, eligibility, no resend on timeout, rejection or provider bug, crash mid-send parks unknown, kill switch, roles), web helper tests.
+
+Not done / blocked:
+
+- No live Twilio call (no account here). Voice calls and delivery status callbacks are out of scope (ADR 0022).
+- The Confirm tab was not clicked through in a browser this session.
+
+Next:
+
+- 5.4 Terraform module for the demo VM.
+
+---
+
 ## 2026-12-12: Prior auth packet module (Phase 5, task 5.2)
 
 Done:
