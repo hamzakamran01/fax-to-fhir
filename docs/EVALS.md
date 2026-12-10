@@ -37,7 +37,7 @@ Synthetic identities: Synthea patients; referring providers use **synthetic NPIs
 Enforcement:
 
 - `evals/src/faxfhir_evals/splits.py::assert_split_allowed` refuses `held_out` unless `--release` is passed. Tested.
-- The split assignment is a committed manifest (document id to split) generated once with a fixed seed: `evals/splits/seed-42.json` (ids, tiers and splits only). `dataset.check_splits` refuses a dataset that disagrees with it. Changing it needs an ADR.
+- The split assignment is a committed manifest (document id to split) generated once with a fixed seed: `evals/splits/seed-42.json` (ids, tiers and splits only). `dataset.check_splits` refuses a dataset that disagrees with it. Changing it needs an ADR (last change: [ADR 0025](adr/0025-dataset-rebuilt-with-pinned-synthea.md)). `seed-42.sha256.json` next to it holds the checksum of every document; runs on different documents are refused.
 - Splits are grouped by patient: every document of one Synthea patient lands in the same split, so a patient seen while tuning never appears in the held-out set. The held-out share is met per tier. Smoke documents are generated (not owner-made), so CI can rebuild them.
 - Generated documents are not committed (`evals/datasets/` is gitignored); the generator, seed and manifest are, so the dataset is reproducible. The one exception is three `dev` documents in [`samples/faxes/`](../samples/faxes/README.md), for trying the stack without building the dataset.
 
