@@ -1,10 +1,14 @@
 'use client';
 
-import { CircleCheck, CircleX, LoaderCircle, MessageSquareText, Send } from 'lucide-react';
+import { CircleCheck, CircleX, MessageSquareText, Send } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Callout } from '@/components/ui/callout';
+import { EmptyState } from '@/components/ui/empty-state';
+import { SectionHeader } from '@/components/ui/section-header';
+import { LoadingState } from '@/components/ui/spinner';
 import {
   blockedText,
   confirmationBadge,
@@ -13,6 +17,7 @@ import {
   type ConfirmationView,
 } from '@/lib/review/confirmation';
 import { relativeTime, shortId } from '@/lib/ui/format';
+import { PanelError } from './panel-states';
 
 const ERRORS: Record<string, string> = {
   already_requested: 'A confirmation for this referral is already queued or sent.',
@@ -68,7 +73,16 @@ function History({
   onResolve: (c: ConfirmationStatus, delivered: boolean) => void;
 }) {
   if (!rows.length) {
-    return <p className="text-muted-foreground text-[13px]">No confirmations yet.</p>;
+    return (
+      <EmptyState
+        size="sm"
+        icon={<MessageSquareText />}
+        title="No confirmations yet"
+        className="border-border rounded-lg border border-dashed"
+      >
+        Approved texts and patient replies appear here.
+      </EmptyState>
+    );
   }
   return (
     <ul className="border-border divide-border divide-y rounded-lg border">
@@ -159,22 +173,9 @@ export function ConfirmationPanel({
   }, [documentId]);
 
   if (failed && !view) {
-    return (
-      <p className="text-muted-foreground p-6 text-sm">
-        Patient confirmations could not be loaded.{' '}
-        <Button variant="link" onClick={() => void reload()}>
-          Try again
-        </Button>
-      </p>
-    );
+    return <PanelError what="Patient confirmations" onRetry={() => void reload()} />;
   }
-  if (!view) {
-    return (
-      <p className="text-muted-foreground flex items-center gap-2 p-6 text-sm">
-        <LoaderCircle className="size-4 animate-spin" aria-hidden /> Checking the patient number
-      </p>
-    );
-  }
+  if (!view) return <LoadingState label="Checking the patient number" />;
 
   const segment = view.segments.find((s) => s.segment_no === segmentNo);
   const rows = view.confirmations.filter((c) => c.segment_no === segmentNo);
@@ -212,15 +213,11 @@ export function ConfirmationPanel({
   return (
     <div className="space-y-6 p-4">
       <section aria-labelledby="confirm-new" className="space-y-3">
-        <div>
-          <h3 id="confirm-new" className="text-sm font-semibold">
-            Confirm with the patient
-          </h3>
-          <p className="text-muted-foreground mt-1 text-[13px]">
-            One text to the approved number, asking the patient to reply YES. It names the clinic
-            only: no patient details travel by SMS.
-          </p>
-        </div>
+        <SectionHeader
+          id="confirm-new"
+          title="Confirm with the patient"
+          description="One text to the approved number, asking the patient to reply YES. It names the clinic only: no patient details travel by SMS."
+        />
         {segment?.phone ? (
           <p className="text-sm">
             To <span className="font-medium tabular-nums">{segment.phone}</span>
@@ -234,10 +231,10 @@ export function ConfirmationPanel({
           {view.provider ? `provider: ${view.provider}` : 'no SMS provider configured'}
         </p>
         {blocked ? (
-          <p className="text-muted-foreground text-[13px]">{blocked}</p>
+          <Callout tone="neutral">{blocked}</Callout>
         ) : canConfirm ? (
-          <Button variant="primary" onClick={() => void approve()} disabled={busy}>
-            <Send aria-hidden /> Approve text
+          <Button variant="primary" onClick={() => void approve()} loading={busy}>
+            {busy ? null : <Send aria-hidden />} Approve text
           </Button>
         ) : (
           <p className="text-muted-foreground text-xs">
@@ -247,9 +244,7 @@ export function ConfirmationPanel({
       </section>
 
       <section aria-labelledby="confirm-history" className="space-y-2">
-        <h3 id="confirm-history" className="text-sm font-semibold">
-          Confirmations for this referral
-        </h3>
+        <SectionHeader id="confirm-history" title="Confirmations for this referral" />
         <History
           rows={rows}
           me={me}

@@ -4,8 +4,8 @@ import {
   CircleAlert,
   CircleCheck,
   CircleDashed,
+  FileQuestion,
   Link2,
-  LoaderCircle,
   Search,
   Unlink,
 } from 'lucide-react';
@@ -14,6 +14,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Progress } from '@/components/ui/progress';
+import { SectionHeader } from '@/components/ui/section-header';
+import { LoadingState } from '@/components/ui/spinner';
 import {
   DETERMINATION_FIELDS,
   checklistSummary,
@@ -27,6 +31,7 @@ import {
 } from '@/lib/review/prior-auth';
 import { humanize, relativeTime, shortId } from '@/lib/ui/format';
 import { cn } from '@/lib/utils';
+import { PanelError } from './panel-states';
 
 const ERRORS: Record<string, string> = {
   referral_not_found: 'That referral no longer exists.',
@@ -88,25 +93,6 @@ function usePriorAuth(documentId: string) {
   return { view, failed, reload };
 }
 
-function Loading({ label }: { label: string }) {
-  return (
-    <p className="text-muted-foreground flex items-center gap-2 p-6 text-sm">
-      <LoaderCircle className="size-4 animate-spin" aria-hidden /> {label}
-    </p>
-  );
-}
-
-function Failed({ onRetry }: { onRetry: () => void }) {
-  return (
-    <p className="text-muted-foreground p-6 text-sm">
-      Prior authorization details could not be loaded.{' '}
-      <Button variant="link" onClick={onRetry}>
-        Try again
-      </Button>
-    </p>
-  );
-}
-
 /** Prior auth readiness for one referral segment (a tab of the side panel). */
 export function PriorAuthChecklist({
   documentId,
@@ -125,8 +111,9 @@ export function PriorAuthChecklist({
     if (summary) onCount?.(summary.requiredMissing);
   }, [summary, onCount]);
 
-  if (failed && !view) return <Failed onRetry={() => void reload()} />;
-  if (!view) return <Loading label="Checking prior auth readiness" />;
+  if (failed && !view)
+    return <PanelError what="Prior authorization details" onRetry={() => void reload()} />;
+  if (!view) return <LoadingState label="Checking prior auth readiness" />;
   if (!segment || !summary) {
     return <p className="text-muted-foreground p-6 text-sm">No referral data for this segment.</p>;
   }
@@ -134,21 +121,26 @@ export function PriorAuthChecklist({
   return (
     <div className="space-y-6 p-4">
       <section aria-labelledby="pa-ready" className="space-y-3">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h3 id="pa-ready" className="text-sm font-semibold">
-              Prior authorization checklist
-            </h3>
-            <p className="text-muted-foreground mt-1 text-[13px]">
-              {segment.ready
-                ? 'Every required item is on file. Recommended items strengthen the request.'
-                : `${summary.requiredMissing} required item${summary.requiredMissing === 1 ? ' is' : 's are'} missing before this request is ready.`}
-            </p>
-          </div>
-          <Badge tone={segment.ready ? 'success' : 'warning'}>
-            {segment.ready ? 'Ready' : 'Not ready'}
-          </Badge>
-        </div>
+        <SectionHeader
+          id="pa-ready"
+          title="Prior authorization checklist"
+          description={
+            segment.ready
+              ? 'Every required item is on file. Recommended items strengthen the request.'
+              : `${summary.requiredMissing} required item${summary.requiredMissing === 1 ? ' is' : 's are'} missing before this request is ready.`
+          }
+          action={
+            <Badge tone={segment.ready ? 'success' : 'warning'} dot>
+              {segment.ready ? 'Ready' : 'Not ready'}
+            </Badge>
+          }
+        />
+        <Progress
+          value={summary.met}
+          max={segment.checklist.length}
+          tone={segment.ready ? 'success' : 'warning'}
+          label="Checklist items on file"
+        />
         <ul className="border-border divide-border divide-y rounded-lg border">
           {segment.checklist.map((entry) => {
             const met = entry.status === 'met';
@@ -188,9 +180,7 @@ export function PriorAuthChecklist({
       </section>
 
       <section aria-labelledby="pa-determinations" className="space-y-2">
-        <h3 id="pa-determinations" className="text-sm font-semibold">
-          Payer determinations
-        </h3>
+        <SectionHeader id="pa-determinations" title="Payer determinations" />
         {segment.determinations.length ? (
           <ul className="border-border divide-border divide-y rounded-lg border">
             {segment.determinations.map((d) => {
@@ -215,10 +205,14 @@ export function PriorAuthChecklist({
             })}
           </ul>
         ) : (
-          <p className="text-muted-foreground text-[13px]">
-            No determination is linked yet. When the payer faxes a decision, it is linked from that
-            fax.
-          </p>
+          <EmptyState
+            size="sm"
+            icon={<Link2 />}
+            title="No determination linked yet"
+            className="border-border rounded-lg border border-dashed"
+          >
+            When the payer faxes a decision, link it from that fax.
+          </EmptyState>
         )}
       </section>
     </div>
@@ -448,14 +442,15 @@ export function DeterminationPanel({
   onPage: (page: number) => void;
 }) {
   const { view, failed, reload } = usePriorAuth(documentId);
-  if (failed && !view) return <Failed onRetry={() => void reload()} />;
-  if (!view) return <Loading label="Reading payer determinations" />;
+  if (failed && !view)
+    return <PanelError what="Prior authorization details" onRetry={() => void reload()} />;
+  if (!view) return <LoadingState label="Reading payer determinations" />;
   if (!view.determinations.length) {
     return (
-      <p className="text-muted-foreground p-6 text-sm">
-        No referral or payer determination was found in this fax. Reject it with a reason, or file
-        it outside the referral queue.
-      </p>
+      <EmptyState icon={<FileQuestion />} title="Nothing to review in this fax">
+        No referral or payer determination was found. Reject it with a reason, or file it outside
+        the referral queue.
+      </EmptyState>
     );
   }
   return (
