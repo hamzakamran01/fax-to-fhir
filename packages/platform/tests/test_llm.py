@@ -317,3 +317,32 @@ def test_pipeline_schemas_are_valid_openai_strict_schemas(schema_name: str) -> N
     body = param["json_schema"]
     assert body["strict"] is True
     assert body["schema"]["additionalProperties"] is False
+
+
+def test_openai_optional_settings_and_safe_errors() -> None:
+    seen: dict[str, Any] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(json.loads(request.content))
+        return httpx.Response(
+            429, json={"error": {"message": "TESTPATIENT", "code": "insufficient_quota"}}
+        )
+
+    provider = OpenAIProvider(
+        model="m",
+        client=_openai_client(handler),
+        reasoning_effort="low",
+        image_detail="original",
+        prompt_loader=fake_prompt,
+    )
+    with pytest.raises(LLMError) as err:
+        provider.extract(
+            prompt_id="classify_page",
+            prompt_version="v1",
+            pages=PAGES,
+            ocr_text=OCR,
+            output_schema=PageLabel,
+        )
+    assert seen["reasoning_effort"] == "low"
+    assert seen["messages"][1]["content"][1]["image_url"]["detail"] == "original"
+    assert str(err.value) == "OpenAI call failed (RateLimitError, 429, insufficient_quota)"

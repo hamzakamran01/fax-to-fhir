@@ -40,6 +40,7 @@ class OpenAIProvider:
         api_key: str | None = None,
         pricing: Pricing | None = None,
         image_detail: str = "high",
+        reasoning_effort: str | None = None,
         prompt_loader: PromptLoader = load_prompt,
         timeout_seconds: float = 120.0,
     ) -> None:
@@ -53,6 +54,7 @@ class OpenAIProvider:
         self.model = model
         self._pricing = pricing or Pricing()
         self._detail = image_detail
+        self._effort = reasoning_effort
         self._load = prompt_loader
 
     def extract[M: BaseModel](
@@ -75,6 +77,9 @@ class OpenAIProvider:
                     "image_url": {"url": f"data:image/png;base64,{b64}", "detail": self._detail},
                 }
             )
+        options: dict[str, Any] = {}
+        if self._effort:  # unset: the model's own default
+            options["reasoning_effort"] = self._effort
         started = time.monotonic()
         try:
             completion = self._client.chat.completions.parse(
@@ -87,10 +92,13 @@ class OpenAIProvider:
                     {"role": "user", "content": content},
                 ],
                 response_format=output_schema,
+                **options,
             )
         except Exception as exc:
-            # SDK errors can include request snippets; keep only the class name.
-            raise LLMError(f"OpenAI call failed ({type(exc).__name__})") from None
+            # SDK errors can include request snippets; keep only the class, status and code.
+            detail = [type(exc).__name__]
+            detail += [str(v) for n in ("status_code", "code") if (v := getattr(exc, n, None))]
+            raise LLMError(f"OpenAI call failed ({', '.join(detail)})") from None
         latency_ms = int((time.monotonic() - started) * 1000)
 
         message = completion.choices[0].message

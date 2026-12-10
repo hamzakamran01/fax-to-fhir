@@ -70,6 +70,8 @@ def build_llm_provider(env: Mapping[str, str], *, ocr: OCRProvider | None = None
             model=env.get("FAXFHIR_OPENAI_MODEL", ""),
             api_key=env.get("OPENAI_API_KEY") or None,
             pricing=_pricing(env),
+            image_detail=env.get("FAXFHIR_OPENAI_IMAGE_DETAIL") or "high",
+            reasoning_effort=env.get("FAXFHIR_OPENAI_REASONING_EFFORT") or None,
         )
     elif choice == "bedrock":
         live = BedrockProvider(
