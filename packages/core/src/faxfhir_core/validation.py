@@ -22,6 +22,7 @@ from faxfhir_core.providers import OCRPage
 from faxfhir_core.reference.payers import Payer, normalize_payer
 from faxfhir_core.routing import FieldInput
 from faxfhir_core.schemas.extraction import Extracted, ExtractionResult
+from faxfhir_core.second_read import SecondRead, Verdict
 from faxfhir_core.validators.agreement import Agreement, exact_agreement, ocr_agreement
 from faxfhir_core.validators.base import Check, Status, ok
 from faxfhir_core.validators.fields import (
@@ -112,6 +113,7 @@ def validate_extraction(
     today: dt.date,
     icd10_codes: Collection[str] | None = None,
     npi_registry: NpiRegistryCheck | None = None,
+    second_read: Mapping[str, SecondRead] | None = None,
 ) -> list[FieldInput]:
     payer_check, payer = _payer_check(_text(result.coverage.payer_name))
     state_text = _text(result.patient.address.state)
@@ -142,6 +144,7 @@ def validate_extraction(
             return check_icd10(text, code_set=icd10_codes)
         return None
 
+    reads = second_read or {}
     inputs: list[FieldInput] = []
     for path, field in iter_fields(result):
         agreement: Agreement | None = None
@@ -156,6 +159,7 @@ def validate_extraction(
                 model_confidence=field.confidence,
                 check=check_for(path, field),
                 agreement=agreement,
+                second_read=second.verdict if (second := reads.get(path)) else None,
             )
         )
     return inputs
@@ -186,6 +190,7 @@ def inputs_to_json(inputs: Sequence[FieldInput]) -> dict[str, Any]:
                     "agrees": f.agreement.agrees,
                     "ocr_found": f.agreement.ocr_found,
                 },
+                "second_read": f.second_read.value if f.second_read else None,
             }
             for f in inputs
         ],
@@ -211,6 +216,8 @@ def inputs_from_json(data: Mapping[str, Any]) -> list[FieldInput]:
                     agrees=bool(a["agrees"]),
                     ocr_found=bool(a["ocr_found"]),
                 ),
+                # Absent in results stored before the second read existed.
+                second_read=Verdict(f["second_read"]) if f.get("second_read") else None,
             )
         )
     return out

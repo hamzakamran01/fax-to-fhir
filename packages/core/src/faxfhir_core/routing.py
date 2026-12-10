@@ -6,7 +6,8 @@ in the result so the review UI can say *why* a field is highlighted.
 
 A document goes to ``NEEDS_ATTENTION`` (with reason codes) when:
 
-* a critical field is missing, invalid, or below ``critical_min_confidence``;
+* a critical field is missing, invalid, disputed by the second reader, or below
+  ``critical_min_confidence``;
 * patient matching ended in ``possible_duplicate`` (a human must pick) or
   ``insufficient_data`` (a human must identify the patient);
 * page classification confidence is low;
@@ -26,6 +27,7 @@ from enum import StrEnum
 from faxfhir_core.config import Thresholds, load_thresholds
 from faxfhir_core.matching import MatchDecision
 from faxfhir_core.schemas import CRITICAL_FIELD_PATHS, Priority
+from faxfhir_core.second_read import Verdict
 from faxfhir_core.state import DocumentState
 from faxfhir_core.validators.agreement import Agreement
 from faxfhir_core.validators.base import Check, Status
@@ -42,6 +44,8 @@ class FieldInput:
     """Validator result; None when no validator applies to this field."""
     agreement: Agreement | None = None
     """OCR agreement; None when not computed (for example no OCR for that page)."""
+    second_read: Verdict | None = None
+    """Independent second read (ADR 0024); None when it did not run for this field."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -53,7 +57,7 @@ class FieldAssessment:
     critical: bool
     highlight: bool
     reason: str | None
-    """Why the field needs attention (``missing``, ``invalid:<code>``, ``low_confidence``)."""
+    """``missing``, ``invalid:<code>``, ``readers_disagree`` or ``low_confidence``."""
 
 
 def assess_field(field: FieldInput, cfg: Thresholds | None = None) -> FieldAssessment:
@@ -83,10 +87,16 @@ def assess_field(field: FieldInput, cfg: Thresholds | None = None) -> FieldAsses
     else:  # includes an identifier that is one character off, however similar it looks
         agreement_factor = min(field.agreement.score, routing.agreement_factor_mismatch)
 
+    disputed = field.second_read is Verdict.DIFFERS
+    if disputed:
+        agreement_factor = min(agreement_factor, routing.agreement_factor_mismatch)
+
     confidence = round(field.model_confidence * validator_factor * agreement_factor, 4)
     reason: str | None = None
     if status is Status.INVALID and field.check is not None:
         reason = f"invalid:{field.check.code}"
+    elif disputed:
+        reason = "readers_disagree"
     elif critical and confidence < routing.critical_min_confidence:
         reason = "low_confidence"
     return FieldAssessment(
