@@ -6,7 +6,7 @@ FaxToFHIR reads messy faxed referrals (scans, handwriting, multi-document packet
 
 > **Synthetic data only.** HIPAA-aware architecture, built and tested on synthetic data. Not a HIPAA compliant product. See [docs/SECURITY.md](docs/SECURITY.md).
 
-**Status:** the full pipeline, the review app, exactly-once write-back, missing-information outreach, the MCP server and the ops dashboard are built and tested. The offline rules baseline is measured end to end; the model release run is pending (it needs a model API key). See [Results](#results). Roadmap: [docs/PLAN.md](docs/PLAN.md), log: [docs/PROGRESS.md](docs/PROGRESS.md).
+**Status:** the full pipeline, the review app, exactly-once write-back, missing-information outreach, the MCP server and the ops dashboard are built and tested. The first model release run is published: 92.0% of critical fields correct on held-out documents, below the 95% target. See [Results](#results). Roadmap: [docs/PLAN.md](docs/PLAN.md), log: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Screenshots
 
@@ -130,31 +130,44 @@ Every number below is measured on synthetic data and links to how it was measure
 | PHI in logs and traces                                 | none   | **none found** (log and trace canary tests in CI)                          | [SECURITY.md](docs/SECURITY.md#canary-log-test-ci)                                                                |
 | Writes after the kill switch is set                    | none   | **none** (stops new writes within about 1 s)                               | Kill switch integration tests                                                                                     |
 
-### Extraction accuracy by tier (held-out split)
+### Evaluation: extraction accuracy on the held-out split
 
-**Rules baseline, no model** ([report](evals/reports/rules-v2/README.md)): the pipeline with OCR plus deterministic rules in place of the model. It runs without an API key and is the floor the model must beat.
+110 synthetic documents that no prompt, rule or threshold was tuned on. The model is `gpt-6-luna`; the baseline is OCR plus deterministic rules, with no model ([full report](evals/reports/release-1/README.md)).
 
-| Tier                 | Documents | Critical fields exact | Zero critical errors | Classification |
-| -------------------- | --------- | --------------------- | -------------------- | -------------- |
-| `clean`              | 33        | 96.0%                 | 75.8%                | 100%           |
-| `degraded`           | 49        | 75.9%                 | 38.8%                | 95.4%          |
-| `handwritten`        | 12        | 30.6%                 | 0%                   | 100%           |
-| `packets_edge_cases` | 16        | 72.2%                 | 43.8%                | 100%           |
-| **All**              | 110       | 76.5%                 | 46.4%                | 98.1%          |
-| **Target**           |           | >= 95%                | >= 85%               | >= 97%         |
+| Measure                                      | Target | Rules baseline | `gpt-6-luna`            |
+| -------------------------------------------- | ------ | -------------- | ----------------------- |
+| Critical fields correct                      | >= 95% | 77.5%          | **92.0%** (below)       |
+| Documents with zero critical errors          | >= 85% | 45.5%          | **76.4%** (below)       |
+| Page classification                          | >= 97% | 98.7%          | **100%**                |
+| Patient-match precision                      | >= 98% | 100%           | **100%** (recall 59.3%) |
+| Processing time p95                          | < 60 s | 10.0 s         | **41.3 s**              |
+| Silent critical errors (wrong, no highlight) |        | 0              | **5**                   |
+| Documents sent for attention                 |        | 98.2%          | 58.2%                   |
+| Model cost per referral                      |        | 0              | 0.002 USD               |
 
-Silent critical errors: 0. Every wrong or missing critical field was routed to a person. Tier counts differ from the plan because Synthea is not yet pinned and the owner-captured `real_world_capture` tier is not rendered (see the report).
+| Tier                 | Documents | Critical fields correct | Zero critical errors |
+| -------------------- | --------- | ----------------------- | -------------------- |
+| `clean`              | 33        | 99.0%                   | 93.9%                |
+| `degraded`           | 49        | 90.1%                   | 73.5%                |
+| `handwritten`        | 12        | 72.2%                   | 16.7%                |
+| `packets_edge_cases` | 16        | 98.9%                   | 93.8%                |
 
-**Vision model:** pending the first live release run (PLAN 2.8 and 2.9). It needs a model API key and will be published next to the baseline under its own version.
+**Where it fails:** 42 of the 52 critical errors are in the 22 heavily degraded or handwritten documents; the other 88 score 98.1%. Member IDs are the weakest field (79.8%). In those 88 documents the typical error is a look-alike character in a member ID, such as `0` and `O`.
+
+**How the data is made:** Synthea patients rendered into referral forms, letters and packets, then degraded like real faxes. The ground truth comes from the same source, so labels are exact, and every document's checksum is committed.
+
+**Known limits:** synthetic documents only, and handwriting is drawn with fonts. The 70 hand-filled and phone-captured documents are not made yet.
+
+**Check it yourself:** `just eval-smoke` replays 40 recorded development documents in seconds, with no key. `just eval-full` repeats the held-out run (needs a key, about 0.22 USD).
 
 ### Measured and not yet measured
 
-| Measured                                                                                           | Not yet measured                                                    |
-| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Rules baseline accuracy on dev and held-out, per tier ([report](evals/reports/rules-v2/README.md)) | Vision model accuracy: needs a model key (PLAN 2.8, 2.9)            |
-| Wrong critical fields on documents sent straight to the ready queue: none (rules baseline)         | Physical handwritten and phone-captured faxes (PLAN 1.11)           |
-| Exactly-once writes under 150 forced worker kills against live Medplum                             | Load beyond a single worker; a real EHR other than Medplum and HAPI |
-| Patient-match precision on generated duplicates                                                    | Reviewer time saved per referral (needs real users)                 |
+| Measured                                                                                                     | Not yet measured                                                    |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-1/README.md)) | Other models on held-out; the optional second read on held-out      |
+| Wrong critical fields shown without a highlight: 5 in 110 documents (model)                                  | Physical handwritten and phone-captured faxes (PLAN 1.11)           |
+| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load beyond a single worker; a real EHR other than Medplum and HAPI |
+| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)                 |
 
 How the eval works, the tiers and the CI gate: [docs/EVALS.md](docs/EVALS.md).
 
