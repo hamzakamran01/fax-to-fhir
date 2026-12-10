@@ -27,6 +27,22 @@ export function CardTitle({ className, ...props }: ComponentProps<'h2'>) {
   return <h2 className={cn('text-sm font-semibold tracking-tight', className)} {...props} />;
 }
 
+export function CardDescription({ className, ...props }: ComponentProps<'p'>) {
+  return <p className={cn('text-muted-foreground text-[13px]', className)} {...props} />;
+}
+
 export function CardContent({ className, ...props }: ComponentProps<'div'>) {
   return <div className={cn('p-4', className)} {...props} />;
+}
+
+export function CardFooter({ className, ...props }: ComponentProps<'div'>) {
+  return (
+    <div
+      className={cn(
+        'border-border bg-surface-muted/50 flex items-center justify-end gap-2 rounded-b-lg border-t px-4 py-3',
+        className,
+      )}
+      {...props}
+    />
+  );
 }
