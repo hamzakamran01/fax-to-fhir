@@ -187,7 +187,7 @@ class Extraction(Base):
     """Per-field outcome counts of the evidence checks (no values)."""
     validation: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     """Validator checks and OCR agreement per field (F5). Holds normalized PHI."""
-    second_read: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    second_read: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
     """Verdict per identifier of the independent second read (ADR 0024). Holds PHI."""
     created_at: Mapped[dt.datetime] = _now()
 

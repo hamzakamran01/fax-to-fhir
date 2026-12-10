@@ -19,6 +19,7 @@ from faxfhir_core.schemas import DocType as D
 from faxfhir_core.second_read import IdentifierRead
 from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import Extraction, InboundDocument, Job
+from faxfhir_platform.llm import LLMRefusalError
 from faxfhir_platform.ocr import CachedOCR
 from faxfhir_platform.queue import ClaimedJob
 from faxfhir_platform.storage import InMemoryObjectStore
@@ -184,12 +185,37 @@ def test_second_read_sees_no_ocr_text_and_is_stored(
             select(Extraction).where(Extraction.document_id == doc_id)
         ).scalar_one()
         assert row.second_read == {
-            "patient.given_name": {"verdict": "unread", "value": None},
-            "patient.family_name": {"verdict": "unread", "value": None},
-            "referrer.npi": {"verdict": "differs", "value": "1234567898"},
+            "prompt": "verify_identifiers/v1",
+            "fields": {
+                "patient.given_name": {"verdict": "unread", "value": None},
+                "patient.family_name": {"verdict": "unread", "value": None},
+                "referrer.npi": {"verdict": "differs", "value": "1234567898"},
+            },
         }
         assert row.result["referrer"]["npi"]["value"] == "1234567893"  # never replaced
         assert (row.input_tokens, row.latency_ms) == (1000, 6)  # both calls are counted
+
+
+def test_a_refused_second_read_keeps_the_extraction(
+    session_factory: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    answer = ScriptedModel.extract
+
+    def refuse(self: ScriptedModel, **call: Any) -> tuple[Any, LLMUsage]:
+        if call["output_schema"] is IdentifierRead:
+            raise LLMRefusalError("model refused")
+        return answer(self, **call)
+
+    monkeypatch.setattr(ScriptedModel, "extract", refuse)
+    doc_id, model = run_all(session_factory, [(D.REFERRAL_FORM, True)], second_read=True)
+    assert model.extract_calls == [[1]]  # paid for once
+    with session_scope(session_factory) as session:
+        row = session.execute(
+            select(Extraction).where(Extraction.document_id == doc_id)
+        ).scalar_one()
+        assert row.second_read is not None
+        verdicts = {v["verdict"] for v in row.second_read["fields"].values()}
+        assert verdicts == {"unread"}  # nothing was confirmed, and it says so
 
 
 def test_second_read_is_off_by_default(session_factory: sessionmaker[Session]) -> None:
@@ -197,8 +223,10 @@ def test_second_read_is_off_by_default(session_factory: sessionmaker[Session]) -
     assert model.second_read_text is None
     with session_scope(session_factory) as session:
         row = session.execute(
-            select(Extraction).where(Extraction.document_id == doc_id)
-        ).scalar_one()
+            select(Extraction).where(
+                Extraction.document_id == doc_id, Extraction.second_read.is_(None)
+            )
+        ).scalar_one()  # SQL NULL, not a JSON null
         assert row.second_read is None
 
 

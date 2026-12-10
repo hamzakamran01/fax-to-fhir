@@ -32,8 +32,8 @@ from faxfhir_core.providers import FHIRAdapter, LLMProvider, LLMUsage, OCRPage, 
 from faxfhir_core.schemas import DocType, ExtractionResult
 from faxfhir_core.second_read import PROMPT_ID as SECOND_READ_PROMPT_ID
 from faxfhir_core.second_read import PROMPT_VERSION as SECOND_READ_PROMPT_VERSION
-from faxfhir_core.second_read import IdentifierRead, SecondRead, compare_reads
-from faxfhir_platform.llm import LLMOutputError
+from faxfhir_core.second_read import IdentifierRead, SecondRead, compare_reads, nothing_read
+from faxfhir_platform.llm import LLMOutputError, LLMRefusalError
 
 
 def ocr_text(pages: Sequence[OCRPage]) -> str:
@@ -127,13 +127,18 @@ def extract_segment(
     result, checks = draft_to_result(draft, ocr_pages=ocr_pages, page_labels=page_labels)
     if not second_read:
         return ExtractedSegment(result=result, checks=tuple(checks), usage=usage)
-    read, extra = llm.extract(
-        prompt_id=SECOND_READ_PROMPT_ID,
-        prompt_version=SECOND_READ_PROMPT_VERSION,
-        pages=images,
-        ocr_text="",  # the whole point: nothing to copy from
-        output_schema=IdentifierRead,
-    )
+    try:
+        read, extra = llm.extract(
+            prompt_id=SECOND_READ_PROMPT_ID,
+            prompt_version=SECOND_READ_PROMPT_VERSION,
+            pages=images,
+            ocr_text="",  # the whole point: nothing to copy from
+            output_schema=IdentifierRead,
+        )
+    except (LLMRefusalError, LLMOutputError):
+        # A retry would pay for the good extraction again and could end in the dead-letter
+        # queue. Nothing is confirmed, which the stored verdicts say. Outages still retry.
+        read, extra = nothing_read(), LLMUsage(usage.model, 0, 0, 0.0, 0)
     return ExtractedSegment(
         result=result,
         checks=tuple(checks),
