@@ -13,8 +13,8 @@ export default function NotFound() {
         </Button>
       }
     >
-      The link may be out of date, or the document was removed. Nothing about it has been written to
-      the EHR.
+      The link may be out of date or mistyped. Check the address, or start again from the review
+      queue.
     </StatusPage>
   );
 }
