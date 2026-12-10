@@ -13,6 +13,7 @@ export type Tone = 'warning' | 'danger';
 
 const FIELD_REASONS: Record<string, string> = {
   low_confidence: 'low confidence',
+  readers_disagree: 'two readings differ, check the page',
   missing: 'missing',
 };
 

@@ -9,6 +9,7 @@ describe('reasonText', () => {
     ['s1:patient_match:possible_duplicate', 'Possible duplicate patient'],
     ['patient.given_name:low_confidence', 'Given name: low confidence'],
     ['needs_refax', 'A page is unreadable, ask for a re-fax'],
+    ['s1:coverage.member_id:readers_disagree', 'Member ID: two readings differ, check the page'],
     ['something_new', 'Something new'],
   ])('%s', (code, text) => {
     expect(reasonText(code)).toBe(text);
