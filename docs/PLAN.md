@@ -103,7 +103,8 @@ Cut order if time runs short: F15, then F16, then F14.
 - [x] 5.1 F17 HAPI FHIR as a second write target (adapter proof, [ADR 0020](adr/0020-hapi-fhir-second-write-target.md))
 - [x] 5.2 F18 prior auth packet module ([ADR 0021](adr/0021-prior-auth-packet.md))
 - [x] 5.3 F19 patient confirmation (SMS, test credentials; [ADR 0022](adr/0022-patient-confirmation-at-most-once.md))
-- [ ] 5.4 Terraform module for the demo deploy
+- [ ] 5.4 Terraform module for the demo deploy (deferred by the owner on 2026-12-12 in favor of the UI overhaul; the manual deploy in DEPLOY.md stands)
+- [x] 5.5 Design system v2 and UI overhaul: tokens, density, primitives, command palette, skeletons, status pages, `/design` reference ([ADR 0023](adr/0023-design-system-v2.md))
 
 ---
 

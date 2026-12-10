@@ -14,6 +14,31 @@ Next:
 
 ---
 
+## 2026-12-10: Design system v2 and UI overhaul (task 5.5)
+
+Done:
+
+- Tokens: info tone, chart palette, motion durations and easings, layering scale, density variables; a density preference (comfortable, compact) stored like the theme and rendered on the first paint.
+- Primitives: Spinner and LoadingState, Callout, EmptyState, Progress, Stat, DescriptionList, SectionHeader, Separator, Avatar, Breadcrumbs, SegmentedControl, Textarea and an accessible Field; Button `loading`, `xs`, `danger-outline`; Badge `info` and status dot; Card description and footer.
+- Shell: one navigation model for the rail, breadcrumbs and a command palette (`Ctrl K`: sections, queue shortcuts, pasted document id, theme and density); a top bar; the logo mark; route skeletons inside a static shell; branded not-found and error pages.
+- Adoption: prior auth, confirmation and outreach panels, dialogs, writes console, queue, sign-in, home and document pages moved onto the primitives.
+- `/design` living reference and `docs/DESIGN_SYSTEM.md`; ADR 0023. 5.4 Terraform deferred by the owner.
+
+Verified:
+
+- 85 web tests (primitives, command palette, navigation model, preferences), lint, typecheck and a production build.
+- `/design`, sign-in and not-found checked in a browser in dark and light themes and both densities.
+
+Not done / blocked:
+
+- Signed-in screens (queue, review, dashboard) were not viewed in a browser: the local demo staff accounts predate this session and their password is not on hand. They are covered by typecheck, tests and the build.
+
+Next:
+
+- 4.6 demo script on the new UI.
+
+---
+
 ## 2026-12-10: Patient confirmation by SMS (Phase 5, task 5.3)
 
 Done:
