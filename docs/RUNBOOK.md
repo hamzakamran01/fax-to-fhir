@@ -59,6 +59,20 @@ To retry: **Write operations** page, **Retry** on the row (supervisor), or `POST
 
 `FAXFHIR_FHIR_TARGET` in `infra/.env` picks the FHIR server for patient search and writes: `medplum` (default) or `hapi` ([ADR 0020](adr/0020-hapi-fhir-second-write-target.md)). Pause writes first, wait until **Write operations** shows no write in flight, change the value, `just up`, then resume. Writes already recorded keep the server they went to (`fhir_writes.fhir_server`). For HAPI: `just hapi-up` first; `just test-hapi` checks the write contract against it.
 
+### Patient confirmation texts
+
+Texts are sent at most once ([ADR 0022](adr/0022-patient-confirmation-at-most-once.md)); they are never retried when the outcome is unclear. In the Confirm tab:
+
+| Badge          | Meaning                                                                                   | Action                                                                                                                             |
+| -------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Queued         | Waiting for the worker, or no SMS provider is configured, or writes are paused            | Check `FAXFHIR_SMS_PROVIDER` on the worker and the kill switch                                                                     |
+| Check delivery | Timeout, provider 5xx or 429, or the worker stopped mid-send: it may or may not have gone | Find the message in the Twilio console (search by time and the last four digits), then **It was delivered** or **It was not sent** |
+| Not sent       | The provider refused it (invalid number, unsubscribed, bad credentials)                   | Fix credentials if it is `Twilio20003`; otherwise call the patient. A new text can be approved once the old one is not sent        |
+| Wrong number   | The patient replied NO or WRONG                                                           | Call the referring office for the right number                                                                                     |
+| Opted out      | The patient replied STOP                                                                  | Never text that number again (the app blocks it); call instead                                                                     |
+
+The kill switch also holds queued texts. Replies need `FAXFHIR_SMS_WEBHOOK_URL` and `TWILIO_AUTH_TOKEN` on the api, and the same URL set as the number's messaging webhook in Twilio.
+
 ## 5. Stuck and dead-lettered documents
 
 ### Jobs that keep failing
