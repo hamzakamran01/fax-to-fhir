@@ -88,6 +88,11 @@ def fake_pdf(html: str, pages: int) -> bytes:
     return images_to_pdf([Image.new("L", (612, 792), 255)] * pages, 72)
 
 
+def tiny_pdf(html: str, pages: int) -> bytes:
+    """Like ``fake_pdf`` with thumbnail pages: for tests that only need the files to exist."""
+    return images_to_pdf([Image.new("L", (61, 79), 255)] * pages, 72)
+
+
 def identity(image: Image.Image, profile: Profile, seed: int) -> Image.Image:
     return image
 
@@ -404,7 +409,7 @@ def test_manifest_round_trip(workdir: Path) -> None:
 def built_dataset(plan: DatasetPlan) -> Iterator[Path]:
     with tempfile.TemporaryDirectory() as name:
         root = Path(name) / "docs" / str(SEED)
-        write_dataset(plan, root, to_pdf=fake_pdf, degrade=identity)
+        write_dataset(plan, root, to_pdf=tiny_pdf, degrade=identity)
         yield root
 
 
