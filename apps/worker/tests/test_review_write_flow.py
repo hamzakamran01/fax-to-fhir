@@ -11,13 +11,14 @@ import uuid
 from typing import Any
 
 import pytest
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from faxfhir_platform.audit import verify_chain
 from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import (
     AuditEvent,
+    Extraction,
     FhirWrite,
     InboundDocument,
     ReviewerEdit,
@@ -166,6 +167,38 @@ def test_detail_edit_approve_and_write(
         assert (edit_row.before, edit_row.after) == ("Aurelia", "Aurelia Mae")
     status = env["http"].get(f"/v1/documents/{doc_id}", headers=rev).json()["write"]
     assert status["state"] == "written"
+
+
+def test_second_reading_is_shown_but_never_written(
+    env: dict[str, Any], session_factory: sessionmaker[Session]
+) -> None:
+    with session_scope(session_factory) as session:
+        doc_id = seed(session, env["store"])
+        session.execute(
+            update(Extraction)
+            .where(Extraction.document_id == doc_id)
+            .values(
+                second_read={
+                    "prompt": "verify_identifiers/v1",
+                    "fields": {
+                        "patient.given_name": {"verdict": "differs", "value": "Zebulon"},
+                        "patient.family_name": {"verdict": "agrees", "value": None},
+                    },
+                }
+            )
+        )
+    detail = env["http"].get(f"/v1/documents/{doc_id}", headers=env["token"]("rev")).json()
+    fields = {f["path"]: f for f in detail["segments"][0]["fields"]}
+    given = fields["patient.given_name"]
+    assert (given["value"], given["second_reading"]) == ("Aurelia", "Zebulon")
+    assert fields["patient.family_name"]["second_reading"] is None
+    assert fields["patient.birth_date"]["second_reading"] is None
+
+    approve(env, doc_id, version(session_factory, doc_id))
+    assert env["relay"].run_once() is RelayResult.WRITTEN
+    bundle = str(env["fhir"].last_bundle)
+    assert "Aurelia" in bundle
+    assert "Zebulon" not in bundle
 
 
 def test_lost_response_is_replayed_without_duplicates(
