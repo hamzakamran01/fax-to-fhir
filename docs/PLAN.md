@@ -131,6 +131,18 @@ Blocked on the owner (in order of value):
 
 Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
 
+## Phase 7: Verification you can trust (direction set 2026-12-20)
+
+**Why this phase.** The product promise is that a reviewer can trust what is not highlighted. The first model runs showed that promise was not tested: every unhighlighted error was an OCR mistake the model had copied, and the OCR agreement check then confirmed it ([ADR 0024](adr/0024-independent-second-read.md)). More features would not fix that. This phase makes the safety claim real and gives it a number.
+
+- [x] 7.1 **Honest safety metric**: count every wrong critical field shown without a highlight, whatever queue the document is in. Identifiers must match the OCR exactly to count as confirmed.
+- [ ] 7.2 **Independent second read** of identifiers from the page image only, compared in code, off by default.
+- [ ] 7.3 **Bound the risk**: report the share of referrals with an unhighlighted error together with its 95 percent upper limit (exact binomial, one referral as the unit), so a small sample cannot look like proof.
+- [ ] 7.4 **Measure it** on development documents: errors caught, extra highlights, cost, latency. Turn it on only if the trade is good, then publish a held-out report.
+- [ ] 7.5 **Show both readings** in the review app when the readers disagree.
+
+Considered and not chosen: prior authorization APIs (a broad integration with nothing to measure against without a payer), a scale test (one clinic's volume is small), more document types (more surface with the same unproven safety claim).
+
 ---
 
 ## Open questions and PRD corrections
