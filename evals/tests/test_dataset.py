@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import io
 import tempfile
 from collections import Counter
@@ -16,15 +17,18 @@ from faxfhir_core.schemas import CRITICAL_FIELD_PATHS, DocType
 from faxfhir_evals.cli import main
 from faxfhir_evals.dataset import (
     AttachError,
+    DatasetDriftError,
     ManifestEntry,
     SplitMismatchError,
     Status,
     assign_splits,
     attach_capture,
+    check_checksums,
     check_splits,
     read_manifest,
     select,
     summary,
+    write_checksums,
     write_manifest,
     write_splits,
 )
@@ -490,3 +494,22 @@ def test_attach_command(built_dataset: Path, workdir: Path) -> None:
         seed,
     ]
     assert main(ok) == 0
+
+
+def test_stale_renders_are_refused(workdir: Path) -> None:
+    (workdir / "clean").mkdir()
+    entries = []
+    for entry in [e for e in synthetic_entries() if e.source == "generated"][:3]:
+        body = f"%PDF {entry.document_id}".encode()
+        relative = f"clean/{entry.document_id}.pdf"
+        (workdir / relative).write_bytes(body)
+        entries.append(
+            dataclasses.replace(entry, file=relative, sha256=hashlib.sha256(body).hexdigest())
+        )
+    committed = write_checksums(workdir / "seed.sha256.json", entries)
+    check_checksums(workdir, entries, committed)
+    stale = entries[1]
+    assert stale.file is not None
+    (workdir / stale.file).write_bytes(b"%PDF rendered by older code")  # the manifest still agrees
+    with pytest.raises(DatasetDriftError, match=stale.document_id):
+        check_checksums(workdir, entries, committed)

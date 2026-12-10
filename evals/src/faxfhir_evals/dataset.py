@@ -35,6 +35,8 @@ from faxfhir_evals.splits import SPLIT_TARGET_COUNTS, Split, assert_split_allowe
 MANIFEST_NAME = "manifest.jsonl"
 SPLITS_NAME = "splits.json"
 """Document id to split only (no case data); committed as ``evals/splits/seed-<n>.json``."""
+CHECKSUMS_NAME = "checksums.json"
+"""Document id to sha256; committed as ``evals/splits/seed-<n>.sha256.json``."""
 SMOKE_SIZE = SPLIT_TARGET_COUNTS[Split.SMOKE]
 CAPTURE_SUFFIXES = {".pdf": "pdf", ".tif": "tiff", ".tiff": "tiff"}
 
@@ -191,6 +193,46 @@ def check_splits(entries: Sequence[ManifestEntry], committed: Path) -> None:
         ids = sorted(set(actual) | set(expected))
         differing = [i for i in ids if actual.get(i) != expected.get(i)][:5]
         raise SplitMismatchError(f"split assignment differs from {committed}: {differing}")
+
+
+class DatasetDriftError(RuntimeError):
+    """The documents on disk are not the ones the committed checksums describe."""
+
+
+def checksums(entries: Sequence[ManifestEntry]) -> dict[str, str]:
+    """Document id to sha256, generated documents only (owner captures arrive later)."""
+    return {
+        e.document_id: e.sha256
+        for e in sorted(entries, key=lambda e: e.document_id)
+        if e.source == "generated" and e.sha256 is not None
+    }
+
+
+def write_checksums(path: Path, entries: Sequence[ManifestEntry]) -> Path:
+    path.write_text(
+        json.dumps(checksums(entries), indent=1, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    return path
+
+
+def check_checksums(dataset_dir: Path, entries: Sequence[ManifestEntry], committed: Path) -> None:
+    """Hash the files themselves, so a stale render cannot hide behind a fresh manifest."""
+    expected = json.loads(committed.read_text(encoding="utf-8"))
+    differing = [
+        e.document_id
+        for e in entries
+        if e.source == "generated"
+        and e.file is not None
+        and hashlib.sha256((dataset_dir / e.file).read_bytes()).hexdigest()
+        != expected.get(e.document_id)
+    ]
+    if differing:
+        raise DatasetDriftError(
+            f"{len(differing)} of {len(entries)} documents differ from {committed}: "
+            f"{differing[:5]}. Rebuild the dataset (just data-build)"
+        )
 
 
 def read_manifest(dataset_dir: Path) -> list[ManifestEntry]:
