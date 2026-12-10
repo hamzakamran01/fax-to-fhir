@@ -164,13 +164,26 @@ eval-smoke:
 eval-image:
     docker build -f infra/docker/python-app.Dockerfile --build-arg PACKAGE=faxfhir-evals --build-arg "SYSTEM_PACKAGES=tesseract-ocr tesseract-ocr-eng" -t faxfhir/eval:dev .
 
-# Record a split with live OCR and model (costs money; OPENAI_API_KEY and FAXFHIR_OPENAI_MODEL in infra/.env)
+# The key is passed to docker by name only (-e OPENAI_API_KEY), read from an untracked env file.
+live_env := if path_exists(".env") == "true" { ".env" } else { "infra/.env" }
+eval_docker := "docker run --rm -e OPENAI_API_KEY -e FAXFHIR_OPENAI_MODEL -e FAXFHIR_OPENAI_REASONING_EFFORT -e FAXFHIR_OPENAI_IMAGE_DETAIL -e FAXFHIR_OCR_PROVIDER=local"
+eval_mounts := "-v \"" + justfile_directory() + "/data:/app/data\" -v \"" + justfile_directory() + "/evals:/app/evals\""
+
+# Record a split with live OCR and model (costs money, stops at --max-cost USD; default 1)
 eval-record split="smoke" *args: eval-image
-    docker run --rm --env-file infra/.env -e FAXFHIR_LLM_PROVIDER=openai -e FAXFHIR_OCR_PROVIDER=local -v "{{justfile_directory()}}/data:/app/data" -v "{{justfile_directory()}}/evals:/app/evals" faxfhir/eval:dev faxfhir-eval run --split {{split}} --mode record {{args}}
+    uv run --env-file {{live_env}} {{eval_docker}} -e FAXFHIR_LLM_PROVIDER=openai {{eval_mounts}} faxfhir/eval:dev faxfhir-eval run --split {{split}} --mode record --workers 4 {{args}}
 
 # Full held-out run for a release (live providers, costs money, never used for tuning)
 eval-full *args: eval-image
-    docker run --rm --env-file infra/.env -e FAXFHIR_LLM_PROVIDER=openai -e FAXFHIR_OCR_PROVIDER=local -v "{{justfile_directory()}}/data:/app/data" -v "{{justfile_directory()}}/evals:/app/evals" faxfhir/eval:dev faxfhir-eval run --split held_out --release --mode live --out evals/reports/out/held_out {{args}}
+    uv run --env-file {{live_env}} {{eval_docker}} -e FAXFHIR_LLM_PROVIDER=openai {{eval_mounts}} faxfhir/eval:dev faxfhir-eval run --split held_out --release --mode live --workers 4 --out evals/reports/out/held_out {{args}}
+
+# The offline rules baseline on a split: no key, no cost
+eval-baseline split="dev" *args: eval-image
+    {{eval_docker}} -e FAXFHIR_LLM_PROVIDER=rules {{eval_mounts}} faxfhir/eval:dev faxfhir-eval run --split {{split}} --mode live --workers 4 {{args}}
+
+# Headline and per-field deltas between two report folders
+eval-compare run_a run_b:
+    uv run faxfhir-eval compare {{run_a}} {{run_b}}
 
 # Generate referral cases and ground truth from Synthea (host, needs Java)
 data-gen:
