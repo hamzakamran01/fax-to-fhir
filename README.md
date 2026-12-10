@@ -152,7 +152,7 @@ Silent critical errors: 0. Every wrong or missing critical field was routed to a
 | Measured                                                                                           | Not yet measured                                                    |
 | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Rules baseline accuracy on dev and held-out, per tier ([report](evals/reports/rules-v2/README.md)) | Vision model accuracy: needs a model key (PLAN 2.8, 2.9)            |
-| Zero silent critical errors: every wrong critical field was routed to a person                     | Physical handwritten and phone-captured faxes (PLAN 1.11)           |
+| Wrong critical fields on documents sent straight to the ready queue: none (rules baseline)         | Physical handwritten and phone-captured faxes (PLAN 1.11)           |
 | Exactly-once writes under 150 forced worker kills against live Medplum                             | Load beyond a single worker; a real EHR other than Medplum and HAPI |
 | Patient-match precision on generated duplicates                                                    | Reviewer time saved per referral (needs real users)                 |
 
