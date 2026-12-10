@@ -140,6 +140,10 @@ class Grounding:
     score: float
 
 
+def _can_win(bound: float, best: tuple[float, int, int] | None) -> bool:
+    return bound >= MATCH_THRESHOLD and (best is None or bound > best[0])
+
+
 def ground(raw_text: str, words: Sequence[OCRWord]) -> Grounding | None:
     """Find the run of OCR words that best matches ``raw_text``.
 
@@ -162,11 +166,16 @@ def ground(raw_text: str, words: Sequence[OCRWord]) -> Grounding | None:
                 continue
             if len(joined) > 2 * len(target) + 4:
                 break
-            score = SequenceMatcher(None, target, joined).ratio()
+            # The exact ratio is slow. Its upper bounds are cheap, and a window that cannot
+            # beat the best one so far, or reach the threshold, cannot change the answer.
+            matcher = SequenceMatcher(None, target, joined)
+            if not _can_win(matcher.real_quick_ratio(), best):
+                continue
+            if not _can_win(matcher.quick_ratio(), best):
+                continue
+            score = matcher.ratio()
             if best is None or score > best[0]:
                 best = (score, start, end)
-            if score == 1.0:
-                break
     if best is None or best[0] < MATCH_THRESHOLD:
         return None
     _, start, end = best
