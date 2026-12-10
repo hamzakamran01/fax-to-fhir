@@ -6,8 +6,9 @@ one person's characters for every value, and picks among that person's samples o
 character, so repeated letters differ as they do on paper.
 
 What is real: the shape, slant, stroke and relative size of every letter and digit.
-What is not: spacing between characters, punctuation and accents. NIST has none of
-those, so they are laid out and drawn here. Joined (cursive) writing is not covered.
+What is not: spacing, punctuation and accents, which NIST does not have, and the dots
+NIST cut off the letter i. Those are laid out and drawn here. Joined (cursive) writing
+is not covered.
 
 ``nist_ink_index.json`` pins the source bytes, their sha256 and the label of every
 character (built by ``infra/scripts/build_nist_ink_index.py``). No NIST image is in
@@ -48,8 +49,13 @@ SCAN_DPI = 300
 X_HEIGHT_LETTERS = "acemnorsuvwxz"
 HANGING = {"g": 1.0, "p": 1.0, "q": 1.0, "y": 1.0, "j": 1.35}
 """Letters that go below the line: their top sits at this many x-heights above it."""
+ASCENDERS = "bdfhkl"
+DOTTED = "ij"
 DRAWN = "-.,/():;#&'?+"
 """Punctuation NIST does not have; drawn with the writer's own stroke width."""
+SPECK, DOT = 0.125, 0.02
+"""Smallest separate piece that is part of a character, as a share of its ink. In the
+pinned samples real strokes (the bar of a 5) start at 0.13 and stray commas end at 0.12."""
 ABOVE, BELOW = 1.9, 0.8
 """Room for a word above and below its line, in capital heights. Tall letters need it."""
 OVERLAP = 0.4
@@ -131,8 +137,12 @@ def read_characters(body: bytes) -> dict[str, Image.Image]:
 # ------------------------------------------------------------------ one person's hand
 
 
-def clean(image: Image.Image) -> Image.Image | None:
-    """Ink as white on black, cut to its bounds, without specks from the neighbours."""
+def clean(image: Image.Image, speck: float = SPECK) -> Image.Image | None:
+    """Ink as white on black, cut to its bounds, without specks from the neighbours.
+
+    A speck is a separate piece with less than ``speck`` of the ink. Left in, it reads
+    as a comma or a full stop.
+    """
     width, height = image.size
     ink = {i for i, value in enumerate(image.tobytes()) if value < 128}
     total = len(ink)
@@ -150,7 +160,7 @@ def clean(image: Image.Image) -> Image.Image | None:
                     if 0 <= x < width and 0 <= y < height and near in ink:
                         ink.remove(near)
                         stack.append(near)
-        if len(blob) >= 0.03 * total:
+        if len(blob) >= speck * total:
             kept += blob
     if len(kept) < 20:
         return None
@@ -182,30 +192,57 @@ class Hand:
     stroke: int
 
 
+def pieces(glyph: Image.Image) -> int:
+    """Rows of ink separated by empty rows: 2 for a dotted i."""
+    data, width = glyph.tobytes(), glyph.width
+    inked = [any(data[y * width : (y + 1) * width]) for y in range(glyph.height)]
+    return sum(now and not before for before, now in zip([False, *inked], inked, strict=False))
+
+
+def dotted(glyph: Image.Image, stroke: int, x_height: float) -> Image.Image:
+    """``glyph`` with its dot. NIST stored most dots apart from their letter."""
+    if pieces(glyph) > 1:
+        return glyph
+    gap = max(3, round(0.3 * x_height))
+    width = max(glyph.width, stroke + 2)
+    image = Image.new("L", (width, glyph.height + gap + stroke))
+    image.paste(glyph, (width - glyph.width, gap + stroke))
+    data = glyph.tobytes()
+    first = [x for x in range(glyph.width) if data[x]]
+    left = min(width - stroke, width - glyph.width + max(0, sum(first) // len(first) - stroke // 2))
+    ImageDraw.Draw(image).ellipse((left, 0, left + stroke - 1, stroke - 1), fill=255)
+    return image
+
+
 def make_hand(images: Mapping[str, Image.Image], characters: Mapping[str, str]) -> Hand:
-    cleaned = {k: glyph for k, image in images.items() if (glyph := clean(image)) is not None}
     glyphs: dict[str, list[Image.Image]] = defaultdict(list)
     capitals: list[int] = []
     for character, keys in characters.items():
         for name in keys.split():
-            if name not in cleaned:
+            if name not in images:
                 continue
-            glyphs[character].append(cleaned[name])
+            glyph = clean(images[name], DOT if character in DOTTED else SPECK)
+            if glyph is None:
+                continue
+            glyphs[character].append(glyph)
             if name[0] == "u":  # the form's capital alphabet, never small capitals
-                capitals.append(cleaned[name].height)
+                capitals.append(glyph.height)
     cap_height = statistics.median(capitals)
     small = [g.height for c in X_HEIGHT_LETTERS for g in glyphs.get(c, ())]
     usable: dict[str, tuple[Image.Image, ...]] = {}
     for character, found in glyphs.items():
-        typical = cap_height if character.isupper() else statistics.median(g.height for g in found)
-        close = [g for g in found if 0.65 * typical <= g.height <= 1.6 * typical]
-        usable[character] = tuple(close or found)
-    return Hand(
-        glyphs=usable,
-        cap_height=cap_height,
-        x_height=statistics.median(small),
-        stroke=stroke_width(g for d in "0123456789" for g in usable.get(d, ())),
-    )
+        # An isolated short stroke was labelled "l" as often as "i". Next to other letters
+        # only a tall one is an "l", so letters with a stem must be tall.
+        tall = character.isupper() or character in ASCENDERS
+        typical = cap_height if tall else statistics.median(g.height for g in found)
+        least = 0.8 if character in ASCENDERS else 0.65
+        close = [g for g in found if least * typical <= g.height <= 1.6 * typical]
+        usable[character] = tuple(close or [max(found, key=lambda g: g.height)])
+    x_height = statistics.median(small)
+    stroke = stroke_width(g for d in "0123456789" for g in usable.get(d, ()))
+    for character in DOTTED:
+        usable[character] = tuple(dotted(g, stroke, x_height) for g in usable.get(character, ()))
+    return Hand(glyphs=usable, cap_height=cap_height, x_height=x_height, stroke=stroke)
 
 
 @functools.lru_cache(maxsize=4)
@@ -390,6 +427,8 @@ def ink_html(page: str, style: InkStyle, hand: Hand, rng: random.Random) -> str:
 
     def image(word: str) -> str:
         mask = write_word(word, hand, rng)
+        room = round(OVERLAP * style.cap_height_mm, 2)
+        gap = rng.uniform(0.45, 0.8) * style.cap_height_mm
         pen = Image.new("RGBA", mask.size, (red, green, blue, 0))
         pen.putalpha(mask)
         out = io.BytesIO()
@@ -398,7 +437,7 @@ def ink_html(page: str, style: InkStyle, hand: Hand, rng: random.Random) -> str:
         return (
             f'<img alt="" src="data:image/png;base64,{data}" '
             f'style="height: {mask.height * scale:.2f}mm; vertical-align: middle; '
-            f'margin: -{OVERLAP * style.cap_height_mm:.2f}mm 0">'
+            f'margin: -{room}mm {gap:.2f}mm -{room}mm 0">'
         )
 
     def replace(match: re.Match[str]) -> str:

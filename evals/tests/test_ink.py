@@ -92,6 +92,21 @@ def test_small_capitals_are_not_used_as_capitals() -> None:
     assert [g.height for g in hand.glyphs["N"]] == [40]
 
 
+def test_a_short_stroke_is_never_an_l() -> None:
+    images = {"u1": box(20, 40), "l1": box(6, 22), "l2": box(6, 38), "l3": box(10, 22)}
+    images["d1"] = box(5, 38)
+    hand = make_hand(images, {"N": "u1", "l": "l1 l2", "n": "l3", "1": "d1"})
+    assert [g.height for g in hand.glyphs["l"]] == [38]
+
+
+def test_a_missing_dot_is_put_back_once() -> None:
+    stem = clean(box(6, 22))
+    assert stem is not None
+    with_dot = ink.dotted(stem, 5, 22)
+    assert (ink.pieces(stem), ink.pieces(with_dot)) == (1, 2)
+    assert ink.dotted(with_dot, 5, 22) is with_dot
+
+
 def test_words_share_one_height_and_letters_hang_below_the_line(hand: Hand) -> None:
     rng = random.Random(1)
     short, tall = write_word("no", hand, rng), write_word("pH7,", hand, rng)
