@@ -70,7 +70,7 @@ class CachedOCR:
         self, inner: VersionedOCR, store: ObjectStore, *, price_per_page: float = 0.0
     ) -> None:
         self._inner = inner
-        self._store = store
+        self.store = store
         self.price_per_page = price_per_page
         """Engine cost of one page, reported to the stage usage meter on a miss."""
         self.name = inner.name
@@ -83,11 +83,11 @@ class CachedOCR:
 
     def recognize(self, *, page: int, png: bytes) -> OCRPage:
         key = self.key_for(png)
-        if self._store.exists(key=key):
+        if self.store.exists(key=key):
             self.hits += 1
-            return page_from_json(self._store.get(key=key), page=page)
+            return page_from_json(self.store.get(key=key), page=page)
         self.misses += 1
         result = self._inner.recognize(page=page, png=png)
         record_ocr_page(cost_usd=self.price_per_page)
-        self._store.put(key=key, data=page_to_json(result), content_type="application/json")
+        self.store.put(key=key, data=page_to_json(result), content_type="application/json")
         return result
