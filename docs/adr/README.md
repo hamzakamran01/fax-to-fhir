@@ -26,3 +26,4 @@ Short records of significant decisions. Create one with the template [0000-templ
 | [0020](0020-hapi-fhir-second-write-target.md)            | HAPI FHIR as a second write target                                | accepted |
 | [0021](0021-prior-auth-packet.md)                        | Prior auth packets from a rule-based parser, linked by staff      | accepted |
 | [0022](0022-patient-confirmation-at-most-once.md)        | Patient confirmation by SMS, staff-approved and sent at most once | accepted |
+| [0023](0023-design-system-v2.md)                         | Design system v2, built on the existing tokens                    | accepted |
