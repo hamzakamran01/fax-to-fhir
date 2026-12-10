@@ -20,8 +20,10 @@ from faxfhir_platform.fhir import build_fhir_adapter
 from faxfhir_platform.llm import build_llm_provider
 from faxfhir_platform.logs import configure_logging
 from faxfhir_platform.ocr import build_ocr_provider
+from faxfhir_platform.sms import build_sms_provider
 from faxfhir_platform.storage import S3ObjectStore, S3Settings
 from faxfhir_platform.telemetry import configure_tracing
+from faxfhir_worker.confirmation_relay import ConfirmationRelay
 from faxfhir_worker.health import start_health_server
 from faxfhir_worker.outreach_relay import OutreachRelay
 from faxfhir_worker.references import build_npi_registry, load_icd10_codes
@@ -91,6 +93,11 @@ def run() -> None:
                     public_base_url=relay.public_base_url,
                 ),
             ]
+        sms = build_sms_provider(os.environ)
+        if sms is None:
+            log.warning("FAXFHIR_SMS_PROVIDER not set; patient confirmations stay queued")
+        else:
+            relays.append(ConfirmationRelay(session_factory=factory, sms=sms, worker_id=worker_id))
         runner = Runner(
             session_factory=factory,
             handlers=build_handlers(
@@ -133,7 +140,7 @@ class Relay(Protocol):
 def loop(runner: Runner, stop: threading.Event, relays: Sequence[Relay] = ()) -> None:
     """Process writes and jobs until ``stop`` is set. Sleeps only when all are idle.
 
-    Outbox writes (approvals, then outreach requests) go first each round, so
+    Outbox writes (approvals, outreach requests, then patient SMS) go first each round, so
     pipeline work never starves them.
     """
     since_reap = REAP_EVERY_SECONDS
