@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from pydantic import SecretStr
+from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from faxfhir_core.ingest import MAX_UPLOAD_BYTES
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="FAXFHIR_", extra="ignore")
+    model_config = SettingsConfigDict(env_prefix="FAXFHIR_", extra="ignore", populate_by_name=True)
 
     env: str = "local"
     host: str = "0.0.0.0"  # noqa: S104  (bound inside the container; compose maps to 127.0.0.1)
@@ -43,6 +43,17 @@ class Settings(BaseSettings):
     """Sender on missing-information letters (F13). Defaults are synthetic."""
     clinic_phone: str = "(202) 555-0100"
     clinic_fax: str = "(202) 555-0101"
+
+    sms_provider: str = ""
+    """``simulated``, ``twilio`` or empty (F19). The worker sends; the API only shows it."""
+    sms_webhook_url: str = ""
+    """Public URL Twilio posts replies to, exactly as configured in Twilio (signatures cover it).
+    Empty = the inbound SMS webhook is closed."""
+    twilio_auth_token: SecretStr = Field(
+        default=SecretStr(""),
+        validation_alias=AliasChoices("TWILIO_AUTH_TOKEN", "FAXFHIR_TWILIO_AUTH_TOKEN"),
+    )
+    """Verifies inbound webhook signatures; the same variable the worker sends with."""
 
     def webhook_secret_list(self) -> list[str]:
         return _split(self.webhook_secrets.get_secret_value())
