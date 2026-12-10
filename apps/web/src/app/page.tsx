@@ -1,8 +1,10 @@
-import { ShieldQuestion } from 'lucide-react';
+import { Settings2 } from 'lucide-react';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { AppShell } from '@/components/shell/app-shell';
-import { SyntheticDataBanner } from '@/components/synthetic-data-banner';
+import { StatusPage } from '@/components/status-page';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { ApiError, apiGet, type Me, requireSession } from '@/lib/auth/server';
 
 export const dynamic = 'force-dynamic';
@@ -15,22 +17,19 @@ export default async function HomePage() {
   } catch (error) {
     if (error instanceof ApiError && error.status === 403) {
       return (
-        <div className="flex min-h-dvh flex-col">
-          <SyntheticDataBanner />
-          <main className="mx-auto flex max-w-md flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
-            <ShieldQuestion className="text-muted-foreground size-10" aria-hidden />
-            <h1 className="text-lg font-semibold">No role assigned yet</h1>
-            <p className="text-muted-foreground text-sm">
-              You are signed in, but no FaxToFHIR role is assigned to your account. Ask an
-              administrator to grant one, then sign in again.
-            </p>
-            <form action="/auth/logout" method="post" className="mt-2">
+        <StatusPage
+          title="No role assigned yet"
+          actions={
+            <form action="/auth/logout" method="post">
               <Button type="submit" variant="outline">
                 Sign out
               </Button>
             </form>
-          </main>
-        </div>
+          }
+        >
+          You are signed in, but no FaxToFHIR role is assigned to your account. Ask an administrator
+          to grant one, then sign in again.
+        </StatusPage>
       );
     }
     throw error;
@@ -38,12 +37,26 @@ export default async function HomePage() {
   if (me.permissions.includes('queue:view')) redirect('/queue');
   return (
     <AppShell session={session} me={me}>
-      <div className="mx-auto max-w-md px-6 py-24 text-center">
-        <h1 className="text-lg font-semibold">Administration</h1>
-        <p className="text-muted-foreground mt-2 text-sm">
-          Configuration and staff tools arrive in a later task.
-        </p>
-      </div>
+      <EmptyState
+        className="py-24"
+        icon={<Settings2 />}
+        title={<span className="text-lg">Administration</span>}
+        action={
+          <>
+            {me.permissions.includes('metrics:view') ? (
+              <Button variant="primary" asChild>
+                <Link href="/dashboard">Open the dashboard</Link>
+              </Button>
+            ) : null}
+            <Button asChild>
+              <Link href="/design">Design system</Link>
+            </Button>
+          </>
+        }
+      >
+        Staff roles are managed with <code className="font-mono text-xs">just staff</code> (see the
+        runbook). In-app configuration is not part of this release.
+      </EmptyState>
     </AppShell>
   );
 }

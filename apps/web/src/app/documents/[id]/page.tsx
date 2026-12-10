@@ -6,6 +6,7 @@ import { ReviewWorkspace } from '@/components/review/review-workspace';
 import { AppShell } from '@/components/shell/app-shell';
 import { shortId } from '@/lib/ui/format';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { ApiError, apiGet, type Me, requireSession } from '@/lib/auth/server';
 import type { ReviewDetail } from '@/lib/review/types';
 import { requestTime } from '@/lib/time';
@@ -25,14 +26,18 @@ function Notice({
   children: ReactNode;
 }) {
   return (
-    <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-24 text-center">
-      <span className="text-muted-foreground [&_svg]:size-10">{icon}</span>
-      <h1 className="text-lg font-semibold">{title}</h1>
-      <p className="text-muted-foreground text-sm">{children}</p>
-      <Button variant="outline" asChild>
-        <Link href="/queue">Back to the queue</Link>
-      </Button>
-    </div>
+    <EmptyState
+      className="py-24"
+      icon={icon}
+      title={<span className="text-lg">{title}</span>}
+      action={
+        <Button variant="outline" asChild>
+          <Link href="/queue">Back to the queue</Link>
+        </Button>
+      }
+    >
+      {children}
+    </EmptyState>
   );
 }
 
