@@ -1,13 +1,6 @@
 'use client';
 
-import {
-  CircleAlert,
-  FileCheck2,
-  LoaderCircle,
-  ShieldCheck,
-  UserPlus,
-  UserRoundCheck,
-} from 'lucide-react';
+import { CircleAlert, FileCheck2, ShieldCheck, UserPlus, UserRoundCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -153,12 +146,8 @@ export function ApproveDialog({
           <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={busy}>
             Cancel
           </Button>
-          <Button variant="primary" onClick={onConfirm} disabled={busy}>
-            {busy ? (
-              <LoaderCircle className="animate-spin" aria-hidden />
-            ) : (
-              <FileCheck2 aria-hidden />
-            )}
+          <Button variant="primary" onClick={onConfirm} loading={busy}>
+            {busy ? null : <FileCheck2 aria-hidden />}
             {busy ? 'Approving' : 'Approve and write'}
           </Button>
         </DialogFooter>
@@ -204,8 +193,12 @@ export function RejectDialog({
           <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={busy}>
             Cancel
           </Button>
-          <Button variant="danger" disabled={busy || !reason} onClick={() => onConfirm(reason)}>
-            {busy ? <LoaderCircle className="animate-spin" aria-hidden /> : null}
+          <Button
+            variant="danger"
+            loading={busy}
+            disabled={!reason}
+            onClick={() => onConfirm(reason)}
+          >
             Reject referral
           </Button>
         </DialogFooter>

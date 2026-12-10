@@ -6,6 +6,8 @@ import { WorkloadTiles } from '@/components/queue/workload-tiles';
 import { QueueTable } from '@/components/queue-table';
 import { AppShell, PageHeader } from '@/components/shell/app-shell';
 import { Button } from '@/components/ui/button';
+import { Callout } from '@/components/ui/callout';
+import { EmptyState } from '@/components/ui/empty-state';
 import { ApiError, apiGet, type Me, requireSession } from '@/lib/auth/server';
 import { activeFilterCount, pageHref, type Params, values } from '@/lib/queue/filters';
 import { PAGE_SIZE, queueQuery, type QueuePage } from '@/lib/queue/types';
@@ -30,13 +32,13 @@ export default async function QueuePageView({ searchParams }: { searchParams: Pr
   if (!me.permissions.includes('queue:view')) {
     return (
       <AppShell session={session} me={me}>
-        <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-24 text-center">
-          <ShieldAlert className="text-muted-foreground size-10" aria-hidden />
-          <h1 className="text-lg font-semibold">No access to the review queue</h1>
-          <p className="text-muted-foreground text-sm">
-            Your role does not include reviewing referrals. Ask a supervisor if you need access.
-          </p>
-        </div>
+        <EmptyState
+          className="py-24"
+          icon={<ShieldAlert />}
+          title={<span className="text-lg">No access to the review queue</span>}
+        >
+          Your role does not include reviewing referrals. Ask a supervisor if you need access.
+        </EmptyState>
       </AppShell>
     );
   }
@@ -47,9 +49,11 @@ export default async function QueuePageView({ searchParams }: { searchParams: Pr
     if (error instanceof ApiError) {
       return (
         <AppShell session={session} me={me}>
-          <p role="alert" className="p-8 text-sm">
-            The queue could not be loaded ({error.reason}). Try again in a moment.
-          </p>
+          <div className="mx-auto max-w-xl p-8">
+            <Callout tone="danger" title="The queue could not be loaded">
+              Try again in a moment. Reference: {error.reason}.
+            </Callout>
+          </div>
         </AppShell>
       );
     }

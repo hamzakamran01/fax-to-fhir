@@ -1,17 +1,10 @@
-import {
-  CircleAlert,
-  CircleCheck,
-  FileStack,
-  FileSearch,
-  LogIn,
-  ScrollText,
-  ShieldCheck,
-  UserCheck,
-} from 'lucide-react';
+import { FileSearch, LogIn, ScrollText, ShieldCheck, UserCheck } from 'lucide-react';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SyntheticDataBanner } from '@/components/synthetic-data-banner';
+import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
+import { Callout } from '@/components/ui/callout';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Sign in' };
@@ -57,14 +50,8 @@ export default async function SignInPage({
             className="pointer-events-none absolute -top-32 -right-32 size-[28rem] rounded-full opacity-40 blur-3xl"
             style={{ background: 'radial-gradient(circle, var(--primary), transparent 65%)' }}
           />
-          <div className="relative flex items-center gap-3">
-            <span className="bg-primary text-primary-foreground flex size-10 items-center justify-center rounded-xl">
-              <FileStack className="size-5" aria-hidden />
-            </span>
-            <span>
-              <span className="text-nav-foreground block text-base font-semibold">FaxToFHIR</span>
-              <span className="text-nav-muted block text-xs">Referral intake</span>
-            </span>
+          <div className="relative">
+            <Logo tone="nav" />
           </div>
           <div className="relative max-w-lg">
             <h2 className="text-nav-foreground text-3xl leading-tight font-semibold tracking-tight">
@@ -89,11 +76,8 @@ export default async function SignInPage({
         </section>
         <main className="flex items-center justify-center p-6 sm:p-12">
           <div className="w-full max-w-sm">
-            <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-              <span className="bg-primary text-primary-foreground flex size-9 items-center justify-center rounded-lg">
-                <FileStack className="size-5" aria-hidden />
-              </span>
-              <span className="text-base font-semibold">FaxToFHIR</span>
+            <div className="mb-8 lg:hidden">
+              <Logo />
             </div>
             <h1 className="text-2xl font-semibold tracking-tight">Sign in to review</h1>
             <p className="text-muted-foreground mt-2 text-sm">
@@ -101,20 +85,14 @@ export default async function SignInPage({
               (Medplum).
             </p>
             {params.signedOut ? (
-              <p
-                role="status"
-                className="bg-success-subtle text-success-foreground mt-6 flex items-center gap-2 rounded-md px-3 py-2 text-sm"
-              >
-                <CircleCheck className="size-4 shrink-0" aria-hidden /> You are signed out.
-              </p>
+              <Callout tone="success" role="status" className="mt-6">
+                You are signed out.
+              </Callout>
             ) : null}
             {message ? (
-              <p
-                role="alert"
-                className="bg-danger-subtle text-danger-foreground mt-6 flex items-start gap-2 rounded-md px-3 py-2 text-sm"
-              >
-                <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /> {message}
-              </p>
+              <Callout tone="danger" className="mt-6">
+                {message}
+              </Callout>
             ) : null}
             <Button variant="primary" size="lg" className="mt-8 w-full" asChild>
               <a href={`/auth/login${returnTo}`}>

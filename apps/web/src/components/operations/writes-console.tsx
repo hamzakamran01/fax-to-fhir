@@ -7,7 +7,6 @@ import {
   CircleX,
   Clock,
   ExternalLink,
-  LoaderCircle,
   OctagonPause,
   RotateCcw,
   Send,
@@ -142,14 +141,10 @@ export function WritesConsole({
               <Button
                 variant="primary"
                 size="lg"
-                disabled={busy}
+                loading={busy}
                 onClick={() => void setPaused(false)}
               >
-                {busy ? (
-                  <LoaderCircle className="animate-spin" aria-hidden />
-                ) : (
-                  <CirclePlay aria-hidden />
-                )}
+                {busy ? null : <CirclePlay aria-hidden />}
                 Resume writes
               </Button>
             ) : (
@@ -260,14 +255,11 @@ export function WritesConsole({
                         <Button
                           size="sm"
                           variant="outline"
-                          disabled={!canOperate || retrying === f.document_id}
+                          disabled={!canOperate}
+                          loading={retrying === f.document_id}
                           onClick={() => void retry(f)}
                         >
-                          {retrying === f.document_id ? (
-                            <LoaderCircle className="animate-spin" aria-hidden />
-                          ) : (
-                            <RotateCcw aria-hidden />
-                          )}
+                          {retrying === f.document_id ? null : <RotateCcw aria-hidden />}
                           Retry
                         </Button>
                       </td>
@@ -297,12 +289,8 @@ export function WritesConsole({
             <Button variant="ghost" onClick={() => setConfirm(false)} disabled={busy}>
               Cancel
             </Button>
-            <Button variant="danger" onClick={() => void setPaused(true)} disabled={busy} autoFocus>
-              {busy ? (
-                <LoaderCircle className="animate-spin" aria-hidden />
-              ) : (
-                <OctagonPause aria-hidden />
-              )}
+            <Button variant="danger" onClick={() => void setPaused(true)} loading={busy} autoFocus>
+              {busy ? null : <OctagonPause aria-hidden />}
               Pause writes
             </Button>
           </DialogFooter>
