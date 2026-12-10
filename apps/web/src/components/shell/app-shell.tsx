@@ -1,6 +1,8 @@
 import { Activity, ChartColumn, FileStack, ShieldCheck } from 'lucide-react';
 import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
+import Link from 'next/link';
+import { Logo } from '@/components/brand/logo';
 import { SyntheticDataBanner } from '@/components/synthetic-data-banner';
 import { apiGet, type Me } from '@/lib/auth/server';
 import type { Session } from '@/lib/auth/session';
@@ -76,17 +78,9 @@ export async function AppShell({
         aria-label="Main navigation"
         className="bg-nav border-nav-border flex w-16 shrink-0 flex-col border-r lg:w-60"
       >
-        <div className="flex h-14 items-center gap-2.5 px-4">
-          <span className="bg-primary text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-lg">
-            <FileStack className="size-[18px]" aria-hidden />
-          </span>
-          <span className="hidden lg:block">
-            <span className="text-nav-foreground block text-sm leading-tight font-semibold tracking-tight">
-              FaxToFHIR
-            </span>
-            <span className="text-nav-muted block text-[11px] leading-tight">Referral intake</span>
-          </span>
-        </div>
+        <Link href="/queue" className="flex h-14 items-center px-4" aria-label="FaxToFHIR home">
+          <Logo tone="nav" compact />
+        </Link>
         <nav aria-label="Sections" className="flex flex-1 flex-col gap-1 px-3 pt-3">
           <p className="text-nav-muted hidden px-2.5 pb-1 text-[11px] font-semibold tracking-wider uppercase lg:block">
             Workspace
