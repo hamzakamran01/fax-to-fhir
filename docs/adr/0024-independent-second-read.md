@@ -37,3 +37,5 @@ Read the fields again with a reader that cannot copy: a second, small model call
 ## Rollout
 
 `FAXFHIR_SECOND_READ=on` enables it. It stays off until a development run shows how many unhighlighted errors it catches and how many correct fields it highlights.
+
+One more condition before it is on by default with several workers: the extract stage then makes two model calls inside one five-minute job lease, so a very slow provider could let a second worker reclaim the job and pay twice (no duplicate rows or writes). The stage needs a heartbeat between the calls.
