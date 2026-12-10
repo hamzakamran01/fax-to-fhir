@@ -27,6 +27,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from faxfhir_core.baseline import BASELINE_VERSION
 from faxfhir_core.providers import LLMProvider, LLMUsage, PageImage
 from faxfhir_platform.llm import LLMError, ReplayMissError, ReplayProvider
 from faxfhir_platform.llm.replay import DirectoryRecordingStore, RecordingProvider
@@ -78,6 +79,8 @@ def price_env(env: Mapping[str, str]) -> dict[str, str]:
 def run_label(env: Mapping[str, str]) -> str:
     """Directory-safe name of the model and the settings that change its answers."""
     provider = env.get("FAXFHIR_LLM_PROVIDER", "").strip().lower() or "replay"
+    if provider == "rules":
+        return BASELINE_VERSION  # its answers change with its version, not with settings
     if provider != "openai":
         return provider
     parts = [

@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel
 
+from faxfhir_core.baseline import BASELINE_VERSION
 from faxfhir_core.providers import LLMUsage, PageImage
 from faxfhir_evals.live import (
     BudgetExceededError,
@@ -129,6 +130,7 @@ def test_run_label_separates_settings_and_never_holds_the_key() -> None:
     low = run_label({**env, "FAXFHIR_OPENAI_REASONING_EFFORT": "low"})
     assert low == "gpt-6-luna_effort-low_detail-high"
     assert "not-a-real-key" not in low
+    assert run_label({"FAXFHIR_LLM_PROVIDER": "rules"}) == BASELINE_VERSION
 
 
 def test_directory_store_round_trip_and_containment(tmp_path: Path) -> None:
