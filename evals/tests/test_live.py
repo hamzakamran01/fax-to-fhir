@@ -115,9 +115,34 @@ def test_prices_are_known_or_the_run_is_refused() -> None:
     assert price_env(env)["FAXFHIR_LLM_PRICE_OUTPUT_PER_MTOK"] == "4.5"
     with pytest.raises(ValueError, match="no list price"):
         price_env({**env, "FAXFHIR_OPENAI_MODEL": "mystery"})
-    explicit = {**env, "FAXFHIR_OPENAI_MODEL": "mystery", "FAXFHIR_LLM_PRICE_INPUT_PER_MTOK": "3"}
+    explicit = {
+        **env,
+        "FAXFHIR_OPENAI_MODEL": "mystery",
+        "FAXFHIR_LLM_PRICE_INPUT_PER_MTOK": "3",
+        "FAXFHIR_LLM_PRICE_OUTPUT_PER_MTOK": "9",
+    }
     assert price_env(explicit) == explicit
     assert price_env({"FAXFHIR_LLM_PROVIDER": "rules"}) == {"FAXFHIR_LLM_PROVIDER": "rules"}
+
+
+def test_half_a_price_and_unpriced_bedrock_are_refused() -> None:
+    openai = {"FAXFHIR_LLM_PROVIDER": "openai", "FAXFHIR_OPENAI_MODEL": "gpt-6-luna"}
+    with pytest.raises(ValueError, match="or neither"):
+        price_env(openai | {"FAXFHIR_LLM_PRICE_INPUT_PER_MTOK": "1"})
+    with pytest.raises(ValueError, match="no list price"):
+        price_env({"FAXFHIR_LLM_PROVIDER": "bedrock"})
+
+
+def test_failed_calls_count_against_the_budget(tmp_path: Path) -> None:
+    inner = PaidLLM(cost=0.4)
+    llm = MeteredLLM(inner, cache_dir=tmp_path, max_cost_usd=0.7)
+    ask(llm, "one")
+    inner.fail = True
+    with pytest.raises(LLMError):
+        ask(llm, "two")
+    assert llm.spent_usd == pytest.approx(0.8)  # the failed call may have been billed
+    with pytest.raises(BudgetExceededError):
+        ask(llm, "three")
 
 
 def test_run_label_separates_settings_and_never_holds_the_key() -> None:

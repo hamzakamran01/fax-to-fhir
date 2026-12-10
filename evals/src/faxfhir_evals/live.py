@@ -45,6 +45,8 @@ PRICES_PER_MTOK: Mapping[str, tuple[float, float]] = {
 (https://developers.openai.com/api/docs/pricing). Cached-input discounts are ignored, so
 reported cost is an upper bound."""
 
+FAILED_CALL_USD = 0.002
+"""Charged for a failed call until a dearer successful one has been seen."""
 _SNAPSHOT = re.compile(r"-\d{4}-\d{2}-\d{2}$")
 _UNSAFE = re.compile(r"[^A-Za-z0-9._-]+")
 
@@ -60,11 +62,16 @@ def price_env(env: Mapping[str, str]) -> dict[str, str]:
     budget, so it is refused.
     """
     merged = dict(env)
-    if merged.get("FAXFHIR_LLM_PROVIDER", "").strip().lower() != "openai":
+    provider = merged.get("FAXFHIR_LLM_PROVIDER", "").strip().lower()
+    if provider not in ("openai", "bedrock"):
         return merged
-    if float(merged.get("FAXFHIR_LLM_PRICE_INPUT_PER_MTOK") or 0) > 0:
+    names = ("FAXFHIR_LLM_PRICE_INPUT_PER_MTOK", "FAXFHIR_LLM_PRICE_OUTPUT_PER_MTOK")
+    given = [float(merged.get(name) or 0) > 0 for name in names]
+    if all(given):
         return merged
-    model = merged.get("FAXFHIR_OPENAI_MODEL", "")
+    if any(given):
+        raise ValueError(f"set both {names[0]} and {names[1]}, or neither")
+    model = merged.get("FAXFHIR_OPENAI_MODEL", "") if provider == "openai" else "bedrock"
     price = PRICES_PER_MTOK.get(_SNAPSHOT.sub("", model))
     if price is None:
         raise ValueError(
@@ -139,6 +146,7 @@ class MeteredLLM:
         self.calls = 0
         self.cache_hits = 0
         self.errors = 0
+        self._dearest_call = FAILED_CALL_USD
 
     def extract[M: BaseModel](
         self,
@@ -178,11 +186,15 @@ class MeteredLLM:
         except LLMError as exc:
             with self._lock:
                 self.errors += 1
+                # A refused or unusable answer is billed, but its usage is lost with it.
+                # Charge the dearest call seen, so the limit holds even when calls fail.
+                self.spent_usd += self._dearest_call
             # LLMError messages carry a class and status only, never fax content.
             sys.stderr.write(f"[faxfhir-eval] {prompt_id}: {exc}\n")
             raise
         with self._lock:
             self.spent_usd += usage.cost_usd
+            self._dearest_call = max(self._dearest_call, usage.cost_usd)
         return result, usage
 
     def summary(self) -> str:

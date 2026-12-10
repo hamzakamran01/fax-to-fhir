@@ -25,6 +25,8 @@ from faxfhir_core.extraction_draft import PROMPT_ID as EXTRACT_PROMPT_ID
 from faxfhir_core.extraction_draft import PROMPT_VERSION as EXTRACT_PROMPT_VERSION
 from faxfhir_core.prompts import load_prompt
 from faxfhir_core.schemas import SCHEMA_VERSION
+from faxfhir_core.second_read import PROMPT_ID as SECOND_READ_ID
+from faxfhir_core.second_read import PROMPT_VERSION as SECOND_READ_VERSION
 from faxfhir_evals.dataset import (
     MANIFEST_NAME,
     DatasetDriftError,
@@ -122,7 +124,9 @@ def live_run_info(options: RunOptions) -> dict[str, Any]:
         "dataset_sha256": hashlib.sha256(manifest).hexdigest(),
         "started_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "workers": options.workers,
-        "second_read": second_read_enabled(options.env),
+        "second_read": f"{SECOND_READ_ID}/{SECOND_READ_VERSION}"
+        if second_read_enabled(options.env)
+        else None,
     }
 
 
@@ -131,11 +135,13 @@ def dataset_status(options: RunOptions) -> str:
     seed = options.dataset_dir.name
     splits = options.splits_dir / f"seed-{seed}.json"
     digests = options.splits_dir / f"seed-{seed}.sha256.json"
-    if not splits.is_file() or not digests.is_file():
+    if not splits.is_file():
         return "unverified"
     entries = read_manifest(options.dataset_dir)
     try:
         check_splits(entries, splits)
+        if not digests.is_file():
+            return "unverified"
         selected = select(entries, options.split, release=options.release)
         check_checksums(options.dataset_dir, selected, digests)
     except (SplitMismatchError, DatasetDriftError):
