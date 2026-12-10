@@ -132,9 +132,17 @@ export async function AppShell({
         <div className="border-nav-border border-t p-3">
           <UserMenu name={name} role={ROLE_LABELS[me.role]} theme={theme} density={density} />
         </div>
-        <p className="text-nav-muted hidden items-center gap-1.5 px-4 pb-3 text-[11px] lg:flex">
-          <ShieldCheck className="size-3.5" aria-hidden /> HIPAA-aware design, synthetic data
-        </p>
+        <div className="text-nav-muted hidden items-center justify-between gap-2 px-4 pb-3 text-[11px] lg:flex">
+          <span className="flex items-center gap-1.5">
+            <ShieldCheck className="size-3.5" aria-hidden /> HIPAA-aware, synthetic data
+          </span>
+          <Link
+            href="/design"
+            className="hover:text-nav-foreground underline-offset-2 hover:underline"
+          >
+            Design
+          </Link>
+        </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <SyntheticDataBanner />
