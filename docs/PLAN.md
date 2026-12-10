@@ -139,7 +139,7 @@ Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
 - [x] 7.2 **Independent second read** of identifiers from the page image only, compared in code, off by default.
 - [x] 7.3 **Bound the risk**: report the share of referrals with an unhighlighted error together with its 95 percent upper limit (exact binomial, one referral as the unit), so a small sample cannot look like proof.
 - [ ] 7.4 **Measure it** on development documents: errors caught, extra highlights, cost, latency. Turn it on only if the trade is good, then publish a held-out report.
-- [ ] 7.5 **Show both readings** in the review app when the readers disagree.
+- [x] 7.5 **Show both readings** in the review app when the readers disagree.
 
 Considered and not chosen: prior authorization APIs (a broad integration with nothing to measure against without a payer), a scale test (one clinic's volume is small), more document types (more surface with the same unproven safety claim).
 

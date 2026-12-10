@@ -18,6 +18,7 @@ function f(
     critical: false,
     highlight: false,
     reason: null,
+    second_reading: null,
     check: null,
     ...extra,
   };

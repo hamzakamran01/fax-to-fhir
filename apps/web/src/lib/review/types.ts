@@ -18,6 +18,8 @@ export interface ReviewField {
   critical: boolean;
   highlight: boolean;
   reason: string | null;
+  /** What the second reader saw, set only when it differs from the first. */
+  second_reading: string | null;
   check: { status: string | null; code: string | null } | null;
 }
 

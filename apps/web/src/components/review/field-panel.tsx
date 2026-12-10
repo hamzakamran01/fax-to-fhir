@@ -275,6 +275,12 @@ function FieldRow({
             {fieldReasonLabel(field.reason)}
           </Badge>
         ) : null}
+        {field.second_reading && !field.edited ? (
+          <span className="text-muted-foreground">
+            Second reading:{' '}
+            <span className="text-foreground font-mono break-all">{field.second_reading}</span>
+          </span>
+        ) : null}
         {check ? <Badge tone={check.tone}>{check.text}</Badge> : null}
         {field.edited ? (
           <span className="text-muted-foreground inline-flex items-center gap-1">
