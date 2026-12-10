@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronsUpDown, LogOut, Monitor, Moon, Sun } from 'lucide-react';
+import { ChevronsUpDown, LogOut, Monitor, Moon, Rows2, Rows4, Sun } from 'lucide-react';
 import { useRef, useState } from 'react';
 import {
   DropdownMenu,
@@ -13,25 +13,31 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { initials } from '@/lib/ui/format';
-import { THEME_COOKIE, type ThemePreference } from '@/lib/ui/theme';
+import { applyPreference, type Density, type ThemePreference } from '@/lib/ui/theme';
 
 export function UserMenu({
   name,
   role,
   theme,
+  density,
 }: {
   name: string;
   role: string;
   theme: ThemePreference;
+  density: Density;
 }) {
   const [current, setCurrent] = useState(theme);
+  const [rows, setRows] = useState(density);
   const signOut = useRef<HTMLFormElement>(null);
 
   function choose(value: string) {
-    const next = value as ThemePreference;
-    setCurrent(next);
-    document.documentElement.dataset.theme = next;
-    document.cookie = `${THEME_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+    setCurrent(value as ThemePreference);
+    applyPreference('theme', value);
+  }
+
+  function chooseDensity(value: string) {
+    setRows(value as Density);
+    applyPreference('density', value);
   }
 
   return (
@@ -68,6 +74,16 @@ export function UserMenu({
             </DropdownMenuRadioItem>
             <DropdownMenuRadioItem value="dark">
               <Moon aria-hidden /> Dark
+            </DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuLabel>Density</DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={rows} onValueChange={chooseDensity}>
+            <DropdownMenuRadioItem value="comfortable">
+              <Rows2 aria-hidden /> Comfortable
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="compact">
+              <Rows4 aria-hidden /> Compact
             </DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
           <DropdownMenuSeparator />

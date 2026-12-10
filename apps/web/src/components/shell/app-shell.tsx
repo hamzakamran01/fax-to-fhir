@@ -5,7 +5,7 @@ import { SyntheticDataBanner } from '@/components/synthetic-data-banner';
 import { apiGet, type Me } from '@/lib/auth/server';
 import type { Session } from '@/lib/auth/session';
 import type { QueuePage } from '@/lib/queue/types';
-import { parseTheme, THEME_COOKIE } from '@/lib/ui/theme';
+import { DENSITY_COOKIE, parseDensity, parseTheme, THEME_COOKIE } from '@/lib/ui/theme';
 import { cn } from '@/lib/utils';
 import { NavLink } from './nav-link';
 import { UserMenu } from './user-menu';
@@ -46,7 +46,9 @@ export async function AppShell({
       ? apiGet<WritesSummary>(session, '/v1/writes').catch(() => null)
       : Promise.resolve(null),
   ]);
-  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
+  const jar = await cookies();
+  const theme = parseTheme(jar.get(THEME_COOKIE)?.value);
+  const density = parseDensity(jar.get(DENSITY_COOKIE)?.value);
   const waiting = queue ? queue.counts.NEEDS_ATTENTION + queue.counts.READY_FOR_REVIEW : undefined;
   const name = session.displayName || me.practitioner.replace(/^Practitioner\//, '');
 
@@ -121,7 +123,7 @@ export async function AppShell({
           </div>
         ) : null}
         <div className="border-nav-border border-t p-3">
-          <UserMenu name={name} role={ROLE_LABELS[me.role]} theme={theme} />
+          <UserMenu name={name} role={ROLE_LABELS[me.role]} theme={theme} density={density} />
         </div>
         <p className="text-nav-muted hidden items-center gap-1.5 px-4 pb-3 text-[11px] lg:flex">
           <ShieldCheck className="size-3.5" aria-hidden /> HIPAA-aware design, synthetic data
