@@ -6,7 +6,6 @@ A case is the content of one referral, before any layout or degradation. Task
 
 from __future__ import annotations
 
-import datetime as dt
 import json
 import random
 from collections.abc import Sequence
@@ -21,7 +20,7 @@ from faxfhir_evals.generator.identities import (
     nppes_stub_records,
 )
 from faxfhir_evals.generator.reasons import pick_priority, pick_reason
-from faxfhir_evals.generator.synthea import SyntheaPatient
+from faxfhir_evals.generator.synthea import REFERENCE_DATE, SyntheaPatient
 from faxfhir_evals.ground_truth import (
     CoverageTruth,
     PatientTruth,
@@ -29,9 +28,6 @@ from faxfhir_evals.ground_truth import (
     ReferralTruth,
     ReferrerTruth,
 )
-
-REFERENCE_DATE = dt.date(2026, 12, 1)
-"""Fixed "today" so ages, and therefore reason choices, do not drift between runs."""
 
 
 def printed_payer_name(rng: random.Random, name: str, aliases: Sequence[str]) -> str:

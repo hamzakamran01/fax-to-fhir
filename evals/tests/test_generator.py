@@ -18,7 +18,13 @@ from faxfhir_evals.cli import main
 from faxfhir_evals.generator.cases import build_cases, read_cases, write_cases
 from faxfhir_evals.generator.identities import fictional_phone, make_providers, member_id
 from faxfhir_evals.generator.reasons import CATALOG, pick_reason
-from faxfhir_evals.generator.synthea import clean_name, load_patients, synthea_command
+from faxfhir_evals.generator.synthea import (
+    SyntheaVersionError,
+    check_jar,
+    clean_name,
+    load_patients,
+    synthea_command,
+)
 from faxfhir_evals.ground_truth import DocumentTruth, PageTruth
 
 # A few rows in Synthea's CSV shape. All values are invented for the test.
@@ -164,8 +170,31 @@ def test_synthea_command_is_reproducible() -> None:
     assert command[:3] == ["java", "-jar", "s.jar"]
     assert command[command.index("-s") + 1] == "42"
     assert command[command.index("-cs") + 1] == "42"
+    # Without these Synthea uses the current moment and every patient changes.
+    assert command[command.index("-r") + 1] == "20261201"
+    assert command[command.index("-e") + 1] == "20261201"
     with pytest.raises(ValueError, match="positive"):
         synthea_command(jar=Path("s.jar"), out_dir=Path("o"), population=0, seed=1)
+
+
+def test_other_synthea_builds_are_refused() -> None:
+    with tempfile.TemporaryDirectory() as name:
+        jar = Path(name) / "synthea.jar"
+        jar.write_bytes(b"another build")
+        with pytest.raises(SyntheaVersionError, match="is not Synthea"):
+            check_jar(jar)
+
+
+def test_patient_order_does_not_follow_the_csv(csv_dir: Path) -> None:
+    expected = load_patients(csv_dir)
+    source = csv_dir / "patients.csv"
+    original = source.read_text(encoding="utf-8")
+    header, *rows = original.splitlines()
+    try:
+        source.write_text("\n".join([header, *reversed(rows)]) + "\n", encoding="utf-8")
+        assert load_patients(csv_dir) == expected
+    finally:
+        source.write_text(original, encoding="utf-8")
 
 
 def test_cli_generate_from_existing_csv(csv_dir: Path) -> None:

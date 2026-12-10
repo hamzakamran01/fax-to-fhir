@@ -8,12 +8,18 @@ them, and the evals should not get an easy tell.
 The jar lives outside the repository (default ``D:/tools/synthea`` or the
 ``FAXFHIR_SYNTHEA_JAR`` variable); its output goes under the gitignored
 ``data/`` folder.
+
+Three things make a run repeatable: the pinned release (checked by sha256), the
+fixed reference and end date (Synthea's default is the moment it runs, which
+changes every patient), and sorting by patient id (Synthea writes its CSV from
+several threads, so the row order varies).
 """
 
 from __future__ import annotations
 
 import csv
 import datetime as dt
+import hashlib
 import os
 import re
 import subprocess
@@ -26,6 +32,11 @@ from faxfhir_core.schemas import Sex
 DEFAULT_JAR = Path(
     os.environ.get("FAXFHIR_SYNTHEA_JAR", "D:/tools/synthea/synthea-with-dependencies.jar")
 )
+SYNTHEA_RELEASE = "v4.0.0"
+SYNTHEA_SHA256 = "ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1"
+"""``synthea-with-dependencies.jar`` of that release, as published on GitHub."""
+REFERENCE_DATE = dt.date(2026, 12, 1)
+"""The dataset's fixed "today": patient ages and reason choices do not drift between runs."""
 _DIGITS = re.compile(r"\d+")
 
 
@@ -65,6 +76,10 @@ def synthea_command(
         str(seed),
         "-p",
         str(population),
+        "-r",
+        f"{REFERENCE_DATE:%Y%m%d}",
+        "-e",
+        f"{REFERENCE_DATE:%Y%m%d}",
         "--exporter.baseDirectory",
         str(out_dir),
         "--exporter.csv.export",
@@ -79,10 +94,25 @@ def synthea_command(
     ]
 
 
+class SyntheaVersionError(RuntimeError):
+    """The jar is not the pinned release, so it would generate other patients."""
+
+
+def check_jar(jar: Path) -> None:
+    with jar.open("rb") as handle:
+        digest = hashlib.file_digest(handle, "sha256").hexdigest()
+    if digest != SYNTHEA_SHA256:
+        raise SyntheaVersionError(
+            f"{jar} is not Synthea {SYNTHEA_RELEASE} (sha256 {digest[:12]}...). Download it from "
+            f"https://github.com/synthetichealth/synthea/releases/tag/{SYNTHEA_RELEASE}"
+        )
+
+
 def run_synthea(*, jar: Path, out_dir: Path, population: int, seed: int) -> Path:
     """Run Synthea and return the CSV directory."""
     if not jar.exists():
         raise FileNotFoundError(f"Synthea jar not found at {jar} (set FAXFHIR_SYNTHEA_JAR)")
+    check_jar(jar)
     out_dir.mkdir(parents=True, exist_ok=True)
     command = synthea_command(jar=jar, out_dir=out_dir, population=population, seed=seed)
     subprocess.run(command, check=True, capture_output=True, timeout=3600)  # noqa: S603
@@ -95,7 +125,7 @@ def clean_name(raw: str) -> str:
 
 
 def load_patients(csv_dir: Path) -> list[SyntheaPatient]:
-    """Living patients with their latest payer. Order follows the CSV (deterministic)."""
+    """Living patients with their latest payer, ordered by id."""
     payer_names = _read_payers(csv_dir / "payers.csv")
     latest_payer = _latest_payers(csv_dir / "payer_transitions.csv")
     patients: list[SyntheaPatient] = []
@@ -120,7 +150,7 @@ def load_patients(csv_dir: Path) -> list[SyntheaPatient]:
                     payer=normalize_payer(payer_name) if payer_name else None,
                 )
             )
-    return patients
+    return sorted(patients, key=lambda p: p.id)
 
 
 def _read_payers(path: Path) -> dict[str, str]:

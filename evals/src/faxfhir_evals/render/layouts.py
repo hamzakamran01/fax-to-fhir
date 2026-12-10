@@ -20,8 +20,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markupsafe import Markup
 
 from faxfhir_core.schemas import DocType, Priority, Sex
-from faxfhir_evals.generator.cases import REFERENCE_DATE
 from faxfhir_evals.generator.reasons import CATALOG
+from faxfhir_evals.generator.synthea import REFERENCE_DATE
 from faxfhir_evals.ground_truth import PageTruth, ReferralCase
 
 TEMPLATE_DIR = Path(__file__).parent / "templates"
