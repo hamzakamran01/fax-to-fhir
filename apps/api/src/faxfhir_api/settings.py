@@ -39,6 +39,11 @@ class Settings(BaseSettings):
     auth_client_ids: str = ""
     """Comma-separated Medplum ClientApplication ids whose staff tokens are accepted."""
 
+    clinic_name: str = "FaxToFHIR Demo Clinic"
+    """Sender on missing-information letters (F13). Defaults are synthetic."""
+    clinic_phone: str = "(202) 555-0100"
+    clinic_fax: str = "(202) 555-0101"
+
     def webhook_secret_list(self) -> list[str]:
         return _split(self.webhook_secrets.get_secret_value())
 
