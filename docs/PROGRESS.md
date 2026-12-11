@@ -14,6 +14,58 @@ Next:
 
 ---
 
+## 2026-12-07: Tracing and cost per referral (Phase 3, task 3.8)
+
+Done:
+
+- `faxfhir_platform.telemetry`: OpenTelemetry SDK with an OTLP/HTTP exporter (new dependencies `opentelemetry-sdk` and `opentelemetry-exporter-otlp-proto-http` 1.45.3, standing approval). Off until `OTEL_EXPORTER_OTLP_ENDPOINT` is set. Every span passes `MaskingSpanExporter`: allow-listed attribute keys, known span names only, exception events reduced to the type, status descriptions dropped. FastAPI's own server spans go through the same mask; its OpenTelemetry logs (exception text) are off.
+- Spans: `stage` per job attempt, `fhir.write` per relay attempt, `fhir.search` and `fhir.transaction` per Medplum call (resource type and status, never parameters).
+- `stage_runs` (migration 0011): one row per stage attempt, failed ones included, with duration, tokens, model cost, OCR pages and OCR cost, written in the job outcome's transaction. Classification cost is now recorded (it was not before); OCR is priced per engine run, cache hits free.
+- `GET /v1/metrics/pipeline?days=N` (new permission `metrics:view`, supervisor and admin): per-stage p50 and p95, failed runs, cost per document (mean, p50, p95, total), approval-to-write p50 and p95.
+- Opt-in Jaeger 2.13.0 (`observability` compose profile); Langfuse not bundled (C13 closed). ADR 0016.
+
+Verified:
+
+- Trace canary test: synthetic values in API paths, query strings and bodies, a stage exception message, FHIR search parameters and a full approval write; present in raw spans, absent from every exported span.
+- Metrics test: exact cost per document (two OCR pages, two model calls), latency percentiles, permission checks (coordinator 403, signed out 401).
+- The metrics test caught a clock bug: approval-to-write came out at -3.4 s because `approved_at` is the API host's clock. It now uses two database timestamps.
+- Live OTLP export into a throwaway Jaeger 2.13.0: one trace with `stage` and `fhir.search`, only allow-listed tags, no canary.
+- `just check` equivalent green (491 unit tests, mypy 125 files, ESLint, Prettier, tsc, 37 Vitest tests). Full integration suite 95 passed with live Medplum, both crash targets included. One earlier full run had a single failure in `test_validate_integration`; it passed alone three times and in the full rerun (the Docker VM clock-step flake noted on 2026-12-06).
+
+Not done / blocked:
+
+- Not yet seen on the running compose stack (it stays on the old images until both open branches merge; see the 3.7 entry).
+- The F16 dashboard (4.4) will read `/v1/metrics/pipeline`; there is no web view yet, to stay clear of the UI redesign in progress.
+
+Next:
+
+- 3.9 demo deploy (one VM, TLS, synthetic data). Needs the owner: VM provider, domain and DNS.
+
+## 2026-12-07: Crash tests and exactly-once write (Phase 3, task 3.7)
+
+Done:
+
+- Crash tests (`apps/worker/tests/test_crash_writes.py`, `just crash-test`, `just crash-test-live`): 50 hard kills (TerminateProcess or SIGKILL) of real worker processes over 46 approvals. Deterministic points through a chaos FHIR endpoint and a row lock: after the claim, transaction in flight, committed with the response lost, and response received before success is recorded (10 each). Then 10 random moments and 4 double crashes. A surviving relay takes over when the lease expires; no clock is faked.
+- Found and closed a duplicate path: the original fax was a FHIR Binary uploaded before the bundle, and Medplum cannot make that exactly-once. It has no Binary search (so no conditional create), no update-as-create, no Binary history, and a body limit near 1 MB, all probed live. Owner chose to keep the original in our own store: DocumentReference now links to `/api/v1/documents/{id}/original` (new API route) with size and SHA-1. Bundle version 2, migration 0010 drops `binary_reference`, `upload_binary` removed. ADR 0015.
+- Found and fixed with the live run: Medplum's rate limiter answers HTTP 200 with every entry 429, which the relay treated as a permanent `ValueError` (WRITE_FAILED). Failed entries are now classified like HTTP statuses (429 and 5xx retry).
+- Relay lease is now a setting (must exceed the FHIR request timeout); the worker reads `FAXFHIR_WEB_BASE_URL` for the link.
+
+Verified:
+
+- Fake target: 50 kills, zero duplicates, zero non-conditional writes, 46 of 46 documents WRITTEN, one `fhir.written` each, audit chain intact (about 60 s).
+- Live Medplum 5.2.18, three runs: 50 kills each, every approval's Patient, Coverage, DocumentReference, ServiceRequest, Task and Provenance found exactly once by approval tag. One run was throttled (4 transactions answered 429 per entry), retried, still zero duplicates.
+- Mutation check: making one bundle entry unconditional fails the crash test (76 violations flagged).
+- `just check` equivalent green (ruff, format, mypy 121 files, 485 unit tests, ESLint, Prettier, tsc, 37 Vitest tests); full integration suite 93 passed, including both crash targets and the live contract tests.
+
+Not done / blocked:
+
+- The compose stack was not rebuilt: its API would apply migration 0010 while the in-progress UI redesign branch still maps `binary_reference`. Rebuild (`just up`) after both branches are merged.
+- Integration tests ran on a throwaway Postgres 16.16 container (port 5440), because the compose database password sits in `infra/.env`.
+
+Next:
+
+- 3.8 tracing and cost (OpenTelemetry with PHI masking), then 3.9 demo deploy.
+
 ## 2026-12-07: Review UI redesign (Phase 3, owner request before 3.7)
 
 Done:

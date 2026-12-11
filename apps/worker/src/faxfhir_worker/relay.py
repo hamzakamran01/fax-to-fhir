@@ -6,16 +6,21 @@ One attempt, :meth:`WriteRelay.run_once`:
    ``FOR UPDATE SKIP LOCKED``, also re-taking a ``sending`` row whose lease
    expired (its worker died mid-write). The attempt is counted and the document
    moves APPROVED or WRITE_FAILED to WRITING.
-2. **Binary**: the original fax is uploaded once; its ``Binary/<id>`` is saved
-   on the row so a retry never uploads it again.
-3. **Kill switch**: ``writes_paused`` is read again immediately before sending.
+2. **Kill switch**: ``writes_paused`` is read again immediately before sending.
    When paused the lease is released and the attempt is given back.
-4. **Send** the bundle, rebuilt deterministically from the approval snapshot.
-   Every entry is conditional, so resending after a lost response creates
-   nothing new and returns the same ids.
-5. **Record**: WRITTEN with resource ids, or a retry with backoff (429, 5xx,
+3. **Send** the bundle, rebuilt deterministically from the approval snapshot.
+   Every entry is conditional, so resending after a lost response or a crash
+   creates nothing new and returns the same ids. The bundle is the only request
+   that changes the FHIR server: the original fax is referenced in our own store,
+   not uploaded as a Binary (ADR 0015).
+4. **Record**: WRITTEN with resource ids, or a retry with backoff (429, 5xx,
    network), or WRITE_FAILED at once for a rejected bundle (other 4xx) and after
    the last attempt. A supervisor can retry a failed write.
+
+A worker killed at any point leaves either a ``pending`` row or a ``sending``
+row whose lease expires; the next claim resends the same bundle. The lease must
+outlast the FHIR request timeout, so a taken-over write never overlaps the dead
+worker's request still in flight. Proven by the crash tests (PLAN.md 3.7).
 
 Logs carry ids, states, counts and error class names only.
 """
@@ -31,6 +36,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Any, Protocol
 
+from opentelemetry.trace import StatusCode
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -42,6 +48,7 @@ from faxfhir_core.fhir_bundle import (
     SegmentWrite,
     build_bundle,
     bundle_hash,
+    original_document_url,
 )
 from faxfhir_core.providers import FHIRWriteResult, ObjectStore
 from faxfhir_core.retry import RetryPolicy
@@ -54,11 +61,13 @@ from faxfhir_platform.db.models import FhirWrite, InboundDocument
 from faxfhir_platform.documents import transition
 from faxfhir_platform.fhir import FHIRError, FHIRUnavailableError
 from faxfhir_platform.flags import writes_paused
+from faxfhir_platform.telemetry import tracer
 
 log = logging.getLogger("faxfhir.worker.relay")
 
 ACTOR = "system:worker:fhir_write"
 LEASE = dt.timedelta(minutes=5)
+DEFAULT_PUBLIC_BASE_URL = "http://localhost:3100"
 DEFAULT_POLICY = RetryPolicy(max_attempts=8, base_seconds=2.0, cap_seconds=300.0)
 
 
@@ -66,8 +75,6 @@ class FHIRWriter(Protocol):
     name: str
 
     def transact(self, *, bundle: dict[str, Any], idempotency_key: str) -> FHIRWriteResult: ...
-
-    def upload_binary(self, *, content_type: str, data: bytes) -> str: ...
 
 
 class RelayResult(StrEnum):
@@ -102,6 +109,10 @@ class WriteRelay:
     fhir: FHIRWriter
     store: ObjectStore
     worker_id: str
+    public_base_url: str = DEFAULT_PUBLIC_BASE_URL
+    """Staff web origin; the DocumentReference links the original fax through it."""
+    lease: dt.timedelta = LEASE
+    """How long a ``sending`` row stays owned. Must exceed the FHIR request timeout."""
     policy: RetryPolicy = DEFAULT_POLICY
     pipeline_detail: dict[str, str] = field(
         default_factory=lambda: {
@@ -120,6 +131,21 @@ class WriteRelay:
             claimed = self._claim(session)
         if claimed is None:
             return RelayResult.IDLE
+        attributes: dict[str, str | int] = {
+            "faxfhir.idempotency_key": str(claimed.key),
+            "faxfhir.document_id": str(claimed.document_id),
+            "faxfhir.attempt": claimed.attempt,
+            "faxfhir.fhir_server": self.fhir.name,
+            "faxfhir.bundle_version": BUNDLE_VERSION,
+        }
+        with tracer().start_as_current_span("fhir.write", attributes=attributes) as span:
+            outcome = self._send(claimed)
+            span.set_attribute("faxfhir.outcome", outcome.value)
+            if outcome in (RelayResult.FAILED, RelayResult.RETRY_SCHEDULED):
+                span.set_status(StatusCode.ERROR)
+        return outcome
+
+    def _send(self, claimed: _Claim) -> RelayResult:
         log.info(
             "write claimed",
             extra={
@@ -163,7 +189,7 @@ class WriteRelay:
             .where(
                 or_(
                     (FhirWrite.state == "pending") & (FhirWrite.next_attempt_at <= now),
-                    (FhirWrite.state == "sending") & (FhirWrite.locked_at < now - LEASE),
+                    (FhirWrite.state == "sending") & (FhirWrite.locked_at < now - self.lease),
                 )
             )
             .order_by(FhirWrite.next_attempt_at)
@@ -207,15 +233,10 @@ class WriteRelay:
             doc = session.get(InboundDocument, claimed.document_id)
             assert doc is not None  # noqa: S101  (FK guarantees it)
             request = dict(row.request)
-            binary = row.binary_reference
             meta = (doc.sha256, doc.content_type, doc.size_bytes, doc.storage_key, doc.received_at)
             approved_by, approved_at = row.approved_by, row.approved_at
         sha256, content_type, size_bytes, storage_key, received_at = meta
         original = self.store.get(key=storage_key)
-        if binary is None:
-            binary = self.fhir.upload_binary(content_type=content_type, data=original)
-            with session_scope(self.session_factory) as session:
-                self._held(session, claimed).binary_reference = binary
         return ApprovalWrite(
             idempotency_key=claimed.key,
             approver_practitioner_id=approved_by,
@@ -224,8 +245,8 @@ class WriteRelay:
             document_sha256=sha256,
             content_type=content_type,
             size_bytes=size_bytes,
-            binary_reference=binary,
-            binary_sha1_b64=base64.b64encode(hashlib.sha1(original).digest()).decode(),  # noqa: S324  (FHIR Attachment.hash is SHA-1)
+            original_url=original_document_url(self.public_base_url, claimed.document_id),
+            original_sha1_b64=base64.b64encode(hashlib.sha1(original).digest()).decode(),  # noqa: S324  (FHIR Attachment.hash is SHA-1)
             pipeline_version=core_version,
             pipeline_detail=self.pipeline_detail,
             segments=[

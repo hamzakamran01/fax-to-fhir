@@ -1,8 +1,9 @@
 """Medplum FHIR R4 adapter (OAuth2 client credentials).
 
-Implements :class:`faxfhir_core.providers.FHIRAdapter`. Only the read path
-(``search``) exists today; the transaction write path arrives with the bundle
-builder and outbox (PLAN.md 3.4 and 3.5).
+Implements :class:`faxfhir_core.providers.FHIRAdapter`: ``search`` for patient
+matching and ``transact`` for the approval write (one conditional transaction
+bundle). Nothing is created outside a transaction: Medplum cannot search Binary,
+so a Binary upload could not be made exactly-once (ADR 0015).
 
 Safety:
 
@@ -24,9 +25,11 @@ from dataclasses import dataclass
 from typing import Any
 
 import httpx
+from opentelemetry.trace import StatusCode
 
 from faxfhir_core.fhir_bundle import parse_transaction_response
 from faxfhir_core.providers import FHIRWriteResult
+from faxfhir_platform.telemetry import tracer
 
 log = logging.getLogger("faxfhir.fhir.medplum")
 
@@ -149,7 +152,14 @@ class MedplumClient:
     def search_page(self, resource_type: str, params: Mapping[str, str]) -> SearchPage:
         """One page of a search, with every entry (matches and includes)."""
         started = time.perf_counter()
-        response = self._get(FHIR_PATH + resource_type, params)
+        # Search parameters can hold PHI: the span names the resource type only.
+        with tracer().start_as_current_span(
+            "fhir.search", attributes={"faxfhir.resource_type": resource_type}
+        ) as span:
+            response = self._get(FHIR_PATH + resource_type, params)
+            span.set_attribute("http.response.status_code", response.status_code)
+            if response.status_code >= 400:
+                span.set_status(StatusCode.ERROR)
         _raise_for_status(response)
         bundle = response.json()
         resources = tuple(
@@ -175,14 +185,28 @@ class MedplumClient:
 
         429, 5xx and transport errors raise :class:`FHIRUnavailableError` (retry);
         other 4xx raise :class:`FHIRError` (the bundle itself is wrong: do not retry).
+        Medplum can answer 200 with an error status on every entry (its rate limiter
+        does: each entry is 429); entry statuses are classified the same way.
         Only the status code and counts are logged, never the OperationOutcome.
         """
         started = time.perf_counter()
-        response = self._request(
-            "POST", FHIR_PATH.rstrip("/"), json_body=bundle, content_type="application/fhir+json"
-        )
+        with tracer().start_as_current_span(
+            "fhir.transaction", attributes={"faxfhir.idempotency_key": idempotency_key}
+        ) as span:
+            response = self._request(
+                "POST",
+                FHIR_PATH.rstrip("/"),
+                json_body=bundle,
+                content_type="application/fhir+json",
+            )
+            span.set_attribute("http.response.status_code", response.status_code)
+            span.set_attribute("faxfhir.count", len(bundle.get("entry") or ()))
+            if response.status_code >= 400:
+                span.set_status(StatusCode.ERROR)
         _raise_for_status(response)
-        outcome = parse_transaction_response(bundle, response.json())
+        body = response.json()
+        _raise_for_entry_status(body)
+        outcome = parse_transaction_response(bundle, body)
         log.info(
             "fhir transaction",
             extra={
@@ -200,13 +224,6 @@ class MedplumClient:
             existing_count=outcome.existing,
         )
 
-    def upload_binary(self, *, content_type: str, data: bytes) -> str:
-        response = self._request(
-            "POST", FHIR_PATH + "Binary", content=data, content_type=content_type
-        )
-        _raise_for_status(response)
-        return f"Binary/{response.json()['id']}"
-
     def close(self) -> None:
         self._http.close()
 
@@ -218,6 +235,21 @@ def _raise_for_status(response: httpx.Response) -> None:
     if status >= 400:
         # The OperationOutcome can echo search values, so only the status is kept.
         raise FHIRError(f"FHIR server returned {status}")
+
+
+def _raise_for_entry_status(body: Mapping[str, Any]) -> None:
+    """A 200 transaction response whose entries failed: retry on 429 and 5xx, else refuse."""
+    codes = []
+    for entry in body.get("entry") or ():
+        status = str((entry.get("response") or {}).get("status", ""))
+        if status[:3].isdigit():
+            codes.append(int(status[:3]))
+    failed = [code for code in codes if code >= 400]
+    if not failed:
+        return
+    if any(code == 429 or code >= 500 for code in failed):
+        raise FHIRUnavailableError(f"FHIR transaction entries returned {max(failed)}")
+    raise FHIRError(f"FHIR transaction entries returned {max(failed)}")
 
 
 def build_fhir_adapter(env: Mapping[str, str]) -> MedplumClient | None:

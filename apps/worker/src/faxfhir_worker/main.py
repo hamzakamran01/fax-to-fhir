@@ -19,9 +19,10 @@ from faxfhir_platform.llm import build_llm_provider
 from faxfhir_platform.logs import configure_logging
 from faxfhir_platform.ocr import build_ocr_provider
 from faxfhir_platform.storage import S3ObjectStore, S3Settings
+from faxfhir_platform.telemetry import configure_tracing
 from faxfhir_worker.health import start_health_server
 from faxfhir_worker.references import build_npi_registry, load_icd10_codes
-from faxfhir_worker.relay import RelayResult, WriteRelay
+from faxfhir_worker.relay import DEFAULT_PUBLIC_BASE_URL, RelayResult, WriteRelay
 from faxfhir_worker.runner import Runner, RunResult
 from faxfhir_worker.stages import build_handlers
 
@@ -37,6 +38,7 @@ def run() -> None:
         level=os.environ.get("FAXFHIR_LOG_LEVEL", "INFO"),
         env=os.environ.get("FAXFHIR_ENV", "local"),
     )
+    tracing = configure_tracing("worker", os.environ)
     host = os.environ.get("FAXFHIR_WORKER_HEALTH_HOST", "0.0.0.0")  # noqa: S104
     port = int(os.environ.get("FAXFHIR_WORKER_HEALTH_PORT", "8001"))
     database_url = os.environ.get("FAXFHIR_DATABASE_URL", "")
@@ -62,7 +64,13 @@ def run() -> None:
         factory = make_session_factory(engine)
         worker_id = f"{socket.gethostname()}:{os.getpid()}"
         relay = (
-            WriteRelay(session_factory=factory, fhir=fhir, store=store, worker_id=worker_id)
+            WriteRelay(
+                session_factory=factory,
+                fhir=fhir,
+                store=store,
+                worker_id=worker_id,
+                public_base_url=os.environ.get("FAXFHIR_WEB_BASE_URL", DEFAULT_PUBLIC_BASE_URL),
+            )
             if fhir is not None
             else None
         )
@@ -85,6 +93,8 @@ def run() -> None:
             fhir.close()
         engine.dispose()
     server.shutdown()
+    if tracing is not None:
+        tracing.shutdown()  # flush spans still in the batch
     log.info("worker stopped")
 
 

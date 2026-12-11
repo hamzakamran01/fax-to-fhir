@@ -7,271 +7,35 @@ against a fake server that implements conditional create semantics.
 from __future__ import annotations
 
 import datetime as dt
-import hashlib
 import uuid
-from collections.abc import Iterator
 from typing import Any
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from faxfhir_api.auth import StaticKeySource, TokenVerifier
-from faxfhir_api.main import create_app
-from faxfhir_api.settings import Settings
-from faxfhir_core.providers import FHIRWriteResult
-from faxfhir_core.rbac import Role
-from faxfhir_core.schemas import ExtractionResult
-from faxfhir_core.schemas.extraction import BoundingBox, Evidence, Extracted
 from faxfhir_platform.audit import verify_chain
 from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import (
     AuditEvent,
-    Extraction,
     FhirWrite,
     InboundDocument,
-    Page,
-    PatientMatch,
     ReviewerEdit,
 )
 from faxfhir_platform.fhir import FHIRError, FHIRUnavailableError
 from faxfhir_platform.flags import WRITES_PAUSED, set_flag
-from faxfhir_platform.staff import grant_role
-from faxfhir_platform.storage import InMemoryObjectStore
 from faxfhir_worker.relay import RelayResult, WriteRelay
 
-pytestmark = pytest.mark.integration
+from .fhir_fakes import ConditionalFHIR
+from .review_seed import ORIGINAL, PNG, result_json, seed
 
-ORIGINAL = b"%PDF-1.7\n% synthetic referral for the write flow\n"
-PNG = b"\x89PNG\r\n\x1a\nsynthetic"
+pytestmark = pytest.mark.integration
 
 
 # --------------------------------------------------------------------------- fakes
 
 
-class ConditionalFHIR:
-    """Conditional create semantics: one resource per ifNoneExist, replays return it."""
-
-    name = "fake-fhir"
-
-    def __init__(self) -> None:
-        self.by_condition: dict[str, str] = {}
-        self.transactions = 0
-        self.binaries = 0
-        self.fail_next: list[Exception] = []
-        self.lose_response_once = False
-
-    def upload_binary(self, *, content_type: str, data: bytes) -> str:
-        self.binaries += 1
-        return f"Binary/b{self.binaries}"
-
-    def transact(self, *, bundle: dict[str, Any], idempotency_key: str) -> FHIRWriteResult:
-        if self.fail_next:
-            raise self.fail_next.pop(0)
-        self.transactions += 1
-        ids: dict[str, str] = {}
-        created = 0
-        for entry in bundle["entry"]:
-            resource = entry["resource"]["resourceType"]
-            condition = f"{resource}?{entry['request']['ifNoneExist']}"
-            if condition not in self.by_condition:
-                self.by_condition[condition] = f"{resource}/{len(self.by_condition) + 1}"
-                created += 1
-            ids[entry["fullUrl"]] = self.by_condition[condition]
-        if self.lose_response_once:
-            self.lose_response_once = False
-            raise FHIRUnavailableError("ReadTimeout")  # committed, but the reply was lost
-        return FHIRWriteResult(
-            idempotency_key=idempotency_key,
-            resource_ids=ids,
-            created=created > 0,
-            created_count=created,
-            existing_count=len(ids) - created,
-        )
-
-    def count(self, resource_type: str) -> int:
-        return sum(1 for c in self.by_condition if c.startswith(f"{resource_type}?"))
-
-
-# --------------------------------------------------------------------------- seeding
-
-
-def ev(text: str, page: int = 1, y: float = 0.1) -> Evidence:
-    return Evidence(page=page, bbox=BoundingBox(x0=0.1, y0=y, x1=0.4, y1=y + 0.03), raw_text=text)
-
-
-def x(value: Any, text: str | None = None, y: float = 0.1) -> Extracted[Any]:
-    return Extracted(value=value, confidence=0.93, evidence=ev(text or str(value), y=y))
-
-
-def result_json(**overrides: Any) -> dict[str, Any]:
-    result = ExtractionResult.model_validate(
-        {
-            "patient": {
-                "given_name": x("Aurelia", y=0.10),
-                "family_name": x("Quillfeather", y=0.14),
-                "birth_date": x(dt.date(1961, 4, 2), "04/02/1961", y=0.18),
-                "sex": x("female", "F", y=0.22),
-            },
-            "coverage": {"payer_name": x("Aetna", y=0.3), "member_id": x("XQZ123456789", y=0.34)},
-            "referrer": {"name": x("Dr. Synthetic Example", y=0.4), "npi": x("1234567893", y=0.44)},
-            "referral": {
-                "specialty": x("Cardiology", y=0.5),
-                "reason_text": x("Palpitations", y=0.54),
-                "reason_icd10": (x("R00.2", y=0.58),),
-                "priority": x("urgent", "URGENT", y=0.62),
-            },
-            **overrides,
-        }
-    )
-    return result.model_dump(mode="json")
-
-
-def seed(
-    session: Session,
-    store: InMemoryObjectStore,
-    *,
-    decision: str = "new",
-    state: str = "READY_FOR_REVIEW",
-    result: dict[str, Any] | None = None,
-) -> uuid.UUID:
-    doc_id = uuid.uuid4()
-    sha = hashlib.sha256(ORIGINAL + doc_id.bytes).hexdigest()
-    key = f"originals/{doc_id}.pdf"
-    store.put(key=key, data=ORIGINAL, content_type="application/pdf")
-    store.put(key=f"pages/{doc_id}-1.png", data=PNG, content_type="image/png")
-    session.add(
-        InboundDocument(
-            id=doc_id,
-            source="webhook",
-            sha256=sha,
-            storage_key=key,
-            content_type="application/pdf",
-            size_bytes=len(ORIGINAL),
-            page_count=1,
-            state=state,
-            priority="urgent",
-            sla_due_at=dt.datetime.now(dt.UTC) + dt.timedelta(hours=4),
-            routing={
-                "format": "1",
-                "reasons": [],
-                "segments": [
-                    {
-                        "segment_no": 1,
-                        "fields": [
-                            {
-                                "path": "patient.birth_date",
-                                "confidence": 0.71,
-                                "critical": True,
-                                "highlight": True,
-                                "reason": "low_confidence",
-                            }
-                        ],
-                    }
-                ],
-            },
-        )
-    )
-    session.flush()
-    session.add(
-        Page(
-            document_id=doc_id,
-            page_no=1,
-            sha256=hashlib.sha256(PNG + doc_id.bytes).hexdigest(),
-            image_key=f"pages/{doc_id}-1.png",
-            doc_type="referral_form",
-            segment_no=1,
-        )
-    )
-    session.add(
-        Extraction(
-            document_id=doc_id,
-            segment_no=1,
-            schema_version="0.1.0",
-            prompt_id="extract",
-            prompt_version="1",
-            provider="fake",
-            model="fake-1",
-            input_tokens=1,
-            output_tokens=1,
-            cost_usd=0,
-            latency_ms=1,
-            result=result or result_json(),
-            checks={},
-        )
-    )
-    session.flush()
-    candidates = [{"fhir_id": "pat-1", "score": 0.97, "features": {}}]
-    if decision == "possible_duplicate":
-        candidates.append({"fhir_id": "pat-2", "score": 0.95, "features": {}})
-    session.add(
-        PatientMatch(
-            document_id=doc_id,
-            segment_no=1,
-            matcher_version="1",
-            fhir_server="fake",
-            decision=decision,
-            best_fhir_id="pat-1" if decision in ("existing", "possible_duplicate") else None,
-            best_score=0.97 if decision != "new" else None,
-            candidates=candidates if decision != "new" else [],
-            candidate_count=len(candidates) if decision != "new" else 0,
-            query_count=4,
-            search_truncated=False,
-        )
-    )
-    return doc_id
-
-
 # --------------------------------------------------------------------------- fixtures
-
-
-@pytest.fixture
-def env(session_factory: sessionmaker[Session]) -> Iterator[dict[str, Any]]:
-    import time
-
-    import jwt
-    from cryptography.hazmat.primitives.asymmetric import ec
-
-    key = ec.generate_private_key(ec.SECP384R1())
-    verifier = TokenVerifier(
-        StaticKeySource({"k": key.public_key()}), issuer="http://m/", client_ids=frozenset({"web"})
-    )
-
-    def token(pid: str) -> dict[str, str]:
-        now = int(time.time())
-        claims = {
-            "iss": "http://m/",
-            "sub": "s",
-            "client_id": "web",
-            "profile": f"Practitioner/{pid}",
-            "iat": now,
-            "exp": now + 600,
-        }
-        return {
-            "Authorization": "Bearer "
-            + jwt.encode(claims, key, algorithm="ES384", headers={"kid": "k"})
-        }
-
-    store = InMemoryObjectStore()
-    with session_scope(session_factory) as session:
-        for pid, role in (
-            ("rev", Role.COORDINATOR),
-            ("rev2", Role.COORDINATOR),
-            ("sup", Role.SUPERVISOR),
-        ):
-            grant_role(session, pid, role, actor="test")
-        set_flag(session, WRITES_PAUSED, False, actor="test")
-    app = create_app(
-        Settings(migrate_on_start=False),
-        session_factory=session_factory,
-        store=store,
-        token_verifier=verifier,
-    )
-    fhir = ConditionalFHIR()
-    relay = WriteRelay(session_factory=session_factory, fhir=fhir, store=store, worker_id="w1")
-    with TestClient(app) as http:
-        yield {"http": http, "token": token, "store": store, "fhir": fhir, "relay": relay}
 
 
 def version(factory: sessionmaker[Session], doc_id: uuid.UUID) -> int:
@@ -333,6 +97,13 @@ def test_detail_edit_approve_and_write(
         PNG,
         "private, no-store",
     )
+    original = http.get(f"/v1/documents/{doc_id}/original", headers=rev)
+    assert (original.status_code, original.content) == (200, ORIGINAL)
+    assert original.headers["content-type"].startswith("application/pdf")
+    assert original.headers["cache-control"] == "private, no-store"
+    assert http.get(f"/v1/documents/{doc_id}/original").status_code == 401
+    missing = http.get(f"/v1/documents/{uuid.uuid4()}/original", headers=rev)
+    assert missing.status_code == 404
 
     edit = http.put(
         f"/v1/documents/{doc_id}/segments/1/fields/patient.given_name",
@@ -385,7 +156,7 @@ def test_detail_edit_approve_and_write(
         assert write.created_count == len(write.resource_ids or {})
         assert write.bundle_hash is not None
         assert len(write.bundle_hash) == 64
-        assert write.binary_reference == "Binary/b1"
+        assert write.bundle_version == "2"
         actions = (
             session.execute(select(AuditEvent.action).order_by(AuditEvent.seq)).scalars().all()
         )
@@ -410,7 +181,16 @@ def test_lost_response_is_replayed_without_duplicates(
     due_now(session_factory)
     assert env["relay"].run_once() is RelayResult.WRITTEN
     assert fhir.transactions == 2
-    assert fhir.binaries == 1  # binary saved on the row, not uploaded twice
+    assert fhir.last_bundle is not None
+    (document,) = [
+        e["resource"]
+        for e in fhir.last_bundle["entry"]
+        if e["resource"]["resourceType"] == "DocumentReference"
+    ]
+    attachment = document["content"][0]["attachment"]
+    assert attachment["url"] == f"http://localhost:3100/api/v1/documents/{doc_id}/original"
+    assert attachment["size"] == len(ORIGINAL)
+    assert not any(e["resource"]["resourceType"] == "Binary" for e in fhir.last_bundle["entry"])
     assert (fhir.count("Patient"), fhir.count("ServiceRequest"), fhir.count("Provenance")) == (
         1,
         1,

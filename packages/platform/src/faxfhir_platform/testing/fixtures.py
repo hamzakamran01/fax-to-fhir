@@ -13,8 +13,13 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
+from dataclasses import dataclass
 
 import pytest
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session, sessionmaker
@@ -22,6 +27,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from faxfhir_core.ids import uuid7
 from faxfhir_platform.db.engine import make_engine, make_session_factory, normalize_url
 from faxfhir_platform.db.migrate import upgrade
+from faxfhir_platform.telemetry import MaskingSpanExporter
 
 ENV_VAR = "FAXFHIR_TEST_DATABASE_URL"
 TEMPLATE_DB = "faxfhir_test_template"
@@ -97,3 +103,36 @@ def db_session(session_factory: sessionmaker[Session]) -> Iterator[Session]:
     yield session
     session.rollback()
     session.close()
+
+
+# --------------------------------------------------------------------------- tracing
+
+
+@dataclass(frozen=True)
+class SpanRecorder:
+    """What left the process (``masked``) next to what the code produced (``raw``)."""
+
+    masked: InMemorySpanExporter
+    raw: InMemorySpanExporter
+
+    def clear(self) -> None:
+        self.masked.clear()
+        self.raw.clear()
+
+
+@pytest.fixture(scope="session")
+def _span_recorder() -> SpanRecorder:
+    """Install one global tracer provider for the session (OpenTelemetry allows one)."""
+    masked, raw = InMemorySpanExporter(), InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(MaskingSpanExporter(masked)))
+    provider.add_span_processor(SimpleSpanProcessor(raw))
+    trace.set_tracer_provider(provider)
+    return SpanRecorder(masked=masked, raw=raw)
+
+
+@pytest.fixture
+def spans(_span_recorder: SpanRecorder) -> Iterator[SpanRecorder]:
+    _span_recorder.clear()
+    yield _span_recorder
+    _span_recorder.clear()

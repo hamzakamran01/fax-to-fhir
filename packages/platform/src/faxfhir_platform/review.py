@@ -249,6 +249,18 @@ def page_image_key(session: Session, document_id: uuid.UUID, page_no: int) -> st
     return key
 
 
+def original_object(session: Session, document_id: uuid.UUID) -> tuple[str, str]:
+    """Storage key and content type of the original fax (linked from DocumentReference)."""
+    row = session.execute(
+        select(InboundDocument.storage_key, InboundDocument.content_type).where(
+            InboundDocument.id == document_id
+        )
+    ).one_or_none()
+    if row is None:
+        raise ReviewError("not_found")
+    return row.storage_key, row.content_type
+
+
 # --------------------------------------------------------------------------- edits
 
 

@@ -20,6 +20,7 @@ received (same SHA-256). Error bodies carry a reason code, never input values.
 from __future__ import annotations
 
 import logging
+import os
 import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -29,6 +30,8 @@ import uvicorn
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
+from fastapi.telemetry import TelemetryConfig
+from opentelemetry.sdk.trace import TracerProvider
 from sqlalchemy import text
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -41,6 +44,7 @@ from faxfhir_api.ingest import (
     extract_email_attachments,
     ingest_bytes,
 )
+from faxfhir_api.metrics import router as metrics_router
 from faxfhir_api.review import router as review_router
 from faxfhir_api.settings import Settings
 from faxfhir_core import __version__ as core_version
@@ -57,6 +61,7 @@ from faxfhir_platform.db.engine import make_engine, make_session_factory
 from faxfhir_platform.db.migrate import upgrade
 from faxfhir_platform.logs import configure_logging
 from faxfhir_platform.storage import S3ObjectStore, S3Settings
+from faxfhir_platform.telemetry import configure_tracing
 
 log = logging.getLogger("faxfhir.api")
 
@@ -89,8 +94,15 @@ def create_app(
     session_factory: sessionmaker[Session] | None = None,
     store: ObjectStore | None = None,
     token_verifier: TokenVerifier | None = None,
+    tracer_provider: TracerProvider | None = None,
 ) -> FastAPI:
-    """Build the app. Tests inject ``session_factory``, ``store`` and ``token_verifier``."""
+    """Build the app. Tests inject ``session_factory``, ``store``, ``token_verifier``
+    and ``tracer_provider``.
+
+    FastAPI's own telemetry gives one server span per request through the global
+    (or injected) provider, whose exporter masks PHI (``faxfhir_platform.telemetry``).
+    Its OpenTelemetry logs are off: they carry exception messages and stack traces.
+    """
     cfg = settings or Settings()
     database_url = cfg.database_url.get_secret_value()
 
@@ -108,14 +120,22 @@ def create_app(
         if engine is not None:
             engine.dispose()
 
+    telemetry: TelemetryConfig = {"tracing": True, "metrics": False, "logs": False}
+    if tracer_provider is not None:
+        telemetry["tracer_provider"] = tracer_provider
     app = FastAPI(
-        title="FaxToFHIR API", version="0.0.0", description=api_doc or "", lifespan=lifespan
+        title="FaxToFHIR API",
+        version="0.0.0",
+        description=api_doc or "",
+        lifespan=lifespan,
+        telemetry=telemetry,
     )
     app.state.settings = cfg
     app.state.session_factory = session_factory
     app.state.store = store
     app.state.token_verifier = token_verifier or _default_verifier(cfg)
     app.include_router(review_router)
+    app.include_router(metrics_router)
 
     @app.get("/healthz", tags=["ops"])
     def healthz() -> dict[str, str]:
@@ -280,6 +300,7 @@ def _ingest_response(result: IngestResult) -> JSONResponse:
 def run() -> None:
     settings = Settings()
     configure_logging(service="api", level=settings.log_level, env=settings.env)
+    configure_tracing("api", os.environ)
     uvicorn.run(
         "faxfhir_api.main:create_app",
         factory=True,

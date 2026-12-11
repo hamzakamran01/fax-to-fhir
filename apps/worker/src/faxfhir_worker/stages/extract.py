@@ -29,6 +29,7 @@ from faxfhir_platform.db.models import Extraction, InboundDocument, Page
 from faxfhir_platform.documents import transition
 from faxfhir_platform.ocr.cache import page_from_json
 from faxfhir_platform.queue import ClaimedJob, enqueue
+from faxfhir_platform.telemetry import record_model_usage
 from faxfhir_worker.steps import extract_segment
 
 STAGE = "extract"
@@ -98,6 +99,11 @@ class ExtractStage:
         labels = {p.page_no: DocType(p.doc_type) for p in pages if p.doc_type is not None}
         extracted = extract_segment(self.llm, images, recognized, labels)
         result, usage = extracted.result, extracted.usage
+        record_model_usage(
+            input_tokens=usage.input_tokens,
+            output_tokens=usage.output_tokens,
+            cost_usd=usage.cost_usd,
+        )
         outcome_counts = extracted.outcome_counts
 
         values = {

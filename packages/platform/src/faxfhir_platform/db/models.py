@@ -55,6 +55,7 @@ JOB_STATES = ("queued", "running", "succeeded", "dead")
 MATCH_DECISIONS = ("existing", "possible_duplicate", "new", "insufficient_data")
 STAFF_ROLES = tuple(r.value for r in Role)
 WRITE_STATES = ("pending", "sending", "written", "failed")
+STAGE_RUN_OUTCOMES = ("succeeded", "retry_scheduled", "dead", "lease_lost")
 REJECT_REASONS = tuple(r.value for r in RejectReason)
 
 
@@ -289,7 +290,6 @@ class FhirWrite(Base):
     fhir_server: Mapped[str | None] = mapped_column(String(32))
     bundle_version: Mapped[str | None] = mapped_column(String(16))
     bundle_hash: Mapped[str | None] = mapped_column(String(64))
-    binary_reference: Mapped[str | None] = mapped_column(String(128))
     resource_ids: Mapped[dict[str, str] | None] = mapped_column(JSONB)
     created_count: Mapped[int | None] = mapped_column(Integer)
     existing_count: Mapped[int | None] = mapped_column(Integer)
@@ -333,6 +333,46 @@ class Job(Base):
     created_at: Mapped[dt.datetime] = _now()
     updated_at: Mapped[dt.datetime] = _now()
     finished_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class StageRun(Base):
+    """One attempt of one pipeline stage: duration, model and OCR usage, cost (F12).
+
+    Ids, counts, durations and money only; never PHI. Written with the job's outcome.
+    """
+
+    __tablename__ = "stage_runs"
+    __table_args__ = (
+        CheckConstraint(_in("outcome", STAGE_RUN_OUTCOMES), name="outcome"),
+        CheckConstraint("duration_ms >= 0", name="duration"),
+        Index("ix_stage_runs_document_id", "document_id"),
+        Index("ix_stage_runs_stage_started_at", "stage", "started_at"),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("inbound_documents.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    job_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    stage: Mapped[str] = mapped_column(String(32), nullable=False)
+    stage_version: Mapped[str] = mapped_column(String(16), nullable=False)
+    attempt: Mapped[int] = mapped_column(Integer, nullable=False)
+    outcome: Mapped[str] = mapped_column(String(16), nullable=False)
+    error_class: Mapped[str | None] = mapped_column(String(64))
+    started_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    duration_ms: Mapped[int] = mapped_column(Integer, nullable=False)
+    model_calls: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    input_tokens: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    output_tokens: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    model_cost_usd: Mapped[Decimal] = mapped_column(
+        Numeric(12, 6), nullable=False, server_default="0"
+    )
+    ocr_pages: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    ocr_cost_usd: Mapped[Decimal] = mapped_column(
+        Numeric(12, 6), nullable=False, server_default="0"
+    )
 
 
 class AuditEvent(Base):

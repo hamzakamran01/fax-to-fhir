@@ -12,6 +12,7 @@ from faxfhir_core.fhir_bundle import (
     SegmentWrite,
     build_bundle,
     bundle_hash,
+    original_document_url,
     parse_transaction_response,
 )
 from faxfhir_core.review import (
@@ -63,8 +64,8 @@ def approval(*segments: SegmentWrite) -> ApprovalWrite:
         document_sha256="a" * 64,
         content_type="application/pdf",
         size_bytes=1234,
-        binary_reference="Binary/b1",
-        binary_sha1_b64="2jmj7l5rSw0yVb/vlWAYkK/YBwk=",
+        original_url="https://staff.example.test/api/v1/documents/d1/original",
+        original_sha1_b64="2jmj7l5rSw0yVb/vlWAYkK/YBwk=",
         pipeline_version="0.0.0",
         pipeline_detail={"schema": "0.1.0", "prompt": "extract@1"},
         segments=segments or (SegmentWrite(1, VALUES, PatientChoice(), PATIENT_UUID),),  # type: ignore[arg-type]
@@ -176,6 +177,30 @@ def test_new_patient_uses_minted_identifier_never_demographics() -> None:
     resource = patient["resource"]
     assert resource["birthDate"] == "1961-04-02"
     assert resource["telecom"][0]["value"] == "+14135550142"
+
+
+def test_original_fax_is_referenced_not_uploaded() -> None:
+    """No Binary entry (it could not be conditional); the attachment points at our store."""
+    bundle = build_bundle(approval())
+    types = by_type(bundle)
+    assert "Binary" not in types
+    document = types["DocumentReference"][0]
+    attachment = document["resource"]["content"][0]["attachment"]
+    assert attachment == {
+        "contentType": "application/pdf",
+        "url": "https://staff.example.test/api/v1/documents/d1/original",
+        "size": 1234,
+        "hash": "2jmj7l5rSw0yVb/vlWAYkK/YBwk=",
+        "title": "Faxed referral",
+    }
+    assert document["request"]["ifNoneExist"].startswith("identifier=urn:faxfhir:document-sha256|")
+
+
+def test_original_document_url() -> None:
+    doc = uuid.UUID("01900000-0000-7000-8000-0000000000dd")
+    expected = f"https://staff.example.test/api/v1/documents/{doc}/original"
+    assert original_document_url("https://staff.example.test/", doc) == expected
+    assert original_document_url("https://staff.example.test", doc) == expected
 
 
 def test_existing_patient_is_referenced_not_written() -> None:

@@ -13,6 +13,10 @@ byte for byte, so a retried write is a replay rather than a new request.
   pipeline as a Device (with its versions) and the approving Practitioner.
 * A matched patient is referenced, never rewritten. A new patient gets an id
   minted once at approval (``urn:faxfhir:patient|<uuid>``), never name plus DOB.
+* The original fax is not uploaded as a FHIR Binary (a server-assigned id with
+  no search cannot be made exactly-once). DocumentReference points at the
+  original in FaxToFHIR's own content-addressed store, with its size and SHA-1,
+  so the whole write is one atomic, replayable transaction (ADR 0015).
 
 The bundle holds PHI. It is built in memory, sent, and never logged.
 """
@@ -32,7 +36,7 @@ from urllib.parse import quote
 from faxfhir_core.reference.payers import normalize_payer, normalize_text
 from faxfhir_core.review import ICD10_PATH, FinalValue, PatientChoice
 
-BUNDLE_VERSION = "1"
+BUNDLE_VERSION = "2"
 """Bump when the mapping changes; recorded with every write."""
 
 NPI_SYSTEM = "http://hl7.org/fhir/sid/us-npi"
@@ -76,14 +80,19 @@ class ApprovalWrite:
     document_sha256: str
     content_type: str
     size_bytes: int
-    binary_reference: str
-    """``Binary/<id>`` of the uploaded original fax."""
-    binary_sha1_b64: str
+    original_url: str
+    """Where staff fetch the original fax (FaxToFHIR's authenticated API, ADR 0015)."""
+    original_sha1_b64: str
     """``Attachment.hash`` is SHA-1 (base64) in R4."""
     pipeline_version: str
     segments: Sequence[SegmentWrite]
     pipeline_detail: Mapping[str, str] = field(default_factory=dict)
     """Versions shown on the Device (schema, prompt, matcher). Not PHI."""
+
+
+def original_document_url(public_base_url: str, document_id: uuid.UUID) -> str:
+    """Stable URL of the original fax behind the staff web app's API proxy."""
+    return f"{public_base_url.rstrip('/')}/api/v1/documents/{document_id}/original"
 
 
 def _full_url(key: uuid.UUID, role: str) -> str:
@@ -182,9 +191,9 @@ class _Builder:
                 {
                     "attachment": {
                         "contentType": a.content_type,
-                        "url": a.binary_reference,
+                        "url": a.original_url,
                         "size": a.size_bytes,
-                        "hash": a.binary_sha1_b64,
+                        "hash": a.original_sha1_b64,
                         "title": "Faxed referral",
                     }
                 }
