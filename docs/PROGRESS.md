@@ -14,6 +14,32 @@ Next:
 
 ---
 
+## 2026-12-11: Demo deploy kit (Phase 3, task 3.9)
+
+Done:
+
+- Merged PR #40 (3.7 crash tests and 3.8 tracing). A later local branch `test/crash-tests` re-implemented 3.7 with the orphan Binary window counted rather than removed; it stays local and unmerged.
+- `faxfhir-medplum-bootstrap --web-base-url` (or `FAXFHIR_WEB_BASE_URL`) sets the staff sign-in callback; a rerun moves an existing client.
+- `faxfhir-demo staff` (demo coordinator and supervisor, invited once, roles audited) and `faxfhir-demo secure-admin` (idempotent replacement of Medplum's default super admin password).
+- Setup clients retry Medplum 429s after the advertised wait.
+- `infra/docker-compose.demo.yml` with Caddy (automatic TLS, three hostnames, security headers, query strings out of access logs), a `demo-admin` tools container, `just demo-init`, `demo-seed`, `demo-ps`, `demo-down`; `infra/scripts/demo_env.py` writes the VM's env with fresh secrets. ADR 0017, [DEPLOY.md](DEPLOY.md).
+
+Verified:
+
+- Unit tests for the bootstrap redirect, demo staff, admin password, 429 retry and env script; integration test for demo role grants.
+- Full rehearsal on fresh volumes with `DEMO_DOMAIN=demo.localhost` (Caddy's internal CA): every `demo-init` step, PKCE sign-in through Caddy to `/v1/me` as the demo coordinator, Secure httpOnly cookies, cross-origin POST 403, HTTP to HTTPS 308, HSTS, no `Server` header, default admin password refused, self sign-up refused ("Registration is disabled"), two synthetic faxes seeded (202). The rehearsal found and fixed three problems: Medplum refuses project creation with registration off, its auth rate limit trips during setup, and OAuth codes reached Caddy's access log.
+
+Not done / blocked:
+
+- The live URL needs the owner: a VM, a domain with three DNS records, and `OPENAI_API_KEY` for live extraction (DEPLOY.md lists the steps).
+- 2.8 smoke recording and 2.9 held-out run still wait for `OPENAI_API_KEY`.
+
+Next:
+
+- Phase 4: 4.1 missing-information outreach.
+
+---
+
 ## 2026-12-07: Tracing and cost per referral (Phase 3, task 3.8)
 
 Done:
