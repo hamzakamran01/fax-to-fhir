@@ -1,5 +1,6 @@
 import dataclasses
 import uuid
+from typing import Any
 
 import pytest
 
@@ -33,7 +34,7 @@ def test_other_secret_is_refused() -> None:
 
 @pytest.mark.parametrize("change", ["subject", "items", "letter_sha256", "request_id"])
 def test_any_bound_field_changes_the_token(change: str) -> None:
-    other = {
+    other: Any = {
         "subject": "Practitioner/p2",
         "items": ("insurance",),
         "letter_sha256": letter_digest("Another letter"),
