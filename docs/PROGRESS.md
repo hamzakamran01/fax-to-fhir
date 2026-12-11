@@ -14,6 +14,28 @@ Next:
 
 ---
 
+## 2026-12-11: Missing-information outreach (Phase 4, task 4.1)
+
+Done:
+
+- `faxfhir_core.outreach`: versioned missing-item rules (patient identity, insurance, reason, requested service, referrer NPI, clinical notes), a template letter with a request reference, and the outreach bundle (DocumentReference shared with the referral bundle, referrer Practitioner, CommunicationRequest, Provenance), conditional create on every entry.
+- `outreach_requests` outbox (migration 0012), `OutreachRelay` in the worker beside the approval relay, permission `outreach:request` for coordinators and supervisors.
+- API: `GET /v1/documents/{id}/outreach`, `GET .../outreach/letter`, `POST .../outreach` (Idempotency-Key), `POST /v1/outreach/{id}/sent`.
+- Web: a Missing info tab to choose items, edit the letter, approve, print and mark as faxed.
+- ADR 0018, which also closes C6 (no agent runtime).
+
+Verified:
+
+- 27 core unit tests; 7 integration tests through API, outbox, relay and the conditional FHIR fake (replay, shared DocumentReference, invalid NPI, permissions, kill switch, lost response, permanent failure, lease takeover, audit chain).
+- Live Medplum contract: an outreach bundle sent twice creates nothing the second time and the CommunicationRequest is searchable by its identifier.
+- The web panel is covered by typecheck, lint and helper tests only; it was not clicked through in a browser this session (no local staff sign-in on hand).
+
+Next:
+
+- 4.2 MCP server.
+
+---
+
 ## 2026-12-11: Demo deploy kit (Phase 3, task 3.9)
 
 Done:
