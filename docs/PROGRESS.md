@@ -14,6 +14,26 @@ Next:
 
 ---
 
+## 2026-12-12: Ops dashboard (Phase 4, task 4.4), F15 deferred
+
+Done:
+
+- 4.3 F15 eligibility deferred by the owner (PRD cuts it first; mocked responses prove little). The design for picking it up is a DECISIONS row.
+- `faxfhir_platform.ops_metrics`: volume by day, received-to-decision and received-to-written turnaround (p50, p90), auto-draft rate, field edit rate, urgent backlog.
+- `GET /v1/metrics/operations` (`metrics:view`) and the `/dashboard` page: KPI tiles, referrals per day chart with a table view, pipeline stage table, 7/30/90 day window, sidebar link.
+- Shipped as PRs #45 (metrics), #46 (endpoint), #47 (page) and this docs PR.
+
+Verified:
+
+- Integration tests over seeded documents (empty window, decision-day volume, percentiles, rates, backlog) and for the endpoint (401, 403, 422, body without field values); web helper tests; production build.
+- Not done: a browser click-through (needs a staff sign-in).
+
+Next:
+
+- 4.5 README results table, threat model page, runbook.
+
+---
+
 ## 2026-12-11: MCP server (Phase 4, task 4.2)
 
 Done:
