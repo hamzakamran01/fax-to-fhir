@@ -46,6 +46,12 @@ Staff sign in with Medplum (OAuth authorization code with PKCE, public client `f
 - FHIR Provenance on every written resource names the AI pipeline (Device, with version) and the approving user.
 - Review audit events: `review.field_edited` (field path and segment only, the values sit in `reviewer_edits`), `review.approved` (idempotency key), `document.state_changed` with a coded reject reason, `fhir.written` (key, resource count, server), `fhir.write_failed` (error class), `fhir.write_retry_requested`, and every kill switch change.
 
+### MCP server (F14)
+
+- No credentials of its own: each call forwards the staff member's Medplum token to the API (roles, idempotency, audit) or to Medplum's FHIR search (its access policy). Only the pre-registered `faxfhir-mcp` and `faxfhir-web` clients are accepted.
+- Each tool needs an RBAC permission; output leaves out OCR text, evidence and images, and patients are reduced to id, name, birth date and gender.
+- The one write tool needs an approval token bound to the user, document, items and letter, plus the person's confirmation when the client can ask; the result is a request staff still fax ([ADR 0019](adr/0019-mcp-server.md)).
+
 ### Write safety
 
 - Only a staff approval inserts a write; no model output, job or API route other than approve can create one.

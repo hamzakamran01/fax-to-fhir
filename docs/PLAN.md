@@ -90,7 +90,7 @@ Acceptance:
 ## Phase 4: Differentiators and packaging (PRD week 4)
 
 - [x] 4.1 **F13 missing-information outreach** (CommunicationRequest, draft for staff to send) ([ADR 0018](adr/0018-missing-information-outreach.md))
-- [ ] 4.2 **F14 MCP server**: search_patient, list_review_queue, get_referral_draft, request_missing_info (approval token), OAuth scopes
+- [x] 4.2 **F14 MCP server**: search_patient, list_review_queue, get_referral_draft, request_missing_info (approval token), OAuth scopes ([ADR 0019](adr/0019-mcp-server.md))
 - [ ] 4.3 **F15 eligibility check** (Stedi test mode, mocked 270/271)
 - [ ] 4.4 **F16 ops dashboard**: volume, median and p90 turnaround, auto-draft rate, edit rate, urgent backlog, cost
 - [ ] 4.5 README with results table by tier, threat model page, runbook

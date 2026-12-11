@@ -14,6 +14,28 @@ Next:
 
 ---
 
+## 2026-12-11: MCP server (Phase 4, task 4.2)
+
+Done:
+
+- `apps/mcp`: `list_review_queue`, `get_referral_draft`, `search_patient`, `request_missing_info`, served over streamable HTTP as an OAuth protected resource (Medplum as authorization server) or over stdio for local use.
+- No credentials in the MCP server: every call forwards the caller's token to the API or to Medplum FHIR search. Tokens are verified through `GET /v1/me` (30-second cache); RBAC permissions act as scopes.
+- Write tool in two calls: a content-bound HMAC approval token (user, document, items, letter hash, request id, 10-minute expiry), the person's confirmation on both protocol generations, and the bound request id as the idempotency key.
+- Bootstrap registers the `faxfhir-mcp` PKCE client and writes the approval key to `infra/.env.mcp`; compose runs the `mcp` service on 127.0.0.1:8010 with a health check. ADR 0019.
+
+Verified:
+
+- 30 MCP unit tests (tools, annotations, output shaping, permissions, approval binding, expiry, forgery, draft change, confirmation over both protocols, token cache, API outage, PHI log canary) and 2 integration tests through the real API, Postgres, the outreach relay and the audit chain.
+- Live stack: `just health` green with the new service; the protected resource metadata names Medplum's issuer exactly; an unknown token is refused with 401 after the API says no.
+- Found and fixed while testing: `httpx` logged patient search URLs at INFO, and stdio mode would have written logs into the protocol stream.
+- Not done: a full OAuth sign-in from a real MCP client (needs an interactive staff sign-in).
+
+Next:
+
+- 4.3 eligibility check (F15).
+
+---
+
 ## 2026-12-11: Missing-information outreach (Phase 4, task 4.1)
 
 Done:
