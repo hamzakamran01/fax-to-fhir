@@ -309,9 +309,15 @@ class FakeMedplum:
         return httpx.Response(404)
 
 
-def run_bootstrap(fake: FakeMedplum) -> boot.BootstrapResult:
+def run_bootstrap(
+    fake: FakeMedplum, redirect_uri: str = boot.WEB_REDIRECT_URI
+) -> boot.BootstrapResult:
     return boot.bootstrap(
-        "http://medplum.test/", email="e", password="p", transport=httpx.MockTransport(fake)
+        "http://medplum.test/",
+        email="e",
+        password="p",
+        redirect_uri=redirect_uri,
+        transport=httpx.MockTransport(fake),
     )
 
 
@@ -331,6 +337,25 @@ def test_bootstrap_creates_project_and_client_once() -> None:
     assert "/auth/newproject" not in fake.calls
     assert "/admin/projects/p9/client" not in fake.calls
     assert "/fhir/R4/ClientApplication/w1" not in fake.calls  # already configured
+
+
+def test_bootstrap_moves_the_web_client_to_a_new_public_url() -> None:
+    fake = FakeMedplum(project_exists=False, client_exists=False)
+    run_bootstrap(fake)
+    public = boot.web_redirect_uri("https://app.demo.example/")
+    assert public == "https://app.demo.example/auth/callback"
+
+    fake.calls.clear()
+    run_bootstrap(fake, public)
+    assert "/fhir/R4/ClientApplication/w1" in fake.calls
+    assert fake.clients[boot.WEB_CLIENT_NAME]["redirectUri"] == public
+    assert fake.clients[boot.WEB_CLIENT_NAME]["pkceOptional"] is False
+
+
+@pytest.mark.parametrize("url", ["ftp://app.example/", "app.example", "https:///x"])
+def test_web_redirect_uri_needs_an_absolute_http_url(url: str) -> None:
+    with pytest.raises(boot.BootstrapError):
+        boot.web_redirect_uri(url)
 
 
 def test_bootstrap_surfaces_http_failures() -> None:
