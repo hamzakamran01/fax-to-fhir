@@ -36,6 +36,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Annotated, Any, Literal
 
+import uvicorn
 from mcp.server import MCPServer
 from mcp.server.auth.middleware.auth_context import get_access_token
 from mcp.server.auth.provider import AccessToken
@@ -498,8 +499,14 @@ def run() -> None:
     if args.stdio:
         build_server(settings).run(transport="stdio")
         return
-    build_server(settings, http=True).run(
-        transport="streamable-http", host=settings.host, port=settings.port
+    app = build_server(settings, http=True).streamable_http_app(host=settings.host)
+    uvicorn.run(
+        app,
+        host=settings.host,
+        port=settings.port,
+        log_level=settings.log_level.lower(),
+        log_config=None,  # keep the redacting handler
+        access_log=False,  # tool calls are logged as our own events
     )
 
 

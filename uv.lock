@@ -553,6 +553,7 @@ dependencies = [
     { name = "httpx" },
     { name = "mcp" },
     { name = "pydantic-settings" },
+    { name = "uvicorn" },
 ]
 
 [package.metadata]
@@ -562,6 +563,7 @@ requires-dist = [
     { name = "httpx", specifier = "==0.29.0" },
     { name = "mcp", specifier = "==2.3.0" },
     { name = "pydantic-settings", specifier = "==2.16.4" },
+    { name = "uvicorn", specifier = "==0.55.0" },
 ]
 
 [[package]]
