@@ -47,6 +47,14 @@ medplum-bootstrap:
     uv run faxfhir-medplum-bootstrap
     {{compose}} up -d --wait worker api web
 
+# Demo staff (coordinator and supervisor) with roles; password from FAXFHIR_DEMO_PASSWORD in your shell
+demo-staff:
+    {{compose}} exec -e FAXFHIR_DEMO_PASSWORD -e MEDPLUM_ADMIN_PASSWORD api faxfhir-demo staff
+
+# Replace Medplum's default super admin password (MEDPLUM_ADMIN_NEW_PASSWORD in your shell)
+demo-secure-admin:
+    {{compose}} exec -e MEDPLUM_ADMIN_PASSWORD -e MEDPLUM_ADMIN_NEW_PASSWORD api faxfhir-demo secure-admin
+
 # Staff roles: `just staff grant <practitioner-id> coordinator|supervisor|admin`, `revoke <id>`, `list`
 staff *args:
     {{compose}} exec api faxfhir-staff {{args}}
