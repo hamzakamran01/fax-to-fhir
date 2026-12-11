@@ -165,3 +165,22 @@ def test_volume_turnaround_auto_draft_edits_and_backlog(
         "urgent_overdue": 1,
         "oldest_urgent_age_minutes": 300,
     }
+
+
+def test_operations_endpoint_needs_metrics_permission(
+    env: dict[str, Any], session_factory: sessionmaker[Session]
+) -> None:
+    with session_scope(session_factory) as session:
+        seed(session, env["store"], state="READY_FOR_REVIEW")
+    http = env["http"]
+    assert http.get("/v1/metrics/operations").status_code == 401
+    assert http.get("/v1/metrics/operations", headers=env["token"]("rev")).status_code == 403
+    sup = env["token"]("sup")
+    assert http.get("/v1/metrics/operations?days=0", headers=sup).status_code == 422
+    body = http.get("/v1/metrics/operations?days=1", headers=sup).json()
+    assert len(body["volume_by_day"]) == 2
+    assert body["volume_by_day"][-1]["received"] == 1
+    assert body["backlog"]["urgent_open"] == 1
+    assert body["auto_draft"]["reached_review"] == 1
+    assert set(body["cost"]) >= {"documents", "per_document_p50_usd"}
+    assert "Quillfeather" not in str(body)
