@@ -35,6 +35,7 @@ from faxfhir_platform.fhir.bootstrap import (
     _ok,
     _pkce,
     project_admin_session,
+    setup_client,
 )
 from faxfhir_platform.staff import grant_role
 
@@ -217,7 +218,7 @@ def main(argv: list[str] | None = None, *, transport: httpx.BaseTransport | None
             )
             return 2
         try:
-            with httpx.Client(base_url=base_url, timeout=30.0, transport=transport) as http:
+            with setup_client(base_url, transport) as http:
                 changed = ensure_admin_password(http, email, admin_password)
         except (BootstrapError, httpx.HTTPError) as exc:
             sys.stderr.write(f"admin password change failed: {exc}" + NL)
@@ -239,7 +240,7 @@ def main(argv: list[str] | None = None, *, transport: httpx.BaseTransport | None
         sys.stderr.write("FAXFHIR_DATABASE_URL is not set\n")
         return 2
     try:
-        with httpx.Client(base_url=base_url, timeout=30.0, transport=transport) as http:
+        with setup_client(base_url, transport) as http:
             auth, project_id = project_admin_session(http, email, admin_password)
             ids = ensure_demo_staff(http, auth, project_id, demo_password)
     except (BootstrapError, httpx.HTTPError) as exc:

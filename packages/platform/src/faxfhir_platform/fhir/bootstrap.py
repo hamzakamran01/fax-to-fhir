@@ -26,9 +26,11 @@ import argparse
 import base64
 import hashlib
 import os
+import re
 import secrets
 import sys
-from collections.abc import Mapping
+import time
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -52,6 +54,69 @@ LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "medplum-server"})
 
 class BootstrapError(RuntimeError):
     pass
+
+
+MAX_RATE_LIMIT_RETRIES = 5
+MAX_RATE_LIMIT_WAIT_S = 60.0
+_RATE_LIMIT_WINDOW = re.compile(r"(?:^|;)\s*t=(\d+)")
+
+
+def rate_limit_wait(response: httpx.Response) -> float:
+    """Seconds Medplum asks a client to wait after a 429, capped.
+
+    Reads ``Retry-After`` (seconds) or the ``RateLimit`` header's ``t=`` (seconds
+    until the window resets); defaults to five seconds.
+    """
+    retry_after = response.headers.get("retry-after", "").strip()
+    if retry_after.isdigit():
+        return min(float(retry_after), MAX_RATE_LIMIT_WAIT_S)
+    window = _RATE_LIMIT_WINDOW.search(response.headers.get("ratelimit", ""))
+    if window:
+        return min(float(window.group(1)), MAX_RATE_LIMIT_WAIT_S)
+    return 5.0
+
+
+class RateLimitRetryTransport(httpx.BaseTransport):
+    """Retries a request answered 429 after the server's advertised wait.
+
+    Medplum rate-limits ``/auth`` and ``/oauth2`` per client address, and a setup
+    run signs in several times within a minute. The requests retried here are
+    sign-in and admin calls that a 429 refused before doing anything.
+    """
+
+    def __init__(
+        self,
+        inner: httpx.BaseTransport | None = None,
+        *,
+        sleep: Callable[[float], None] | None = None,
+        retries: int = MAX_RATE_LIMIT_RETRIES,
+    ) -> None:
+        self._inner = inner or httpx.HTTPTransport()
+        self._sleep = sleep or time.sleep
+        self._retries = retries
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        response = self._inner.handle_request(request)
+        for _ in range(self._retries):
+            if response.status_code != 429:
+                break
+            response.read()
+            wait = rate_limit_wait(response)
+            response.close()
+            sys.stderr.write(f"Medplum rate limit, retrying in {wait:.0f} s\n")
+            self._sleep(wait)
+            response = self._inner.handle_request(request)
+        return response
+
+    def close(self) -> None:
+        self._inner.close()
+
+
+def setup_client(base_url: str, transport: httpx.BaseTransport | None = None) -> httpx.Client:
+    """HTTP client for one-off setup commands against Medplum (429s are retried)."""
+    return httpx.Client(
+        base_url=base_url, timeout=30.0, transport=RateLimitRetryTransport(transport)
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -149,7 +214,7 @@ def bootstrap(
     transport: httpx.BaseTransport | None = None,
 ) -> BootstrapResult:
     """Ensure the project, the worker client and the web client; return their ids."""
-    with httpx.Client(base_url=base_url, timeout=30.0, transport=transport) as http:
+    with setup_client(base_url, transport) as http:
         auth, project_id = project_admin_session(http, email, password)
 
         worker = _ensure_client(
