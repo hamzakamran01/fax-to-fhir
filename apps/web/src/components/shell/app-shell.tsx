@@ -1,4 +1,4 @@
-import { Activity, FileStack, ShieldCheck } from 'lucide-react';
+import { Activity, ChartColumn, FileStack, ShieldCheck } from 'lucide-react';
 import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
 import { SyntheticDataBanner } from '@/components/synthetic-data-banner';
@@ -88,6 +88,9 @@ export async function AppShell({
               count={writes?.counts.failed}
               countTone="danger"
             />
+          ) : null}
+          {can('metrics:view') ? (
+            <NavLink href="/dashboard" icon={<ChartColumn />} label="Dashboard" />
           ) : null}
         </nav>
         {writes ? (
