@@ -6,12 +6,13 @@ staff table. Identities are synthetic (``example.com``); the shared demo passwor
 comes from ``FAXFHIR_DEMO_PASSWORD`` and is never printed or logged. Idempotent:
 an existing member is found, not invited again.
 
-``faxfhir-demo secure-admin`` replaces Medplum's public default super admin
-password (``MEDPLUM_ADMIN_PASSWORD``, else the documented default) with
-``MEDPLUM_ADMIN_NEW_PASSWORD``. A public deploy must run it before opening ports.
+``faxfhir-demo secure-admin`` makes ``MEDPLUM_ADMIN_PASSWORD`` the super admin
+password, replacing Medplum's public default once (idempotent). A public deploy
+runs it before Caddy opens any port; later commands sign in with that password.
 
-Both run where the Medplum API and the app database are reachable, normally
-inside the api container (``just demo-staff``, ``just demo-secure-admin``).
+Both run where the Medplum API and the app database are reachable: the
+``demo-admin`` tools container of the demo overlay (``just demo-init``), or the
+local api container (``just demo-staff``, ``just demo-secure-admin``).
 """
 
 from __future__ import annotations
@@ -39,6 +40,7 @@ from faxfhir_platform.staff import grant_role
 
 CLI_ACTOR = "cli:faxfhir-demo"
 MIN_PASSWORD_LENGTH = 16
+NL = "\n"
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,24 +124,22 @@ def grant_demo_roles(
     )
 
 
-def change_admin_password(
-    http: httpx.Client, email: str, old_password: str, new_password: str
-) -> None:
-    """Sign in as the super admin with the old password and set the new one."""
+def _admin_token(http: httpx.Client, email: str, password: str) -> str | None:
+    """A super admin access token, or None when Medplum refuses the password."""
     verifier, challenge = _pkce()
-    login = _ok(
-        http.post(
-            "auth/login",
-            json={
-                "email": email,
-                "password": old_password,
-                "codeChallenge": challenge,
-                "codeChallengeMethod": "S256",
-                "scope": "openid",
-            },
-        ),
-        "admin login",
+    response = http.post(
+        "auth/login",
+        json={
+            "email": email,
+            "password": password,
+            "codeChallenge": challenge,
+            "codeChallengeMethod": "S256",
+            "scope": "openid",
+        },
     )
+    if response.status_code in {400, 401}:
+        return None
+    login = _ok(response, "admin login")
     code = login.get("code")
     if not code:
         memberships = login.get("memberships") or ()
@@ -158,14 +158,36 @@ def change_admin_password(
         ),
         "token exchange",
     )
+    return str(token["access_token"])
+
+
+def change_admin_password(
+    http: httpx.Client, email: str, old_password: str, new_password: str
+) -> None:
+    """Sign in as the super admin with the old password and set the new one."""
+    token = _admin_token(http, email, old_password)
+    if token is None:
+        raise BootstrapError("admin login refused the old password")
     _ok(
         http.post(
             "auth/changepassword",
             json={"oldPassword": old_password, "newPassword": new_password},
-            headers={"Authorization": f"Bearer {token['access_token']}"},
+            headers={"Authorization": f"Bearer {token}"},
         ),
         "admin password change",
     )
+
+
+def ensure_admin_password(http: httpx.Client, email: str, password: str) -> bool:
+    """Make ``password`` the super admin password; True when it had to be changed.
+
+    Idempotent: when the password already works nothing happens. Otherwise the
+    documented default must still work, and it is replaced.
+    """
+    if _admin_token(http, email, password) is not None:
+        return False
+    change_admin_password(http, email, DEFAULT_ADMIN_PASSWORD, password)
+    return True
 
 
 def _strong(password: str) -> bool:
@@ -180,7 +202,7 @@ def main(argv: list[str] | None = None, *, transport: httpx.BaseTransport | None
     )
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("staff", help="create the demo coordinator and supervisor and grant roles")
-    sub.add_parser("secure-admin", help="replace the default Medplum super admin password")
+    sub.add_parser("secure-admin", help="make MEDPLUM_ADMIN_PASSWORD the super admin password")
     args = parser.parse_args(argv)
 
     base_url = args.medplum_url if args.medplum_url.endswith("/") else args.medplum_url + "/"
@@ -188,20 +210,22 @@ def main(argv: list[str] | None = None, *, transport: httpx.BaseTransport | None
     admin_password = os.environ.get("MEDPLUM_ADMIN_PASSWORD", DEFAULT_ADMIN_PASSWORD)
 
     if args.command == "secure-admin":
-        new_password = os.environ.get("MEDPLUM_ADMIN_NEW_PASSWORD", "")
-        if not _strong(new_password):
+        if not _strong(admin_password):
             sys.stderr.write(
-                f"MEDPLUM_ADMIN_NEW_PASSWORD must be at least {MIN_PASSWORD_LENGTH} characters"
-                " and not the default\n"
+                f"MEDPLUM_ADMIN_PASSWORD must be at least {MIN_PASSWORD_LENGTH} characters"
+                " and not the default" + NL
             )
             return 2
         try:
             with httpx.Client(base_url=base_url, timeout=30.0, transport=transport) as http:
-                change_admin_password(http, email, admin_password, new_password)
+                changed = ensure_admin_password(http, email, admin_password)
         except (BootstrapError, httpx.HTTPError) as exc:
-            sys.stderr.write(f"admin password change failed: {exc}\n")
+            sys.stderr.write(f"admin password change failed: {exc}" + NL)
             return 1
-        sys.stdout.write("Medplum super admin password changed\n")
+        sys.stdout.write(
+            ("Medplum super admin password changed" if changed else "admin password already set")
+            + NL
+        )
         return 0
 
     demo_password = os.environ.get("FAXFHIR_DEMO_PASSWORD", "")
@@ -227,12 +251,12 @@ def main(argv: list[str] | None = None, *, transport: httpx.BaseTransport | None
     engine = make_engine(database_url, pool_size=1)
     try:
         with session_scope(make_session_factory(engine)) as session:
-            changed = grant_demo_roles(session, ids)
+            roles_changed = grant_demo_roles(session, ids)
     finally:
         engine.dispose()
     for person in DEMO_STAFF:
         sys.stdout.write(f"{person.role.value}\t{person.email}\tPractitioner/{ids[person.email]}\n")
-    sys.stdout.write(f"{changed} role(s) changed\n")
+    sys.stdout.write(f"{roles_changed} role(s) changed\n")
     return 0
 
 

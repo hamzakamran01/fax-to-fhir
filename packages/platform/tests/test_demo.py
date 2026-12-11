@@ -90,14 +90,19 @@ def test_invite_without_a_practitioner_is_an_error() -> None:
         demo.ensure_demo_staff(http, AUTH, "p1", "a-long-demo-password")
 
 
-def test_admin_password_change_signs_in_with_the_old_password() -> None:
-    seen: list[tuple[str, dict[str, object]]] = []
+class FakeAdmin:
+    """Medplum's super admin sign-in and change-password endpoints."""
 
-    def handler(request: httpx.Request) -> httpx.Response:
+    def __init__(self, password: str) -> None:
+        self.password = password
+        self.changes = 0
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
         path = request.url.path
         body = json.loads(request.content) if path.startswith("/auth/") else {}
-        seen.append((path, body))
         if path == "/auth/login":
+            if body["password"] != self.password:
+                return httpx.Response(400, json={"resourceType": "OperationOutcome"})
             return httpx.Response(200, json={"login": "L", "memberships": [{"id": "m0"}]})
         if path == "/auth/profile":
             return httpx.Response(200, json={"code": "c"})
@@ -105,22 +110,35 @@ def test_admin_password_change_signs_in_with_the_old_password() -> None:
             return httpx.Response(200, json={"access_token": "tok"})
         if path == "/auth/changepassword":
             assert request.headers["authorization"] == "Bearer tok"
+            assert body["oldPassword"] == self.password
+            self.password = body["newPassword"]
+            self.changes += 1
             return httpx.Response(200, json={"resourceType": "OperationOutcome"})
         return httpx.Response(404)
 
-    with client(httpx.MockTransport(handler)) as http:
-        demo.change_admin_password(http, "admin@example.com", "old-pass", "new-strong-pass-1234")
-    paths = [p for p, _ in seen]
-    assert paths == ["/auth/login", "/auth/profile", "/oauth2/token", "/auth/changepassword"]
-    assert seen[0][1]["password"] == "old-pass"
-    assert seen[-1][1] == {"oldPassword": "old-pass", "newPassword": "new-strong-pass-1234"}
+
+def test_admin_password_is_replaced_once_from_the_default() -> None:
+    fake = FakeAdmin(demo.DEFAULT_ADMIN_PASSWORD)
+    target = "a-strong-admin-password-1"
+    with client(httpx.MockTransport(fake)) as http:
+        assert demo.ensure_admin_password(http, "admin@example.com", target) is True
+        assert demo.ensure_admin_password(http, "admin@example.com", target) is False
+    assert fake.password == target
+    assert fake.changes == 1
 
 
-@pytest.mark.parametrize("new", ["", "short", "medplum_admin"])
+def test_unknown_admin_password_is_an_error() -> None:
+    fake = FakeAdmin("someone-else-changed-it")
+    with client(httpx.MockTransport(fake)) as http, pytest.raises(demo.BootstrapError):
+        demo.ensure_admin_password(http, "admin@example.com", "a-strong-admin-password-1")
+    assert fake.changes == 0
+
+
+@pytest.mark.parametrize("password", ["", "short", "medplum_admin"])
 def test_secure_admin_refuses_weak_passwords(
-    new: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    password: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.setenv("MEDPLUM_ADMIN_NEW_PASSWORD", new)
+    monkeypatch.setenv("MEDPLUM_ADMIN_PASSWORD", password)
     assert demo.main(["secure-admin"]) == 2
     assert "at least" in capsys.readouterr().err
 
@@ -137,10 +155,13 @@ def test_secure_admin_never_prints_the_password(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     secret = "a-brand-new-admin-secret-77"
-    monkeypatch.setenv("MEDPLUM_ADMIN_NEW_PASSWORD", secret)
-    transport = httpx.MockTransport(lambda _: httpx.Response(400))
-    assert demo.main(["secure-admin"], transport=transport) == 1
+    monkeypatch.setenv("MEDPLUM_ADMIN_PASSWORD", secret)
+    fake = FakeAdmin(demo.DEFAULT_ADMIN_PASSWORD)
+    assert demo.main(["secure-admin"], transport=httpx.MockTransport(fake)) == 0
+    assert demo.main(["secure-admin"], transport=httpx.MockTransport(fake)) == 0
     out = capsys.readouterr()
+    assert "changed" in out.out
+    assert "already set" in out.out
     assert secret not in out.out + out.err
 
 
