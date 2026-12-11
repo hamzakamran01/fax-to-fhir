@@ -78,7 +78,7 @@ Goal: fax in, review, approve, resources visible in Medplum; 50 crash tests with
 - [x] 3.6 **F10 Provenance, audit wiring and kill switch** (stops new writes within 1 s)
 - [x] 3.7 **Crash tests**: 50 forced worker kills mid-write, zero duplicate resources (ADR 0015)
 - [x] 3.8 **F12 tracing and cost**: OpenTelemetry with PHI masking, per-stage latency, cost per referral (ADR 0016)
-- [ ] 3.9 **Demo deploy**: one VM, TLS, synthetic data seeded
+- [~] 3.9 **Demo deploy**: one VM, TLS, synthetic data seeded (deploy kit done and rehearsed under `demo.localhost`, ADR 0017, [DEPLOY.md](DEPLOY.md); left: owner provisions the VM and DNS and runs `just demo-init`)
 
 Acceptance:
 
