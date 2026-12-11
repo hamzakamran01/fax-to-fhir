@@ -148,3 +148,42 @@ def test_transaction_replay_creates_nothing_new(medplum: MedplumClient) -> None:
     assert dict(second.resource_ids) == dict(first.resource_ids)
     tagged = medplum.search("Provenance", {"_tag": f"urn:faxfhir:approval|{key}"})
     assert len(tagged) == 1
+
+
+def test_outreach_replay_creates_nothing_new(medplum: MedplumClient) -> None:
+    """The F13 write contract: a missing-information request sent twice is written once."""
+    import datetime as dt
+    import hashlib
+    import uuid
+
+    from faxfhir_core import outreach
+
+    now = dt.datetime.now(dt.UTC)
+    write = outreach.OutreachWrite(
+        request_id=uuid.uuid4(),
+        requested_by="contract-test",
+        requested_at=now,
+        values={"referrer.npi": "1234567893", "referrer.name": "Dr Contract"},
+        items=(outreach.MissingItem.INSURANCE,),
+        letter="Synthetic contract letter",
+        document_sha256=hashlib.sha256(secrets.token_bytes(16)).hexdigest(),
+        received_at=now,
+        content_type="application/pdf",
+        size_bytes=10,
+        original_url="https://staff.example.test/api/v1/documents/x/original",
+        original_sha1_b64="c2hhMQ==",
+    )
+    bundle = outreach.build_outreach_bundle(write)
+    first = medplum.transact(bundle=bundle, idempotency_key=str(write.request_id))
+    second = medplum.transact(bundle=bundle, idempotency_key=str(write.request_id))
+    assert first.created_count > 0
+    assert second.created_count == 0
+    assert dict(second.resource_ids) == dict(first.resource_ids)
+    found = medplum.search(
+        "CommunicationRequest", {"identifier": f"{outreach.OUTREACH_SYSTEM}|{write.request_id}"}
+    )
+    assert [r["status"] for r in found] == ["active"]
+    tagged = medplum.search(
+        "Provenance", {"_tag": f"{outreach.OUTREACH_TAG_SYSTEM}|{write.request_id}"}
+    )
+    assert len(tagged) == 1
