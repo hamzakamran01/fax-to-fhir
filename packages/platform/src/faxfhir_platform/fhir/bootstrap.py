@@ -112,6 +112,26 @@ def _project_code(http: httpx.Client, email: str, password: str, challenge: str)
     return str(created["code"])
 
 
+def project_admin_session(
+    http: httpx.Client, email: str, password: str
+) -> tuple[dict[str, str], str]:
+    """Sign in as the admin of the FaxToFHIR project (creating it if needed).
+
+    Returns the bearer header and the project id.
+    """
+    verifier, challenge = _pkce()
+    code = _project_code(http, email, password, challenge)
+    token = _ok(
+        http.post(
+            "oauth2/token",
+            data={"grant_type": "authorization_code", "code": code, "code_verifier": verifier},
+        ),
+        "token exchange",
+    )
+    auth = {"Authorization": f"Bearer {token['access_token']}"}
+    return auth, str(token["project"]["reference"]).removeprefix("Project/")
+
+
 def web_redirect_uri(web_base_url: str) -> str:
     """The staff sign-in callback for a web app base URL (http or https only)."""
     parsed = urlparse(web_base_url)
@@ -129,18 +149,8 @@ def bootstrap(
     transport: httpx.BaseTransport | None = None,
 ) -> BootstrapResult:
     """Ensure the project, the worker client and the web client; return their ids."""
-    verifier, challenge = _pkce()
     with httpx.Client(base_url=base_url, timeout=30.0, transport=transport) as http:
-        code = _project_code(http, email, password, challenge)
-        token = _ok(
-            http.post(
-                "oauth2/token",
-                data={"grant_type": "authorization_code", "code": code, "code_verifier": verifier},
-            ),
-            "token exchange",
-        )
-        auth = {"Authorization": f"Bearer {token['access_token']}"}
-        project_id = str(token["project"]["reference"]).removeprefix("Project/")
+        auth, project_id = project_admin_session(http, email, password)
 
         worker = _ensure_client(
             http,
