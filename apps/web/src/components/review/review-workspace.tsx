@@ -54,6 +54,7 @@ import { ApproveDialog, ReassignDialog, RejectDialog } from './action-dialogs';
 import { DocumentPanel } from './document-panel';
 import { DocumentViewer, zoomStep } from './document-viewer';
 import { FieldPanel } from './field-panel';
+import { OutreachPanel } from './outreach-panel';
 import { PatientPanel } from './patient-panel';
 import { WriteTracker } from './write-tracker';
 
@@ -165,6 +166,8 @@ export function ReviewWorkspace({
   const reviewable = REVIEWABLE_STATES.includes(detail.state);
   const mine = detail.assigned_to === null || detail.assigned_to === me;
   const canEdit = reviewable && mine && can('document:review');
+  const canRequestInfo = reviewable && mine && can('outreach:request');
+  const [missingCount, setMissingCount] = useState(0);
   const canDecide = reviewable && mine;
   const segment = detail.segments.find((s) => s.segment_no === segmentNo);
   const order = useMemo(() => reviewOrder(segment?.fields ?? []), [segment]);
@@ -583,6 +586,14 @@ export function ReviewWorkspace({
                     <span className="bg-danger size-2 rounded-full" aria-label="choice required" />
                   ) : null}
                 </TabsTrigger>
+                <TabsTrigger value="outreach">
+                  Missing info
+                  {missingCount ? (
+                    <span className="bg-warning-subtle text-warning-foreground rounded-full px-1.5 text-[11px] leading-5 tabular-nums">
+                      {missingCount}
+                    </span>
+                  ) : null}
+                </TabsTrigger>
                 <TabsTrigger value="document">Document</TabsTrigger>
               </TabsList>
               <TabsContent value="fields" className="min-h-0 flex-1 overflow-y-auto outline-none">
@@ -607,6 +618,16 @@ export function ReviewWorkspace({
                   choice={choices[segment.segment_no] ?? { kind: 'unset' }}
                   onChoose={(c) => setChoices((cs) => ({ ...cs, [segment.segment_no]: c }))}
                   disabled={!canEdit}
+                />
+              </TabsContent>
+              <TabsContent value="outreach" className="min-h-0 flex-1 overflow-y-auto outline-none">
+                <OutreachPanel
+                  key={`${segment.segment_no}`}
+                  documentId={detail.document_id}
+                  segmentNo={segment.segment_no}
+                  me={me}
+                  canRequest={canRequestInfo}
+                  onCount={setMissingCount}
                 />
               </TabsContent>
               <TabsContent value="document" className="min-h-0 flex-1 overflow-y-auto outline-none">
