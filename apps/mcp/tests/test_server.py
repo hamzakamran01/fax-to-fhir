@@ -383,3 +383,30 @@ def test_unreachable_api_is_not_a_sign_in_failure() -> None:
 def test_ping() -> None:
     server, _ = make()
     assert data(call(server, "ping", {}))["status"] == "ok"
+
+
+def test_logs_carry_no_patient_values() -> None:
+    import io
+    import logging
+
+    from faxfhir_platform.logs import NOISY_LIBRARIES, configure_logging
+
+    out = io.StringIO()
+    root = logging.getLogger()
+    saved = (list(root.handlers), root.level)
+    levels = {name: logging.getLogger(name).level for name in NOISY_LIBRARIES}
+    try:
+        configure_logging(service="mcp", stream=out)
+        server, _ = make()
+        args = {"family": "Quillfeather", "given": "Aurelia", "birth_date": "1961-04-02"}
+        data(call(server, "search_patient", args))
+        data(call(server, "request_missing_info", {"document_id": str(DOC)}))
+    finally:
+        root.handlers[:] = saved[0]
+        root.setLevel(saved[1])
+        for name, level in levels.items():
+            logging.getLogger(name).setLevel(level)
+    text = out.getvalue()
+    assert '"tool": "search_patient"' in text
+    for value in ("Quillfeather", "Aurelia", "1961-04-02", "Please send"):
+        assert value not in text

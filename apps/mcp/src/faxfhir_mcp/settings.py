@@ -11,12 +11,14 @@ class McpSettings(BaseSettings):
 
     host: str = "127.0.0.1"
     port: int = 8010
+    env: str = "local"
+    log_level: str = "INFO"
 
     api_url: str = "http://127.0.0.1:8000"
     """The FaxToFHIR API. Every tool call goes through it with the caller's own token."""
     fhir_url: str = "http://127.0.0.1:8103/fhir/R4"
     """Medplum's FHIR base, for patient search with the caller's own token."""
-    issuer_url: str = "http://localhost:8103"
+    issuer_url: str = "http://localhost:8103/"
     """The OAuth authorization server MCP clients sign in with (Medplum's public base URL)."""
     resource_url: str = "http://localhost:8010/mcp"
     """This server's public URL, advertised in its OAuth protected resource metadata."""

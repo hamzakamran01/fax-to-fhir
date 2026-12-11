@@ -549,6 +549,7 @@ version = "0.0.0"
 source = { editable = "apps/mcp" }
 dependencies = [
     { name = "faxfhir-core" },
+    { name = "faxfhir-platform" },
     { name = "httpx" },
     { name = "mcp" },
     { name = "pydantic-settings" },
@@ -557,6 +558,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "faxfhir-core", editable = "packages/core" },
+    { name = "faxfhir-platform", editable = "packages/platform" },
     { name = "httpx", specifier = "==0.29.0" },
     { name = "mcp", specifier = "==2.3.0" },
     { name = "pydantic-settings", specifier = "==2.16.4" },

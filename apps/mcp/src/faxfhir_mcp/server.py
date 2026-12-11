@@ -29,6 +29,7 @@ import argparse
 import datetime as dt
 import hashlib
 import logging
+import sys
 import time
 import uuid
 from collections.abc import Callable
@@ -56,6 +57,7 @@ from faxfhir_mcp import shape
 from faxfhir_mcp.approval import Approval, ApprovalError, letter_digest, mint, verify
 from faxfhir_mcp.backend import Backend, BackendError
 from faxfhir_mcp.settings import McpSettings
+from faxfhir_platform.logs import configure_logging
 
 log = logging.getLogger("faxfhir.mcp")
 
@@ -486,7 +488,13 @@ def run() -> None:
     )
     args = parser.parse_args()
     settings = McpSettings()
-    logging.basicConfig(level=logging.INFO)
+    # On stdio, stdout carries the protocol, so logs go to stderr.
+    configure_logging(
+        service="mcp",
+        level=settings.log_level,
+        env=settings.env,
+        stream=sys.stderr if args.stdio else sys.stdout,
+    )
     if args.stdio:
         build_server(settings).run(transport="stdio")
         return

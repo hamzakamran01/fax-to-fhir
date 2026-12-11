@@ -5,13 +5,20 @@ description = "FaxToFHIR MCP tool server (F14)."
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
 authors = [{ name = "Hamza Kamran" }]
-dependencies = ["faxfhir-core", "httpx==0.29.0", "mcp==2.3.0", "pydantic-settings==2.16.4"]
+dependencies = [
+    "faxfhir-core",
+    "faxfhir-platform",
+    "httpx==0.29.0",
+    "mcp==2.3.0",
+    "pydantic-settings==2.16.4",
+]
 
 [project.scripts]
 faxfhir-mcp = "faxfhir_mcp.server:run"
 
 [tool.uv.sources]
 faxfhir-core = { workspace = true }
+faxfhir-platform = { workspace = true }
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14"]
