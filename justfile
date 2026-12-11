@@ -51,9 +51,42 @@ medplum-bootstrap:
 demo-staff:
     {{compose}} exec -e FAXFHIR_DEMO_PASSWORD -e MEDPLUM_ADMIN_PASSWORD api faxfhir-demo staff
 
-# Replace Medplum's default super admin password (MEDPLUM_ADMIN_NEW_PASSWORD in your shell)
+# Make MEDPLUM_ADMIN_PASSWORD (in your shell) the Medplum super admin password, from the default
 demo-secure-admin:
-    {{compose}} exec -e MEDPLUM_ADMIN_PASSWORD -e MEDPLUM_ADMIN_NEW_PASSWORD api faxfhir-demo secure-admin
+    {{compose}} exec -e MEDPLUM_ADMIN_PASSWORD api faxfhir-demo secure-admin
+
+# ---------------------------------------------------------------- public demo (Linux VM, docs/DEPLOY.md)
+
+demo_compose := "docker compose -f infra/docker-compose.yml -f infra/docker-compose.demo.yml --env-file infra/.env"
+
+# First start or update of the public demo (idempotent). Caddy, the only public port,
+# starts last: after the Medplum admin password is replaced, the project and sign-in
+# clients exist, and Medplum runs again with self-registration off.
+[unix]
+demo-init:
+    {{demo_compose}} build
+    MEDPLUM_REGISTER_ENABLED=true {{demo_compose}} up -d --wait --scale caddy=0
+    {{demo_compose}} run --rm --no-deps demo-admin faxfhir-demo secure-admin
+    {{demo_compose}} run --rm --no-deps demo-admin faxfhir-medplum-bootstrap --base-url http://medplum-server:8103/ --output /infra/.env.medplum
+    {{demo_compose}} up -d --wait --force-recreate medplum-server medplum-app api worker web
+    {{demo_compose}} run --rm --no-deps demo-admin faxfhir-demo staff
+    {{demo_compose}} up -d --wait caddy
+    {{demo_compose}} ps
+
+# Send every synthetic PDF or TIFF in data/demo/ through the signed fax webhook
+[unix]
+demo-seed:
+    {{demo_compose}} run --rm --no-deps demo-admin sh -c 'find /seed -maxdepth 1 -type f \( -name "*.pdf" -o -name "*.tif" -o -name "*.tiff" \) -exec faxfhir-fax-sim --url http://api:8000 {} +'
+
+# Status of the public demo
+[unix]
+demo-ps:
+    {{demo_compose}} ps
+
+# Stop the public demo (volumes and certificates are kept)
+[unix]
+demo-down:
+    {{demo_compose}} down
 
 # Staff roles: `just staff grant <practitioner-id> coordinator|supervisor|admin`, `revoke <id>`, `list`
 staff *args:

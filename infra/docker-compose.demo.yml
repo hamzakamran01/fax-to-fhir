@@ -36,6 +36,29 @@ services:
       medplum-app:
         condition: service_healthy
 
+  # One-off admin tasks (`just demo-init`, `just demo-seed`); never runs as a service.
+  # The only container that sees the Medplum admin and demo passwords. Runs as the
+  # VM user so the env files it writes into infra/ stay readable by docker compose.
+  demo-admin:
+    image: faxfhir/api:dev
+    profiles: [tools]
+    user: '${DEMO_UID:-1000}:${DEMO_GID:-1000}'
+    environment:
+      FAXFHIR_DATABASE_URL: postgresql://${APP_DB_USER}:${APP_DB_PASSWORD}@app-postgres:5432/${APP_DB_NAME}
+      FAXFHIR_MEDPLUM_BASE_URL: http://medplum-server:8103/
+      FAXFHIR_WEB_BASE_URL: https://app.${DEMO_DOMAIN}/
+      FAXFHIR_WEBHOOK_SECRETS: ${FAXFHIR_WEBHOOK_SECRETS:?set FAXFHIR_WEBHOOK_SECRETS in infra/.env}
+      MEDPLUM_ADMIN_PASSWORD: ${MEDPLUM_ADMIN_PASSWORD:?set MEDPLUM_ADMIN_PASSWORD in infra/.env}
+      FAXFHIR_DEMO_PASSWORD: ${FAXFHIR_DEMO_PASSWORD:?set FAXFHIR_DEMO_PASSWORD in infra/.env}
+    volumes:
+      - .:/infra
+      - ../data/demo:/seed:ro
+    depends_on:
+      app-postgres:
+        condition: service_healthy
+      medplum-server:
+        condition: service_healthy
+
   medplum-server:
     environment:
       MEDPLUM_BASE_URL: https://fhir.${DEMO_DOMAIN}/
@@ -43,8 +66,9 @@ services:
       MEDPLUM_STORAGE_BASE_URL: https://fhir.${DEMO_DOMAIN}/storage/
       MEDPLUM_ALLOWED_ORIGINS: https://ehr.${DEMO_DOMAIN},https://app.${DEMO_DOMAIN}
       MEDPLUM_SUPPORT_EMAIL: '"FaxToFHIR Demo" <noreply@${DEMO_DOMAIN}>'
-      # Nobody signs up on a public demo; staff are created by `just demo-staff`.
-      MEDPLUM_REGISTER_ENABLED: 'false'
+      # Nobody signs up on a public demo. `just demo-init` turns this on only while no
+      # port is public (Caddy stopped), because Medplum also needs it to create the project.
+      MEDPLUM_REGISTER_ENABLED: ${MEDPLUM_REGISTER_ENABLED:-false}
       MEDPLUM_INTROSPECTION_ENABLED: 'false'
 
   medplum-app:
