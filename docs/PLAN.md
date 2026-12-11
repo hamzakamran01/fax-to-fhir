@@ -4,7 +4,7 @@ Phased roadmap. Each task is sized for one working session, ends with green `jus
 
 **Timeline.** The PRD estimates about 100 focused hours (demo cut at the end of week 3, complete at the end of week 4, at about 25 hours a week). A 2-week finish is tracked as a stretch goal only. If time runs short, cut in this order: **F15, then F16, then F14**. Never cut evals, idempotency or the audit trail.
 
-Legend: `[ ]` todo, `[~]` in progress, `[x]` done.
+Legend: `[ ]` todo, `[~]` in progress, `[x]` done, `[-]` deferred.
 
 ---
 
@@ -91,7 +91,7 @@ Acceptance:
 
 - [x] 4.1 **F13 missing-information outreach** (CommunicationRequest, draft for staff to send) ([ADR 0018](adr/0018-missing-information-outreach.md))
 - [x] 4.2 **F14 MCP server**: search_patient, list_review_queue, get_referral_draft, request_missing_info (approval token), OAuth scopes ([ADR 0019](adr/0019-mcp-server.md))
-- [ ] 4.3 **F15 eligibility check** (Stedi test mode, mocked 270/271)
+- [-] 4.3 **F15 eligibility check** (Stedi test mode, mocked 270/271): deferred 2026-12-12. PRD cuts F15 first; with mocked responses only it shows little. Design notes in DECISIONS.md.
 - [ ] 4.4 **F16 ops dashboard**: volume, median and p90 turnaround, auto-draft rate, edit rate, urgent backlog, cost
 - [ ] 4.5 README with results table by tier, threat model page, runbook
 - [ ] 4.6 Demo script ([DEMO.md](DEMO.md)) and recording
