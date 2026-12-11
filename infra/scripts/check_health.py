@@ -10,6 +10,7 @@ CHECKS: dict[str, str] = {
     "api": "http://127.0.0.1:8000/healthz",
     "worker": "http://127.0.0.1:8001/healthz",
     "web": "http://127.0.0.1:3100/api/health",
+    "mcp": "http://127.0.0.1:8010/.well-known/oauth-protected-resource/mcp",
     "medplum-server": "http://127.0.0.1:8103/healthcheck",
     "medplum-app (admin UI)": "http://127.0.0.1:3000/",
     "s3 (SeaweedFS)": "http://127.0.0.1:8333/",

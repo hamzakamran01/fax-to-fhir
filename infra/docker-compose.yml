@@ -309,6 +309,46 @@ services:
           'fetch("http://127.0.0.1:3100/api/health").then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))',
         ]
 
+  # MCP tool server (F14, ADR 0019). No credentials of its own: each call runs as the
+  # signed-in staff member (OAuth with Medplum, client `faxfhir-mcp`).
+  mcp:
+    build:
+      context: ..
+      dockerfile: infra/docker/python-app.Dockerfile
+      args:
+        PACKAGE: faxfhir-mcp
+    image: faxfhir/mcp:dev
+    restart: unless-stopped
+    command: ['faxfhir-mcp']
+    environment:
+      FAXFHIR_MCP_ENV: ${FAXFHIR_ENV}
+      FAXFHIR_MCP_LOG_LEVEL: ${FAXFHIR_LOG_LEVEL}
+      FAXFHIR_MCP_HOST: 0.0.0.0
+      FAXFHIR_MCP_PORT: 8010
+      FAXFHIR_MCP_API_URL: http://api:8000
+      FAXFHIR_MCP_FHIR_URL: http://medplum-server:8103/fhir/R4
+      FAXFHIR_MCP_ISSUER_URL: http://localhost:${MEDPLUM_PORT}/
+      FAXFHIR_MCP_RESOURCE_URL: http://localhost:${MCP_PORT:-8010}/mcp
+      FAXFHIR_MCP_WEB_URL: http://localhost:${WEB_PORT}
+    env_file:
+      # FAXFHIR_MCP_APPROVAL_SECRET from `just medplum-bootstrap`; without it write tools refuse.
+      - path: .env.mcp
+        required: false
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${MCP_PORT:-8010}:8010'
+    healthcheck:
+      <<: *hc
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          'import urllib.request,sys; sys.exit(0 if urllib.request.urlopen("http://127.0.0.1:8010/.well-known/oauth-protected-resource/mcp", timeout=3).status == 200 else 1)',
+        ]
+
   # ------------------------------------------------------------------ optional: tracing (F12)
   # `docker compose --profile observability up -d jaeger`, then set
   # OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318 in infra/.env and restart api and worker.
