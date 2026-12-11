@@ -9,7 +9,8 @@
 3. finds or creates the client application ``faxfhir-worker`` in it (confidential,
    client credentials, used by the worker for FHIR search and writes);
 4. finds or creates ``faxfhir-web``: the staff sign-in client (public, PKCE,
-   15-minute access tokens, redirect to the web app's callback);
+   15-minute access tokens, redirect to the web app's callback, which follows
+   ``--web-base-url`` or ``FAXFHIR_WEB_BASE_URL``);
 5. creates the web session cookie key once in ``infra/.env.web`` (web only);
 6. writes the worker credentials to ``infra/.env.medplum`` (gitignored, mode 0600,
    loaded by the worker only) and the web client id to ``infra/.env.auth`` (loaded
@@ -25,9 +26,11 @@ import argparse
 import base64
 import hashlib
 import os
+import re
 import secrets
 import sys
-from collections.abc import Mapping
+import time
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -38,7 +41,8 @@ import httpx
 PROJECT_NAME = "FaxToFHIR EHR (local)"
 CLIENT_NAME = "faxfhir-worker"
 WEB_CLIENT_NAME = "faxfhir-web"
-WEB_REDIRECT_URI = "http://localhost:3100/auth/callback"
+DEFAULT_WEB_BASE_URL = "http://localhost:3100/"
+WEB_REDIRECT_URI = DEFAULT_WEB_BASE_URL + "auth/callback"
 STAFF_TOKEN_LIFETIME = "15m"  # noqa: S105  a duration, not a secret
 DEFAULT_ADMIN_EMAIL = "admin@example.com"
 DEFAULT_ADMIN_PASSWORD = "medplum_admin"  # noqa: S105  Medplum's public local-dev default
@@ -50,6 +54,69 @@ LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "medplum-server"})
 
 class BootstrapError(RuntimeError):
     pass
+
+
+MAX_RATE_LIMIT_RETRIES = 5
+MAX_RATE_LIMIT_WAIT_S = 60.0
+_RATE_LIMIT_WINDOW = re.compile(r"(?:^|;)\s*t=(\d+)")
+
+
+def rate_limit_wait(response: httpx.Response) -> float:
+    """Seconds Medplum asks a client to wait after a 429, capped.
+
+    Reads ``Retry-After`` (seconds) or the ``RateLimit`` header's ``t=`` (seconds
+    until the window resets); defaults to five seconds.
+    """
+    retry_after = response.headers.get("retry-after", "").strip()
+    if retry_after.isdigit():
+        return min(float(retry_after), MAX_RATE_LIMIT_WAIT_S)
+    window = _RATE_LIMIT_WINDOW.search(response.headers.get("ratelimit", ""))
+    if window:
+        return min(float(window.group(1)), MAX_RATE_LIMIT_WAIT_S)
+    return 5.0
+
+
+class RateLimitRetryTransport(httpx.BaseTransport):
+    """Retries a request answered 429 after the server's advertised wait.
+
+    Medplum rate-limits ``/auth`` and ``/oauth2`` per client address, and a setup
+    run signs in several times within a minute. The requests retried here are
+    sign-in and admin calls that a 429 refused before doing anything.
+    """
+
+    def __init__(
+        self,
+        inner: httpx.BaseTransport | None = None,
+        *,
+        sleep: Callable[[float], None] | None = None,
+        retries: int = MAX_RATE_LIMIT_RETRIES,
+    ) -> None:
+        self._inner = inner or httpx.HTTPTransport()
+        self._sleep = sleep or time.sleep
+        self._retries = retries
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        response = self._inner.handle_request(request)
+        for _ in range(self._retries):
+            if response.status_code != 429:
+                break
+            response.read()
+            wait = rate_limit_wait(response)
+            response.close()
+            sys.stderr.write(f"Medplum rate limit, retrying in {wait:.0f} s\n")
+            self._sleep(wait)
+            response = self._inner.handle_request(request)
+        return response
+
+    def close(self) -> None:
+        self._inner.close()
+
+
+def setup_client(base_url: str, transport: httpx.BaseTransport | None = None) -> httpx.Client:
+    """HTTP client for one-off setup commands against Medplum (429s are retried)."""
+    return httpx.Client(
+        base_url=base_url, timeout=30.0, transport=RateLimitRetryTransport(transport)
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -110,22 +177,45 @@ def _project_code(http: httpx.Client, email: str, password: str, challenge: str)
     return str(created["code"])
 
 
+def project_admin_session(
+    http: httpx.Client, email: str, password: str
+) -> tuple[dict[str, str], str]:
+    """Sign in as the admin of the FaxToFHIR project (creating it if needed).
+
+    Returns the bearer header and the project id.
+    """
+    verifier, challenge = _pkce()
+    code = _project_code(http, email, password, challenge)
+    token = _ok(
+        http.post(
+            "oauth2/token",
+            data={"grant_type": "authorization_code", "code": code, "code_verifier": verifier},
+        ),
+        "token exchange",
+    )
+    auth = {"Authorization": f"Bearer {token['access_token']}"}
+    return auth, str(token["project"]["reference"]).removeprefix("Project/")
+
+
+def web_redirect_uri(web_base_url: str) -> str:
+    """The staff sign-in callback for a web app base URL (http or https only)."""
+    parsed = urlparse(web_base_url)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        raise BootstrapError("web base URL must be an absolute http or https URL")
+    return web_base_url.rstrip("/") + "/auth/callback"
+
+
 def bootstrap(
-    base_url: str, *, email: str, password: str, transport: httpx.BaseTransport | None = None
+    base_url: str,
+    *,
+    email: str,
+    password: str,
+    redirect_uri: str = WEB_REDIRECT_URI,
+    transport: httpx.BaseTransport | None = None,
 ) -> BootstrapResult:
     """Ensure the project, the worker client and the web client; return their ids."""
-    verifier, challenge = _pkce()
-    with httpx.Client(base_url=base_url, timeout=30.0, transport=transport) as http:
-        code = _project_code(http, email, password, challenge)
-        token = _ok(
-            http.post(
-                "oauth2/token",
-                data={"grant_type": "authorization_code", "code": code, "code_verifier": verifier},
-            ),
-            "token exchange",
-        )
-        auth = {"Authorization": f"Bearer {token['access_token']}"}
-        project_id = str(token["project"]["reference"]).removeprefix("Project/")
+    with setup_client(base_url, transport) as http:
+        auth, project_id = project_admin_session(http, email, password)
 
         worker = _ensure_client(
             http,
@@ -140,11 +230,16 @@ def bootstrap(
             {
                 "name": WEB_CLIENT_NAME,
                 "description": "FaxToFHIR staff sign-in (PKCE)",
-                "redirectUri": WEB_REDIRECT_URI,
+                "redirectUri": redirect_uri,
             },
         )
-        if web.get("accessTokenLifetime") != STAFF_TOKEN_LIFETIME or web.get("pkceOptional"):
-            web = {**web, "accessTokenLifetime": STAFF_TOKEN_LIFETIME, "pkceOptional": False}
+        wanted = {
+            "accessTokenLifetime": STAFF_TOKEN_LIFETIME,
+            "pkceOptional": False,
+            "redirectUri": redirect_uri,
+        }
+        if any(web.get(key) != value for key, value in wanted.items()):
+            web = {**web, **wanted}
             _ok(
                 http.put(
                     f"fhir/R4/ClientApplication/{web['id']}",
@@ -193,6 +288,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--base-url", default="http://localhost:8103/")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--web-base-url",
+        default=os.environ.get("FAXFHIR_WEB_BASE_URL", DEFAULT_WEB_BASE_URL),
+        help="public URL of the review app; its /auth/callback is the sign-in redirect",
+    )
     parser.add_argument("--allow-remote", action="store_true")
     args = parser.parse_args(argv)
 
@@ -205,6 +305,7 @@ def main(argv: list[str] | None = None) -> int:
             args.base_url if args.base_url.endswith("/") else args.base_url + "/",
             email=os.environ.get("MEDPLUM_ADMIN_EMAIL", DEFAULT_ADMIN_EMAIL),
             password=os.environ.get("MEDPLUM_ADMIN_PASSWORD", DEFAULT_ADMIN_PASSWORD),
+            redirect_uri=web_redirect_uri(args.web_base_url),
         )
     except (BootstrapError, httpx.HTTPError) as exc:
         sys.stderr.write(f"bootstrap failed: {exc}\n")

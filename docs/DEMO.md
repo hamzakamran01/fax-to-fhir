@@ -1,6 +1,6 @@
 # Demo
 
-Placeholder until Phase 4. The demo uses synthetic data only.
+The demo uses synthetic data only. The recording and the final script are PLAN 4.6.
 
 ## 3-minute walkthrough script (draft)
 
@@ -12,13 +12,16 @@ Placeholder until Phase 4. The demo uses synthetic data only.
 | 2:00 to 2:30 | Kill the worker mid-write, restart, show no duplicates. Flip the kill switch.                                                                             | Exactly-once writes, and a global stop.                                                         |
 | 2:30 to 3:00 | Eval report by tier.                                                                                                                                      | Measured on a held-out synthetic set; on your documents we would measure first.                 |
 
-## Demo steps (to fill in Phase 3 and 4)
+## Demo steps
 
-1. `just up`
-2. Seed synthetic data: `just data-gen` (Phase 1)
-3. Open the review app: http://localhost:3100
-4. Open Medplum admin: http://localhost:3000
-5. Send a sample fax: (simulator command, Phase 1)
+Locally:
+
+1. `just up`, then `just medplum-bootstrap`
+2. Demo staff: `FAXFHIR_DEMO_PASSWORD=<16+ characters> just demo-staff` (a coordinator and a supervisor)
+3. Send synthetic faxes: `uv run faxfhir-fax-sim data/docs/42/degraded/<file>` (needs `FAXFHIR_WEBHOOK_SECRETS`)
+4. Review app: http://localhost:3100, Medplum admin: http://localhost:3000
+
+Public demo: see [DEPLOY.md](DEPLOY.md) (`just demo-init`, then `just demo-seed`).
 
 ## Recording checklist
 

@@ -309,9 +309,15 @@ class FakeMedplum:
         return httpx.Response(404)
 
 
-def run_bootstrap(fake: FakeMedplum) -> boot.BootstrapResult:
+def run_bootstrap(
+    fake: FakeMedplum, redirect_uri: str = boot.WEB_REDIRECT_URI
+) -> boot.BootstrapResult:
     return boot.bootstrap(
-        "http://medplum.test/", email="e", password="p", transport=httpx.MockTransport(fake)
+        "http://medplum.test/",
+        email="e",
+        password="p",
+        redirect_uri=redirect_uri,
+        transport=httpx.MockTransport(fake),
     )
 
 
@@ -333,7 +339,28 @@ def test_bootstrap_creates_project_and_client_once() -> None:
     assert "/fhir/R4/ClientApplication/w1" not in fake.calls  # already configured
 
 
-def test_bootstrap_surfaces_http_failures() -> None:
+def test_bootstrap_moves_the_web_client_to_a_new_public_url() -> None:
+    fake = FakeMedplum(project_exists=False, client_exists=False)
+    run_bootstrap(fake)
+    public = boot.web_redirect_uri("https://app.demo.example/")
+    assert public == "https://app.demo.example/auth/callback"
+
+    fake.calls.clear()
+    run_bootstrap(fake, public)
+    assert "/fhir/R4/ClientApplication/w1" in fake.calls
+    assert fake.clients[boot.WEB_CLIENT_NAME]["redirectUri"] == public
+    assert fake.clients[boot.WEB_CLIENT_NAME]["pkceOptional"] is False
+
+
+@pytest.mark.parametrize("url", ["ftp://app.example/", "app.example", "https:///x"])
+def test_web_redirect_uri_needs_an_absolute_http_url(url: str) -> None:
+    with pytest.raises(boot.BootstrapError):
+        boot.web_redirect_uri(url)
+
+
+def test_bootstrap_surfaces_http_failures(monkeypatch: pytest.MonkeyPatch) -> None:
+    waits: list[float] = []
+    monkeypatch.setattr(boot.time, "sleep", waits.append)
     with pytest.raises(boot.BootstrapError, match="admin login failed with HTTP 429"):
         boot.bootstrap(
             "http://medplum.test/",
@@ -341,6 +368,45 @@ def test_bootstrap_surfaces_http_failures() -> None:
             password="p",
             transport=httpx.MockTransport(lambda _: httpx.Response(429)),
         )
+    assert len(waits) == boot.MAX_RATE_LIMIT_RETRIES
+
+
+@pytest.mark.parametrize(
+    ("headers", "wait"),
+    [
+        ({"retry-after": "7"}, 7.0),
+        ({"ratelimit": '"requests";r=0;t=42'}, 42.0),
+        ({"ratelimit": '"requests";r=0;t=900'}, boot.MAX_RATE_LIMIT_WAIT_S),
+        ({"retry-after": "Wed, 21 Oct 2026 07:28:00 GMT"}, 5.0),
+        ({}, 5.0),
+    ],
+)
+def test_rate_limit_wait_follows_the_server(headers: dict[str, str], wait: float) -> None:
+    assert boot.rate_limit_wait(httpx.Response(429, headers=headers)) == wait
+
+
+def test_rate_limited_requests_are_retried_after_the_advertised_wait() -> None:
+    answers = iter(
+        [
+            httpx.Response(429, headers={"ratelimit": '"requests";r=0;t=3'}),
+            httpx.Response(429, headers={"retry-after": "1"}),
+            httpx.Response(200, json={"ok": True}),
+        ]
+    )
+    seen: list[bytes] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.content)
+        return next(answers)
+
+    waits: list[float] = []
+    transport = boot.RateLimitRetryTransport(httpx.MockTransport(handler), sleep=waits.append)
+    with httpx.Client(base_url="http://medplum.test/", transport=transport) as http:
+        response = http.post("auth/login", json={"email": "e"})
+    assert response.status_code == 200
+    assert waits == [3.0, 1.0]
+    assert len(seen) == 3
+    assert len(set(seen)) == 1  # the same body each time
 
 
 def test_bootstrap_refuses_remote_hosts(capsys: pytest.CaptureFixture[str]) -> None:
