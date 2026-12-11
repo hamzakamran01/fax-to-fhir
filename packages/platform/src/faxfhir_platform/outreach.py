@@ -164,6 +164,41 @@ def outreach_view(
     }
 
 
+def letter_for(
+    session: Session,
+    document_id: uuid.UUID,
+    *,
+    segment_no: int,
+    items: object,
+    clinic: ClinicContact,
+    today: dt.date,
+    request_id: uuid.UUID,
+) -> str:
+    """The draft letter for staff's chosen items (they may add or drop detected ones)."""
+    doc = _document(session, document_id)
+    extraction = next(
+        (e for e in _extractions(session, document_id) if e.segment_no == segment_no), None
+    )
+    if extraction is None:
+        raise ReviewError("segment_not_found")
+    try:
+        chosen = parse_items(items)
+    except ValueError as exc:
+        raise ReviewError("invalid_request", [str(exc)]) from None
+    values = final_values(
+        ExtractionResult.model_validate(extraction.result),
+        _edits(session, document_id).get(segment_no, {}),
+    )
+    return draft_letter(
+        values,
+        chosen,
+        clinic=clinic,
+        received_on=doc.received_at.date(),
+        today=today,
+        reference=request_reference(request_id),
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class OutreachResult:
     request_id: uuid.UUID

@@ -80,6 +80,25 @@ def test_draft_request_write_and_mark_sent(
     assert body["requests"] == []
 
     key = body["request_id"]
+    chosen = (
+        env["http"]
+        .get(
+            f"/v1/documents/{doc_id}/outreach/letter",
+            params={"segment_no": 1, "items": "referrer_npi,insurance", "request_id": key},
+            headers=env["token"]("rev"),
+        )
+        .json()["letter"]
+    )
+    assert "1. Insurance details" in chosen
+    assert "2. Referring provider's NPI" in chosen
+    assert "clinical notes" not in chosen
+    assert body["reference"] in chosen
+    bad = env["http"].get(
+        f"/v1/documents/{doc_id}/outreach/letter",
+        params={"segment_no": 1, "items": "nope", "request_id": key},
+        headers=env["token"]("rev"),
+    )
+    assert bad.status_code == 422
     first = request(env, doc_id, key, items=["insurance"], letter=segment["letter"])
     assert first.json() == {"request_id": key, "replayed": False}
     assert request(env, doc_id, key, items=["insurance"]).json()["replayed"] is True

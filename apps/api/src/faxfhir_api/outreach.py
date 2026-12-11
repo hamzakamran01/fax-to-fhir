@@ -2,6 +2,7 @@
 
     GET  /v1/documents/{id}/outreach        missing items and draft letters per segment,
                                             plus requests made so far (document:review)
+    GET  /v1/documents/{id}/outreach/letter draft letter for chosen items (document:review)
     POST /v1/documents/{id}/outreach        approve a request; Idempotency-Key header
                                             (outreach:request)
     POST /v1/outreach/{request_id}/sent     record that staff faxed the letter
@@ -18,7 +19,7 @@ import datetime as dt
 import uuid
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -27,7 +28,7 @@ from faxfhir_api.settings import Settings
 from faxfhir_core.outreach import MAX_LETTER_LENGTH, ClinicContact
 from faxfhir_core.rbac import Permission
 from faxfhir_platform.db.engine import session_scope
-from faxfhir_platform.outreach import mark_sent, outreach_view, request_outreach
+from faxfhir_platform.outreach import letter_for, mark_sent, outreach_view, request_outreach
 from faxfhir_platform.review import ReviewError
 
 router = APIRouter(prefix="/v1", tags=["outreach"])
@@ -84,6 +85,31 @@ def get_outreach(request: Request, document_id: uuid.UUID, principal: CanReview)
             )
     except ReviewError as exc:
         raise _error(exc) from None
+
+
+@router.get("/documents/{document_id}/outreach/letter")
+def get_outreach_letter(
+    request: Request,
+    document_id: uuid.UUID,
+    principal: CanReview,
+    segment_no: Annotated[int, Query(ge=1)],
+    items: Annotated[str, Query(min_length=1, max_length=256)],
+    request_id: Annotated[uuid.UUID, Query()],
+) -> dict[str, Any]:
+    try:
+        with session_scope(_factory(request)) as session:
+            letter = letter_for(
+                session,
+                document_id,
+                segment_no=segment_no,
+                items=[i.strip() for i in items.split(",") if i.strip()],
+                clinic=_clinic(request),
+                today=dt.datetime.now(dt.UTC).date(),
+                request_id=request_id,
+            )
+    except ReviewError as exc:
+        raise _error(exc) from None
+    return {"letter": letter}
 
 
 @router.post("/documents/{document_id}/outreach")
