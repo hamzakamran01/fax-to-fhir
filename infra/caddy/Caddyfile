@@ -1,0 +1,43 @@
+# Public entry point of the demo deploy (infra/docker-compose.demo.yml).
+# Caddy obtains and renews certificates for each host automatically.
+
+{
+	email {$ACME_EMAIL}
+}
+
+(common) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		-Server
+		-X-Powered-By
+	}
+	log {
+		# Access logs keep method, status and timing; query strings never reach them.
+		format filter {
+			request>uri regexp "\?.*$" "?redacted"
+			request>headers delete
+			resp_headers delete
+		}
+	}
+}
+
+{$APP_HOST} {
+	import common
+	header X-Frame-Options "DENY"
+	reverse_proxy web:3100
+}
+
+{$FHIR_HOST} {
+	import common
+	reverse_proxy medplum-server:8103
+}
+
+{$EHR_HOST} {
+	import common
+	header X-Frame-Options "DENY"
+	reverse_proxy medplum-app:3000
+}

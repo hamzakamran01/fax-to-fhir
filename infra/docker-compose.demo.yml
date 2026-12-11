@@ -1,0 +1,73 @@
+# Public demo overlay (PLAN 3.9, ADR 0017). Synthetic data only, never real PHI.
+#
+#   docker compose -f infra/docker-compose.yml -f infra/docker-compose.demo.yml --env-file infra/.env ...
+#   (or the `just demo-*` recipes, which pass the same files)
+#
+# Adds Caddy as the only public entry point (ports 80 and 443, automatic HTTPS
+# from Let's Encrypt) for three hostnames under DEMO_DOMAIN:
+#
+#   app.<domain>   review app (web); the API stays private behind the web proxy
+#   fhir.<domain>  Medplum FHIR API and OAuth (staff sign-in, token issuer)
+#   ehr.<domain>   Medplum admin and sign-in pages
+#
+# Every other port stays bound to 127.0.0.1 (reach it over SSH if needed).
+# Public URLs below replace the localhost ones of the base file; nothing else changes.
+
+services:
+  caddy:
+    image: caddy:2.10.2
+    restart: unless-stopped
+    environment:
+      ACME_EMAIL: ${DEMO_ACME_EMAIL:?set DEMO_ACME_EMAIL in infra/.env}
+      APP_HOST: app.${DEMO_DOMAIN:?set DEMO_DOMAIN in infra/.env}
+      FHIR_HOST: fhir.${DEMO_DOMAIN}
+      EHR_HOST: ehr.${DEMO_DOMAIN}
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+      medplum-app:
+        condition: service_healthy
+
+  medplum-server:
+    environment:
+      MEDPLUM_BASE_URL: https://fhir.${DEMO_DOMAIN}/
+      MEDPLUM_APP_BASE_URL: https://ehr.${DEMO_DOMAIN}/
+      MEDPLUM_STORAGE_BASE_URL: https://fhir.${DEMO_DOMAIN}/storage/
+      MEDPLUM_ALLOWED_ORIGINS: https://ehr.${DEMO_DOMAIN},https://app.${DEMO_DOMAIN}
+      MEDPLUM_SUPPORT_EMAIL: '"FaxToFHIR Demo" <noreply@${DEMO_DOMAIN}>'
+      # Nobody signs up on a public demo; staff are created by `just demo-staff`.
+      MEDPLUM_REGISTER_ENABLED: 'false'
+      MEDPLUM_INTROSPECTION_ENABLED: 'false'
+
+  medplum-app:
+    environment:
+      MEDPLUM_BASE_URL: https://fhir.${DEMO_DOMAIN}/
+      MEDPLUM_REGISTER_ENABLED: 'false'
+
+  api:
+    environment:
+      FAXFHIR_ENV: demo
+      FAXFHIR_AUTH_ISSUER: https://fhir.${DEMO_DOMAIN}/
+
+  worker:
+    environment:
+      FAXFHIR_ENV: demo
+      FAXFHIR_WEB_BASE_URL: https://app.${DEMO_DOMAIN}/
+
+  web:
+    environment:
+      # https here turns on Secure cookies and the same-origin check for this host.
+      FAXFHIR_WEB_BASE_URL: https://app.${DEMO_DOMAIN}/
+      FAXFHIR_MEDPLUM_PUBLIC_URL: https://fhir.${DEMO_DOMAIN}/
+
+volumes:
+  caddy-data:
+  caddy-config:
