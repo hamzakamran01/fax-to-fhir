@@ -1,4 +1,4 @@
-"""Bootstrap a local Medplum for FaxToFHIR: one project, two client applications.
+"""Bootstrap a local Medplum for FaxToFHIR: one project, three client applications.
 
 ``faxfhir-medplum-bootstrap`` (or ``just medplum-bootstrap``):
 
@@ -11,10 +11,14 @@
 4. finds or creates ``faxfhir-web``: the staff sign-in client (public, PKCE,
    15-minute access tokens, redirect to the web app's callback, which follows
    ``--web-base-url`` or ``FAXFHIR_WEB_BASE_URL``);
-5. creates the web session cookie key once in ``infra/.env.web`` (web only);
-6. writes the worker credentials to ``infra/.env.medplum`` (gitignored, mode 0600,
-   loaded by the worker only) and the web client id to ``infra/.env.auth`` (loaded
-   by the API, which never sees the worker secret). The secret is never printed.
+5. finds or creates ``faxfhir-mcp``: the same kind of staff sign-in client for MCP
+   clients (redirect ``--mcp-redirect-uri`` or ``FAXFHIR_MCP_REDIRECT_URI``, the MCP
+   Inspector's callback by default);
+6. creates the web session cookie key once in ``infra/.env.web`` (web only) and the
+   MCP approval token key once in ``infra/.env.mcp`` (MCP server only);
+7. writes the worker credentials to ``infra/.env.medplum`` (gitignored, mode 0600,
+   loaded by the worker only) and the staff client ids to ``infra/.env.auth`` (loaded
+   by the API, which never sees the worker secret). Secrets are never printed.
 
 Idempotent: running it again reuses the project and clients. It refuses any
 server that is not on localhost unless ``--allow-remote`` is given.
@@ -41,6 +45,9 @@ import httpx
 PROJECT_NAME = "FaxToFHIR EHR (local)"
 CLIENT_NAME = "faxfhir-worker"
 WEB_CLIENT_NAME = "faxfhir-web"
+MCP_CLIENT_NAME = "faxfhir-mcp"
+DEFAULT_MCP_REDIRECT_URI = "http://localhost:6274/oauth/callback"
+"""The MCP Inspector's OAuth callback; set your MCP client's own for real use."""
 DEFAULT_WEB_BASE_URL = "http://localhost:3100/"
 WEB_REDIRECT_URI = DEFAULT_WEB_BASE_URL + "auth/callback"
 STAFF_TOKEN_LIFETIME = "15m"  # noqa: S105  a duration, not a secret
@@ -49,6 +56,7 @@ DEFAULT_ADMIN_PASSWORD = "medplum_admin"  # noqa: S105  Medplum's public local-d
 DEFAULT_OUTPUT = Path("infra/.env.medplum")
 AUTH_OUTPUT_NAME = ".env.auth"
 WEB_OUTPUT_NAME = ".env.web"
+MCP_OUTPUT_NAME = ".env.mcp"
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "medplum-server"})
 
 
@@ -124,6 +132,7 @@ class BootstrapResult:
     client_id: str
     client_secret: str
     web_client_id: str
+    mcp_client_id: str
 
 
 def _pkce() -> tuple[str, str]:
@@ -211,9 +220,10 @@ def bootstrap(
     email: str,
     password: str,
     redirect_uri: str = WEB_REDIRECT_URI,
+    mcp_redirect_uri: str = DEFAULT_MCP_REDIRECT_URI,
     transport: httpx.BaseTransport | None = None,
 ) -> BootstrapResult:
-    """Ensure the project, the worker client and the web client; return their ids."""
+    """Ensure the project, the worker client and the staff clients; return their ids."""
     with setup_client(base_url, transport) as http:
         auth, project_id = project_admin_session(http, email, password)
 
@@ -223,32 +233,53 @@ def bootstrap(
             project_id,
             {"name": CLIENT_NAME, "description": "FaxToFHIR worker (local, synthetic)"},
         )
-        web = _ensure_client(
+        web = _ensure_staff_client(
+            http, auth, project_id, WEB_CLIENT_NAME, "FaxToFHIR staff sign-in (PKCE)", redirect_uri
+        )
+        mcp = _ensure_staff_client(
             http,
             auth,
             project_id,
-            {
-                "name": WEB_CLIENT_NAME,
-                "description": "FaxToFHIR staff sign-in (PKCE)",
-                "redirectUri": redirect_uri,
-            },
+            MCP_CLIENT_NAME,
+            "FaxToFHIR MCP clients, staff sign-in (PKCE)",
+            mcp_redirect_uri,
         )
-        wanted = {
-            "accessTokenLifetime": STAFF_TOKEN_LIFETIME,
-            "pkceOptional": False,
-            "redirectUri": redirect_uri,
-        }
-        if any(web.get(key) != value for key, value in wanted.items()):
-            web = {**web, **wanted}
-            _ok(
-                http.put(
-                    f"fhir/R4/ClientApplication/{web['id']}",
-                    json=web,
-                    headers={**auth, "Content-Type": "application/fhir+json"},
-                ),
-                "web client update",
-            )
-        return BootstrapResult(str(worker["id"]), str(worker["secret"]), str(web["id"]))
+        return BootstrapResult(
+            str(worker["id"]), str(worker["secret"]), str(web["id"]), str(mcp["id"])
+        )
+
+
+def _ensure_staff_client(
+    http: httpx.Client,
+    auth: Mapping[str, str],
+    project_id: str,
+    name: str,
+    description: str,
+    redirect_uri: str,
+) -> dict[str, Any]:
+    """A public PKCE client with short staff tokens, moved to ``redirect_uri`` if needed."""
+    client = _ensure_client(
+        http,
+        auth,
+        project_id,
+        {"name": name, "description": description, "redirectUri": redirect_uri},
+    )
+    wanted = {
+        "accessTokenLifetime": STAFF_TOKEN_LIFETIME,
+        "pkceOptional": False,
+        "redirectUri": redirect_uri,
+    }
+    if any(client.get(key) != value for key, value in wanted.items()):
+        client = {**client, **wanted}
+        _ok(
+            http.put(
+                f"fhir/R4/ClientApplication/{client['id']}",
+                json=client,
+                headers={**auth, "Content-Type": "application/fhir+json"},
+            ),
+            f"{name} client update",
+        )
+    return client
 
 
 def _ensure_client(
@@ -275,6 +306,14 @@ def ensure_web_session_secret(path: Path) -> bool:
     return True
 
 
+def ensure_mcp_approval_secret(path: Path) -> bool:
+    """Create the MCP approval token key once; keep it so open approvals stay valid."""
+    if path.is_file() and "FAXFHIR_MCP_APPROVAL_SECRET=" in path.read_text(encoding="utf-8"):
+        return False
+    write_env_file(path, {"FAXFHIR_MCP_APPROVAL_SECRET": secrets.token_urlsafe(48)})
+    return True
+
+
 def write_env_file(path: Path, values: Mapping[str, str]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     body = "".join(f"{k}={v}\n" for k, v in values.items())
@@ -293,6 +332,11 @@ def main(argv: list[str] | None = None) -> int:
         default=os.environ.get("FAXFHIR_WEB_BASE_URL", DEFAULT_WEB_BASE_URL),
         help="public URL of the review app; its /auth/callback is the sign-in redirect",
     )
+    parser.add_argument(
+        "--mcp-redirect-uri",
+        default=os.environ.get("FAXFHIR_MCP_REDIRECT_URI", DEFAULT_MCP_REDIRECT_URI),
+        help="OAuth callback of the MCP client staff sign in with",
+    )
     parser.add_argument("--allow-remote", action="store_true")
     args = parser.parse_args(argv)
 
@@ -306,6 +350,7 @@ def main(argv: list[str] | None = None) -> int:
             email=os.environ.get("MEDPLUM_ADMIN_EMAIL", DEFAULT_ADMIN_EMAIL),
             password=os.environ.get("MEDPLUM_ADMIN_PASSWORD", DEFAULT_ADMIN_PASSWORD),
             redirect_uri=web_redirect_uri(args.web_base_url),
+            mcp_redirect_uri=args.mcp_redirect_uri,
         )
     except (BootstrapError, httpx.HTTPError) as exc:
         sys.stderr.write(f"bootstrap failed: {exc}\n")
@@ -318,11 +363,15 @@ def main(argv: list[str] | None = None) -> int:
         },
     )
     auth_output = args.output.with_name(AUTH_OUTPUT_NAME)
-    write_env_file(auth_output, {"FAXFHIR_AUTH_CLIENT_IDS": result.web_client_id})
+    write_env_file(
+        auth_output,
+        {"FAXFHIR_AUTH_CLIENT_IDS": f"{result.web_client_id},{result.mcp_client_id}"},
+    )
     ensure_web_session_secret(args.output.with_name(WEB_OUTPUT_NAME))
+    ensure_mcp_approval_secret(args.output.with_name(MCP_OUTPUT_NAME))
     sys.stdout.write(
-        f"Medplum worker client {result.client_id} and web client {result.web_client_id}"
-        f" ready; written to {args.output} and {auth_output}\n"
+        f"Medplum worker client {result.client_id}, web client {result.web_client_id} and"
+        f" MCP client {result.mcp_client_id} ready; written to {args.output} and {auth_output}\n"
     )
     return 0
 

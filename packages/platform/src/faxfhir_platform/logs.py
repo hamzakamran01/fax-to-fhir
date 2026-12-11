@@ -45,6 +45,7 @@ ALLOWED_EXTRA_KEYS: frozenset[str] = frozenset(
         # pipeline facts
         "stage",
         "stage_version",
+        "tool",
         "state",
         "from_state",
         "to_state",

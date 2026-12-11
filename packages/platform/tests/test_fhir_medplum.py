@@ -298,14 +298,15 @@ class FakeMedplum:
             entries = [{"resource": found}] if found else []
             return httpx.Response(200, json={"resourceType": "Bundle", "entry": entries})
         if path == "/admin/projects/p9/client":
-            ident = "c1" if body["name"] == boot.CLIENT_NAME else "w1"
+            ident = {boot.CLIENT_NAME: "c1", boot.WEB_CLIENT_NAME: "w1"}.get(body["name"], "m1")
             self.clients[body["name"]] = {**body, "id": ident, "secret": f"secret-{ident}"}
             if ident == "c1":
                 self.clients[body["name"]]["secret"] = "s1"
             return httpx.Response(201, json=self.clients[body["name"]])
-        if path == "/fhir/R4/ClientApplication/w1" and request.method == "PUT":
-            self.clients[boot.WEB_CLIENT_NAME] = json.loads(request.content)
-            return httpx.Response(200, json=self.clients[boot.WEB_CLIENT_NAME])
+        if path.startswith("/fhir/R4/ClientApplication/") and request.method == "PUT":
+            updated = json.loads(request.content)
+            self.clients[updated["name"]] = updated
+            return httpx.Response(200, json=updated)
         return httpx.Response(404)
 
 
@@ -323,20 +324,24 @@ def run_bootstrap(
 
 def test_bootstrap_creates_project_and_client_once() -> None:
     fake = FakeMedplum(project_exists=False, client_exists=False)
-    expected = boot.BootstrapResult("c1", "s1", "w1")
+    expected = boot.BootstrapResult("c1", "s1", "w1", "m1")
     assert run_bootstrap(fake) == expected
     assert "/auth/newproject" in fake.calls
-    assert fake.calls.count("/admin/projects/p9/client") == 2
+    assert fake.calls.count("/admin/projects/p9/client") == 3
     web = fake.clients[boot.WEB_CLIENT_NAME]
     assert web["redirectUri"] == boot.WEB_REDIRECT_URI
     assert web["accessTokenLifetime"] == "15m"
     assert web["pkceOptional"] is False
+    mcp = fake.clients[boot.MCP_CLIENT_NAME]
+    assert mcp["redirectUri"] == boot.DEFAULT_MCP_REDIRECT_URI
+    assert mcp["accessTokenLifetime"] == "15m"
+    assert mcp["pkceOptional"] is False
 
     fake.calls.clear()
     assert run_bootstrap(fake) == expected
     assert "/auth/newproject" not in fake.calls
     assert "/admin/projects/p9/client" not in fake.calls
-    assert "/fhir/R4/ClientApplication/w1" not in fake.calls  # already configured
+    assert not any(c.startswith("/fhir/R4/ClientApplication/") for c in fake.calls)
 
 
 def test_bootstrap_moves_the_web_client_to_a_new_public_url() -> None:
@@ -430,4 +435,14 @@ def test_web_session_secret_is_created_once(tmp_path: Path) -> None:
     assert "FAXFHIR_WEB_SESSION_SECRET=" in first
     assert len(first.split("FAXFHIR_WEB_SESSION_SECRET=")[1].strip()) >= 32
     assert not boot.ensure_web_session_secret(target)
+    assert target.read_text(encoding="utf-8") == first
+
+
+def test_mcp_approval_secret_is_created_once(tmp_path: Path) -> None:
+    target = tmp_path / ".env.mcp"
+    assert boot.ensure_mcp_approval_secret(target) is True
+    first = target.read_text(encoding="utf-8")
+    assert "FAXFHIR_MCP_APPROVAL_SECRET=" in first
+    assert len(first.split("FAXFHIR_MCP_APPROVAL_SECRET=")[1].strip()) >= 32
+    assert boot.ensure_mcp_approval_secret(target) is False
     assert target.read_text(encoding="utf-8") == first

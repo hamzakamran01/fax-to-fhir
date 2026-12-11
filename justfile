@@ -45,7 +45,7 @@ health:
 # Create the local Medplum project, worker and staff sign-in clients (idempotent), restart users
 medplum-bootstrap:
     uv run faxfhir-medplum-bootstrap
-    {{compose}} up -d --wait worker api web
+    {{compose}} up -d --wait worker api web mcp
 
 # Demo staff (coordinator and supervisor) with roles; password from FAXFHIR_DEMO_PASSWORD in your shell
 demo-staff:
