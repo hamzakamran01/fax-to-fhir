@@ -89,7 +89,7 @@ Acceptance:
 
 ## Phase 4: Differentiators and packaging (PRD week 4)
 
-- [ ] 4.1 **F13 missing-information outreach** (CommunicationRequest, draft for staff to send)
+- [x] 4.1 **F13 missing-information outreach** (CommunicationRequest, draft for staff to send) ([ADR 0018](adr/0018-missing-information-outreach.md))
 - [ ] 4.2 **F14 MCP server**: search_patient, list_review_queue, get_referral_draft, request_missing_info (approval token), OAuth scopes
 - [ ] 4.3 **F15 eligibility check** (Stedi test mode, mocked 270/271)
 - [ ] 4.4 **F16 ops dashboard**: volume, median and p90 turnaround, auto-draft rate, edit rate, urgent backlog, cost
@@ -111,19 +111,19 @@ Cut order if time runs short: F15, then F16, then F14.
 
 Decided items are mirrored in [DECISIONS.md](DECISIONS.md). Status: **proposed** until the owner confirms.
 
-| #   | Item                                                        | Proposal                                                                                                                                   | Status             |
-| --- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
-| C1  | Timeline: 2 weeks vs PRD's ~100 h over 4 weeks              | Keep the PRD's 4-week shape, 2 weeks as stretch                                                                                            | accepted (default) |
-| C2  | Conditional create only on Patient and Practitioner         | Conditional create on every entry via business identifiers (DATA_MODEL.md)                                                                 | proposed           |
-| C3  | Patient conditional create key                              | Minted `urn:faxfhir:patient` id stored with the approval; never name plus DOB                                                              | proposed           |
-| C4  | NPI "Luhn check"                                            | Luhn over `80840` + first 9 digits; synthetic NPIs + NPPES stub in evals and CI                                                            | proposed           |
-| C5  | Eval gate with live models on every PR                      | Replay mode on PRs; live runs on release                                                                                                   | proposed           |
-| C6  | Agent runtime (OpenAI Agents SDK) vs model-agnostic goal    | Decide in Phase 4 via ADR, behind the provider interface                                                                                   | open               |
-| C7  | Kill switch "within one second"                             | Stops new writes within 1 s; in-flight requests complete idempotently                                                                      | proposed           |
-| C8  | `DEAD_LETTER` missing from the state list                   | Added to the state machine                                                                                                                 | accepted           |
-| C9  | MinIO (PRD) is unmaintained, image removed from Docker Hub  | SeaweedFS locally, S3 in AWS ([ADR 0008](adr/0008-seaweedfs-object-storage.md))                                                            | accepted           |
-| C10 | ICD-10-CM "against the CMS code set"                        | Code set is maintained by CDC/NCHS (distributed by CMS); use the current fiscal year files                                                 | proposed           |
-| C11 | Handwritten and real-world tiers need physical work         | Owner task 1.11                                                                                                                            | accepted           |
-| C12 | Local OCR fallback (docTR or PaddleOCR) is heavy (PyTorch)  | Pick in task 2.1 via ADR; Tesseract considered for size                                                                                    | open               |
-| C13 | Langfuse self-hosting needs ClickHouse                      | Not bundled; OTLP export works with Langfuse, Jaeger is the opt-in profile ([ADR 0016](adr/0016-tracing-and-cost.md))                      | accepted           |
-| C14 | PRD lists "DocumentReference + Binary" for the original fax | No Binary: DocumentReference links to the original in FaxToFHIR's store ([ADR 0015](adr/0015-exactly-once-write-original-in-own-store.md)) | accepted           |
+| #   | Item                                                        | Proposal                                                                                                                                                                          | Status             |
+| --- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| C1  | Timeline: 2 weeks vs PRD's ~100 h over 4 weeks              | Keep the PRD's 4-week shape, 2 weeks as stretch                                                                                                                                   | accepted (default) |
+| C2  | Conditional create only on Patient and Practitioner         | Conditional create on every entry via business identifiers (DATA_MODEL.md)                                                                                                        | proposed           |
+| C3  | Patient conditional create key                              | Minted `urn:faxfhir:patient` id stored with the approval; never name plus DOB                                                                                                     | proposed           |
+| C4  | NPI "Luhn check"                                            | Luhn over `80840` + first 9 digits; synthetic NPIs + NPPES stub in evals and CI                                                                                                   | proposed           |
+| C5  | Eval gate with live models on every PR                      | Replay mode on PRs; live runs on release                                                                                                                                          | proposed           |
+| C6  | Agent runtime (OpenAI Agents SDK) vs model-agnostic goal    | No agent runtime: model calls stay tool-free behind the provider interface; agents use the MCP server with approval tokens ([ADR 0018](adr/0018-missing-information-outreach.md)) | accepted           |
+| C7  | Kill switch "within one second"                             | Stops new writes within 1 s; in-flight requests complete idempotently                                                                                                             | proposed           |
+| C8  | `DEAD_LETTER` missing from the state list                   | Added to the state machine                                                                                                                                                        | accepted           |
+| C9  | MinIO (PRD) is unmaintained, image removed from Docker Hub  | SeaweedFS locally, S3 in AWS ([ADR 0008](adr/0008-seaweedfs-object-storage.md))                                                                                                   | accepted           |
+| C10 | ICD-10-CM "against the CMS code set"                        | Code set is maintained by CDC/NCHS (distributed by CMS); use the current fiscal year files                                                                                        | proposed           |
+| C11 | Handwritten and real-world tiers need physical work         | Owner task 1.11                                                                                                                                                                   | accepted           |
+| C12 | Local OCR fallback (docTR or PaddleOCR) is heavy (PyTorch)  | Pick in task 2.1 via ADR; Tesseract considered for size                                                                                                                           | open               |
+| C13 | Langfuse self-hosting needs ClickHouse                      | Not bundled; OTLP export works with Langfuse, Jaeger is the opt-in profile ([ADR 0016](adr/0016-tracing-and-cost.md))                                                             | accepted           |
+| C14 | PRD lists "DocumentReference + Binary" for the original fax | No Binary: DocumentReference links to the original in FaxToFHIR's store ([ADR 0015](adr/0015-exactly-once-write-original-in-own-store.md))                                        | accepted           |

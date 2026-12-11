@@ -299,6 +299,60 @@ class FhirWrite(Base):
     updated_at: Mapped[dt.datetime] = _now()
 
 
+class OutreachRequest(Base):
+    """Outbox row: an approved missing-information request (F13) and its FHIR write.
+
+    ``request`` (reviewed values and the approved letter) is PHI and never logged;
+    ``items`` are rule codes. Staff fax the letter themselves and record ``sent_at``.
+    """
+
+    __tablename__ = "outreach_requests"
+    __table_args__ = (
+        CheckConstraint(_in("state", WRITE_STATES), name="state"),
+        CheckConstraint(
+            "state <> 'written' OR (resource_ids IS NOT NULL AND written_at IS NOT NULL)",
+            name="written_complete",
+        ),
+        CheckConstraint("sent_at IS NULL OR sent_by IS NOT NULL", name="sent_by"),
+        CheckConstraint("segment_no >= 1", name="segment_no"),
+        Index("ix_outreach_requests_document_id", "document_id"),
+        Index(
+            "ix_outreach_requests_due",
+            "next_attempt_at",
+            postgresql_where=text("state IN ('pending', 'sending')"),
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("inbound_documents.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    segment_no: Mapped[int] = mapped_column(Integer, nullable=False)
+    items: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    rules_version: Mapped[str] = mapped_column(String(8), nullable=False)
+    request: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    requested_by: Mapped[str] = mapped_column(String(64), nullable=False)
+    requested_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False, server_default="pending")
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    max_attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="8")
+    next_attempt_at: Mapped[dt.datetime] = _now()
+    locked_by: Mapped[str | None] = mapped_column(String(128))
+    locked_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    fhir_server: Mapped[str | None] = mapped_column(String(32))
+    bundle_version: Mapped[str | None] = mapped_column(String(16))
+    bundle_hash: Mapped[str | None] = mapped_column(String(64))
+    resource_ids: Mapped[dict[str, str] | None] = mapped_column(JSONB)
+    last_error: Mapped[str | None] = mapped_column(String(128))
+    written_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    sent_by: Mapped[str | None] = mapped_column(String(64))
+    sent_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[dt.datetime] = _now()
+    updated_at: Mapped[dt.datetime] = _now()
+
+
 class Job(Base):
     __tablename__ = "jobs"
     __table_args__ = (

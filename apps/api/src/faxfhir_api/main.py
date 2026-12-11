@@ -45,6 +45,7 @@ from faxfhir_api.ingest import (
     ingest_bytes,
 )
 from faxfhir_api.metrics import router as metrics_router
+from faxfhir_api.outreach import router as outreach_router
 from faxfhir_api.review import router as review_router
 from faxfhir_api.settings import Settings
 from faxfhir_core import __version__ as core_version
@@ -136,6 +137,7 @@ def create_app(
     app.state.token_verifier = token_verifier or _default_verifier(cfg)
     app.include_router(review_router)
     app.include_router(metrics_router)
+    app.include_router(outreach_router)
 
     @app.get("/healthz", tags=["ops"])
     def healthz() -> dict[str, str]:

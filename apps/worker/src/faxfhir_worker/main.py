@@ -12,6 +12,8 @@ import os
 import signal
 import socket
 import threading
+from collections.abc import Sequence
+from typing import Protocol
 
 from faxfhir_platform.db.engine import make_engine, make_session_factory
 from faxfhir_platform.fhir import build_fhir_adapter
@@ -21,6 +23,7 @@ from faxfhir_platform.ocr import build_ocr_provider
 from faxfhir_platform.storage import S3ObjectStore, S3Settings
 from faxfhir_platform.telemetry import configure_tracing
 from faxfhir_worker.health import start_health_server
+from faxfhir_worker.outreach_relay import OutreachRelay
 from faxfhir_worker.references import build_npi_registry, load_icd10_codes
 from faxfhir_worker.relay import DEFAULT_PUBLIC_BASE_URL, RelayResult, WriteRelay
 from faxfhir_worker.runner import Runner, RunResult
@@ -76,6 +79,18 @@ def run() -> None:
         )
         if relay is None:
             log.warning("FHIR writes disabled: no Medplum client configured")
+        relays: list[Relay] = []
+        if relay is not None and fhir is not None:
+            relays = [
+                relay,
+                OutreachRelay(
+                    session_factory=factory,
+                    fhir=fhir,
+                    store=store,
+                    worker_id=worker_id,
+                    public_base_url=relay.public_base_url,
+                ),
+            ]
         runner = Runner(
             session_factory=factory,
             handlers=build_handlers(
@@ -88,7 +103,7 @@ def run() -> None:
             ),
             worker_id=worker_id,
         )
-        loop(runner, stop, relay)
+        loop(runner, stop, relays)
         if fhir is not None:
             fhir.close()
         engine.dispose()
@@ -111,10 +126,15 @@ def store_from_env() -> S3ObjectStore:
     )
 
 
-def loop(runner: Runner, stop: threading.Event, relay: WriteRelay | None = None) -> None:
-    """Process writes and jobs until ``stop`` is set. Sleeps only when both are idle.
+class Relay(Protocol):
+    def run_once(self) -> RelayResult: ...
 
-    Approved writes go first each round, so pipeline work never starves them.
+
+def loop(runner: Runner, stop: threading.Event, relays: Sequence[Relay] = ()) -> None:
+    """Process writes and jobs until ``stop`` is set. Sleeps only when all are idle.
+
+    Outbox writes (approvals, then outreach requests) go first each round, so
+    pipeline work never starves them.
     """
     since_reap = REAP_EVERY_SECONDS
     while not stop.is_set():
@@ -122,9 +142,10 @@ def loop(runner: Runner, stop: threading.Event, relay: WriteRelay | None = None)
             runner.reap()
             since_reap = 0.0
         wrote = False
-        if relay is not None:
+        for relay in relays:
             try:
-                wrote = relay.run_once() not in (RelayResult.IDLE, RelayResult.PAUSED)
+                if relay.run_once() not in (RelayResult.IDLE, RelayResult.PAUSED):
+                    wrote = True
             except Exception as exc:
                 log.warning("relay loop error", extra={"error_class": type(exc).__name__})
         try:

@@ -29,13 +29,13 @@ Traces have their own canary test (`apps/worker/tests/test_tracing_and_cost.py`)
 
 ## 3. Access control (RBAC)
 
-| Role                 | Can                                                                   |
-| -------------------- | --------------------------------------------------------------------- |
-| `coordinator`        | View queue, review, edit, approve, reject                             |
-| `supervisor`         | Coordinator rights plus reassign, kill switch, view audit and metrics |
-| `admin`              | Configuration, users, thresholds, view metrics                        |
-| `pipeline` (service) | Read and write app tables; FHIR search only                           |
-| `writer` (service)   | FHIR transaction writes only, via the outbox relay                    |
+| Role                 | Can                                                                    |
+| -------------------- | ---------------------------------------------------------------------- |
+| `coordinator`        | View queue, review, edit, approve, reject, request missing information |
+| `supervisor`         | Coordinator rights plus reassign, kill switch, view audit and metrics  |
+| `admin`              | Configuration, users, thresholds, view metrics                         |
+| `pipeline` (service) | Read and write app tables; FHIR search only                            |
+| `writer` (service)   | FHIR transaction writes only, via the outbox relay                     |
 
 Staff sign in with Medplum (OAuth authorization code with PKCE, public client `faxfhir-web`, 15-minute access tokens). The API verifies each token against Medplum's JWKS and reads the role from `staff_roles` on every request, so a revocation applies at once; role changes are audited. Routes check permissions (`faxfhir_core.rbac`), and admin cannot review, approve or upload. Medplum access policies restrict each client to the resource types it needs. See [ADR 0012](adr/0012-staff-auth-medplum-identity.md). The web app keeps tokens server-side in a sealed httpOnly cookie and calls the API through its own server, so browser scripts never see a token ([ADR 0013](adr/0013-web-sign-in-bff.md)).
 
@@ -53,6 +53,7 @@ Staff sign in with Medplum (OAuth authorization code with PKCE, public client `f
 - The kill switch (`PUT /v1/writes/paused`, supervisor only, audited) is checked before claiming and right before sending; it stops new writes within about a second, and held writes keep their attempts.
 - The page image and original fax endpoints answer `Cache-Control: private, no-store` (the original also `X-Content-Type-Options: nosniff`); the written DocumentReference links to the original, so a link from the EHR still needs a staff sign-in (ADR 0015); state-changing calls from the browser need a same-origin `Origin` (ADR 0013).
 - See [ADR 0014](adr/0014-write-back-outbox-relay.md).
+- Missing-information requests follow the same rules through their own outbox: staff approval under an idempotency key, the same kill switch, letters from a fixed template (no model output), audit events `outreach.requested`, `outreach.written`, `outreach.write_failed` and `outreach.sent` carrying item codes and counts only ([ADR 0018](adr/0018-missing-information-outreach.md)).
 
 ## 5. Threat model (one page)
 
