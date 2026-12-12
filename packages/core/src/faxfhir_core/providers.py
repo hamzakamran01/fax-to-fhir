@@ -124,6 +124,31 @@ class FHIRAdapter(Protocol):
         ...
 
 
+# --------------------------------------------------------------------------- SMS
+
+
+class SMSError(RuntimeError):
+    """A send that did not succeed. ``outcome`` says whether a retry is safe."""
+
+    def __init__(self, outcome: str, error_class: str) -> None:
+        super().__init__(error_class)
+        self.outcome = outcome
+        """A :class:`faxfhir_core.confirmation.SendOutcome` value."""
+        self.error_class = error_class
+        """A short, non-PHI code for logs and the outbox row."""
+
+
+@runtime_checkable
+class SMSProvider(Protocol):
+    """Outbound SMS (PRD F19). Twilio in the adapter; a simulated provider for demos."""
+
+    name: str
+
+    def send(self, *, to_e164: str, body: str, client_reference: str) -> str:
+        """Send one message; return the provider's message id or raise :class:`SMSError`."""
+        ...
+
+
 # --------------------------------------------------------------------------- Storage
 
 
