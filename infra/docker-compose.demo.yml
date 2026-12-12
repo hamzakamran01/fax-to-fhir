@@ -15,7 +15,7 @@
 
 services:
   caddy:
-    image: caddy:2.10.2
+    image: caddy:2.11.8
     restart: unless-stopped
     environment:
       ACME_EMAIL: ${DEMO_ACME_EMAIL:?set DEMO_ACME_EMAIL in infra/.env}
