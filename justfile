@@ -125,6 +125,19 @@ test-integration:
 crash-test:
     uv run pytest -m integration apps/worker/tests/test_crash_writes.py -s -q
 
+# HAPI FHIR, the second write target (ADR 0020): start it and wait until it answers
+hapi-up:
+    {{compose}} --profile hapi up -d hapi
+    uv run python infra/scripts/wait_for.py http://127.0.0.1:8090/fhir/metadata 300
+
+# Stop HAPI FHIR (in-memory: its data is gone on the next start)
+hapi-down:
+    {{compose}} --profile hapi stop hapi
+
+# Contract tests against the local HAPI FHIR (replays, racing writes, matching, outreach)
+test-hapi $FAXFHIR_HAPI_BASE_URL="http://127.0.0.1:8090/fhir/":
+    uv run pytest -m integration packages/platform/tests/test_fhir_hapi_live.py -q
+
 # The same 50 kills against the local Medplum (client credentials from infra/.env.medplum)
 crash-test-live:
     uv run --env-file infra/.env.medplum pytest -m integration "apps/worker/tests/test_crash_writes.py::test_fifty_worker_kills_mid_write_leave_zero_duplicates[medplum]" -s -q

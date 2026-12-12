@@ -31,7 +31,7 @@ from opentelemetry.trace import StatusCode
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from faxfhir_core.fhir_bundle import bundle_hash, original_document_url
+from faxfhir_core.fhir_bundle import bundle_hash, original_document_url, staff_references_for
 from faxfhir_core.outreach import (
     OUTREACH_BUNDLE_VERSION,
     MissingItem,
@@ -197,6 +197,7 @@ class OutreachRelay:
             size_bytes=size_bytes,
             original_url=original_document_url(self.public_base_url, claimed.document_id),
             original_sha1_b64=base64.b64encode(hashlib.sha1(original).digest()).decode(),  # noqa: S324  (FHIR Attachment.hash is SHA-1)
+            staff_references=staff_references_for(self.fhir),
         )
 
     def _release(self, session: Session, claimed: _Claim) -> None:

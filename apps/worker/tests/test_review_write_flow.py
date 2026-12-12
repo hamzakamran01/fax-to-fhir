@@ -384,3 +384,26 @@ def test_reject_stale_and_ownership_guards(
         ).status_code
         == 422
     )
+
+
+def test_target_without_staff_gets_a_logical_approver_reference(
+    env: dict[str, Any], session_factory: sessionmaker[Session]
+) -> None:
+    """HAPI FHIR holds no staff Practitioners: the approver is referenced by identifier."""
+    with session_scope(session_factory) as session:
+        doc_id = seed(session, env["store"])
+    fhir: ConditionalFHIR = env["fhir"]
+    fhir.hosts_staff_identity = False  # type: ignore[attr-defined]
+    approve(env, doc_id, version(session_factory, doc_id), who="rev")
+    assert env["relay"].run_once() is RelayResult.WRITTEN
+    assert fhir.last_bundle is not None
+    (provenance,) = [
+        e["resource"]
+        for e in fhir.last_bundle["entry"]
+        if e["resource"]["resourceType"] == "Provenance"
+    ]
+    verifier = provenance["agent"][1]["who"]
+    assert verifier == {
+        "type": "Practitioner",
+        "identifier": {"system": "urn:faxfhir:staff-practitioner", "value": "rev"},
+    }
