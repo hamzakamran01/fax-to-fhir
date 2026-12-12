@@ -355,7 +355,7 @@ services:
   # Spans are PHI-masked before export (faxfhir_platform.telemetry). UI: http://localhost:16686
   # Langfuse (needs ClickHouse) is not bundled; its OTLP endpoint works the same way.
   jaeger:
-    image: jaegertracing/jaeger:2.13.0
+    image: jaegertracing/jaeger:2.23.0
     profiles: [observability]
     restart: unless-stopped
     ports:
