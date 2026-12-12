@@ -101,7 +101,7 @@ Cut order if time runs short: F15, then F16, then F14.
 ## Phase 5: Extensions (P2, never blocks shipping)
 
 - [x] 5.1 F17 HAPI FHIR as a second write target (adapter proof, [ADR 0020](adr/0020-hapi-fhir-second-write-target.md))
-- [ ] 5.2 F18 prior auth packet module
+- [x] 5.2 F18 prior auth packet module ([ADR 0021](adr/0021-prior-auth-packet.md))
 - [ ] 5.3 F19 patient confirmation (SMS or voice, test credentials)
 - [ ] 5.4 Terraform module for the demo deploy
 

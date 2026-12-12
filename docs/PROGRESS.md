@@ -14,6 +14,30 @@ Next:
 
 ---
 
+## 2026-12-12: Prior auth packet module (Phase 5, task 5.2)
+
+Done:
+
+- `faxfhir_core.prior_auth`: determination parser with evidence (outcome, reference number, member, requesting NPI, service, notice date), link suggestions (member id, name in either order, requesting provider), checklist rules v1 (PR #61).
+- Migration 0013 `prior_auth_determinations`; the classify stage parses `prior_auth_decision` segments and flags determination-only faxes `prior_auth_decision`; service and API for the checklist, the determination view and staff links with audit events (PR #62).
+- Review app: a Prior auth tab per referral (readiness, required and recommended items, linked payer decisions) and a determination panel on faxes without a referral (fields with confidence and page jump, suggestions, recent referrals, link and unlink). ADR 0021.
+
+Verified:
+
+- 31 core unit tests; classify integration tests; API flow tests (suggestion, link, relink no-op, checklist after a denial, unlink, audit chain without PHI, error codes); web helper tests, typecheck and lint.
+- Real OCR check: the two degraded determination faxes of the edge-case tier through the worker's Tesseract gave the outcome only; small print was unreadable, and the parser left those fields empty rather than guessing.
+
+Not done / blocked:
+
+- The panels were not clicked through in a browser (no staff sign-in on hand this session).
+- Determination fields have no eval labels yet, so parser accuracy per tier is not measured.
+
+Next:
+
+- 5.3 patient confirmation.
+
+---
+
 ## 2026-12-12: HAPI FHIR as a second write target (Phase 5, task 5.1)
 
 Done:

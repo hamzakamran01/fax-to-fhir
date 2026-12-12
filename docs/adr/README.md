@@ -2,25 +2,26 @@
 
 Short records of significant decisions. Create one with the template [0000-template.md](0000-template.md); number sequentially; never edit an accepted ADR's decision, supersede it with a new one. Every ADR is also listed in [../DECISIONS.md](../DECISIONS.md).
 
-| ADR                                                      | Title                                                  | Status   |
-| -------------------------------------------------------- | ------------------------------------------------------ | -------- |
-| [0001](0001-monorepo-layout.md)                          | Monorepo layout with uv and pnpm workspaces            | accepted |
-| [0002](0002-postgres-queue-and-transactional-outbox.md)  | Postgres-backed job queue and transactional outbox     | accepted |
-| [0003](0003-medplum-ehr-target-hapi-second-adapter.md)   | Medplum as EHR target, HAPI FHIR as second adapter     | accepted |
-| [0004](0004-deterministic-pipeline-bounded-llm.md)       | Deterministic pipeline with bounded LLM steps          | accepted |
-| [0005](0005-llm-provider-abstraction.md)                 | LLM provider abstraction                               | accepted |
-| [0006](0006-ocr-textract-with-local-fallback.md)         | OCR: Textract main path, local fallback                | accepted |
-| [0007](0007-idempotency.md)                              | Idempotency strategy                                   | accepted |
-| [0008](0008-seaweedfs-object-storage.md)                 | SeaweedFS for local object storage                     | accepted |
-| [0009](0009-local-ocr-tesseract.md)                      | Tesseract 5 as the local OCR engine                    | accepted |
-| [0010](0010-patient-matching-stage.md)                   | Patient matching as a read-only stage                  | accepted |
-| [0011](0011-eval-recordings-and-gate.md)                 | Eval recordings and a zero-tolerance replay gate       | accepted |
-| [0012](0012-staff-auth-medplum-identity.md)              | Staff identity from Medplum, roles in the app database | accepted |
-| [0013](0013-web-sign-in-bff.md)                          | Web sign-in as a backend for frontend                  | accepted |
-| [0014](0014-write-back-outbox-relay.md)                  | Approval write-back through an outbox relay            | accepted |
-| [0015](0015-exactly-once-write-original-in-own-store.md) | Exactly-once write: original fax in our own store      | accepted |
-| [0016](0016-tracing-and-cost.md)                         | Tracing masked at export, cost from a stage ledger     | accepted |
-| [0017](0017-public-demo-deploy.md)                       | Public demo on one VM behind Caddy                     | accepted |
-| [0018](0018-missing-information-outreach.md)             | Missing-information outreach from rules and a template | accepted |
-| [0019](0019-mcp-server.md)                               | MCP server as a credential-less proxy                  | accepted |
-| [0020](0020-hapi-fhir-second-write-target.md)            | HAPI FHIR as a second write target                     | accepted |
+| ADR                                                      | Title                                                        | Status   |
+| -------------------------------------------------------- | ------------------------------------------------------------ | -------- |
+| [0001](0001-monorepo-layout.md)                          | Monorepo layout with uv and pnpm workspaces                  | accepted |
+| [0002](0002-postgres-queue-and-transactional-outbox.md)  | Postgres-backed job queue and transactional outbox           | accepted |
+| [0003](0003-medplum-ehr-target-hapi-second-adapter.md)   | Medplum as EHR target, HAPI FHIR as second adapter           | accepted |
+| [0004](0004-deterministic-pipeline-bounded-llm.md)       | Deterministic pipeline with bounded LLM steps                | accepted |
+| [0005](0005-llm-provider-abstraction.md)                 | LLM provider abstraction                                     | accepted |
+| [0006](0006-ocr-textract-with-local-fallback.md)         | OCR: Textract main path, local fallback                      | accepted |
+| [0007](0007-idempotency.md)                              | Idempotency strategy                                         | accepted |
+| [0008](0008-seaweedfs-object-storage.md)                 | SeaweedFS for local object storage                           | accepted |
+| [0009](0009-local-ocr-tesseract.md)                      | Tesseract 5 as the local OCR engine                          | accepted |
+| [0010](0010-patient-matching-stage.md)                   | Patient matching as a read-only stage                        | accepted |
+| [0011](0011-eval-recordings-and-gate.md)                 | Eval recordings and a zero-tolerance replay gate             | accepted |
+| [0012](0012-staff-auth-medplum-identity.md)              | Staff identity from Medplum, roles in the app database       | accepted |
+| [0013](0013-web-sign-in-bff.md)                          | Web sign-in as a backend for frontend                        | accepted |
+| [0014](0014-write-back-outbox-relay.md)                  | Approval write-back through an outbox relay                  | accepted |
+| [0015](0015-exactly-once-write-original-in-own-store.md) | Exactly-once write: original fax in our own store            | accepted |
+| [0016](0016-tracing-and-cost.md)                         | Tracing masked at export, cost from a stage ledger           | accepted |
+| [0017](0017-public-demo-deploy.md)                       | Public demo on one VM behind Caddy                           | accepted |
+| [0018](0018-missing-information-outreach.md)             | Missing-information outreach from rules and a template       | accepted |
+| [0019](0019-mcp-server.md)                               | MCP server as a credential-less proxy                        | accepted |
+| [0020](0020-hapi-fhir-second-write-target.md)            | HAPI FHIR as a second write target                           | accepted |
+| [0021](0021-prior-auth-packet.md)                        | Prior auth packets from a rule-based parser, linked by staff | accepted |
