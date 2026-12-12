@@ -49,6 +49,7 @@ from faxfhir_core.fhir_bundle import (
     build_bundle,
     bundle_hash,
     original_document_url,
+    staff_references_for,
 )
 from faxfhir_core.providers import FHIRWriteResult, ObjectStore
 from faxfhir_core.retry import RetryPolicy
@@ -249,6 +250,7 @@ class WriteRelay:
             original_sha1_b64=base64.b64encode(hashlib.sha1(original).digest()).decode(),  # noqa: S324  (FHIR Attachment.hash is SHA-1)
             pipeline_version=core_version,
             pipeline_detail=self.pipeline_detail,
+            staff_references=staff_references_for(self.fhir),
             segments=[
                 SegmentWrite(
                     segment_no=int(s["segment_no"]),
