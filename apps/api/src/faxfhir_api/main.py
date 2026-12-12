@@ -46,6 +46,7 @@ from faxfhir_api.ingest import (
 )
 from faxfhir_api.metrics import router as metrics_router
 from faxfhir_api.outreach import router as outreach_router
+from faxfhir_api.prior_auth import router as prior_auth_router
 from faxfhir_api.review import router as review_router
 from faxfhir_api.settings import Settings
 from faxfhir_core import __version__ as core_version
@@ -138,6 +139,7 @@ def create_app(
     app.include_router(review_router)
     app.include_router(metrics_router)
     app.include_router(outreach_router)
+    app.include_router(prior_auth_router)
 
     @app.get("/healthz", tags=["ops"])
     def healthz() -> dict[str, str]:
