@@ -32,7 +32,7 @@ class HapiSettings:
 class HapiClient(FHIRHttpClient):
     """HAPI FHIR JPA server adapter."""
 
-    name: ClassVar[str] = "hapi"
+    name = "hapi"
     fhir_path: ClassVar[str] = ""
 
     def __init__(
