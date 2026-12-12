@@ -132,3 +132,75 @@ def test_wrong_label_count_fails_the_job(session_factory: sessionmaker[Session])
         doc = session.get(InboundDocument, doc_id)
         assert doc is not None
         assert doc.state == "PREPARED"
+
+
+NOTICE = [
+    "PRIOR AUTHORIZATION DETERMINATION",
+    "Date of notice: 12/01/2026",
+    "Member: Quillfeather, Aurelia Member ID: XQZ123456789",
+    "Requesting provider: Dr. Synthetic Example NPI: 1234567893",
+    "Service: Cardiology consult Reference #: PA123456789",
+    "Decision: APPROVED",
+]
+
+
+class NoticeOCR(FakeOCR):
+    """Reads every page as the same synthetic determination notice."""
+
+    def recognize(self, *, page: int, png: bytes) -> OCRPage:
+        self.calls += 1
+        words = []
+        for row, line in enumerate(NOTICE):
+            x, y = 0.05, 0.05 + row * 0.04
+            for token in line.split():
+                words.append(OCRWord(token, 0.95, (x, y, x + 0.01 * len(token), y + 0.02)))
+                x += 0.01 * len(token) + 0.01
+        return OCRPage(page, words, "fake", "1")
+
+
+def run_with(
+    factory: sessionmaker[Session], kinds: Sequence[tuple[D, bool]], ocr: FakeOCR
+) -> uuid.UUID:
+    store = InMemoryObjectStore()
+    data = as_pdf(*[text_page(seed=i) for i in range(len(kinds))])
+    doc_id = ingest_bytes(
+        session_factory=factory, store=store, data=data, source="upload", actor="user:test"
+    ).document_id
+    runner = Runner(
+        factory,
+        build_handlers(store, ocr=CachedOCR(ocr, store), llm=ScriptedModel(kinds)),
+        worker_id="w",
+    )
+    assert runner.run_once() is RunResult.SUCCEEDED  # prepare
+    assert runner.run_once() is RunResult.SUCCEEDED  # classify
+    return doc_id
+
+
+def test_determination_segment_is_parsed_and_stored(
+    session_factory: sessionmaker[Session],
+) -> None:
+    from faxfhir_platform.db.models import PriorAuthDetermination
+
+    kinds = [(D.REFERRAL_FORM, True), (D.PRIOR_AUTH_DECISION, True)]
+    doc_id = run_with(session_factory, kinds, NoticeOCR())
+    with session_scope(session_factory) as session:
+        doc = session.get(InboundDocument, doc_id)
+        assert doc is not None
+        assert doc.state == "CLASSIFIED"
+        (row,) = session.execute(
+            select(PriorAuthDetermination).where(PriorAuthDetermination.document_id == doc_id)
+        ).scalars()
+        assert (row.segment_no, row.outcome, row.parser_version) == (2, "approved", "1")
+        assert row.result["member_id"]["value"] == "XQZ123456789"
+        assert row.result["reference_number"]["evidence"]["page"] == 2
+        assert row.linked_document_id is None
+
+
+def test_packet_of_determinations_needs_attention_with_its_own_reason(
+    session_factory: sessionmaker[Session],
+) -> None:
+    doc_id = run_with(session_factory, [(D.PRIOR_AUTH_DECISION, True)], NoticeOCR())
+    with session_scope(session_factory) as session:
+        doc = session.get(InboundDocument, doc_id)
+        assert doc is not None
+        assert (doc.state, doc.attention_reason) == ("NEEDS_ATTENTION", "prior_auth_decision")
