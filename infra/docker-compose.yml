@@ -197,6 +197,10 @@ services:
       # Staff tokens: the issuer is the browser-facing Medplum URL; keys are fetched in-network.
       FAXFHIR_AUTH_ISSUER: http://localhost:${MEDPLUM_PORT}/
       FAXFHIR_AUTH_JWKS_URL: http://medplum-server:8103/.well-known/jwks.json
+      # Patient confirmation (ADR 0022): shown in the app; the reply webhook needs both below.
+      FAXFHIR_SMS_PROVIDER: ${FAXFHIR_SMS_PROVIDER:-simulated}
+      FAXFHIR_SMS_WEBHOOK_URL: ${FAXFHIR_SMS_WEBHOOK_URL:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
     env_file:
       # FAXFHIR_AUTH_CLIENT_IDS from `just medplum-bootstrap`; without it staff routes answer 503.
       - path: .env.auth
@@ -256,6 +260,11 @@ services:
       FAXFHIR_FHIR_TARGET: ${FAXFHIR_FHIR_TARGET:-medplum}
       FAXFHIR_HAPI_BASE_URL: ${FAXFHIR_HAPI_BASE_URL:-http://hapi:8080/fhir/}
       FAXFHIR_WEB_BASE_URL: http://localhost:${WEB_PORT}/
+      # Patient confirmation SMS (ADR 0022): simulated (default, no network) or twilio.
+      FAXFHIR_SMS_PROVIDER: ${FAXFHIR_SMS_PROVIDER:-simulated}
+      FAXFHIR_SMS_FROM: ${FAXFHIR_SMS_FROM:-}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
     # Medplum client credentials, written by `just medplum-bootstrap` (gitignored).
     env_file:
       - path: .env.medplum

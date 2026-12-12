@@ -54,8 +54,10 @@ import { ApproveDialog, ReassignDialog, RejectDialog } from './action-dialogs';
 import { DocumentPanel } from './document-panel';
 import { DocumentViewer, zoomStep } from './document-viewer';
 import { FieldPanel } from './field-panel';
+import { ConfirmationPanel } from './confirmation-panel';
 import { OutreachPanel } from './outreach-panel';
 import { DeterminationPanel, PriorAuthChecklist } from './prior-auth-panel';
+import { CONFIRMABLE_STATES } from '@/lib/review/confirmation';
 import { PatientPanel } from './patient-panel';
 import { WriteTracker } from './write-tracker';
 
@@ -168,6 +170,7 @@ export function ReviewWorkspace({
   const mine = detail.assigned_to === null || detail.assigned_to === me;
   const canEdit = reviewable && mine && can('document:review');
   const canRequestInfo = reviewable && mine && can('outreach:request');
+  const confirmable = CONFIRMABLE_STATES.includes(detail.state);
   const [missingCount, setMissingCount] = useState(0);
   const [priorAuthMissing, setPriorAuthMissing] = useState(0);
   const canDecide = reviewable && mine;
@@ -604,6 +607,7 @@ export function ReviewWorkspace({
                     </span>
                   ) : null}
                 </TabsTrigger>
+                {confirmable ? <TabsTrigger value="confirm">Confirm</TabsTrigger> : null}
                 <TabsTrigger value="document">Document</TabsTrigger>
               </TabsList>
               <TabsContent value="fields" className="min-h-0 flex-1 overflow-y-auto outline-none">
@@ -651,6 +655,20 @@ export function ReviewWorkspace({
                   onCount={setPriorAuthMissing}
                 />
               </TabsContent>
+              {confirmable ? (
+                <TabsContent
+                  value="confirm"
+                  className="min-h-0 flex-1 overflow-y-auto outline-none"
+                >
+                  <ConfirmationPanel
+                    key={`${segment.segment_no}`}
+                    documentId={detail.document_id}
+                    segmentNo={segment.segment_no}
+                    canConfirm={can('patient:confirm')}
+                    me={me}
+                  />
+                </TabsContent>
+              ) : null}
               <TabsContent value="document" className="min-h-0 flex-1 overflow-y-auto outline-none">
                 <DocumentPanel detail={detail} me={me} onPage={setPage} />
               </TabsContent>
