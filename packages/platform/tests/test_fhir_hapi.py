@@ -123,7 +123,7 @@ def test_refused_credentials_raise_auth_error(status: int) -> None:
         make_client(lambda r: httpx.Response(status)).search("Patient", {})
 
 
-@pytest.mark.parametrize("status", [429, 500, 503])
+@pytest.mark.parametrize("status", [409, 429, 500, 503])
 def test_overload_and_server_errors_are_retryable(status: int) -> None:
     with pytest.raises(FHIRUnavailableError):
         make_client(lambda r: httpx.Response(status)).transact(

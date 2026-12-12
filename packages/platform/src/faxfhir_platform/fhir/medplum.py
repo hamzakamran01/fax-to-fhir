@@ -54,8 +54,10 @@ class MedplumSettings:
 class MedplumClient(FHIRHttpClient):
     """Thread-safe Medplum adapter. Reuses one HTTP connection pool."""
 
-    name: ClassVar[str] = "medplum"
+    name = "medplum"
     fhir_path: ClassVar[str] = FHIR_PATH
+    hosts_staff_identity: ClassVar[bool] = True
+    """Medplum is the staff identity provider (ADR 0012)."""
 
     def __init__(
         self,

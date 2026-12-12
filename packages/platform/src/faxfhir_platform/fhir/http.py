@@ -10,8 +10,10 @@ Safety:
 * Search parameters can hold PHI (a name prefix, a birth date). They are sent
   only to the configured FHIR server and never logged: logs carry the resource
   type, status code, result count and duration.
-* 429, 5xx and transport errors raise :class:`FHIRUnavailableError` (retry later);
-  other 4xx raise :class:`FHIRError` (the request itself is wrong). An
+* 409, 429, 5xx and transport errors raise :class:`FHIRUnavailableError` (retry
+  later); other 4xx raise :class:`FHIRError` (the request itself is wrong). 409 is
+  a concurrency conflict: HAPI answers it to the loser of two overlapping
+  conditional creates (its unique match-URL index), and a retry is a safe replay. An
   OperationOutcome can echo submitted values, so only status codes are kept.
 """
 
@@ -36,7 +38,7 @@ class FHIRError(RuntimeError):
 
 
 class FHIRUnavailableError(FHIRError):
-    """Transport error, timeout, 429 or 5xx. The caller should retry later."""
+    """Transport error, timeout, 409 conflict, 429 or 5xx. The caller should retry later."""
 
 
 class FHIRAuthError(FHIRError):
@@ -56,9 +58,12 @@ class FHIRHttpClient:
     :meth:`_request` to add authorization.
     """
 
-    name: ClassVar[str] = "fhir"
+    name: str = "fhir"
     fhir_path: ClassVar[str] = ""
     """Path of the FHIR base under the server root, with a trailing slash (or empty)."""
+    hosts_staff_identity: ClassVar[bool] = False
+    """True when staff Practitioners live on this server, so bundles may reference
+    them literally (``faxfhir_core.fhir_bundle.StaffReferences``)."""
 
     def __init__(
         self,
@@ -192,9 +197,17 @@ class FHIRHttpClient:
         self._http.close()
 
 
+RETRYABLE_STATUSES = frozenset({409, 429})
+"""4xx answers that mean "try again": a concurrency conflict and rate limiting."""
+
+
+def _retryable(status: int) -> bool:
+    return status in RETRYABLE_STATUSES or status >= 500
+
+
 def raise_for_status(response: httpx.Response) -> None:
     status = response.status_code
-    if status == 429 or status >= 500:
+    if _retryable(status):
         raise FHIRUnavailableError(f"FHIR server returned {status}")
     if status >= 400:
         # The OperationOutcome can echo search values, so only the status is kept.
@@ -202,7 +215,7 @@ def raise_for_status(response: httpx.Response) -> None:
 
 
 def raise_for_entry_status(body: Mapping[str, Any]) -> None:
-    """A 200 transaction response whose entries failed: retry on 429 and 5xx, else refuse."""
+    """A 200 transaction response whose entries failed: retry on 409, 429 and 5xx, else refuse."""
     codes = []
     for entry in body.get("entry") or ():
         status = str((entry.get("response") or {}).get("status", ""))
@@ -211,6 +224,6 @@ def raise_for_entry_status(body: Mapping[str, Any]) -> None:
     failed = [code for code in codes if code >= 400]
     if not failed:
         return
-    if any(code == 429 or code >= 500 for code in failed):
+    if any(_retryable(code) for code in failed):
         raise FHIRUnavailableError(f"FHIR transaction entries returned {max(failed)}")
     raise FHIRError(f"FHIR transaction entries returned {max(failed)}")
