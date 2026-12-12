@@ -60,6 +60,8 @@ Sending the same file again is deduplicated by its SHA-256.
 | Reset to an empty demo     | `just demo-down`, then `docker volume ls` and remove the `faxfhir_*` volumes, then `just demo-init`             |
 | Kill switch for EHR writes | Write operations page in the app (supervisor), or `PUT /v1/writes/paused`                                       |
 
+Recovery procedures (failed writes, dead letters, backups, secret rotation) are in [RUNBOOK.md](RUNBOOK.md).
+
 ## Checks after a deploy
 
 - `https://app.<domain>/` redirects to Medplum's sign-in at `https://ehr.<domain>/` and back.
