@@ -11,6 +11,10 @@ byte for byte, so a retried write is a replay rather than a new request.
   entry's role, so references inside the bundle are stable too.
 * One Provenance targets every written resource and names two agents: the AI
   pipeline as a Device (with its versions) and the approving Practitioner.
+* Staff are referenced literally (``Practitioner/<id>``) when the target server is
+  also the staff identity provider (Medplum); on any other server (HAPI FHIR) the
+  reference is logical, by identifier, since that Practitioner does not exist
+  there (ADR 0020). The default is literal, so Medplum bundles are unchanged.
 * A matched patient is referenced, never rewritten. A new patient gets an id
   minted once at approval (``urn:faxfhir:patient|<uuid>``), never name plus DOB.
 * The original fax is not uploaded as a FHIR Binary (a server-assigned id with
@@ -30,6 +34,7 @@ import re
 import uuid
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from enum import StrEnum
 from typing import Any
 from urllib.parse import quote
 
@@ -53,11 +58,42 @@ DOCUMENT_SYSTEM = "urn:faxfhir:document-sha256"
 PIPELINE_SYSTEM = "urn:faxfhir:pipeline"
 APPROVAL_TAG_SYSTEM = "urn:faxfhir:approval"
 MEMBER_ID_SYSTEM_PREFIX = "urn:faxfhir:member-id:"
+STAFF_SYSTEM = "urn:faxfhir:staff-practitioner"
+"""Identifier system for staff in logical references (the identity provider's Practitioner id)."""
 
 _NAMESPACE = uuid.UUID("6f1d3c2e-8a4b-5c7d-9e0f-1a2b3c4d5e6f")
 _SLUG = re.compile(r"[^a-z0-9]+")
 _NPI = re.compile(r"^\d{10}$")
 _DIGITS = re.compile(r"\D+")
+
+
+class StaffReferences(StrEnum):
+    """How bundles point at the staff member who approved them."""
+
+    LITERAL = "literal"
+    """``Practitioner/<id>``: the target server holds staff Practitioners (Medplum)."""
+    IDENTIFIER = "identifier"
+    """Logical reference by :data:`STAFF_SYSTEM` identifier: any other server."""
+
+
+def staff_references_for(fhir: object) -> StaffReferences:
+    """Reference style for a FHIR adapter: literal only if it declares it hosts staff.
+
+    Adapters set ``hosts_staff_identity``; one that does not say is assumed to be
+    the identity provider (Medplum and its test fakes), which keeps bundles as before.
+    """
+    hosts = getattr(fhir, "hosts_staff_identity", True)
+    return StaffReferences.LITERAL if hosts else StaffReferences.IDENTIFIER
+
+
+def staff_reference(practitioner_id: str, style: StaffReferences) -> dict[str, Any]:
+    """A FHIR Reference to a staff Practitioner in the given style."""
+    if style is StaffReferences.LITERAL:
+        return {"reference": f"Practitioner/{practitioner_id}"}
+    return {
+        "type": "Practitioner",
+        "identifier": {"system": STAFF_SYSTEM, "value": practitioner_id},
+    }
 
 
 @dataclass(frozen=True, slots=True)
@@ -88,6 +124,7 @@ class ApprovalWrite:
     segments: Sequence[SegmentWrite]
     pipeline_detail: Mapping[str, str] = field(default_factory=dict)
     """Versions shown on the Device (schema, prompt, matcher). Not PHI."""
+    staff_references: StaffReferences = StaffReferences.LITERAL
 
 
 def original_document_url(public_base_url: str, document_id: uuid.UUID) -> str:
@@ -472,7 +509,7 @@ class _Builder:
                                 }
                             ]
                         },
-                        "who": {"reference": f"Practitioner/{a.approver_practitioner_id}"},
+                        "who": staff_reference(a.approver_practitioner_id, a.staff_references),
                     },
                 ],
                 "entity": [{"role": "source", "what": {"reference": document}}],

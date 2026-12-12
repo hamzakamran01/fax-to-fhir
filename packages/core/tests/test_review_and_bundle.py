@@ -306,3 +306,29 @@ def test_parse_transaction_response() -> None:
     assert outcome.created + outcome.existing == len(bundle["entry"])
     with pytest.raises(ValueError, match="shape"):
         parse_transaction_response(bundle, {"type": "transaction-response", "entry": []})
+
+
+def test_staff_reference_by_identifier_for_servers_without_staff() -> None:
+    import dataclasses
+
+    from faxfhir_core.fhir_bundle import STAFF_SYSTEM, StaffReferences
+
+    literal = build_bundle(approval())
+    logical = build_bundle(
+        dataclasses.replace(approval(), staff_references=StaffReferences.IDENTIFIER)
+    )
+    prov = by_type(logical)["Provenance"][0]["resource"]
+    assert prov["agent"][1]["who"] == {
+        "type": "Practitioner",
+        "identifier": {"system": STAFF_SYSTEM, "value": "pract-1"},
+    }
+    # Only the approver reference differs; every conditional key stays the same.
+    assert [e["request"] for e in literal["entry"]] == [e["request"] for e in logical["entry"]]
+    assert "Practitioner/pract-1" not in json.dumps(logical)
+
+
+def test_default_staff_reference_keeps_the_medplum_bundle_unchanged() -> None:
+    from faxfhir_core.fhir_bundle import StaffReferences
+
+    assert approval().staff_references is StaffReferences.LITERAL
+    assert '"reference": "Practitioner/pract-1"' in json.dumps(build_bundle(approval()))

@@ -220,3 +220,19 @@ def test_no_recipient_without_a_valid_looking_npi() -> None:
 def test_unknown_priority_is_routine() -> None:
     entries = by_type(o.build_outreach_bundle(write(without("referral.priority"))))
     assert entries["CommunicationRequest"]["resource"]["priority"] == "routine"
+
+
+def test_staff_reference_by_identifier_for_servers_without_staff() -> None:
+    import dataclasses
+
+    from faxfhir_core.fhir_bundle import STAFF_SYSTEM, StaffReferences
+
+    logical = dataclasses.replace(write(), staff_references=StaffReferences.IDENTIFIER)
+    entries = by_type(o.build_outreach_bundle(logical))
+    expected = {
+        "type": "Practitioner",
+        "identifier": {"system": STAFF_SYSTEM, "value": "pract-1"},
+    }
+    assert entries["CommunicationRequest"]["resource"]["requester"] == expected
+    assert entries["Provenance"]["resource"]["agent"][0]["who"] == expected
+    assert "Practitioner/pract-1" not in json.dumps(o.build_outreach_bundle(logical))

@@ -33,9 +33,11 @@ from faxfhir_core.fhir_bundle import (
     DOCUMENT_SYSTEM,
     LOINC_SYSTEM,
     NPI_SYSTEM,
+    StaffReferences,
     _full_url,
     _if_none_exist,
     _text,
+    staff_reference,
 )
 from faxfhir_core.review import ICD10_PATH, FinalValue
 from faxfhir_core.schemas import DocType
@@ -258,6 +260,7 @@ class OutreachWrite:
     size_bytes: int
     original_url: str
     original_sha1_b64: str
+    staff_references: StaffReferences = StaffReferences.LITERAL
 
 
 def _entry(
@@ -346,7 +349,7 @@ def build_outreach_bundle(write: OutreachWrite) -> dict[str, Any]:
         "about": [{"reference": document["fullUrl"]}],
         "payload": [{"contentString": write.letter}],
         "authoredOn": write.requested_at.isoformat(),
-        "requester": {"reference": f"Practitioner/{write.requested_by}"},
+        "requester": staff_reference(write.requested_by, write.staff_references),
         "reasonCode": [
             {
                 "coding": [{"system": MISSING_ITEM_SYSTEM, "code": item.value}],
@@ -382,7 +385,7 @@ def build_outreach_bundle(write: OutreachWrite) -> dict[str, Any]:
                         }
                     ]
                 },
-                "who": {"reference": f"Practitioner/{write.requested_by}"},
+                "who": staff_reference(write.requested_by, write.staff_references),
             }
         ],
         "entity": [{"role": "source", "what": {"reference": document["fullUrl"]}}],
