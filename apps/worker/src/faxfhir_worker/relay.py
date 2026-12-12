@@ -85,6 +85,8 @@ class RelayResult(StrEnum):
     RETRY_SCHEDULED = "retry_scheduled"
     FAILED = "failed"
     LEASE_LOST = "lease_lost"
+    UNKNOWN = "unknown"
+    """An SMS may or may not have gone out; parked for a person (confirmation relay)."""
 
 
 @dataclass(frozen=True, slots=True)

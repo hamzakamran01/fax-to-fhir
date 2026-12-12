@@ -32,6 +32,8 @@ class Permission(StrEnum):
     DOCUMENT_REASSIGN = "document:reassign"
     OUTREACH_REQUEST = "outreach:request"
     """Approve a missing-information request to the referring office (F13)."""
+    PATIENT_CONFIRM = "patient:confirm"
+    """Approve an SMS confirmation to the patient of an approved referral (F19)."""
     WRITES_PAUSE = "writes:pause"
     """Kill switch (F10)."""
     AUDIT_VIEW = "audit:view"
@@ -49,6 +51,7 @@ _COORDINATOR = frozenset(
         Permission.DOCUMENT_APPROVE,
         Permission.DOCUMENT_REJECT,
         Permission.OUTREACH_REQUEST,
+        Permission.PATIENT_CONFIRM,
     }
 )
 

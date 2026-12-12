@@ -58,6 +58,8 @@ WRITE_STATES = ("pending", "sending", "written", "failed")
 STAGE_RUN_OUTCOMES = ("succeeded", "retry_scheduled", "dead", "lease_lost")
 REJECT_REASONS = tuple(r.value for r in RejectReason)
 PRIOR_AUTH_OUTCOMES = ("approved", "partially_approved", "denied", "pended")
+CONFIRMATION_STATES = ("pending", "sending", "sent", "failed", "unknown")
+CONFIRMATION_REPLIES = ("confirmed", "wrong_number", "opted_out", "other")
 
 
 def _in(column: str, values: tuple[str, ...] | list[str]) -> str:
@@ -400,6 +402,58 @@ class PriorAuthDetermination(Base):
     linked_segment_no: Mapped[int | None] = mapped_column(Integer)
     linked_by: Mapped[str | None] = mapped_column(String(64))
     linked_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[dt.datetime] = _now()
+    updated_at: Mapped[dt.datetime] = _now()
+
+
+class PatientConfirmation(Base):
+    """Outbox row: a staff-approved SMS to the patient (F19), sent at most once.
+
+    ``phone_e164`` and ``message`` are stored, never logged. ``unknown`` means
+    the send may or may not have happened; a person resolves it (ADR 0022).
+    """
+
+    __tablename__ = "patient_confirmations"
+    __table_args__ = (
+        CheckConstraint(_in("state", CONFIRMATION_STATES), name="state"),
+        CheckConstraint("reply IS NULL OR " + _in("reply", CONFIRMATION_REPLIES), name="reply"),
+        CheckConstraint("(reply IS NULL) = (replied_at IS NULL)", name="reply_complete"),
+        CheckConstraint("state <> 'sent' OR sent_at IS NOT NULL", name="sent_complete"),
+        CheckConstraint("segment_no >= 1", name="segment_no"),
+        Index("ix_patient_confirmations_document_id", "document_id"),
+        Index("ix_patient_confirmations_phone", "phone_e164", "sent_at"),
+        Index(
+            "ix_patient_confirmations_due",
+            "next_attempt_at",
+            postgresql_where=text("state IN ('pending', 'sending')"),
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("inbound_documents.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    segment_no: Mapped[int] = mapped_column(Integer, nullable=False)
+    phone_e164: Mapped[str] = mapped_column(String(16), nullable=False)
+    message: Mapped[str] = mapped_column(Text, nullable=False)
+    template_version: Mapped[str] = mapped_column(String(8), nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False, server_default="pending")
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    max_attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="5")
+    next_attempt_at: Mapped[dt.datetime] = _now()
+    locked_by: Mapped[str | None] = mapped_column(String(128))
+    locked_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    provider: Mapped[str | None] = mapped_column(String(32))
+    provider_message_id: Mapped[str | None] = mapped_column(String(64))
+    last_error: Mapped[str | None] = mapped_column(String(128))
+    requested_by: Mapped[str] = mapped_column(String(64), nullable=False)
+    requested_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    sent_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    resolved_by: Mapped[str | None] = mapped_column(String(64))
+    reply: Mapped[str | None] = mapped_column(String(16))
+    replied_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[dt.datetime] = _now()
     updated_at: Mapped[dt.datetime] = _now()
 

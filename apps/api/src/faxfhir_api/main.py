@@ -37,6 +37,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from faxfhir_api import __doc__ as api_doc
 from faxfhir_api.auth import JWKSKeySource, Principal, TokenVerifier, require
+from faxfhir_api.confirmations import router as confirmations_router
 from faxfhir_api.ingest import (
     IngestRejectedError,
     IngestResult,
@@ -140,6 +141,7 @@ def create_app(
     app.include_router(metrics_router)
     app.include_router(outreach_router)
     app.include_router(prior_auth_router)
+    app.include_router(confirmations_router)
 
     @app.get("/healthz", tags=["ops"])
     def healthz() -> dict[str, str]:
