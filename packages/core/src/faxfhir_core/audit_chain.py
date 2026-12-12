@@ -58,6 +58,9 @@ ALLOWED_DETAIL_KEYS: frozenset[str] = frozenset(
         "resource_count",
         "fhir_server",
         "items",
+        "outcome",
+        "linked_document",
+        "linked_segment_no",
     }
 )
 """Keys that may appear in a stored ``detail``. Values must be ids, enums or counts, never PHI."""
