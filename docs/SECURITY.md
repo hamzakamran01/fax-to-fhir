@@ -52,6 +52,11 @@ Staff sign in with Medplum (OAuth authorization code with PKCE, public client `f
 - Each tool needs an RBAC permission; output leaves out OCR text, evidence and images, and patients are reduced to id, name, birth date and gender.
 - The one write tool needs an approval token bound to the user, document, items and letter, plus the person's confirmation when the client can ask; the result is a request staff still fax ([ADR 0019](adr/0019-mcp-server.md)).
 
+### Prior auth packets (F18)
+
+- Determinations are parsed from OCR words by fixed patterns, not a model, so fax text cannot steer them; unread fields stay empty.
+- Only staff with `document:review` link a determination to a referral; the system only suggests. Audit events `prior_auth.linked` and `prior_auth.unlinked` carry ids, segment numbers and the outcome code ([ADR 0021](adr/0021-prior-auth-packet.md)).
+
 ### Write safety
 
 - Only a staff approval inserts a write; no model output, job or API route other than approve can create one.
