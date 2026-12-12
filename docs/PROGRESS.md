@@ -14,6 +14,32 @@ Next:
 
 ---
 
+## 2026-12-12: HAPI FHIR as a second write target (Phase 5, task 5.1)
+
+Done:
+
+- `faxfhir_platform.fhir.http.FHIRHttpClient`: one REST client for search, transactions, error classes, logs and spans. `MedplumClient` adds client-credentials tokens, `HapiClient` an optional gateway bearer token.
+- `FAXFHIR_FHIR_TARGET` (`medplum` or `hapi`) picks the server for patient search and writes; an unknown value fails at startup.
+- Bundles reference the approving staff member by identifier (`urn:faxfhir:staff-practitioner`) when the target does not host staff; Medplum bundles are unchanged.
+- 409 Conflict is now retryable: HAPI answers it to the loser of two overlapping conditional creates.
+- Compose `hapi` profile, `just hapi-up`, `hapi-down`, `test-hapi`, `infra/scripts/wait_for.py`; ADR 0020; runbook section on switching the target.
+
+Verified:
+
+- Unit tests for both adapters and target selection (including 409, bearer token, no PHI in logs); relay integration test for the logical approver reference; full outreach and review write flows against Postgres.
+- Live HAPI 8.6.0: replay creates nothing, six racing replays create nothing, four overlapping first writes leave exactly one copy (losers get 409 and their retry replays), the matcher finds a written patient, outreach replay; stable over 5 runs.
+- Live Medplum contract tests still green after the refactor; the rebuilt worker container boots with `FAXFHIR_FHIR_TARGET=hapi` and searches HAPI over the compose network.
+
+Not done / blocked:
+
+- The 50-kill crash harness is Medplum-shaped (it pauses on the token request); HAPI's overlap behavior is covered by the live contract tests instead.
+
+Next:
+
+- 5.2 prior auth packet module.
+
+---
+
 ## 2026-12-12: README, threat model and runbook (Phase 4, task 4.5)
 
 Done:

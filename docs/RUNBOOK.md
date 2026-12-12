@@ -47,13 +47,17 @@ The switch fails closed: if the flag cannot be read, writes stay paused. Every c
 
 A write that exhausts its retries moves the document to `WRITE_FAILED`. Only the error class is stored (`last_error`), never the message.
 
-| `last_error`           | Meaning                                                              | Action                                                                                                                                                                                                                                |
-| ---------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `FHIRUnavailableError` | Transport error, timeout, 429 or 5xx: the EHR was down or overloaded | Check `medplum-server` health and logs; retry once it is healthy                                                                                                                                                                      |
-| `FHIRAuthError`        | The writer's client credentials were refused                         | Rerun `just medplum-bootstrap` (it repairs clients and policies), restart the worker, then retry                                                                                                                                      |
-| `FHIRError`            | The EHR refused the bundle (4xx), for example a validation error     | Do not retry blindly. Open an issue with the document id and bundle version; reject the document with reason if it cannot be fixed. A 412 means a conditional create matched several resources: merge the duplicates in the EHR first |
+| `last_error`           | Meaning                                                                                                            | Action                                                                                                                                                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FHIRUnavailableError` | Transport error, timeout, 409 conflict, 429 or 5xx: the EHR was down, overloaded or busy with an overlapping write | Check `medplum-server` health and logs; retry once it is healthy                                                                                                                                                                      |
+| `FHIRAuthError`        | The writer's client credentials were refused                                                                       | Rerun `just medplum-bootstrap` (it repairs clients and policies), restart the worker, then retry                                                                                                                                      |
+| `FHIRError`            | The EHR refused the bundle (4xx), for example a validation error                                                   | Do not retry blindly. Open an issue with the document id and bundle version; reject the document with reason if it cannot be fixed. A 412 means a conditional create matched several resources: merge the duplicates in the EHR first |
 
 To retry: **Write operations** page, **Retry** on the row (supervisor), or `POST /v1/documents/{id}/retry-write`. The retry reuses the approval's idempotency key and conditional creates, so a write that actually landed creates nothing new.
+
+### Switching the write target
+
+`FAXFHIR_FHIR_TARGET` in `infra/.env` picks the FHIR server for patient search and writes: `medplum` (default) or `hapi` ([ADR 0020](adr/0020-hapi-fhir-second-write-target.md)). Pause writes first, wait until **Write operations** shows no write in flight, change the value, `just up`, then resume. Writes already recorded keep the server they went to (`fhir_writes.fhir_server`). For HAPI: `just hapi-up` first; `just test-hapi` checks the write contract against it.
 
 ## 5. Stuck and dead-lettered documents
 

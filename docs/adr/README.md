@@ -21,3 +21,6 @@ Short records of significant decisions. Create one with the template [0000-templ
 | [0015](0015-exactly-once-write-original-in-own-store.md) | Exactly-once write: original fax in our own store      | accepted |
 | [0016](0016-tracing-and-cost.md)                         | Tracing masked at export, cost from a stage ledger     | accepted |
 | [0017](0017-public-demo-deploy.md)                       | Public demo on one VM behind Caddy                     | accepted |
+| [0018](0018-missing-information-outreach.md)             | Missing-information outreach from rules and a template | accepted |
+| [0019](0019-mcp-server.md)                               | MCP server as a credential-less proxy                  | accepted |
+| [0020](0020-hapi-fhir-second-write-target.md)            | HAPI FHIR as a second write target                     | accepted |
