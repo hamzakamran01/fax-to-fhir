@@ -36,7 +36,7 @@ services:
       test: ['CMD-SHELL', 'pg_isready -U ${APP_DB_USER} -d ${APP_DB_NAME}']
 
   s3:
-    image: chrislusf/seaweedfs:4.56
+    image: chrislusf/seaweedfs:4.57
     restart: unless-stopped
     entrypoint: ['/bin/sh', '-c']
     # The S3 identity file is rendered from env at start so no credential lives in git.
@@ -57,7 +57,7 @@ services:
       test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:9333/cluster/status || exit 1']
 
   s3-init:
-    image: chrislusf/seaweedfs:4.56
+    image: chrislusf/seaweedfs:4.57
     depends_on:
       s3:
         condition: service_healthy
