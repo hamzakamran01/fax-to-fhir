@@ -6,7 +6,7 @@ FaxToFHIR reads messy faxed referrals (scans, handwriting, multi-document packet
 
 > **Synthetic data only.** HIPAA-aware architecture, built and tested on synthetic data. Not a HIPAA compliant product. See [docs/SECURITY.md](docs/SECURITY.md).
 
-**Status:** Phase 0 (foundation) complete. See [docs/PLAN.md](docs/PLAN.md) and [docs/PROGRESS.md](docs/PROGRESS.md).
+**Status:** the full pipeline, the review app, exactly-once write-back, missing-information outreach, the MCP server and the ops dashboard are built and tested. The first live eval release run is pending (it needs a model API key); see [Results](#results). Roadmap: [docs/PLAN.md](docs/PLAN.md), log: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## How it works
 
@@ -17,6 +17,23 @@ fax in -> dedupe (SHA-256) -> prepare pages -> classify and split -> OCR -> extr
 ```
 
 Design principles: deterministic pipeline with bounded AI, humans own every write, exactly-once effects, FHIR standards first, model-agnostic. Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Features
+
+| Area                | What it does                                                                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Ingest              | Signed fax and email webhooks (HMAC, replay window), staff upload, SHA-256 dedupe, PDF and TIFF up to 30 pages                      |
+| Page preparation    | Split, auto-rotate, deskew, quality score, thumbnails, "needs re-fax" flag                                                          |
+| Classification      | Page types and packet splitting, so one fax with two referrals becomes two drafts                                                   |
+| Extraction          | Versioned prompts, schema-only model output, every value grounded in OCR text with a page and bounding box                          |
+| Validation          | NPI check digit and NPPES lookup, ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement       |
+| Routing             | Field confidence, reason codes, urgency from explicit text only, SLA due times                                                      |
+| Patient matching    | Precision-first matching against the EHR; possible duplicates go to a human                                                         |
+| Review app          | Queue with SLA badges and shortcuts, side-by-side evidence viewer, inline edit, approve, reject with reason, reassign (WCAG 2.1 AA) |
+| Write-back          | One FHIR transaction per approval, conditional create on every entry, Provenance, outbox relay with retries, kill switch            |
+| Missing information | Drafts a request letter and a FHIR CommunicationRequest for staff to approve and fax                                                |
+| MCP server          | Staff tools for agents over OAuth, with content-bound approval tokens for the one write tool                                        |
+| Operations          | Hash-chained audit log, OpenTelemetry tracing with PHI masking, cost per referral, ops dashboard                                    |
 
 ## Stack
 
@@ -57,10 +74,11 @@ Run `just` to list every task.
 
 ```
 apps/web        Next.js review app
-apps/api        FastAPI ingest API
+apps/api        FastAPI ingest and review API
 apps/worker     pipeline workers
-apps/mcp        MCP tool server (P1)
-packages/core   shared schemas, state machine, provider interfaces
+apps/mcp        MCP tool server for agents
+packages/core   pure domain: schemas, state machine, validators, FHIR mapping
+packages/platform  database, queue, audit, storage, FHIR client
 evals/          synthetic data generator, eval runner, reports
 infra/          docker compose, Dockerfiles, scripts
 docs/           PRD, architecture, data model, AI design, evals, security, plan, ADRs
@@ -68,11 +86,43 @@ docs/           PRD, architecture, data model, AI design, evals, security, plan,
 
 ## Documentation
 
-[PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Data model](docs/DATA_MODEL.md) · [AI design](docs/AI_DESIGN.md) · [Evals](docs/EVALS.md) · [Security](docs/SECURITY.md) · [Plan](docs/PLAN.md) · [Decisions](docs/DECISIONS.md) · [ADRs](docs/adr/)
+| Read this                                                               | For                                                    |
+| ----------------------------------------------------------------------- | ------------------------------------------------------ |
+| [PRD](docs/PRD.md)                                                      | Scope, users, requirements, acceptance targets         |
+| [Architecture](docs/ARCHITECTURE.md), [Data model](docs/DATA_MODEL.md)  | Components, state machine, FHIR mapping                |
+| [AI design](docs/AI_DESIGN.md), [Evals](docs/EVALS.md)                  | Prompts, schemas, bounded AI, how accuracy is measured |
+| [Security](docs/SECURITY.md), [Threat model](docs/THREAT_MODEL.md)      | PHI rules, RBAC, audit, STRIDE by trust boundary       |
+| [Runbook](docs/RUNBOOK.md), [Deploy](docs/DEPLOY.md)                    | Operating, recovering and deploying the stack          |
+| [Demo](docs/DEMO.md)                                                    | The 3-minute walkthrough                               |
+| [Plan](docs/PLAN.md), [Decisions](docs/DECISIONS.md), [ADRs](docs/adr/) | Roadmap and every decision with its reason             |
 
 ## Results
 
-Eval results by difficulty tier will be published here after Phase 2, including numbers below target.
+Every number below is measured on synthetic data and links to how it was measured. Numbers below target are published as they are.
+
+### System guarantees (measured)
+
+| Measure                                                | Target | Result                                                                     | How                                                                                                               |
+| ------------------------------------------------------ | ------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Duplicate resources across 50 forced worker kills      | 0      | **0** (fake target, and three runs against live Medplum 5.2.18: 150 kills) | `just crash-test`, `just crash-test-live` ([ADR 0015](docs/adr/0015-exactly-once-write-original-in-own-store.md)) |
+| Patient-match precision at the default threshold (dev) | >= 98% | **100%** (recall 94%, review rate 20%, 170 generated patients)             | `faxfhir-eval match-eval` ([ADR 0010](docs/adr/0010-patient-matching-stage.md))                                   |
+| PHI in logs and traces                                 | none   | **none found** (log and trace canary tests in CI)                          | [SECURITY.md](docs/SECURITY.md#canary-log-test-ci)                                                                |
+| Writes after the kill switch is set                    | none   | **none** (stops new writes within about 1 s)                               | Kill switch integration tests                                                                                     |
+
+### Extraction accuracy by tier (held-out split)
+
+Pending the first live release run (PLAN 2.8 and 2.9): it needs a model API key to record the smoke split and run the held-out set. The table will be filled from `evals/reports/<version>/metrics.json` without edits.
+
+| Tier                 | Documents | Critical fields exact               | Zero critical errors | Classification |
+| -------------------- | --------- | ----------------------------------- | -------------------- | -------------- |
+| `clean`              | 33        | pending                             | pending              | pending        |
+| `degraded`           | 49        | pending                             | pending              | pending        |
+| `handwritten`        | 24        | pending                             | pending              | pending        |
+| `packets_edge_cases` | 16        | pending                             | pending              | pending        |
+| `real_world_capture` | 16        | pending (owner captures, PLAN 1.11) | pending              | pending        |
+| **Target**           |           | >= 95%                              | >= 85%               | >= 97%         |
+
+How the eval works, the tiers and the CI gate: [docs/EVALS.md](docs/EVALS.md).
 
 ## Contributing and security
 

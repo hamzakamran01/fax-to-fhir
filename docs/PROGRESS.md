@@ -14,6 +14,30 @@ Next:
 
 ---
 
+## 2026-12-12: README, threat model and runbook (Phase 4, task 4.5)
+
+Done:
+
+- `docs/THREAT_MODEL.md`: assets, data flow with five trust boundaries, STRIDE per boundary with the control and the test behind each threat, four abuse cases, residual risks R1 to R6 (PR #57).
+- `docs/RUNBOOK.md`: daily checks, kill switch, failed write triage by error class, dead letters, audit verification, backup and restore order, staff access, incident procedures (PR #58).
+- README: current status, feature table, documentation map, and a results section with the measured system guarantees (0 duplicates over 200 forced kills, match precision 100% on dev, canary tests) and the per-tier extraction table left as pending.
+
+Verified:
+
+- Every runbook command and error class checked against the code (`faxfhir-db`, `faxfhir-staff`, `FHIRUnavailableError`, `FHIRAuthError`, `FHIRError`, `PUT /v1/writes/paused`); held-out tier counts computed from `evals/splits/seed-42.json`.
+- Docs-only change; CI green on each PR.
+
+Not done / blocked:
+
+- Extraction accuracy by tier needs the live release run (2.8, 2.9), which needs `OPENAI_API_KEY`.
+- Found while writing the runbook: a dead-lettered document cannot be replayed and a re-send is deduplicated (threat model R4).
+
+Next:
+
+- 4.6 demo script.
+
+---
+
 ## 2026-12-12: Ops dashboard (Phase 4, task 4.4), F15 deferred
 
 Done:
