@@ -7,6 +7,7 @@
 #   api             FastAPI ingest API                   127.0.0.1:8000
 #   worker          Pipeline worker (health only)        127.0.0.1:8001
 #   web             Next.js review app                   127.0.0.1:3100
+#   hapi (profile)  HAPI FHIR, second write target       127.0.0.1:8090
 #
 # Medplum services follow Medplum's docker-compose.full-stack.yml (medplum/medplum, main).
 
@@ -251,6 +252,9 @@ services:
       FAXFHIR_NPPES: ${FAXFHIR_NPPES:-}
       FAXFHIR_NPPES_STUB_FILE: ${FAXFHIR_NPPES_STUB_FILE:-}
       FAXFHIR_MEDPLUM_BASE_URL: http://medplum-server:8103/
+      # FHIR write target (ADR 0020): medplum (default) or hapi (`just hapi-up` first).
+      FAXFHIR_FHIR_TARGET: ${FAXFHIR_FHIR_TARGET:-medplum}
+      FAXFHIR_HAPI_BASE_URL: ${FAXFHIR_HAPI_BASE_URL:-http://hapi:8080/fhir/}
       FAXFHIR_WEB_BASE_URL: http://localhost:${WEB_PORT}/
     # Medplum client credentials, written by `just medplum-bootstrap` (gitignored).
     env_file:
@@ -360,6 +364,20 @@ services:
     restart: unless-stopped
     ports:
       - '127.0.0.1:16686:16686'
+
+  # ------------------------------------------------------------------ optional: HAPI FHIR (PLAN 5.1)
+  # Second write target (ADR 0020). `just hapi-up`, then FAXFHIR_FHIR_TARGET=hapi in
+  # infra/.env and `just up`. The image is distroless (no shell), so readiness is
+  # polled from the host instead of a container healthcheck. Data: in-memory H2,
+  # so HAPI starts empty on every start (an adapter proof, not a second EHR).
+  hapi:
+    image: hapiproject/hapi:v8.6.0-1
+    profiles: [hapi]
+    restart: unless-stopped
+    environment:
+      hapi.fhir.fhir_version: R4
+    ports:
+      - '127.0.0.1:${HAPI_PORT:-8090}:8080'
 
 volumes:
   app-postgres-data:
