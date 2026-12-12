@@ -55,6 +55,7 @@ import { DocumentPanel } from './document-panel';
 import { DocumentViewer, zoomStep } from './document-viewer';
 import { FieldPanel } from './field-panel';
 import { OutreachPanel } from './outreach-panel';
+import { DeterminationPanel, PriorAuthChecklist } from './prior-auth-panel';
 import { PatientPanel } from './patient-panel';
 import { WriteTracker } from './write-tracker';
 
@@ -168,6 +169,7 @@ export function ReviewWorkspace({
   const canEdit = reviewable && mine && can('document:review');
   const canRequestInfo = reviewable && mine && can('outreach:request');
   const [missingCount, setMissingCount] = useState(0);
+  const [priorAuthMissing, setPriorAuthMissing] = useState(0);
   const canDecide = reviewable && mine;
   const segment = detail.segments.find((s) => s.segment_no === segmentNo);
   const order = useMemo(() => reviewOrder(segment?.fields ?? []), [segment]);
@@ -594,6 +596,14 @@ export function ReviewWorkspace({
                     </span>
                   ) : null}
                 </TabsTrigger>
+                <TabsTrigger value="prior-auth">
+                  Prior auth
+                  {priorAuthMissing ? (
+                    <span className="bg-warning-subtle text-warning-foreground rounded-full px-1.5 text-[11px] leading-5 tabular-nums">
+                      {priorAuthMissing}
+                    </span>
+                  ) : null}
+                </TabsTrigger>
                 <TabsTrigger value="document">Document</TabsTrigger>
               </TabsList>
               <TabsContent value="fields" className="min-h-0 flex-1 overflow-y-auto outline-none">
@@ -630,14 +640,30 @@ export function ReviewWorkspace({
                   onCount={setMissingCount}
                 />
               </TabsContent>
+              <TabsContent
+                value="prior-auth"
+                className="min-h-0 flex-1 overflow-y-auto outline-none"
+              >
+                <PriorAuthChecklist
+                  key={`${segment.segment_no}`}
+                  documentId={detail.document_id}
+                  segmentNo={segment.segment_no}
+                  onCount={setPriorAuthMissing}
+                />
+              </TabsContent>
               <TabsContent value="document" className="min-h-0 flex-1 overflow-y-auto outline-none">
                 <DocumentPanel detail={detail} me={me} onPage={setPage} />
               </TabsContent>
             </Tabs>
           ) : (
-            <p className="text-muted-foreground p-6 text-sm">
-              No referral data was extracted from this fax.
-            </p>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <DeterminationPanel
+                documentId={detail.document_id}
+                canLink={can('document:review')}
+                me={me}
+                onPage={setPage}
+              />
+            </div>
           )}
           <footer className="border-border text-subtle-foreground flex items-center justify-between border-t px-4 py-2 text-[11px]">
             <span>
