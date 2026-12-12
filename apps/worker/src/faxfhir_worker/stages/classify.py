@@ -11,7 +11,12 @@ Routing:
 
 * At least one referral segment: ``CLASSIFIED`` and the ``extract`` job is enqueued.
 * No referral in the packet: ``NEEDS_ATTENTION`` with ``no_referral``, so a person
-  files the refill, records request or prior auth decision.
+  files the refill or records request; ``prior_auth_decision`` when the packet
+  holds payer determinations, which a person links to their referral (F18).
+
+Prior auth determinations are parsed here from the OCR words already in hand
+(:func:`faxfhir_core.prior_auth.parse_determination`, no model call) and stored
+per segment; a retry replaces the parse and keeps any staff link.
 
 Model or OCR failures raise; the runner retries and finally dead-letters the job.
 Logs carry ids, counts and token totals only.
@@ -24,11 +29,14 @@ import logging
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from faxfhir_core.prior_auth import parse_determination
 from faxfhir_core.providers import LLMProvider, ObjectStore, OCRPage, PageImage
+from faxfhir_core.schemas import DocType
 from faxfhir_core.state import DocumentState
 from faxfhir_platform.db.models import InboundDocument, Page
 from faxfhir_platform.documents import transition
 from faxfhir_platform.ocr import CachedOCR
+from faxfhir_platform.prior_auth import save_determination
 from faxfhir_platform.queue import ClaimedJob, enqueue
 from faxfhir_platform.telemetry import record_model_usage
 from faxfhir_worker.steps import classify_packet
@@ -83,6 +91,17 @@ class ClassifyStage:
             page.segment_no = packet.page_segments[page.page_no]
         session.flush()
 
+        by_page = {ocr_page.page: ocr_page for ocr_page in recognized}
+        decisions = [s for s in packet.segments if s.kind is DocType.PRIOR_AUTH_DECISION]
+        for segment in decisions:
+            determination = parse_determination([by_page[p] for p in segment.pages])
+            save_determination(
+                session,
+                document_id=doc.id,
+                segment_no=segment.number,
+                determination=determination,
+            )
+
         referrals = len(packet.referral_segments)
         log.info(
             "classified",
@@ -91,6 +110,7 @@ class ClassifyStage:
                 "pages": len(pages),
                 "segments": len(packet.segments),
                 "referral_segments": referrals,
+                "prior_auth_segments": len(decisions),
                 "input_tokens": usage.input_tokens,
                 "output_tokens": usage.output_tokens,
             },
@@ -103,7 +123,7 @@ class ClassifyStage:
                 target=DocumentState.NEEDS_ATTENTION,
                 expected_version=doc.state_version,
                 actor=ACTOR,
-                reason_code="no_referral",
+                reason_code="prior_auth_decision" if decisions else "no_referral",
             )
             return
         transition(
