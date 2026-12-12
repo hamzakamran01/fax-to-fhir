@@ -57,6 +57,7 @@ STAFF_ROLES = tuple(r.value for r in Role)
 WRITE_STATES = ("pending", "sending", "written", "failed")
 STAGE_RUN_OUTCOMES = ("succeeded", "retry_scheduled", "dead", "lease_lost")
 REJECT_REASONS = tuple(r.value for r in RejectReason)
+PRIOR_AUTH_OUTCOMES = ("approved", "partially_approved", "denied", "pended")
 
 
 def _in(column: str, values: tuple[str, ...] | list[str]) -> str:
@@ -349,6 +350,56 @@ class OutreachRequest(Base):
     written_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
     sent_by: Mapped[str | None] = mapped_column(String(64))
     sent_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[dt.datetime] = _now()
+    updated_at: Mapped[dt.datetime] = _now()
+
+
+class PriorAuthDetermination(Base):
+    """A payer determination fax segment, parsed from OCR (F18), and its staff link.
+
+    ``result`` (member name and id, with evidence) is PHI and never logged;
+    ``outcome`` repeats the outcome code for queries. Only staff set the link.
+    """
+
+    __tablename__ = "prior_auth_determinations"
+    __table_args__ = (
+        CheckConstraint(
+            "outcome IS NULL OR " + _in("outcome", PRIOR_AUTH_OUTCOMES), name="outcome"
+        ),
+        CheckConstraint("segment_no >= 1", name="segment_no"),
+        CheckConstraint(
+            "(linked_document_id IS NULL) = (linked_segment_no IS NULL)"
+            " AND (linked_document_id IS NULL) = (linked_by IS NULL)"
+            " AND (linked_document_id IS NULL) = (linked_at IS NULL)",
+            name="link_complete",
+        ),
+        CheckConstraint(
+            "linked_document_id IS NULL OR linked_document_id <> document_id",
+            name="not_self",
+        ),
+        Index(
+            "ix_prior_auth_determinations_linked",
+            "linked_document_id",
+            "linked_segment_no",
+            postgresql_where=text("linked_document_id IS NOT NULL"),
+        ),
+    )
+
+    document_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("inbound_documents.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    segment_no: Mapped[int] = mapped_column(Integer, primary_key=True)
+    parser_version: Mapped[str] = mapped_column(String(8), nullable=False)
+    result: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    outcome: Mapped[str | None] = mapped_column(String(24))
+    linked_document_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("inbound_documents.id", ondelete="SET NULL")
+    )
+    linked_segment_no: Mapped[int | None] = mapped_column(Integer)
+    linked_by: Mapped[str | None] = mapped_column(String(64))
+    linked_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[dt.datetime] = _now()
     updated_at: Mapped[dt.datetime] = _now()
 
