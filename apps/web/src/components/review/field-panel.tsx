@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input, NativeSelect } from '@/components/ui/input';
 import { Kbd } from '@/components/ui/kbd';
 import { ConfidenceMeter } from '@/components/ui/meter';
+import { checkBadge, fieldReasonLabel } from '@/lib/review/reasons';
 import { fieldStats } from '@/lib/review/summary';
 import {
   displayValue,
@@ -198,7 +199,7 @@ function FieldRow({
 }) {
   const label = FIELD_LABELS[field.path] ?? field.path;
   const value = shown(field.value);
-  const failing = field.check?.status && field.check.status !== 'pass';
+  const check = checkBadge(field.check);
   const rowRef = useRef<HTMLLIElement>(null);
   useEffect(() => {
     if (active) rowRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -267,15 +268,10 @@ function FieldRow({
         ) : null}
         {field.highlight ? (
           <Badge id={`flag-${segmentNo}-${field.path}`} tone="warning">
-            {humanize(field.reason ?? 'review')}
+            {fieldReasonLabel(field.reason)}
           </Badge>
         ) : null}
-        {failing ? (
-          <Badge tone="danger">
-            {humanize(field.check!.status!)}
-            {field.check?.code ? `: ${humanize(field.check.code).toLowerCase()}` : ''}
-          </Badge>
-        ) : null}
+        {check ? <Badge tone={check.tone}>{check.text}</Badge> : null}
         {field.edited ? (
           <span className="text-muted-foreground inline-flex items-center gap-1">
             <Badge tone="primary">
