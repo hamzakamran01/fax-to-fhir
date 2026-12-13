@@ -10,3 +10,7 @@ evals/reports/out
 coverage
 docs/PRD.md
 **/*.py
+# generated eval report data
+evals/reports/**/metrics.json
+evals/reports/**/outcomes.jsonl
+evals/reports/**/index.html
