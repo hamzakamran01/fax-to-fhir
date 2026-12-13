@@ -222,7 +222,9 @@ function FieldRow({
           type="button"
           onClick={onSelect}
           aria-pressed={active}
-          aria-describedby={field.highlight ? `flag-${segmentNo}-${field.path}` : undefined}
+          aria-describedby={
+            field.highlight && field.reason ? `flag-${segmentNo}-${field.path}` : undefined
+          }
           className="grid min-w-0 flex-1 grid-cols-[minmax(7rem,38%)_1fr] items-baseline gap-x-3 text-left outline-none focus-visible:underline"
         >
           <span className="text-muted-foreground flex items-center gap-1 text-xs">
@@ -266,7 +268,7 @@ function FieldRow({
             <ScanSearch className="size-3" aria-hidden /> No location on the page
           </span>
         ) : null}
-        {field.highlight ? (
+        {field.highlight && field.reason ? (
           <Badge id={`flag-${segmentNo}-${field.path}`} tone="warning">
             {fieldReasonLabel(field.reason)}
           </Badge>
