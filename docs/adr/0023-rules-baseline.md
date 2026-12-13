@@ -16,6 +16,7 @@ Classification (F3) and extraction (F4) are model calls. Without a model key or 
 - **Extraction**: label-anchored geometry over OCR words. A value is read to the right of its label, or below it inside the label's column (boxed forms). Labels printed in both sections (name, phone, fax) go to the nearer section anchor (date of birth or NPI). Referral letters use sentence patterns; checkbox lists use the option after a check mark.
 - It lives in `faxfhir_core.baseline` (pure, strictly typed) and `faxfhir_platform.llm.RulesProvider`. The provider reads the page images through the pipeline's cached OCR, so its words are the ones already stored, and every quoted value passes the same evidence grounding as a model's.
 - It is recorded as model `rules-v<n>` (`BASELINE_VERSION`, bumped whenever its output changes) at zero cost, so reports, traces and the dashboard show which answers came from rules.
+- It is the compose default when `FAXFHIR_LLM_PROVIDER` is unset. Before, a fresh clone defaulted to `replay` with no recordings, so every fax failed its classify stage and was dead-lettered.
 
 It is a baseline, not the product path. The model remains the intended provider, and the baseline is the number the model has to beat.
 
