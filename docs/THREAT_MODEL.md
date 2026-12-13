@@ -154,14 +154,15 @@ Each row names the threat, the control in this repo, and where it is tested.
 
 ## 5. Residual risks and follow-ups
 
-| #   | Risk                                                                                                     | Why it is accepted now                                             | Follow-up                                                                                                          |
-| --- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| R1  | Web sessions cannot be revoked server-side before their 12-hour limit (API role revocation is immediate) | Role checks on every API call close the practical gap              | Server-side session store if a real deployment needs it                                                            |
-| R2  | A model provider sees page images                                                                        | Synthetic data; Bedrock and Textract adapters exist for a BAA path | Production must use BAA-covered providers only                                                                     |
-| R3  | Local and demo volumes are not encrypted at rest                                                         | Synthetic data only                                                | KMS-backed S3 and RDS on the production path                                                                       |
-| R4  | A dead-lettered document cannot be replayed; the same file is deduped on re-send                         | Rare; operators can see it in the queue                            | Supervisor "replay from dead letter" action with an audit event ([RUNBOOK.md](RUNBOOK.md#dead-lettered-documents)) |
-| R5  | Single VM demo: no high availability, backups are manual                                                 | Demo only                                                          | Terraform module (PLAN 5.4) and managed Postgres                                                                   |
-| R6  | No rate limiting at the edge beyond Caddy defaults                                                       | Demo traffic is small; webhooks are signed                         | Per-IP limits for webhook and sign-in routes                                                                       |
+| #   | Risk                                                                                                     | Why it is accepted now                                             | Follow-up                                               |
+| --- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------- |
+| R1  | Web sessions cannot be revoked server-side before their 12-hour limit (API role revocation is immediate) | Role checks on every API call close the practical gap              | Server-side session store if a real deployment needs it |
+| R2  | A model provider sees page images                                                                        | Synthetic data; Bedrock and Textract adapters exist for a BAA path | Production must use BAA-covered providers only          |
+| R3  | Local and demo volumes are not encrypted at rest                                                         | Synthetic data only                                                | KMS-backed S3 and RDS on the production path            |
+| R5  | Single VM demo: no high availability, backups are manual                                                 | Demo only                                                          | Terraform module (PLAN 5.4) and managed Postgres        |
+| R6  | No rate limiting at the edge beyond Caddy defaults                                                       | Demo traffic is small; webhooks are signed                         | Per-IP limits for webhook and sign-in routes            |
+
+Closed: **R4** (a dead-lettered document could not be replayed, and re-sending the same file was deduplicated). Supervisors now replay it from the operations page with `pipeline:replay`. The replay is audited, runs the failed stage again and still ends in human review ([RUNBOOK](RUNBOOK.md#dead-lettered-documents)).
 
 ## 6. Review triggers
 
