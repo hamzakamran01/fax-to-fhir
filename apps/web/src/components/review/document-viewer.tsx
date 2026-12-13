@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Kbd } from '@/components/ui/kbd';
 import { Tooltip } from '@/components/ui/tooltip';
+import { boxStyle } from '@/lib/review/evidence';
 import { FIELD_LABELS, type ReviewDetail } from '@/lib/review/types';
 import type { PageBox } from '@/lib/review/workspace';
 import { humanize } from '@/lib/ui/format';
@@ -313,7 +314,6 @@ export function DocumentViewer({
               {showBoxes ? (
                 <div className="absolute inset-0" role="group" aria-label="Evidence boxes">
                   {boxes.map((b) => {
-                    const [x0, y0, x1, y1] = b.box.bbox;
                     const isActive = b.path === activePath;
                     const label = FIELD_LABELS[b.path] ?? b.path;
                     return (
@@ -326,19 +326,14 @@ export function DocumentViewer({
                         aria-pressed={isActive}
                         tabIndex={-1}
                         className={cn(
-                          'absolute rounded-[3px] transition-[box-shadow,background-color] duration-150',
+                          'absolute rounded-[3px] mix-blend-multiply transition-[box-shadow,background-color] duration-150',
                           isActive
                             ? 'border-evidence-active bg-evidence-active/15 z-10 border-2 shadow-[0_0_0_4px_color-mix(in_oklch,var(--evidence-active)_25%,transparent)]'
                             : b.highlight
                               ? 'border-evidence-flag bg-evidence-flag/15 hover:bg-evidence-flag/25 border-2'
                               : 'border-evidence/80 hover:bg-evidence/15 border',
                         )}
-                        style={{
-                          left: `${x0 * 100}%`,
-                          top: `${y0 * 100}%`,
-                          width: `${Math.max(0.4, (x1 - x0) * 100)}%`,
-                          height: `${Math.max(0.4, (y1 - y0) * 100)}%`,
-                        }}
+                        style={boxStyle(b.box.bbox)}
                       />
                     );
                   })}
@@ -346,8 +341,8 @@ export function DocumentViewer({
                     <div
                       className="bg-evidence-active pointer-events-none absolute z-20 -translate-y-full rounded-md px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-primary-foreground shadow-md"
                       style={{
-                        left: `${active.box.bbox[0] * 100}%`,
-                        top: `calc(${active.box.bbox[1] * 100}% - 4px)`,
+                        left: boxStyle(active.box.bbox).left,
+                        top: `calc(${boxStyle(active.box.bbox).top} - 4px)`,
                       }}
                       aria-hidden
                     >
