@@ -10,9 +10,11 @@ One small Linux VM runs the whole stack behind Caddy, with automatic HTTPS. Synt
 | Firewall         | Inbound 22 (your IP only), 80 and 443. Nothing else.                                                                                                |
 | A domain         | Three DNS A records to the VM: `app.<domain>`, `fhir.<domain>`, `ehr.<domain>`.                                                                     |
 | An email         | For the Let's Encrypt account.                                                                                                                      |
-| `OPENAI_API_KEY` | Optional. Without it the demo accepts faxes but stops before extraction.                                                                            |
+| `OPENAI_API_KEY` | Optional. Without it the worker drafts with the offline rules baseline (ADR 0023).                                                                  |
 
 ## First deploy
+
+On AWS, [infra/terraform/demo-vm](../infra/terraform/demo-vm/README.md) creates the VM, firewall, static IP and DNS records and prepares the host (Docker, git, just, the clone); then continue at step 3 below.
 
 On the VM, as a normal user in the `docker` group:
 
@@ -41,7 +43,7 @@ Open `https://app.<domain>/` and sign in as `demo.coordinator@example.com` or `d
 
 ## Synthetic faxes
 
-Copy a few generated documents (`just data-build` on a workstation; files under `data/docs/42/`) to the VM's `data/demo/`, then:
+Copy the sample faxes (`samples/faxes/*.pdf`) or a few generated documents (`just data-build` on a workstation; files under `data/docs/42/`) to the VM's `data/demo/`, then:
 
 ```sh
 just demo-seed     # sends every PDF and TIFF in data/demo/ through the signed fax webhook

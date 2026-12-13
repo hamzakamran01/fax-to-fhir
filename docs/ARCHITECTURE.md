@@ -97,13 +97,16 @@ stateDiagram-v2
   EXTRACTED --> DEAD_LETTER
   WRITTEN --> [*]
   REJECTED --> [*]
-  DEAD_LETTER --> [*]
+  DEAD_LETTER --> RECEIVED: supervisor replay
+  DEAD_LETTER --> PREPARED: supervisor replay
+  DEAD_LETTER --> CLASSIFIED: supervisor replay
+  DEAD_LETTER --> EXTRACTED: supervisor replay
 ```
 
 Rules:
 
 - Only `APPROVED` (or a retry from `WRITE_FAILED`) reaches `WRITING`. A test asserts no other path exists.
-- `DEAD_LETTER` is added to the PRD's list to satisfy the reliability requirement (poison documents never loop).
+- `DEAD_LETTER` is added to the PRD's list to satisfy the reliability requirement (poison documents never loop). A supervisor replay returns it to the state it left, so the failed stage runs again and the result still goes to review ([RUNBOOK](RUNBOOK.md#dead-lettered-documents)).
 - Matching is its own read-only stage between validate and route ([ADR 0010](adr/0010-patient-matching-stage.md)); there is no separate `MATCHED` state, the document stays `VALIDATED`.
 
 ## 4. A fax from receipt to FHIR write

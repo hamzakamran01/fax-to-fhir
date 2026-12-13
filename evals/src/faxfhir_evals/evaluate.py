@@ -123,8 +123,8 @@ def _live_items(options: RunOptions) -> tuple[list[DocumentTruth], list[Document
 
     entries = select(read_manifest(options.dataset_dir), options.split, release=options.release)
     entries = entries[: options.limit]
-    llm = build_llm_provider(options.env)
     ocr = build_ocr_provider(options.env, InMemoryObjectStore())
+    llm = build_llm_provider(options.env, ocr=ocr)
     truths: list[DocumentTruth] = []
     runs: list[DocumentRun] = []
     for entry in entries:

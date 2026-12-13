@@ -6,7 +6,15 @@ FaxToFHIR reads messy faxed referrals (scans, handwriting, multi-document packet
 
 > **Synthetic data only.** HIPAA-aware architecture, built and tested on synthetic data. Not a HIPAA compliant product. See [docs/SECURITY.md](docs/SECURITY.md).
 
-**Status:** the full pipeline, the review app, exactly-once write-back, missing-information outreach, the MCP server and the ops dashboard are built and tested. The first live eval release run is pending (it needs a model API key); see [Results](#results). Roadmap: [docs/PLAN.md](docs/PLAN.md), log: [docs/PROGRESS.md](docs/PROGRESS.md).
+**Status:** the full pipeline, the review app, exactly-once write-back, missing-information outreach, the MCP server and the ops dashboard are built and tested. The offline rules baseline is measured end to end; the model release run is pending (it needs a model API key). See [Results](#results). Roadmap: [docs/PLAN.md](docs/PLAN.md), log: [docs/PROGRESS.md](docs/PROGRESS.md).
+
+## Screenshots
+
+| Evidence for every field                                                                                   | Written once, with Provenance                                                                                                                                                                                                               |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![A referral letter with each extracted field boxed on the page](docs/images/review-evidence.png)          | ![The write tracker after approval: 11 FHIR resources written](docs/images/written.png)                                                                                                                                                     |
+| **Replay after an outage**                                                                                 |                                                                                                                                                                                                                                             |
+| ![A dead-lettered document on the operations page with a Replay button](docs/images/operations-replay.png) | Synthetic data, offline rules baseline. The first two come from the scripted walkthrough (`just demo-walkthrough`, [apps/demo](apps/demo/README.md)); the replay shot follows a simulated model outage that exhausted the classify retries. |
 
 ## How it works
 
@@ -66,6 +74,19 @@ just check     # lint, type check, tests
 | Medplum admin UI | http://localhost:3000         |
 | Medplum FHIR API | http://localhost:8103/fhir/R4 |
 
+### Try it without a model key
+
+With no key set, the worker uses the offline rules baseline (OCR plus deterministic rules, [ADR 0023](docs/adr/0023-rules-baseline.md)), so the whole path works on a fresh clone: fax in, draft with evidence, review, approve, FHIR write. It is weaker than a vision model (see [Results](#results)), so most referrals arrive flagged for attention.
+
+```bash
+just up
+just medplum-bootstrap
+FAXFHIR_DEMO_PASSWORD=<16+ characters> just demo-staff
+uv run faxfhir-fax-sim samples/faxes/*.pdf   # needs FAXFHIR_WEBHOOK_SECRETS from infra/.env
+```
+
+Sign in at http://localhost:3100 as `demo.coordinator@example.com`. To use a model, set `FAXFHIR_LLM_PROVIDER=openai`, `OPENAI_API_KEY` and `FAXFHIR_OPENAI_MODEL` in `infra/.env` (or the Bedrock variables) and restart the worker.
+
 Medplum seeds a local admin account on first start (`admin@example.com` / `medplum_admin`). Change it before exposing the stack anywhere.
 
 Run `just` to list every task.
@@ -111,16 +132,29 @@ Every number below is measured on synthetic data and links to how it was measure
 
 ### Extraction accuracy by tier (held-out split)
 
-Pending the first live release run (PLAN 2.8 and 2.9): it needs a model API key to record the smoke split and run the held-out set. The table will be filled from `evals/reports/<version>/metrics.json` without edits.
+**Rules baseline, no model** ([report](evals/reports/rules-v2/README.md)): the pipeline with OCR plus deterministic rules in place of the model. It runs without an API key and is the floor the model must beat.
 
-| Tier                 | Documents | Critical fields exact               | Zero critical errors | Classification |
-| -------------------- | --------- | ----------------------------------- | -------------------- | -------------- |
-| `clean`              | 33        | pending                             | pending              | pending        |
-| `degraded`           | 49        | pending                             | pending              | pending        |
-| `handwritten`        | 24        | pending                             | pending              | pending        |
-| `packets_edge_cases` | 16        | pending                             | pending              | pending        |
-| `real_world_capture` | 16        | pending (owner captures, PLAN 1.11) | pending              | pending        |
-| **Target**           |           | >= 95%                              | >= 85%               | >= 97%         |
+| Tier                 | Documents | Critical fields exact | Zero critical errors | Classification |
+| -------------------- | --------- | --------------------- | -------------------- | -------------- |
+| `clean`              | 33        | 96.0%                 | 75.8%                | 100%           |
+| `degraded`           | 49        | 75.9%                 | 38.8%                | 95.4%          |
+| `handwritten`        | 12        | 30.6%                 | 0%                   | 100%           |
+| `packets_edge_cases` | 16        | 72.2%                 | 43.8%                | 100%           |
+| **All**              | 110       | 76.5%                 | 46.4%                | 98.1%          |
+| **Target**           |           | >= 95%                | >= 85%               | >= 97%         |
+
+Silent critical errors: 0. Every wrong or missing critical field was routed to a person. Tier counts differ from the plan because Synthea is not yet pinned and the owner-captured `real_world_capture` tier is not rendered (see the report).
+
+**Vision model:** pending the first live release run (PLAN 2.8 and 2.9). It needs a model API key and will be published next to the baseline under its own version.
+
+### Measured and not yet measured
+
+| Measured                                                                                           | Not yet measured                                                    |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Rules baseline accuracy on dev and held-out, per tier ([report](evals/reports/rules-v2/README.md)) | Vision model accuracy: needs a model key (PLAN 2.8, 2.9)            |
+| Zero silent critical errors: every wrong critical field was routed to a person                     | Physical handwritten and phone-captured faxes (PLAN 1.11)           |
+| Exactly-once writes under 150 forced worker kills against live Medplum                             | Load beyond a single worker; a real EHR other than Medplum and HAPI |
+| Patient-match precision on generated duplicates                                                    | Reviewer time saved per referral (needs real users)                 |
 
 How the eval works, the tiers and the CI gate: [docs/EVALS.md](docs/EVALS.md).
 

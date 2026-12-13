@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import io
 import json
+import subprocess
 
 import boto3
 import pytest
@@ -13,8 +14,14 @@ from botocore.stub import Stubber
 
 from faxfhir_core.providers import OCRPage, OCRProvider, OCRWord
 from faxfhir_platform.ocr import CachedOCR, TesseractOCR, TextractOCR, build_ocr_provider
+from faxfhir_platform.ocr import tesseract as tesseract_module
 from faxfhir_platform.ocr.cache import page_from_json, page_to_json
-from faxfhir_platform.ocr.tesseract import TesseractError, parse_tsv, parse_version
+from faxfhir_platform.ocr.tesseract import (
+    TesseractError,
+    TesseractSettings,
+    parse_tsv,
+    parse_version,
+)
 from faxfhir_platform.ocr.textract import API_VERSION, words_from_blocks
 from faxfhir_platform.storage import InMemoryObjectStore
 
@@ -219,3 +226,20 @@ def test_factory_defaults_to_local_and_rejects_unknown() -> None:
     )
     with pytest.raises(ValueError, match="FAXFHIR_OCR_PROVIDER"):
         build_ocr_provider({"FAXFHIR_OCR_PROVIDER": "magic"}, store)
+
+
+def test_tesseract_runs_single_threaded_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    """OpenMP oversubscription turned 1-second pages into timeouts; one thread per run."""
+    seen: dict[str, object] = {}
+
+    def fake_run(argv: list[str], **kwargs: object) -> subprocess.CompletedProcess[bytes]:
+        seen.update(kwargs)
+        return subprocess.CompletedProcess(argv, 0, stdout=b"tesseract 5.3.4", stderr=b"")
+
+    monkeypatch.setattr(tesseract_module.shutil, "which", lambda _: "/usr/bin/tesseract")
+    monkeypatch.setattr(tesseract_module.subprocess, "run", fake_run)
+    assert TesseractOCR().version == "5.3.4"
+    env = seen["env"]
+    assert isinstance(env, dict)
+    assert env["OMP_THREAD_LIMIT"] == "1"
+    assert TesseractOCR(TesseractSettings(threads=2))._env()["OMP_THREAD_LIMIT"] == "2"

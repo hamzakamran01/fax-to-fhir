@@ -1,5 +1,6 @@
 import { ShieldAlert } from 'lucide-react';
 import type { Metadata } from 'next';
+import { type StuckDocument, StuckDocuments } from '@/components/operations/stuck-documents';
 import { type FailedWrite, WritesConsole } from '@/components/operations/writes-console';
 import { AppShell, PageHeader, type WritesSummary } from '@/components/shell/app-shell';
 import { apiGet, type Me, requireSession } from '@/lib/auth/server';
@@ -22,10 +23,14 @@ export default async function OperationsPage() {
     );
   }
   const canOperate = me.permissions.includes('writes:pause');
-  const [writes, failed] = await Promise.all([
+  const canReplay = me.permissions.includes('pipeline:replay');
+  const [writes, failed, stuck] = await Promise.all([
     apiGet<WritesSummary>(session, '/v1/writes'),
     canOperate
       ? apiGet<{ items: FailedWrite[] }>(session, '/v1/writes/failed').then((r) => r.items)
+      : Promise.resolve(null),
+    canReplay
+      ? apiGet<{ items: StuckDocument[] }>(session, '/v1/pipeline/stuck').then((r) => r.items)
       : Promise.resolve(null),
   ]);
   return (
@@ -33,7 +38,7 @@ export default async function OperationsPage() {
       <div className="mx-auto flex max-w-[1100px] flex-col gap-6 px-6 py-6 lg:px-8">
         <PageHeader
           title="Write operations"
-          description="The outbox between human approval and the EHR: kill switch, throughput and failures."
+          description="The outbox between human approval and the EHR: kill switch, throughput and failures, and documents stuck in the pipeline."
         />
         <WritesConsole
           paused={writes.paused}
@@ -42,6 +47,7 @@ export default async function OperationsPage() {
           canOperate={canOperate}
           now={requestTime()}
         />
+        {stuck ? <StuckDocuments items={stuck} now={requestTime()} /> : null}
       </div>
     </AppShell>
   );

@@ -1,0 +1,14 @@
+{
+  "name": "@faxfhir/demo",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Scripted demo walkthrough: drives the review app and captures screenshots and a silent video.",
+  "scripts": {
+    "walkthrough": "node walkthrough.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

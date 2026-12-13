@@ -1,6 +1,7 @@
 """LLM adapters for :class:`faxfhir_core.providers.LLMProvider` (ADR 0005).
 
-``FAXFHIR_LLM_PROVIDER`` selects ``openai``, ``bedrock`` or ``replay``.
+``FAXFHIR_LLM_PROVIDER`` selects ``openai``, ``bedrock``, ``replay`` or ``rules`` (the
+deterministic baseline, ADR 0023; it needs the pipeline's OCR provider).
 ``FAXFHIR_LLM_RECORD_DIR`` wraps a live provider so every answer is recorded;
 ``replay`` reads from the same directory and never touches the network.
 """
@@ -10,7 +11,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from pathlib import Path
 
-from faxfhir_core.providers import LLMProvider
+from faxfhir_core.providers import LLMProvider, OCRProvider
 from faxfhir_platform.llm.bedrock_provider import BedrockProvider
 from faxfhir_platform.llm.common import LLMError, LLMOutputError, LLMRefusalError, Pricing
 from faxfhir_platform.llm.openai_provider import OpenAIProvider
@@ -20,6 +21,7 @@ from faxfhir_platform.llm.replay import (
     ReplayMissError,
     ReplayProvider,
 )
+from faxfhir_platform.llm.rules_provider import RulesProvider
 
 __all__ = [
     "BedrockProvider",
@@ -32,10 +34,11 @@ __all__ = [
     "RecordingProvider",
     "ReplayMissError",
     "ReplayProvider",
+    "RulesProvider",
     "build_llm_provider",
 ]
 
-PROVIDERS = ("openai", "bedrock", "replay")
+PROVIDERS = ("openai", "bedrock", "replay", "rules")
 
 
 def _pricing(env: Mapping[str, str]) -> Pricing:
@@ -45,8 +48,11 @@ def _pricing(env: Mapping[str, str]) -> Pricing:
     )
 
 
-def build_llm_provider(env: Mapping[str, str]) -> LLMProvider:
-    """Build the configured provider. Missing model names or unknown providers fail fast."""
+def build_llm_provider(env: Mapping[str, str], *, ocr: OCRProvider | None = None) -> LLMProvider:
+    """Build the configured provider. Missing model names or unknown providers fail fast.
+
+    ``ocr`` is the pipeline's (cached) OCR; only the ``rules`` baseline uses it.
+    """
     choice = env.get("FAXFHIR_LLM_PROVIDER", "replay").strip().lower() or "replay"
     record_dir = env.get("FAXFHIR_LLM_RECORD_DIR", "").strip()
     if choice == "replay":
@@ -55,7 +61,11 @@ def build_llm_provider(env: Mapping[str, str]) -> LLMProvider:
         return ReplayProvider(DirectoryRecordingStore(Path(record_dir)))
 
     live: LLMProvider
-    if choice == "openai":
+    if choice == "rules":
+        if ocr is None:
+            raise ValueError("the rules baseline needs the pipeline's OCR provider")
+        live = RulesProvider(ocr)
+    elif choice == "openai":
         live = OpenAIProvider(
             model=env.get("FAXFHIR_OPENAI_MODEL", ""),
             api_key=env.get("OPENAI_API_KEY") or None,

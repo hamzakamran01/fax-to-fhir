@@ -31,6 +31,7 @@ import { Kbd } from '@/components/ui/kbd';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip } from '@/components/ui/tooltip';
 import { dueLabel, type Priority, type SlaStatus } from '@/lib/queue/types';
+import { summarizeReasons } from '@/lib/review/reasons';
 import { approvalSummary } from '@/lib/review/summary';
 import {
   displayValue,
@@ -519,9 +520,9 @@ export function ReviewWorkspace({
       {detail.reasons.length && reviewable ? (
         <div className="bg-warning-subtle/60 border-border text-warning-foreground flex flex-wrap items-center gap-2 border-b px-5 py-2 text-xs">
           <span className="font-semibold">Why this needs attention:</span>
-          {detail.reasons.map((r) => (
+          {summarizeReasons(detail.reasons).map((r) => (
             <Badge key={r} tone="warning" className="bg-surface/60">
-              {humanize(r)}
+              {r}
             </Badge>
           ))}
         </div>

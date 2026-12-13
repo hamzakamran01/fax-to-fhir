@@ -33,6 +33,8 @@ CONVENTIONAL = re.compile(
 )
 SKIP_SUFFIXES = (".lock", "pnpm-lock.yaml")
 EM_DASH_EXEMPT = ("docs/PRD.md",)
+# Eval outcomes quote OCR output verbatim; the writing rule is for prose, not data.
+EM_DASH_EXEMPT_SUFFIXES = ("/outcomes.jsonl",)
 
 
 def check_files(paths: list[str]) -> list[str]:
@@ -50,7 +52,11 @@ def check_files(paths: list[str]) -> list[str]:
             continue
         if path != "infra/scripts/repo_guard.py" and AI_ATTRIBUTION.search(text):
             errors.append(f"{path}: contains an AI attribution line")
-        if EM_DASH in text and path not in EM_DASH_EXEMPT:
+        if (
+            EM_DASH in text
+            and path not in EM_DASH_EXEMPT
+            and not path.endswith(EM_DASH_EXEMPT_SUFFIXES)
+        ):
             line = next(i for i, ln in enumerate(text.splitlines(), 1) if EM_DASH in ln)
             errors.append(f"{path}:{line}: em dash found (writing rule: never use em dashes)")
         if CANARY in text and path not in CANARY_ALLOWED and "/tests/" not in path:

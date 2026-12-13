@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input, NativeSelect } from '@/components/ui/input';
 import { Kbd } from '@/components/ui/kbd';
 import { ConfidenceMeter } from '@/components/ui/meter';
+import { checkBadge, fieldReasonLabel } from '@/lib/review/reasons';
 import { fieldStats } from '@/lib/review/summary';
 import {
   displayValue,
@@ -198,7 +199,7 @@ function FieldRow({
 }) {
   const label = FIELD_LABELS[field.path] ?? field.path;
   const value = shown(field.value);
-  const failing = field.check?.status && field.check.status !== 'pass';
+  const check = checkBadge(field.check);
   const rowRef = useRef<HTMLLIElement>(null);
   useEffect(() => {
     if (active) rowRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -221,7 +222,9 @@ function FieldRow({
           type="button"
           onClick={onSelect}
           aria-pressed={active}
-          aria-describedby={field.highlight ? `flag-${segmentNo}-${field.path}` : undefined}
+          aria-describedby={
+            field.highlight && field.reason ? `flag-${segmentNo}-${field.path}` : undefined
+          }
           className="grid min-w-0 flex-1 grid-cols-[minmax(7rem,38%)_1fr] items-baseline gap-x-3 text-left outline-none focus-visible:underline"
         >
           <span className="text-muted-foreground flex items-center gap-1 text-xs">
@@ -259,23 +262,20 @@ function FieldRow({
         ) : null}
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-0 text-xs">
-        {field.confidence !== null ? <ConfidenceMeter value={field.confidence} /> : null}
+        {field.confidence !== null && !field.edited ? (
+          <ConfidenceMeter value={field.confidence} />
+        ) : null}
         {field.evidence.length === 0 && field.value !== null && !field.edited ? (
           <span className="text-subtle-foreground inline-flex items-center gap-1">
             <ScanSearch className="size-3" aria-hidden /> No location on the page
           </span>
         ) : null}
-        {field.highlight ? (
+        {field.highlight && field.reason ? (
           <Badge id={`flag-${segmentNo}-${field.path}`} tone="warning">
-            {humanize(field.reason ?? 'review')}
+            {fieldReasonLabel(field.reason)}
           </Badge>
         ) : null}
-        {failing ? (
-          <Badge tone="danger">
-            {humanize(field.check!.status!)}
-            {field.check?.code ? `: ${humanize(field.check.code).toLowerCase()}` : ''}
-          </Badge>
-        ) : null}
+        {check ? <Badge tone={check.tone}>{check.text}</Badge> : null}
         {field.edited ? (
           <span className="text-muted-foreground inline-flex items-center gap-1">
             <Badge tone="primary">

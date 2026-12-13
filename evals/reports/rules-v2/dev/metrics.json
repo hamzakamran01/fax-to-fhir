@@ -1,0 +1,2087 @@
+{
+ "by_tier": {
+  "clean": {
+   "all_fields": {
+    "hits": 992,
+    "rate": 0.9594,
+    "total": 1034
+   },
+   "calibration": [
+    {
+     "high": 0.5,
+     "hits": 9,
+     "low": 0.0,
+     "rate": 0.2571,
+     "total": 35
+    },
+    {
+     "high": 0.7,
+     "hits": 150,
+     "low": 0.5,
+     "rate": 0.9934,
+     "total": 151
+    },
+    {
+     "high": 0.8,
+     "hits": 154,
+     "low": 0.7,
+     "rate": 0.9747,
+     "total": 158
+    },
+    {
+     "high": 0.9,
+     "hits": 607,
+     "low": 0.8,
+     "rate": 0.9951,
+     "total": 610
+    },
+    {
+     "high": 0.95,
+     "hits": 0,
+     "low": 0.9,
+     "rate": null,
+     "total": 0
+    },
+    {
+     "high": 1.0,
+     "hits": 0,
+     "low": 0.95,
+     "rate": null,
+     "total": 0
+    }
+   ],
+   "classification": {
+    "hits": 61,
+    "rate": 1.0,
+    "total": 61
+   },
+   "cost_usd": {
+    "per_referral": 0.0,
+    "total": 0.0
+   },
+   "critical_fields": {
+    "hits": 269,
+    "rate": 0.9539,
+    "total": 282
+   },
+   "documents": 47,
+   "failed": 0,
+   "fields": {
+    "coverage.group_number": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    },
+    "coverage.member_id": {
+     "exact": {
+      "hits": 40,
+      "rate": 0.8511,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 3,
+     "normalized": {
+      "hits": 40,
+      "rate": 0.8511,
+      "total": 47
+     }
+    },
+    "coverage.payer_name": {
+     "exact": {
+      "hits": 42,
+      "rate": 0.8936,
+      "total": 47
+     },
+     "hallucinated": 2,
+     "missed": 3,
+     "normalized": {
+      "hits": 42,
+      "rate": 0.8936,
+      "total": 47
+     }
+    },
+    "patient.address.city": {
+     "exact": {
+      "hits": 46,
+      "rate": 0.9787,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 1,
+     "normalized": {
+      "hits": 46,
+      "rate": 0.9787,
+      "total": 47
+     }
+    },
+    "patient.address.line": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    },
+    "patient.address.postal_code": {
+     "exact": {
+      "hits": 39,
+      "rate": 0.8298,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 8,
+     "normalized": {
+      "hits": 39,
+      "rate": 0.8298,
+      "total": 47
+     }
+    },
+    "patient.address.state": {
+     "exact": {
+      "hits": 46,
+      "rate": 0.9787,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 1,
+     "normalized": {
+      "hits": 46,
+      "rate": 0.9787,
+      "total": 47
+     }
+    },
+    "patient.birth_date": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    },
+    "patient.family_name": {
+     "exact": {
+      "hits": 46,
+      "rate": 0.9787,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 46,
+      "rate": 0.9787,
+      "total": 47
+     }
+    },
+    "patient.given_name": {
+     "exact": {
+      "hits": 44,
+      "rate": 0.9362,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 44,
+      "rate": 0.9362,
+      "total": 47
+     }
+    },
+    "patient.phone": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    },
+    "patient.sex": {
+     "exact": {
+      "hits": 40,
+      "rate": 0.8511,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 7,
+     "normalized": {
+      "hits": 40,
+      "rate": 0.8511,
+      "total": 47
+     }
+    },
+    "referral.priority": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    },
+    "referral.reason_icd10": {
+     "exact": {
+      "hits": 41,
+      "rate": 0.8723,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 5,
+     "normalized": {
+      "hits": 41,
+      "rate": 0.8723,
+      "total": 47
+     }
+    },
+    "referral.reason_text": {
+     "exact": {
+      "hits": 45,
+      "rate": 0.9574,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 45,
+      "rate": 0.9574,
+      "total": 47
+     }
+    },
+    "referral.service": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    },
+    "referral.specialty": {
+     "exact": {
+      "hits": 46,
+      "rate": 0.9787,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 46,
+      "rate": 0.9787,
+      "total": 47
+     }
+    },
+    "referrer.fax": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    },
+    "referrer.name": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    },
+    "referrer.npi": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    },
+    "referrer.phone": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    },
+    "referrer.practice": {
+     "exact": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 47,
+      "rate": 1.0,
+      "total": 47
+     }
+    }
+   },
+   "latency_ms": {
+    "p50": 1069.087,
+    "p95": 2445.3973
+   },
+   "match": {
+    "false_existing": 0,
+    "missed_existing": 3,
+    "precision": 1.0,
+    "recall": 0.9189,
+    "review": 8,
+    "true_existing": 34,
+    "true_new": 5
+   },
+   "needs_attention": {
+    "hits": 45,
+    "rate": 0.9574,
+    "total": 47
+   },
+   "silent_critical_errors": 0,
+   "split": {
+    "hits": 47,
+    "rate": 1.0,
+    "total": 47
+   },
+   "zero_critical_error": {
+    "hits": 36,
+    "rate": 0.766,
+    "total": 47
+   }
+  },
+  "degraded": {
+   "all_fields": {
+    "hits": 1292,
+    "rate": 0.8271,
+    "total": 1562
+   },
+   "calibration": [
+    {
+     "high": 0.5,
+     "hits": 37,
+     "low": 0.0,
+     "rate": 0.1644,
+     "total": 225
+    },
+    {
+     "high": 0.7,
+     "hits": 186,
+     "low": 0.5,
+     "rate": 0.93,
+     "total": 200
+    },
+    {
+     "high": 0.8,
+     "hits": 283,
+     "low": 0.7,
+     "rate": 0.9309,
+     "total": 304
+    },
+    {
+     "high": 0.9,
+     "hits": 705,
+     "low": 0.8,
+     "rate": 0.9846,
+     "total": 716
+    },
+    {
+     "high": 0.95,
+     "hits": 0,
+     "low": 0.9,
+     "rate": null,
+     "total": 0
+    },
+    {
+     "high": 1.0,
+     "hits": 0,
+     "low": 0.95,
+     "rate": null,
+     "total": 0
+    }
+   ],
+   "classification": {
+    "hits": 95,
+    "rate": 1.0,
+    "total": 95
+   },
+   "cost_usd": {
+    "per_referral": 0.0,
+    "total": 0.0
+   },
+   "critical_fields": {
+    "hits": 365,
+    "rate": 0.8568,
+    "total": 426
+   },
+   "documents": 71,
+   "failed": 0,
+   "fields": {
+    "coverage.group_number": {
+     "exact": {
+      "hits": 52,
+      "rate": 0.7324,
+      "total": 71
+     },
+     "hallucinated": 7,
+     "missed": 1,
+     "normalized": {
+      "hits": 55,
+      "rate": 0.7746,
+      "total": 71
+     }
+    },
+    "coverage.member_id": {
+     "exact": {
+      "hits": 53,
+      "rate": 0.7465,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 8,
+     "normalized": {
+      "hits": 53,
+      "rate": 0.7465,
+      "total": 71
+     }
+    },
+    "coverage.payer_name": {
+     "exact": {
+      "hits": 55,
+      "rate": 0.7746,
+      "total": 71
+     },
+     "hallucinated": 2,
+     "missed": 3,
+     "normalized": {
+      "hits": 58,
+      "rate": 0.8169,
+      "total": 71
+     }
+    },
+    "patient.address.city": {
+     "exact": {
+      "hits": 61,
+      "rate": 0.8592,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 6,
+     "normalized": {
+      "hits": 62,
+      "rate": 0.8732,
+      "total": 71
+     }
+    },
+    "patient.address.line": {
+     "exact": {
+      "hits": 53,
+      "rate": 0.7465,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 5,
+     "normalized": {
+      "hits": 53,
+      "rate": 0.7465,
+      "total": 71
+     }
+    },
+    "patient.address.postal_code": {
+     "exact": {
+      "hits": 57,
+      "rate": 0.8028,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 13,
+     "normalized": {
+      "hits": 57,
+      "rate": 0.8028,
+      "total": 71
+     }
+    },
+    "patient.address.state": {
+     "exact": {
+      "hits": 60,
+      "rate": 0.8451,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 7,
+     "normalized": {
+      "hits": 60,
+      "rate": 0.8451,
+      "total": 71
+     }
+    },
+    "patient.birth_date": {
+     "exact": {
+      "hits": 67,
+      "rate": 0.9437,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 3,
+     "normalized": {
+      "hits": 67,
+      "rate": 0.9437,
+      "total": 71
+     }
+    },
+    "patient.family_name": {
+     "exact": {
+      "hits": 63,
+      "rate": 0.8873,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 2,
+     "normalized": {
+      "hits": 63,
+      "rate": 0.8873,
+      "total": 71
+     }
+    },
+    "patient.given_name": {
+     "exact": {
+      "hits": 65,
+      "rate": 0.9155,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 3,
+     "normalized": {
+      "hits": 65,
+      "rate": 0.9155,
+      "total": 71
+     }
+    },
+    "patient.phone": {
+     "exact": {
+      "hits": 63,
+      "rate": 0.8873,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 5,
+     "normalized": {
+      "hits": 63,
+      "rate": 0.8873,
+      "total": 71
+     }
+    },
+    "patient.sex": {
+     "exact": {
+      "hits": 50,
+      "rate": 0.7042,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 21,
+     "normalized": {
+      "hits": 50,
+      "rate": 0.7042,
+      "total": 71
+     }
+    },
+    "referral.priority": {
+     "exact": {
+      "hits": 60,
+      "rate": 0.8451,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 11,
+     "normalized": {
+      "hits": 60,
+      "rate": 0.8451,
+      "total": 71
+     }
+    },
+    "referral.reason_icd10": {
+     "exact": {
+      "hits": 41,
+      "rate": 0.5775,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 29,
+     "normalized": {
+      "hits": 41,
+      "rate": 0.5775,
+      "total": 71
+     }
+    },
+    "referral.reason_text": {
+     "exact": {
+      "hits": 53,
+      "rate": 0.7465,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 7,
+     "normalized": {
+      "hits": 54,
+      "rate": 0.7606,
+      "total": 71
+     }
+    },
+    "referral.service": {
+     "exact": {
+      "hits": 61,
+      "rate": 0.8592,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 63,
+      "rate": 0.8873,
+      "total": 71
+     }
+    },
+    "referral.specialty": {
+     "exact": {
+      "hits": 55,
+      "rate": 0.7746,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 6,
+     "normalized": {
+      "hits": 55,
+      "rate": 0.7746,
+      "total": 71
+     }
+    },
+    "referrer.fax": {
+     "exact": {
+      "hits": 64,
+      "rate": 0.9014,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 64,
+      "rate": 0.9014,
+      "total": 71
+     }
+    },
+    "referrer.name": {
+     "exact": {
+      "hits": 62,
+      "rate": 0.8732,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 63,
+      "rate": 0.8873,
+      "total": 71
+     }
+    },
+    "referrer.npi": {
+     "exact": {
+      "hits": 63,
+      "rate": 0.8873,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 6,
+     "normalized": {
+      "hits": 63,
+      "rate": 0.8873,
+      "total": 71
+     }
+    },
+    "referrer.phone": {
+     "exact": {
+      "hits": 58,
+      "rate": 0.8169,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 9,
+     "normalized": {
+      "hits": 58,
+      "rate": 0.8169,
+      "total": 71
+     }
+    },
+    "referrer.practice": {
+     "exact": {
+      "hits": 65,
+      "rate": 0.9155,
+      "total": 71
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 65,
+      "rate": 0.9155,
+      "total": 71
+     }
+    }
+   },
+   "latency_ms": {
+    "p50": 1369.5856,
+    "p95": 2976.2324
+   },
+   "match": {
+    "false_existing": 0,
+    "missed_existing": 23,
+    "precision": 1.0,
+    "recall": 0.623,
+    "review": 19,
+    "true_existing": 38,
+    "true_new": 7
+   },
+   "needs_attention": {
+    "hits": 70,
+    "rate": 0.9859,
+    "total": 71
+   },
+   "silent_critical_errors": 0,
+   "split": {
+    "hits": 71,
+    "rate": 1.0,
+    "total": 71
+   },
+   "zero_critical_error": {
+    "hits": 33,
+    "rate": 0.4648,
+    "total": 71
+   }
+  },
+  "handwritten": {
+   "all_fields": {
+    "hits": 117,
+    "rate": 0.2955,
+    "total": 396
+   },
+   "calibration": [
+    {
+     "high": 0.5,
+     "hits": 22,
+     "low": 0.0,
+     "rate": 0.0902,
+     "total": 244
+    },
+    {
+     "high": 0.7,
+     "hits": 29,
+     "low": 0.5,
+     "rate": 0.5,
+     "total": 58
+    },
+    {
+     "high": 0.8,
+     "hits": 36,
+     "low": 0.7,
+     "rate": 0.8182,
+     "total": 44
+    },
+    {
+     "high": 0.9,
+     "hits": 19,
+     "low": 0.8,
+     "rate": 0.8636,
+     "total": 22
+    },
+    {
+     "high": 0.95,
+     "hits": 0,
+     "low": 0.9,
+     "rate": null,
+     "total": 0
+    },
+    {
+     "high": 1.0,
+     "hits": 0,
+     "low": 0.95,
+     "rate": null,
+     "total": 0
+    }
+   ],
+   "classification": {
+    "hits": 28,
+    "rate": 1.0,
+    "total": 28
+   },
+   "cost_usd": {
+    "per_referral": 0.0,
+    "total": 0.0
+   },
+   "critical_fields": {
+    "hits": 28,
+    "rate": 0.2593,
+    "total": 108
+   },
+   "documents": 18,
+   "failed": 0,
+   "fields": {
+    "coverage.group_number": {
+     "exact": {
+      "hits": 5,
+      "rate": 0.2778,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 3,
+     "normalized": {
+      "hits": 5,
+      "rate": 0.2778,
+      "total": 18
+     }
+    },
+    "coverage.member_id": {
+     "exact": {
+      "hits": 1,
+      "rate": 0.0556,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 1,
+      "rate": 0.0556,
+      "total": 18
+     }
+    },
+    "coverage.payer_name": {
+     "exact": {
+      "hits": 4,
+      "rate": 0.2222,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 2,
+     "normalized": {
+      "hits": 5,
+      "rate": 0.2778,
+      "total": 18
+     }
+    },
+    "patient.address.city": {
+     "exact": {
+      "hits": 7,
+      "rate": 0.3889,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 6,
+     "normalized": {
+      "hits": 7,
+      "rate": 0.3889,
+      "total": 18
+     }
+    },
+    "patient.address.line": {
+     "exact": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     }
+    },
+    "patient.address.postal_code": {
+     "exact": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 10,
+     "normalized": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     }
+    },
+    "patient.address.state": {
+     "exact": {
+      "hits": 7,
+      "rate": 0.3889,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 6,
+     "normalized": {
+      "hits": 7,
+      "rate": 0.3889,
+      "total": 18
+     }
+    },
+    "patient.birth_date": {
+     "exact": {
+      "hits": 8,
+      "rate": 0.4444,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 6,
+     "normalized": {
+      "hits": 8,
+      "rate": 0.4444,
+      "total": 18
+     }
+    },
+    "patient.family_name": {
+     "exact": {
+      "hits": 7,
+      "rate": 0.3889,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 7,
+      "rate": 0.3889,
+      "total": 18
+     }
+    },
+    "patient.given_name": {
+     "exact": {
+      "hits": 8,
+      "rate": 0.4444,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 2,
+     "normalized": {
+      "hits": 8,
+      "rate": 0.4444,
+      "total": 18
+     }
+    },
+    "patient.phone": {
+     "exact": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 13,
+     "normalized": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     }
+    },
+    "patient.sex": {
+     "exact": {
+      "hits": 8,
+      "rate": 0.4444,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 10,
+     "normalized": {
+      "hits": 8,
+      "rate": 0.4444,
+      "total": 18
+     }
+    },
+    "referral.priority": {
+     "exact": {
+      "hits": 11,
+      "rate": 0.6111,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 7,
+     "normalized": {
+      "hits": 11,
+      "rate": 0.6111,
+      "total": 18
+     }
+    },
+    "referral.reason_icd10": {
+     "exact": {
+      "hits": 1,
+      "rate": 0.0556,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 14,
+     "normalized": {
+      "hits": 1,
+      "rate": 0.0556,
+      "total": 18
+     }
+    },
+    "referral.reason_text": {
+     "exact": {
+      "hits": 2,
+      "rate": 0.1111,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     }
+    },
+    "referral.service": {
+     "exact": {
+      "hits": 12,
+      "rate": 0.6667,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 12,
+      "rate": 0.6667,
+      "total": 18
+     }
+    },
+    "referral.specialty": {
+     "exact": {
+      "hits": 9,
+      "rate": 0.5,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 10,
+      "rate": 0.5556,
+      "total": 18
+     }
+    },
+    "referrer.fax": {
+     "exact": {
+      "hits": 4,
+      "rate": 0.2222,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 12,
+     "normalized": {
+      "hits": 4,
+      "rate": 0.2222,
+      "total": 18
+     }
+    },
+    "referrer.name": {
+     "exact": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     }
+    },
+    "referrer.npi": {
+     "exact": {
+      "hits": 1,
+      "rate": 0.0556,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 11,
+     "normalized": {
+      "hits": 1,
+      "rate": 0.0556,
+      "total": 18
+     }
+    },
+    "referrer.phone": {
+     "exact": {
+      "hits": 4,
+      "rate": 0.2222,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 11,
+     "normalized": {
+      "hits": 4,
+      "rate": 0.2222,
+      "total": 18
+     }
+    },
+    "referrer.practice": {
+     "exact": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     },
+     "hallucinated": 0,
+     "missed": 0,
+     "normalized": {
+      "hits": 3,
+      "rate": 0.1667,
+      "total": 18
+     }
+    }
+   },
+   "latency_ms": {
+    "p50": 1579.2201,
+    "p95": 4272.8665
+   },
+   "match": {
+    "false_existing": 0,
+    "missed_existing": 11,
+    "precision": null,
+    "recall": 0.0,
+    "review": 9,
+    "true_existing": 0,
+    "true_new": 6
+   },
+   "needs_attention": {
+    "hits": 18,
+    "rate": 1.0,
+    "total": 18
+   },
+   "silent_critical_errors": 0,
+   "split": {
+    "hits": 18,
+    "rate": 1.0,
+    "total": 18
+   },
+   "zero_critical_error": {
+    "hits": 0,
+    "rate": 0.0,
+    "total": 18
+   }
+  },
+  "packets_edge_cases": {
+   "all_fields": {
+    "hits": 325,
+    "rate": 0.7035,
+    "total": 462
+   },
+   "calibration": [
+    {
+     "high": 0.5,
+     "hits": 15,
+     "low": 0.0,
+     "rate": 0.2083,
+     "total": 72
+    },
+    {
+     "high": 0.7,
+     "hits": 7,
+     "low": 0.5,
+     "rate": 0.7,
+     "total": 10
+    },
+    {
+     "high": 0.8,
+     "hits": 70,
+     "low": 0.7,
+     "rate": 0.9333,
+     "total": 75
+    },
+    {
+     "high": 0.9,
+     "hits": 200,
+     "low": 0.8,
+     "rate": 0.9217,
+     "total": 217
+    },
+    {
+     "high": 0.95,
+     "hits": 0,
+     "low": 0.9,
+     "rate": null,
+     "total": 0
+    },
+    {
+     "high": 1.0,
+     "hits": 0,
+     "low": 0.95,
+     "rate": null,
+     "total": 0
+    }
+   ],
+   "classification": {
+    "hits": 36,
+    "rate": 1.0,
+    "total": 36
+   },
+   "cost_usd": {
+    "per_referral": 0.0,
+    "total": 0.0
+   },
+   "critical_fields": {
+    "hits": 88,
+    "rate": 0.6984,
+    "total": 126
+   },
+   "documents": 24,
+   "failed": 0,
+   "fields": {
+    "coverage.group_number": {
+     "exact": {
+      "hits": 15,
+      "rate": 0.7143,
+      "total": 21
+     },
+     "hallucinated": 2,
+     "missed": 4,
+     "normalized": {
+      "hits": 16,
+      "rate": 0.7619,
+      "total": 21
+     }
+    },
+    "coverage.member_id": {
+     "exact": {
+      "hits": 9,
+      "rate": 0.4286,
+      "total": 21
+     },
+     "hallucinated": 1,
+     "missed": 7,
+     "normalized": {
+      "hits": 10,
+      "rate": 0.4762,
+      "total": 21
+     }
+    },
+    "coverage.payer_name": {
+     "exact": {
+      "hits": 16,
+      "rate": 0.7619,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 2,
+     "normalized": {
+      "hits": 16,
+      "rate": 0.7619,
+      "total": 21
+     }
+    },
+    "patient.address.city": {
+     "exact": {
+      "hits": 13,
+      "rate": 0.619,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 13,
+      "rate": 0.619,
+      "total": 21
+     }
+    },
+    "patient.address.line": {
+     "exact": {
+      "hits": 12,
+      "rate": 0.5714,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 7,
+     "normalized": {
+      "hits": 12,
+      "rate": 0.5714,
+      "total": 21
+     }
+    },
+    "patient.address.postal_code": {
+     "exact": {
+      "hits": 15,
+      "rate": 0.7143,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 15,
+      "rate": 0.7143,
+      "total": 21
+     }
+    },
+    "patient.address.state": {
+     "exact": {
+      "hits": 11,
+      "rate": 0.5238,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 10,
+     "normalized": {
+      "hits": 11,
+      "rate": 0.5238,
+      "total": 21
+     }
+    },
+    "patient.birth_date": {
+     "exact": {
+      "hits": 15,
+      "rate": 0.7143,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 15,
+      "rate": 0.7143,
+      "total": 21
+     }
+    },
+    "patient.family_name": {
+     "exact": {
+      "hits": 17,
+      "rate": 0.8095,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 3,
+     "normalized": {
+      "hits": 17,
+      "rate": 0.8095,
+      "total": 21
+     }
+    },
+    "patient.given_name": {
+     "exact": {
+      "hits": 15,
+      "rate": 0.7143,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 3,
+     "normalized": {
+      "hits": 15,
+      "rate": 0.7143,
+      "total": 21
+     }
+    },
+    "patient.phone": {
+     "exact": {
+      "hits": 17,
+      "rate": 0.8095,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 3,
+     "normalized": {
+      "hits": 17,
+      "rate": 0.8095,
+      "total": 21
+     }
+    },
+    "patient.sex": {
+     "exact": {
+      "hits": 16,
+      "rate": 0.7619,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 5,
+     "normalized": {
+      "hits": 16,
+      "rate": 0.7619,
+      "total": 21
+     }
+    },
+    "referral.priority": {
+     "exact": {
+      "hits": 15,
+      "rate": 0.7143,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 6,
+     "normalized": {
+      "hits": 15,
+      "rate": 0.7143,
+      "total": 21
+     }
+    },
+    "referral.reason_icd10": {
+     "exact": {
+      "hits": 9,
+      "rate": 0.4286,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 9,
+     "normalized": {
+      "hits": 9,
+      "rate": 0.4286,
+      "total": 21
+     }
+    },
+    "referral.reason_text": {
+     "exact": {
+      "hits": 11,
+      "rate": 0.5238,
+      "total": 21
+     },
+     "hallucinated": 1,
+     "missed": 3,
+     "normalized": {
+      "hits": 12,
+      "rate": 0.5714,
+      "total": 21
+     }
+    },
+    "referral.service": {
+     "exact": {
+      "hits": 15,
+      "rate": 0.7143,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 17,
+      "rate": 0.8095,
+      "total": 21
+     }
+    },
+    "referral.specialty": {
+     "exact": {
+      "hits": 11,
+      "rate": 0.5238,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 3,
+     "normalized": {
+      "hits": 11,
+      "rate": 0.5238,
+      "total": 21
+     }
+    },
+    "referrer.fax": {
+     "exact": {
+      "hits": 17,
+      "rate": 0.8095,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 17,
+      "rate": 0.8095,
+      "total": 21
+     }
+    },
+    "referrer.name": {
+     "exact": {
+      "hits": 16,
+      "rate": 0.7619,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 4,
+     "normalized": {
+      "hits": 16,
+      "rate": 0.7619,
+      "total": 21
+     }
+    },
+    "referrer.npi": {
+     "exact": {
+      "hits": 19,
+      "rate": 0.9048,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 2,
+     "normalized": {
+      "hits": 19,
+      "rate": 0.9048,
+      "total": 21
+     }
+    },
+    "referrer.phone": {
+     "exact": {
+      "hits": 17,
+      "rate": 0.8095,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 2,
+     "normalized": {
+      "hits": 17,
+      "rate": 0.8095,
+      "total": 21
+     }
+    },
+    "referrer.practice": {
+     "exact": {
+      "hits": 18,
+      "rate": 0.8571,
+      "total": 21
+     },
+     "hallucinated": 0,
+     "missed": 2,
+     "normalized": {
+      "hits": 19,
+      "rate": 0.9048,
+      "total": 21
+     }
+    }
+   },
+   "latency_ms": {
+    "p50": 1205.7017,
+    "p95": 3292.9056
+   },
+   "match": {
+    "false_existing": 0,
+    "missed_existing": 20,
+    "precision": null,
+    "recall": 0.0,
+    "review": 12,
+    "true_existing": 0,
+    "true_new": 0
+   },
+   "needs_attention": {
+    "hits": 24,
+    "rate": 1.0,
+    "total": 24
+   },
+   "silent_critical_errors": 0,
+   "split": {
+    "hits": 22,
+    "rate": 0.9167,
+    "total": 24
+   },
+   "zero_critical_error": {
+    "hits": 11,
+    "rate": 0.4583,
+    "total": 24
+   }
+  }
+ },
+ "format": "1",
+ "headline": {
+  "classification_accuracy": 1.0,
+  "critical_field_accuracy": 0.7962,
+  "failed_documents": 0.0,
+  "field_accuracy": 0.7892,
+  "match_precision": 1.0,
+  "match_recall": 0.5581,
+  "silent_critical_errors": 0.0,
+  "split_accuracy": 0.9875,
+  "zero_critical_error_rate": 0.5
+ },
+ "overall": {
+  "all_fields": {
+   "hits": 2726,
+   "rate": 0.7892,
+   "total": 3454
+  },
+  "calibration": [
+   {
+    "high": 0.5,
+    "hits": 83,
+    "low": 0.0,
+    "rate": 0.1441,
+    "total": 576
+   },
+   {
+    "high": 0.7,
+    "hits": 372,
+    "low": 0.5,
+    "rate": 0.8878,
+    "total": 419
+   },
+   {
+    "high": 0.8,
+    "hits": 543,
+    "low": 0.7,
+    "rate": 0.9346,
+    "total": 581
+   },
+   {
+    "high": 0.9,
+    "hits": 1531,
+    "low": 0.8,
+    "rate": 0.9783,
+    "total": 1565
+   },
+   {
+    "high": 0.95,
+    "hits": 0,
+    "low": 0.9,
+    "rate": null,
+    "total": 0
+   },
+   {
+    "high": 1.0,
+    "hits": 0,
+    "low": 0.95,
+    "rate": null,
+    "total": 0
+   }
+  ],
+  "classification": {
+   "hits": 220,
+   "rate": 1.0,
+   "total": 220
+  },
+  "cost_usd": {
+   "per_referral": 0.0,
+   "total": 0.0
+  },
+  "critical_fields": {
+   "hits": 750,
+   "rate": 0.7962,
+   "total": 942
+  },
+  "documents": 160,
+  "failed": 0,
+  "fields": {
+   "coverage.group_number": {
+    "exact": {
+     "hits": 119,
+     "rate": 0.758,
+     "total": 157
+    },
+    "hallucinated": 9,
+    "missed": 8,
+    "normalized": {
+     "hits": 123,
+     "rate": 0.7834,
+     "total": 157
+    }
+   },
+   "coverage.member_id": {
+    "exact": {
+     "hits": 103,
+     "rate": 0.6561,
+     "total": 157
+    },
+    "hallucinated": 1,
+    "missed": 22,
+    "normalized": {
+     "hits": 104,
+     "rate": 0.6624,
+     "total": 157
+    }
+   },
+   "coverage.payer_name": {
+    "exact": {
+     "hits": 117,
+     "rate": 0.7452,
+     "total": 157
+    },
+    "hallucinated": 4,
+    "missed": 10,
+    "normalized": {
+     "hits": 121,
+     "rate": 0.7707,
+     "total": 157
+    }
+   },
+   "patient.address.city": {
+    "exact": {
+     "hits": 127,
+     "rate": 0.8089,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 17,
+    "normalized": {
+     "hits": 128,
+     "rate": 0.8153,
+     "total": 157
+    }
+   },
+   "patient.address.line": {
+    "exact": {
+     "hits": 115,
+     "rate": 0.7325,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 12,
+    "normalized": {
+     "hits": 115,
+     "rate": 0.7325,
+     "total": 157
+    }
+   },
+   "patient.address.postal_code": {
+    "exact": {
+     "hits": 114,
+     "rate": 0.7261,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 35,
+    "normalized": {
+     "hits": 114,
+     "rate": 0.7261,
+     "total": 157
+    }
+   },
+   "patient.address.state": {
+    "exact": {
+     "hits": 124,
+     "rate": 0.7898,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 24,
+    "normalized": {
+     "hits": 124,
+     "rate": 0.7898,
+     "total": 157
+    }
+   },
+   "patient.birth_date": {
+    "exact": {
+     "hits": 137,
+     "rate": 0.8726,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 13,
+    "normalized": {
+     "hits": 137,
+     "rate": 0.8726,
+     "total": 157
+    }
+   },
+   "patient.family_name": {
+    "exact": {
+     "hits": 133,
+     "rate": 0.8471,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 5,
+    "normalized": {
+     "hits": 133,
+     "rate": 0.8471,
+     "total": 157
+    }
+   },
+   "patient.given_name": {
+    "exact": {
+     "hits": 132,
+     "rate": 0.8408,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 8,
+    "normalized": {
+     "hits": 132,
+     "rate": 0.8408,
+     "total": 157
+    }
+   },
+   "patient.phone": {
+    "exact": {
+     "hits": 130,
+     "rate": 0.828,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 21,
+    "normalized": {
+     "hits": 130,
+     "rate": 0.828,
+     "total": 157
+    }
+   },
+   "patient.sex": {
+    "exact": {
+     "hits": 114,
+     "rate": 0.7261,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 43,
+    "normalized": {
+     "hits": 114,
+     "rate": 0.7261,
+     "total": 157
+    }
+   },
+   "referral.priority": {
+    "exact": {
+     "hits": 133,
+     "rate": 0.8471,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 24,
+    "normalized": {
+     "hits": 133,
+     "rate": 0.8471,
+     "total": 157
+    }
+   },
+   "referral.reason_icd10": {
+    "exact": {
+     "hits": 92,
+     "rate": 0.586,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 57,
+    "normalized": {
+     "hits": 92,
+     "rate": 0.586,
+     "total": 157
+    }
+   },
+   "referral.reason_text": {
+    "exact": {
+     "hits": 111,
+     "rate": 0.707,
+     "total": 157
+    },
+    "hallucinated": 1,
+    "missed": 10,
+    "normalized": {
+     "hits": 114,
+     "rate": 0.7261,
+     "total": 157
+    }
+   },
+   "referral.service": {
+    "exact": {
+     "hits": 135,
+     "rate": 0.8599,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 8,
+    "normalized": {
+     "hits": 139,
+     "rate": 0.8854,
+     "total": 157
+    }
+   },
+   "referral.specialty": {
+    "exact": {
+     "hits": 121,
+     "rate": 0.7707,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 9,
+    "normalized": {
+     "hits": 122,
+     "rate": 0.7771,
+     "total": 157
+    }
+   },
+   "referrer.fax": {
+    "exact": {
+     "hits": 132,
+     "rate": 0.8408,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 20,
+    "normalized": {
+     "hits": 132,
+     "rate": 0.8408,
+     "total": 157
+    }
+   },
+   "referrer.name": {
+    "exact": {
+     "hits": 128,
+     "rate": 0.8153,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 8,
+    "normalized": {
+     "hits": 129,
+     "rate": 0.8217,
+     "total": 157
+    }
+   },
+   "referrer.npi": {
+    "exact": {
+     "hits": 130,
+     "rate": 0.828,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 19,
+    "normalized": {
+     "hits": 130,
+     "rate": 0.828,
+     "total": 157
+    }
+   },
+   "referrer.phone": {
+    "exact": {
+     "hits": 126,
+     "rate": 0.8025,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 22,
+    "normalized": {
+     "hits": 126,
+     "rate": 0.8025,
+     "total": 157
+    }
+   },
+   "referrer.practice": {
+    "exact": {
+     "hits": 133,
+     "rate": 0.8471,
+     "total": 157
+    },
+    "hallucinated": 0,
+    "missed": 6,
+    "normalized": {
+     "hits": 134,
+     "rate": 0.8535,
+     "total": 157
+    }
+   }
+  },
+  "latency_ms": {
+   "p50": 1219.5152,
+   "p95": 3292.9056
+  },
+  "match": {
+   "false_existing": 0,
+   "missed_existing": 57,
+   "precision": 1.0,
+   "recall": 0.5581,
+   "review": 48,
+   "true_existing": 72,
+   "true_new": 18
+  },
+  "needs_attention": {
+   "hits": 157,
+   "rate": 0.9812,
+   "total": 160
+  },
+  "silent_critical_errors": 0,
+  "split": {
+   "hits": 158,
+   "rate": 0.9875,
+   "total": 160
+  },
+  "zero_critical_error": {
+   "hits": 80,
+   "rate": 0.5,
+   "total": 160
+  }
+ },
+ "run": {
+  "documents": 160,
+  "git_sha": "local",
+  "mode": "live",
+  "prompts": [
+   "classify_page/v1",
+   "extract_referral/v1"
+  ],
+  "schema_version": "0.1.0",
+  "split": "dev"
+ },
+ "stage_latency_ms": {
+  "classify": {
+   "p50": 3.9782,
+   "p95": 7.7991
+  },
+  "extract": {
+   "p50": 135.8952,
+   "p95": 204.0718
+  },
+  "match": {
+   "p50": 0.6457,
+   "p95": 0.9893
+  },
+  "ocr": {
+   "p50": 677.1697,
+   "p95": 1530.8683
+  },
+  "prepare": {
+   "p50": 390.0296,
+   "p95": 1265.153
+  },
+  "route": {
+   "p50": 0.1173,
+   "p95": 0.1729
+  },
+  "validate": {
+   "p50": 2.6357,
+   "p95": 3.9955
+  }
+ }
+}

@@ -47,6 +47,11 @@ medplum-bootstrap:
     uv run faxfhir-medplum-bootstrap
     {{compose}} up -d --wait worker api web mcp
 
+# Scripted demo walkthrough (PLAN 6.6): screenshots and a silent video of the demo path.
+# Needs the stack running and demo staff; FAXFHIR_DEMO_PASSWORD in your shell. Optional document id.
+demo-walkthrough *args:
+    pnpm --filter @faxfhir/demo walkthrough {{args}}
+
 # Demo staff (coordinator and supervisor) with roles; password from FAXFHIR_DEMO_PASSWORD in your shell
 demo-staff:
     {{compose}} exec -e FAXFHIR_DEMO_PASSWORD -e MEDPLUM_ADMIN_PASSWORD api faxfhir-demo staff

@@ -8,6 +8,7 @@ logged except counts and durations.
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -33,6 +34,11 @@ class TesseractSettings:
     page_segmentation_mode: int = 3
     """3 is fully automatic layout analysis, right for mixed fax layouts."""
     timeout_seconds: float = 60.0
+    threads: int = 1
+    """OpenMP threads per run (``OMP_THREAD_LIMIT``). Tesseract's default uses every
+    core per page; with several pages in flight the threads oversubscribe the CPU
+    and a 1-second page can take over a minute. One thread per run, with
+    parallelism across pages, is the engine's documented recommendation."""
 
 
 def parse_tsv(tsv: str) -> list[OCRWord]:
@@ -136,6 +142,9 @@ class TesseractOCR:
         )
         return OCRPage(page=page, words=parse_tsv(tsv), engine=ENGINE, engine_version=self.version)
 
+    def _env(self) -> dict[str, str]:
+        return {**os.environ, "OMP_THREAD_LIMIT": str(max(1, self._settings.threads))}
+
     def _run(self, args: Sequence[str], *, stdin: bytes) -> str:
         binary = shutil.which(self._settings.binary)
         if binary is None:
@@ -145,6 +154,7 @@ class TesseractOCR:
                 [binary, *args],
                 input=stdin,
                 capture_output=True,
+                env=self._env(),
                 timeout=self._settings.timeout_seconds,
                 check=False,
             )

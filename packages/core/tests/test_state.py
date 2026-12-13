@@ -1,5 +1,6 @@
 from faxfhir_core.state import (
     ALLOWED_TRANSITIONS,
+    REPLAYABLE_STATES,
     TERMINAL_STATES,
     DocumentState,
     is_allowed_transition,
@@ -32,8 +33,12 @@ def test_no_path_skips_human_approval() -> None:
 
 
 def test_terminal_states() -> None:
-    assert {
-        DocumentState.WRITTEN,
-        DocumentState.REJECTED,
-        DocumentState.DEAD_LETTER,
-    } == TERMINAL_STATES
+    assert {DocumentState.WRITTEN, DocumentState.REJECTED} == TERMINAL_STATES
+
+
+def test_dead_letter_replays_only_into_the_pipeline() -> None:
+    """A replay re-runs a stage; it must never skip review or reach a write."""
+    targets = ALLOWED_TRANSITIONS[DocumentState.DEAD_LETTER]
+    assert targets <= REPLAYABLE_STATES
+    for state in targets:
+        assert DocumentState.DEAD_LETTER in ALLOWED_TRANSITIONS[state]

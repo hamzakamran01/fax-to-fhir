@@ -21,8 +21,12 @@ def test_admin_cannot_review_or_approve(permission: Permission) -> None:
     assert not has_permission(Role.ADMIN, permission)
 
 
-def test_only_supervisors_pause_writes_and_reassign() -> None:
-    for permission in (Permission.WRITES_PAUSE, Permission.DOCUMENT_REASSIGN):
+def test_only_supervisors_pause_writes_reassign_and_replay() -> None:
+    for permission in (
+        Permission.WRITES_PAUSE,
+        Permission.DOCUMENT_REASSIGN,
+        Permission.PIPELINE_REPLAY,
+    ):
         holders = {r for r in Role if has_permission(r, permission)}
         assert holders == {Role.SUPERVISOR}
 

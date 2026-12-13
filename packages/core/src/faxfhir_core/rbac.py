@@ -36,6 +36,8 @@ class Permission(StrEnum):
     """Approve an SMS confirmation to the patient of an approved referral (F19)."""
     WRITES_PAUSE = "writes:pause"
     """Kill switch (F10)."""
+    PIPELINE_REPLAY = "pipeline:replay"
+    """See documents stuck after their last retry and run the failed stage again (R4)."""
     AUDIT_VIEW = "audit:view"
     METRICS_VIEW = "metrics:view"
     """Pipeline latency, cost per referral and write latency (F12). Counts and money only."""
@@ -62,6 +64,7 @@ ROLE_PERMISSIONS: MappingProxyType[Role, frozenset[Permission]] = MappingProxyTy
         | {
             Permission.DOCUMENT_REASSIGN,
             Permission.WRITES_PAUSE,
+            Permission.PIPELINE_REPLAY,
             Permission.AUDIT_VIEW,
             Permission.METRICS_VIEW,
         },

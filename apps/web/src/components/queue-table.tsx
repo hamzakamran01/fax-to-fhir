@@ -11,7 +11,8 @@ import { Dialog, DialogBody, DialogContent } from '@/components/ui/dialog';
 import { Kbd } from '@/components/ui/kbd';
 import { Tooltip } from '@/components/ui/tooltip';
 import { dueLabel, type QueueItem } from '@/lib/queue/types';
-import { humanize, initials, relativeTime, shortDateTime } from '@/lib/ui/format';
+import { reasonText } from '@/lib/review/reasons';
+import { initials, relativeTime, shortDateTime } from '@/lib/ui/format';
 import { cn } from '@/lib/utils';
 
 export const SHORTCUTS: ReadonlyArray<[string[], string]> = [
@@ -320,7 +321,7 @@ export function QueueTable({
                         {item.highlight_count > 0
                           ? `${item.highlight_count} ${item.highlight_count === 1 ? 'field' : 'fields'} to check`
                           : 'No flagged fields'}
-                        {item.attention_reason ? ` · ${humanize(item.attention_reason)}` : ''}
+                        {item.attention_reason ? ` · ${reasonText(item.attention_reason)}` : ''}
                       </div>
                     </td>
                     <td className="py-3 pr-3 align-top text-xs whitespace-nowrap">

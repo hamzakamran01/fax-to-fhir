@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (gitignored) and fill in.
+region          = "us-east-1"
+domain          = "demo.example.org"
+ssh_public_key  = "ssh-ed25519 AAAA... you@laptop"
+ssh_cidr        = "203.0.113.7/32" # your IP only
+route53_zone_id = ""               # set to create app., fhir. and ehr. records
+git_ref         = "main"

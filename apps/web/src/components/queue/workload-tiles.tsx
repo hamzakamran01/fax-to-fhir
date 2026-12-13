@@ -49,7 +49,9 @@ function Tile({
       <span className="min-w-0">
         <span className="text-muted-foreground block text-xs font-medium">{label}</span>
         <span className="block text-2xl leading-tight font-semibold tabular-nums">{value}</span>
-        <span className="text-subtle-foreground block truncate text-[11px]">{hint}</span>
+        <span className="text-subtle-foreground block truncate text-[11px]" title={hint}>
+          {hint}
+        </span>
       </span>
     </Link>
   );
@@ -88,7 +90,7 @@ export function WorkloadTiles({
         href="/queue?state=NEEDS_ATTENTION"
         label="Needs attention"
         value={counts.NEEDS_ATTENTION}
-        hint="Duplicates, poor pages, gaps"
+        hint="Flagged by the checks"
         icon={<TriangleAlert aria-hidden />}
         tone={counts.NEEDS_ATTENTION > 0 ? 'warning' : 'neutral'}
         active={active === 'state=NEEDS_ATTENTION'}
