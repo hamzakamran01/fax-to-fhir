@@ -262,7 +262,9 @@ function FieldRow({
         ) : null}
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-0 text-xs">
-        {field.confidence !== null ? <ConfidenceMeter value={field.confidence} /> : null}
+        {field.confidence !== null && !field.edited ? (
+          <ConfidenceMeter value={field.confidence} />
+        ) : null}
         {field.evidence.length === 0 && field.value !== null && !field.edited ? (
           <span className="text-subtle-foreground inline-flex items-center gap-1">
             <ScanSearch className="size-3" aria-hidden /> No location on the page
