@@ -132,15 +132,15 @@ Every number below is measured on synthetic data and links to how it was measure
 
 ### Extraction accuracy by tier (held-out split)
 
-**Rules baseline, no model** ([report](evals/reports/rules-v1/README.md)): the pipeline with OCR plus deterministic rules in place of the model. It runs without an API key and is the floor the model must beat.
+**Rules baseline, no model** ([report](evals/reports/rules-v2/README.md)): the pipeline with OCR plus deterministic rules in place of the model. It runs without an API key and is the floor the model must beat.
 
 | Tier                 | Documents | Critical fields exact | Zero critical errors | Classification |
 | -------------------- | --------- | --------------------- | -------------------- | -------------- |
 | `clean`              | 33        | 96.0%                 | 75.8%                | 100%           |
 | `degraded`           | 49        | 75.9%                 | 38.8%                | 95.4%          |
-| `handwritten`        | 12        | 29.2%                 | 0%                   | 100%           |
-| `packets_edge_cases` | 16        | 71.1%                 | 37.5%                | 100%           |
-| **All**              | 110       | 76.2%                 | 45.5%                | 98.1%          |
+| `handwritten`        | 12        | 30.6%                 | 0%                   | 100%           |
+| `packets_edge_cases` | 16        | 72.2%                 | 43.8%                | 100%           |
+| **All**              | 110       | 76.5%                 | 46.4%                | 98.1%          |
 | **Target**           |           | >= 95%                | >= 85%               | >= 97%         |
 
 Silent critical errors: 0. Every wrong or missing critical field was routed to a person. Tier counts differ from the plan because Synthea is not yet pinned and the owner-captured `real_world_capture` tier is not rendered (see the report).
@@ -151,7 +151,7 @@ Silent critical errors: 0. Every wrong or missing critical field was routed to a
 
 | Measured                                                                                           | Not yet measured                                                    |
 | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Rules baseline accuracy on dev and held-out, per tier ([report](evals/reports/rules-v1/README.md)) | Vision model accuracy: needs a model key (PLAN 2.8, 2.9)            |
+| Rules baseline accuracy on dev and held-out, per tier ([report](evals/reports/rules-v2/README.md)) | Vision model accuracy: needs a model key (PLAN 2.8, 2.9)            |
 | Zero silent critical errors: every wrong critical field was routed to a person                     | Physical handwritten and phone-captured faxes (PLAN 1.11)           |
 | Exactly-once writes under 150 forced worker kills against live Medplum                             | Load beyond a single worker; a real EHR other than Medplum and HAPI |
 | Patient-match precision on generated duplicates                                                    | Reviewer time saved per referral (needs real users)                 |
