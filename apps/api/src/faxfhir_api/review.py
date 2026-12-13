@@ -14,6 +14,9 @@
     GET  /v1/writes                         kill switch state and write counts (queue:view)
     PUT  /v1/writes/paused                  pause or resume all FHIR writes (writes:pause)
     GET  /v1/writes/failed                  documents whose write failed (writes:pause)
+    GET  /v1/pipeline/stuck                 documents whose stage ran out of retries
+                                            (pipeline:replay)
+    POST /v1/documents/{id}/replay          run the failed stage again (pipeline:replay)
     GET  /v1/staff                          reviewers, for reassignment (document:reassign)
 
 Responses carry extracted display text for authorized staff; nothing here logs it.
@@ -40,6 +43,7 @@ from faxfhir_core.state import DocumentState
 from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import FhirWrite, InboundDocument
 from faxfhir_platform.flags import WRITES_PAUSED, set_flag, writes_paused
+from faxfhir_platform.replay import ReplayError, list_stuck, replay
 from faxfhir_platform.review import (
     ReviewError,
     approve,
@@ -71,6 +75,7 @@ CanReassign = Annotated[Principal, Depends(require(Permission.DOCUMENT_REASSIGN)
 CanApprove = Annotated[Principal, Depends(require(Permission.DOCUMENT_APPROVE))]
 CanReject = Annotated[Principal, Depends(require(Permission.DOCUMENT_REJECT))]
 CanOperateWrites = Annotated[Principal, Depends(require(Permission.WRITES_PAUSE))]
+CanReplay = Annotated[Principal, Depends(require(Permission.PIPELINE_REPLAY))]
 
 QueueState = Annotated[
     list[DocumentState] | None, Query(alias="state", description="queue states to include")
@@ -419,6 +424,38 @@ def get_failed_writes(request: Request, principal: CanOperateWrites) -> dict[str
             for w, received_at in rows
         ]
     return {"items": items}
+
+
+@router.get("/pipeline/stuck")
+def get_stuck_documents(request: Request, principal: CanReplay) -> dict[str, Any]:
+    """Documents a dead stage job left behind. Ids, stage names and error classes only."""
+    with session_scope(_factory(request)) as session:
+        stuck = list_stuck(session)
+    return {
+        "items": [
+            {
+                "document_id": str(s.document_id),
+                "state": s.state,
+                "stage": s.stage,
+                "attempts": s.attempts,
+                "last_error": s.last_error,
+                "failed_at": _iso(s.failed_at),
+                "received_at": _iso(s.received_at),
+            }
+            for s in stuck
+        ]
+    }
+
+
+@router.post("/documents/{document_id}/replay")
+def post_replay(request: Request, document_id: uuid.UUID, principal: CanReplay) -> dict[str, Any]:
+    try:
+        with session_scope(_factory(request)) as session:
+            stages = replay(session, document_id, actor=principal.actor)
+    except ReplayError as exc:
+        status = 404 if exc.reason == "not_found" else 409
+        raise HTTPException(status_code=status, detail={"reason": exc.reason}) from None
+    return {"requeued": stages}
 
 
 @router.get("/staff")

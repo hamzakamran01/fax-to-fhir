@@ -19,6 +19,7 @@ from faxfhir_core.rbac import Role
 from faxfhir_platform.audit import verify_chain
 from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import AuditEvent, Extraction, InboundDocument
+from faxfhir_platform.queue import claim, enqueue, fail
 from faxfhir_platform.staff import grant_role
 from faxfhir_platform.storage import InMemoryObjectStore
 
@@ -254,3 +255,30 @@ def test_supervisor_reassigns_and_releases(
         )
         assert actions == ["document.assigned", "document.released"]
         assert verify_chain(session).ok
+
+
+def test_supervisor_replays_a_stuck_document(
+    http: TestClient, queue: dict[str, uuid.UUID], session_factory: sessionmaker[Session]
+) -> None:
+    doc = queue["not_queued"]  # EXTRACTED, its validate job about to die
+    with session_scope(session_factory) as session:
+        enqueue(session, document_id=doc, stage="validate", stage_version="1", max_attempts=1)
+        job = claim(session, worker_id="w", stages=["validate"])
+        assert job is not None
+        fail(session, job, error="TimeoutError")
+
+    assert http.get("/v1/pipeline/stuck", headers=as_("p-coord")).status_code == 403
+    stuck = http.get("/v1/pipeline/stuck", headers=as_("p-super")).json()["items"]
+    assert [(i["document_id"], i["stage"], i["last_error"]) for i in stuck] == [
+        (str(doc), "validate", "TimeoutError")
+    ]
+
+    assert http.post(f"/v1/documents/{doc}/replay", headers=as_("p-coord")).status_code == 403
+    done = http.post(f"/v1/documents/{doc}/replay", headers=as_("p-super"))
+    assert done.status_code == 200
+    assert done.json() == {"requeued": ["validate"]}
+    again = http.post(f"/v1/documents/{doc}/replay", headers=as_("p-super"))
+    assert (again.status_code, again.json()["detail"]["reason"]) == (409, "not_dead")
+    missing = http.post(f"/v1/documents/{uuid.uuid4()}/replay", headers=as_("p-super"))
+    assert missing.status_code == 404
+    assert http.get("/v1/pipeline/stuck", headers=as_("p-super")).json()["items"] == []
