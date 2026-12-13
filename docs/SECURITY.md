@@ -32,7 +32,7 @@ Traces have their own canary test (`apps/worker/tests/test_tracing_and_cost.py`)
 | Role                 | Can                                                                    |
 | -------------------- | ---------------------------------------------------------------------- |
 | `coordinator`        | View queue, review, edit, approve, reject, request missing information |
-| `supervisor`         | Coordinator rights plus reassign, kill switch, view audit and metrics  |
+| `supervisor`         | Coordinator rights plus reassign, kill switch, replay, audit, metrics  |
 | `admin`              | Configuration, users, thresholds, view metrics                         |
 | `pipeline` (service) | Read and write app tables; FHIR search only                            |
 | `writer` (service)   | FHIR transaction writes only, via the outbox relay                     |
