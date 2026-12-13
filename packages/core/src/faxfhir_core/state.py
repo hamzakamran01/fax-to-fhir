@@ -8,7 +8,9 @@ Invariants (enforced by tests in ``packages/core/tests/test_state.py``):
 
 * Only ``APPROVED`` can move to ``WRITING``. No model output can reach a write
   without a human approval in between.
-* ``WRITTEN``, ``REJECTED`` and ``DEAD_LETTER`` are terminal.
+* ``WRITTEN`` and ``REJECTED`` are terminal.
+* ``DEAD_LETTER`` only goes back to the pipeline state it left (a supervisor
+  replay, threat model R4): never to review, approval or a write.
 * ``WRITE_FAILED`` may retry by returning to ``WRITING`` (idempotency makes this safe).
 
 ``DEAD_LETTER`` is not in the PRD's state list. It is added to satisfy the PRD
@@ -56,10 +58,16 @@ ALLOWED_TRANSITIONS: MappingProxyType[DocumentState, frozenset[DocumentState]] =
         S.WRITE_FAILED: frozenset({S.WRITING}),
         S.WRITTEN: frozenset(),
         S.REJECTED: frozenset(),
-        S.DEAD_LETTER: frozenset(),
+        S.DEAD_LETTER: frozenset({S.RECEIVED, S.PREPARED, S.CLASSIFIED, S.EXTRACTED}),
     }
 )
 """Map of state to the set of states it may move to. Read-only."""
+
+REPLAYABLE_STATES: frozenset[DocumentState] = frozenset(
+    {S.RECEIVED, S.PREPARED, S.CLASSIFIED, S.EXTRACTED, S.VALIDATED}
+)
+"""States a stage job runs from. A dead job of a document in one of these
+states (or in ``DEAD_LETTER``) can be replayed."""
 
 TERMINAL_STATES: frozenset[DocumentState] = frozenset(
     state for state, targets in ALLOWED_TRANSITIONS.items() if not targets
