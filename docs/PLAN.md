@@ -103,7 +103,7 @@ Cut order if time runs short: F15, then F16, then F14.
 - [x] 5.1 F17 HAPI FHIR as a second write target (adapter proof, [ADR 0020](adr/0020-hapi-fhir-second-write-target.md))
 - [x] 5.2 F18 prior auth packet module ([ADR 0021](adr/0021-prior-auth-packet.md))
 - [x] 5.3 F19 patient confirmation (SMS, test credentials; [ADR 0022](adr/0022-patient-confirmation-at-most-once.md))
-- [ ] 5.4 Terraform module for the demo deploy
+- [x] 5.4 Terraform module for the demo deploy ([infra/terraform/demo-vm](../infra/terraform/demo-vm/README.md), validated, not applied)
 
 ## Phase 6: Prove it and finish it (review of 2026-12-13)
 
@@ -117,9 +117,9 @@ Unblocked work, in priority order:
 - [ ] 6.3a **Pin the Synthea build** the dataset is generated with (checksum in the generator, documented download). The unpinned jar gave different patients from the committed split file: 124 of 340 assignments differ.
 - [x] 6.4 **UI fixes and enrichment** from the 6.1 findings (defects first, then the gaps that matter in a demo). Done for every 6.1 finding, each in its own commit.
 - [x] 6.5 **Dead-letter replay** (threat model R4): a supervisor can requeue a dead-lettered document from the operations page; audited, idempotent, permission-checked.
-- [ ] 6.6 **Scripted demo**: a Playwright script drives the demo path (fax in, review with evidence, correct a field, approve, write tracked) and captures the README screenshots and a silent walkthrough video. DEMO.md becomes the final script.
-- [ ] 6.7 **README pass**: screenshots, the baseline results, a "try it without a key" quick start, and what is measured versus not yet measured.
-- [ ] 6.8 Terraform module for the demo VM (5.4): written and `terraform validate`d only; applying it is an owner task.
+- [x] 6.6 **Scripted demo**: a Playwright script drives the demo path (fax in, review with evidence, correct a field, approve, write tracked) and captures the README screenshots and a silent walkthrough video. DEMO.md becomes the final script.
+- [x] 6.7 **README pass**: screenshots, the baseline results, a "try it without a key" quick start, and what is measured versus not yet measured.
+- [x] 6.8 Terraform module for the demo VM (5.4): written and `terraform validate`d only; applying it is an owner task.
 
 Blocked on the owner (in order of value):
 
