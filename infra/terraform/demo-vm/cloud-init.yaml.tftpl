@@ -1,0 +1,17 @@
+#cloud-config
+# Host preparation only. Secrets and the stack itself come from demo_env.py and
+# `just demo-init`, run by the operator over SSH (docs/DEPLOY.md).
+package_update: true
+package_upgrade: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - docker-buildx
+  - git
+  - just
+  - python3
+  - unattended-upgrades
+runcmd:
+  - systemctl enable --now docker
+  - usermod -aG docker ubuntu
+  - sudo -u ubuntu git clone --branch '${git_ref}' '${git_url}' /home/ubuntu/fax-to-fhir

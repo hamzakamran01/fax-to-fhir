@@ -64,3 +64,10 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 apps/demo/demo-output/
+
+# Terraform: state and variable files hold IPs, keys and account ids
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform.lock.hcl
