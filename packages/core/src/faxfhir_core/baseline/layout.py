@@ -140,15 +140,34 @@ def _one_edit(a: str, b: str) -> bool:
     return len(a) == len(b) and sum(x != y for x, y in zip(a, b, strict=True)) == 1
 
 
-def _token_match(label: LabelSpec, words: Sequence[OCRWord], normed: Sequence[str]) -> bool:
-    if tuple(normed) == label.tokens:
-        return True
+def _edit_distance(a: str, b: str) -> int:
+    """Levenshtein distance; labels are short, so the plain table is enough."""
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        prev, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (x != y))
+    return row[-1]
+
+
+def _token_match(
+    label: LabelSpec, words: Sequence[OCRWord], normed: Sequence[str], *, fuzzy: bool = False
+) -> bool:
+    if not fuzzy:
+        return tuple(normed) == label.tokens
     # OCR-tolerant short labels ("Dos:" for "DOB:"): one substitution, colon required.
+    if len(label.tokens) == 1:
+        return (
+            3 <= len(label.tokens[0]) <= 5
+            and words[-1].text.rstrip().endswith(":")
+            and _one_edit(normed[0], label.tokens[0])
+        )
+    # Printed form headers in capitals ("CIRST NAME", "MATE OF BIRTH"): one edit in
+    # the whole phrase. Without this the garbled header is read as the value.
     return (
-        len(label.tokens) == 1
-        and 3 <= len(label.tokens[0]) <= 5
-        and words[-1].text.rstrip().endswith(":")
-        and _one_edit(normed[0], label.tokens[0])
+        all(_looks_like_label(w) for w in words)
+        and sum(len(t) for t in label.tokens) >= 7
+        and sum(_edit_distance(a, b) for a, b in zip(normed, label.tokens, strict=True)) <= 1
     )
 
 
@@ -164,7 +183,13 @@ def find_labels(lines: Sequence[TextLine], specs: Sequence[LabelSpec]) -> list[L
         kept = [(i, norm(w.text)) for i, w in enumerate(line.words)]
         kept = [(i, t) for i, t in kept if t]
         used: set[int] = set()
-        for label in ordered:
+        # Longer labels first; at each length, exact matches claim their words
+        # before OCR-tolerant ones are tried.
+        passes = sorted(
+            ((len(label.tokens), fuzzy, label) for label in ordered for fuzzy in (False, True)),
+            key=lambda p: (-p[0], p[1]),
+        )
+        for _, fuzzy, label in passes:
             n = len(label.tokens)
             for start in range(len(kept) - n + 1):
                 window = kept[start : start + n]
@@ -172,7 +197,7 @@ def find_labels(lines: Sequence[TextLine], specs: Sequence[LabelSpec]) -> list[L
                 if used.intersection(positions):
                     continue
                 words = [line.words[i] for i in positions]
-                if not _token_match(label, words, [t for _, t in window]):
+                if not _token_match(label, words, [t for _, t in window], fuzzy=fuzzy):
                     continue
                 # One label is one phrase: its words sit close together. Separate
                 # boxes headed "CITY", "STATE", "ZIP" are three labels, not one.

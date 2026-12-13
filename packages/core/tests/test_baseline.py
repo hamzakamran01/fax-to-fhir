@@ -69,6 +69,28 @@ BOXED = page(
 )
 
 
+def test_garbled_capital_headers_are_still_labels() -> None:
+    """OCR misreads one letter of a printed header ("CIRST NAME", "DATEL OF BIRTH").
+
+    The header must still count as a label, or it is read as the value next to it.
+    """
+    garbled = page(
+        [
+            (0.16, [(0.07, "LAST NAME"), (0.40, "CIRST NAME"), (0.61, "DATEL OF BIRTH")]),
+            (0.17, [(0.07, "Thompson"), (0.40, "Pamela"), (0.61, "12/22/1998")]),
+        ]
+    )
+    p = extract_referral([garbled]).patient
+    assert (p.family_name.value, p.given_name.value) == ("Thompson", "Pamela")
+    assert p.birth_date.value == "1998-12-22"
+
+
+def test_lowercase_words_near_a_label_are_not_labels() -> None:
+    """Only capitals get the one-edit tolerance: a value one letter off a label stays a value."""
+    form = page([(0.16, [(0.07, "Practice:"), (0.25, "Fast Name Clinic")])])
+    assert extract_referral([form]).referrer.practice.value == "Fast Name Clinic"
+
+
 def test_boxed_form_reads_every_field() -> None:
     draft = extract_referral([BOXED])
     p, c, r, ref = draft.patient, draft.coverage, draft.referrer, draft.referral
