@@ -111,12 +111,12 @@ Cut order if time runs short: F15, then F16, then F14.
 
 Unblocked work, in priority order:
 
-- [ ] 6.1 **First browser click-through** of every screen on the running stack (queue, review, prior auth, outreach, confirm, dashboard, operations). Log every defect. Until now no screen added after 3.3 has been opened in a browser.
+- [x] 6.1 **First browser click-through** of every screen on the running stack (queue, review, prior auth, outreach, confirm, dashboard, operations). Log every defect. Until now no screen added after 3.3 has been opened in a browser. Done: every validated field showed a red 'Ok: ok' error badge (web expected 'pass', API sends 'ok'); evidence boxes covered the words; raw reason codes in the banner and queue; one chip per flagged field; truncated tile caption; unread values styled inconsistently; the baseline read garbled form headers as values; uploads failed on small disks (SeaweedFS volume size).
 - [x] 6.2 **Deterministic baseline provider** (`FAXFHIR_LLM_PROVIDER=rules`): classifies pages and extracts fields from the OCR words with real evidence boxes, through the same `LLMProvider` interface. No key, no network. Purposes: the stack works end to end on a fresh clone, and the eval gets a number the model has to beat. Clearly labeled as a baseline wherever it shows.
 - [x] 6.3 **First eval report** with the baseline on the dev and held-out splits, per tier, committed. Honest numbers, low ones included. The README results table stops saying "pending". Done: [`evals/reports/rules-v1`](../evals/reports/rules-v1/README.md), held-out critical fields 76.2%, zero critical errors 45.5%, silent critical errors 0.
 - [ ] 6.3a **Pin the Synthea build** the dataset is generated with (checksum in the generator, documented download). The unpinned jar gave different patients from the committed split file: 124 of 340 assignments differ.
-- [ ] 6.4 **UI fixes and enrichment** from the 6.1 findings (defects first, then the gaps that matter in a demo).
-- [ ] 6.5 **Dead-letter replay** (threat model R4): a supervisor can requeue a dead-lettered document from the operations page; audited, idempotent, permission-checked.
+- [x] 6.4 **UI fixes and enrichment** from the 6.1 findings (defects first, then the gaps that matter in a demo). Done for every 6.1 finding, each in its own commit.
+- [x] 6.5 **Dead-letter replay** (threat model R4): a supervisor can requeue a dead-lettered document from the operations page; audited, idempotent, permission-checked.
 - [ ] 6.6 **Scripted demo**: a Playwright script drives the demo path (fax in, review with evidence, correct a field, approve, write tracked) and captures the README screenshots and a silent walkthrough video. DEMO.md becomes the final script.
 - [ ] 6.7 **README pass**: screenshots, the baseline results, a "try it without a key" quick start, and what is measured versus not yet measured.
 - [ ] 6.8 Terraform module for the demo VM (5.4): written and `terraform validate`d only; applying it is an owner task.
