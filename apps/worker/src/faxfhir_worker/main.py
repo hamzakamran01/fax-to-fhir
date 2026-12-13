@@ -98,12 +98,13 @@ def run() -> None:
             log.warning("FAXFHIR_SMS_PROVIDER not set; patient confirmations stay queued")
         else:
             relays.append(ConfirmationRelay(session_factory=factory, sms=sms, worker_id=worker_id))
+        ocr = build_ocr_provider(os.environ, store) if model_stages else None
         runner = Runner(
             session_factory=factory,
             handlers=build_handlers(
                 store,
-                ocr=build_ocr_provider(os.environ, store) if model_stages else None,
-                llm=build_llm_provider(os.environ) if model_stages else None,
+                ocr=ocr,
+                llm=build_llm_provider(os.environ, ocr=ocr) if model_stages else None,
                 icd10_codes=load_icd10_codes(os.environ),
                 npi_registry=build_npi_registry(os.environ),
                 fhir=fhir,
