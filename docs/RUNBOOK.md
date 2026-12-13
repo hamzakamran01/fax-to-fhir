@@ -88,16 +88,20 @@ Retrying rows by hand is not supported: fix the cause (provider key, quota, a bu
 
 ### Dead-lettered documents
 
-A job that exhausts its attempts moves its document to `DEAD_LETTER`, a terminal state. List them:
+A job that exhausts its attempts ends `dead`. If its document was in `RECEIVED` to `EXTRACTED` it moves to `DEAD_LETTER`; a dead `match` or `route` job leaves it in `VALIDATED`. Either way nothing moves it on, and sending the same file again is deduplicated by its SHA-256.
+
+**Replay (supervisor).** Fix the cause first (provider key, quota, outage, a bad deploy). Then open **Write operations**: the **Stuck in the pipeline** card lists each document with the failed stage, when it failed, its attempts and the error class. **Replay** runs the failed stage again (`POST /v1/documents/{id}/replay`, permission `pipeline:replay`). In one transaction it returns a dead-lettered document to the state it left (read from the audit event that dead-lettered it), requeues the dead job with fresh attempts and records `pipeline.replay_requested` with your name. The result still goes through review; a replay can never reach a write. A second replay is refused (`not_dead`), and a document a reviewer already owns is refused (`not_replayable`).
+
+The same list from SQL, read-only:
 
 ```sh
 ... exec app-postgres psql -U faxfhir -d faxfhir -c \
-  "select d.id, j.stage, j.attempts, j.last_error, j.updated_at
+  "select d.id, d.state, j.stage, j.attempts, j.last_error, j.finished_at
      from jobs j join inbound_documents d on d.id = j.document_id
-    where j.state = 'dead' order by j.updated_at desc limit 50"
+    where j.state = 'dead' order by j.finished_at desc limit 50"
 ```
 
-Known limitation (threat model R4): a dead-lettered document cannot be replayed, and sending the same file again is deduplicated by its SHA-256. Ask the sender for a fresh fax (a new transmission has a new hash) or upload a rescanned copy. A supervisor replay action is a planned follow-up.
+If the replay fails again, the document is listed again: look at the error class and the worker logs before replaying a second time.
 
 ### Documents waiting on a provider
 
