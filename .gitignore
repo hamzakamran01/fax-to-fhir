@@ -63,3 +63,4 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+apps/demo/demo-output/
