@@ -31,7 +31,8 @@ from enum import StrEnum
 from pydantic import BaseModel, ConfigDict
 
 from faxfhir_core.matching import jaro_winkler
-from faxfhir_core.providers import OCRPage, OCRWord
+from faxfhir_core.ocr_layout import TextLine, lines_from_ocr
+from faxfhir_core.providers import OCRPage
 from faxfhir_core.reference.payers import normalize_text
 from faxfhir_core.review import ICD10_PATH, FinalValue
 from faxfhir_core.schemas import DocType, Evidence, Extracted
@@ -81,46 +82,6 @@ class Determination(BaseModel):
             for name in type(self).model_fields
             if name != "parser_version" and getattr(self, name).value is not None
         )
-
-
-@dataclass(frozen=True, slots=True)
-class TextLine:
-    """Words on one visual line, left to right, with each word's character span."""
-
-    page: int
-    words: tuple[OCRWord, ...]
-    text: str
-    spans: tuple[tuple[int, int], ...]
-
-
-def lines_from_ocr(pages: Sequence[OCRPage]) -> list[TextLine]:
-    """Group OCR words into lines by vertical overlap, in reading order."""
-    lines: list[TextLine] = []
-    for page in pages:
-        rows: list[list[OCRWord]] = []
-        for word in sorted(page.words, key=lambda w: ((w.bbox[1] + w.bbox[3]) / 2, w.bbox[0])):
-            if not word.text.strip():
-                continue
-            center = (word.bbox[1] + word.bbox[3]) / 2
-            height = max(word.bbox[3] - word.bbox[1], 1e-6)
-            if rows:
-                last = rows[-1]
-                last_center = sum((w.bbox[1] + w.bbox[3]) / 2 for w in last) / len(last)
-                last_height = max(w.bbox[3] - w.bbox[1] for w in last)
-                if abs(center - last_center) <= 0.5 * max(height, last_height):
-                    last.append(word)
-                    continue
-            rows.append([word])
-        for row in rows:
-            ordered = tuple(sorted(row, key=lambda w: w.bbox[0]))
-            spans: list[tuple[int, int]] = []
-            cursor = 0
-            for word in ordered:
-                spans.append((cursor, cursor + len(word.text)))
-                cursor += len(word.text) + 1
-            text = " ".join(w.text for w in ordered)
-            lines.append(TextLine(page.page, ordered, text, tuple(spans)))
-    return lines
 
 
 def _evidence(line: TextLine, start: int, end: int) -> tuple[Evidence, float]:
