@@ -14,6 +14,8 @@ One small Linux VM runs the whole stack behind Caddy, with automatic HTTPS. Synt
 
 ## First deploy
 
+On AWS, [infra/terraform/demo-vm](../infra/terraform/demo-vm/README.md) creates the VM, firewall, static IP and DNS records and prepares the host (Docker, git, just, the clone); then continue at step 3 below.
+
 On the VM, as a normal user in the `docker` group:
 
 ```sh
