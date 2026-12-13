@@ -6,7 +6,7 @@ FaxToFHIR reads messy faxed referrals (scans, handwriting, multi-document packet
 
 > **Synthetic data only.** HIPAA-aware architecture, built and tested on synthetic data. Not a HIPAA compliant product. See [docs/SECURITY.md](docs/SECURITY.md).
 
-**Status:** the full pipeline, the review app, exactly-once write-back, missing-information outreach, the MCP server and the ops dashboard are built and tested. The first live eval release run is pending (it needs a model API key); see [Results](#results). Roadmap: [docs/PLAN.md](docs/PLAN.md), log: [docs/PROGRESS.md](docs/PROGRESS.md).
+**Status:** the full pipeline, the review app, exactly-once write-back, missing-information outreach, the MCP server and the ops dashboard are built and tested. The offline rules baseline is measured end to end; the model release run is pending (it needs a model API key). See [Results](#results). Roadmap: [docs/PLAN.md](docs/PLAN.md), log: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## How it works
 
@@ -111,16 +111,20 @@ Every number below is measured on synthetic data and links to how it was measure
 
 ### Extraction accuracy by tier (held-out split)
 
-Pending the first live release run (PLAN 2.8 and 2.9): it needs a model API key to record the smoke split and run the held-out set. The table will be filled from `evals/reports/<version>/metrics.json` without edits.
+**Rules baseline, no model** ([report](evals/reports/rules-v1/README.md)): the pipeline with OCR plus deterministic rules in place of the model. It runs without an API key and is the floor the model must beat.
 
-| Tier                 | Documents | Critical fields exact               | Zero critical errors | Classification |
-| -------------------- | --------- | ----------------------------------- | -------------------- | -------------- |
-| `clean`              | 33        | pending                             | pending              | pending        |
-| `degraded`           | 49        | pending                             | pending              | pending        |
-| `handwritten`        | 24        | pending                             | pending              | pending        |
-| `packets_edge_cases` | 16        | pending                             | pending              | pending        |
-| `real_world_capture` | 16        | pending (owner captures, PLAN 1.11) | pending              | pending        |
-| **Target**           |           | >= 95%                              | >= 85%               | >= 97%         |
+| Tier                 | Documents | Critical fields exact | Zero critical errors | Classification |
+| -------------------- | --------- | --------------------- | -------------------- | -------------- |
+| `clean`              | 33        | 96.0%                 | 75.8%                | 100%           |
+| `degraded`           | 49        | 75.9%                 | 38.8%                | 95.4%          |
+| `handwritten`        | 12        | 29.2%                 | 0%                   | 100%           |
+| `packets_edge_cases` | 16        | 71.1%                 | 37.5%                | 100%           |
+| **All**              | 110       | 76.2%                 | 45.5%                | 98.1%          |
+| **Target**           |           | >= 95%                | >= 85%               | >= 97%         |
+
+Silent critical errors: 0. Every wrong or missing critical field was routed to a person. Tier counts differ from the plan because Synthea is not yet pinned and the owner-captured `real_world_capture` tier is not rendered (see the report).
+
+**Vision model:** pending the first live release run (PLAN 2.8 and 2.9). It needs a model API key and will be published next to the baseline under its own version.
 
 How the eval works, the tiers and the CI gate: [docs/EVALS.md](docs/EVALS.md).
 
