@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from faxfhir_core.baseline import BASELINE_VERSION
 from faxfhir_core.classification import PROMPT_ID as CLASSIFY_PROMPT_ID
 from faxfhir_core.classification import PacketClassification
 from faxfhir_core.extraction_draft import PROMPT_ID as EXTRACT_PROMPT_ID
@@ -73,7 +74,7 @@ def test_classifies_and_extracts_offline_at_no_cost() -> None:
     assert draft.patient.family_name.value == "Swift"
     assert draft.patient.birth_date.value == "2012-05-17"
     assert draft.referrer.npi.value == "1665876037"
-    assert usage.model == "rules-v1"  # type: ignore[attr-defined]
+    assert usage.model == BASELINE_VERSION  # type: ignore[attr-defined]
     assert usage.cost_usd == 0.0  # type: ignore[attr-defined]
     assert ocr.calls == 2
 

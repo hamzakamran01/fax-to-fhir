@@ -14,7 +14,7 @@ nothing else. See docs/adr/0023-rules-baseline.md.
 from faxfhir_core.baseline.classify import classify_pages
 from faxfhir_core.baseline.extract import extract_referral
 
-BASELINE_VERSION = "rules-v1"
+BASELINE_VERSION = "rules-v2"
 """Recorded as the model name of every baseline answer; bump on any rule change."""
 
 __all__ = ["BASELINE_VERSION", "classify_pages", "extract_referral"]
