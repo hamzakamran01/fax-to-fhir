@@ -19,7 +19,8 @@
  *   FAXFHIR_DEMO_COORDINATOR coordinator email (default demo.coordinator@example.com)
  *   FAXFHIR_DEMO_SUPERVISOR  supervisor email (default demo.supervisor@example.com)
  *   FAXFHIR_DEMO_OUT         output folder (default ./demo-output, gitignored)
- *   FAXFHIR_DEMO_FIX         "Label=value" correction to make (default "Sex=Female")
+ *   FAXFHIR_DEMO_FIX         corrections, "Label=value;Label=value" (default "Sex=Female").
+ *                            Use values that are on the fax: the script writes them.
  */
 
 import { mkdirSync } from 'node:fs';
@@ -31,7 +32,10 @@ const PASSWORD = process.env.FAXFHIR_DEMO_PASSWORD;
 const COORDINATOR = process.env.FAXFHIR_DEMO_COORDINATOR ?? 'demo.coordinator@example.com';
 const SUPERVISOR = process.env.FAXFHIR_DEMO_SUPERVISOR ?? 'demo.supervisor@example.com';
 const OUT = resolve(process.env.FAXFHIR_DEMO_OUT ?? 'demo-output');
-const [FIX_LABEL, FIX_VALUE] = (process.env.FAXFHIR_DEMO_FIX ?? 'Sex=Female').split('=');
+const FIXES = (process.env.FAXFHIR_DEMO_FIX ?? 'Sex=Female')
+  .split(';')
+  .map((pair) => pair.split('=').map((part) => part.trim()))
+  .filter(([label, value]) => label && value);
 const VIEWPORT = { width: 1440, height: 900 };
 const PAUSE = Number(process.env.FAXFHIR_DEMO_PAUSE_MS ?? 1800);
 
@@ -155,21 +159,24 @@ try {
     await step(page, 'Click a field to see exactly where on the page it came from.', 'evidence');
   }
 
-  const edit = page.getByRole('button', { name: `Edit ${FIX_LABEL}` }).first();
-  if (await edit.count()) {
+  for (const [label, value] of FIXES) {
+    const edit = page.getByRole('button', { name: `Edit ${label}` }).first();
+    if (!(await edit.count())) continue;
     await edit.click();
-    const input = page.getByLabel(`New value for ${FIX_LABEL}`);
+    const input = page.getByLabel(`New value for ${label}`);
     if ((await input.evaluate((el) => el.tagName)) === 'SELECT') {
-      await input.selectOption({ label: FIX_VALUE });
+      await input.selectOption({ label: value });
     } else {
-      await input.fill(FIX_VALUE);
+      await input.fill(value);
     }
-    await caption(page, `OCR missed "${FIX_LABEL}". The coordinator corrects it from the page.`);
+    await caption(page, `The OCR missed "${label}". The coordinator types it from the page.`);
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await page.waitForTimeout(900);
+  }
+  if (FIXES.length) {
     await step(
       page,
-      'The correction is saved and audited; the original reading stays visible.',
+      'Corrections are saved and audited; what the machine read stays visible.',
       'corrected',
     );
   }
