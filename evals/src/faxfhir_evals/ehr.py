@@ -5,6 +5,8 @@ Built deterministically from the ground truth of the documents in a run:
 * every distinct Synthea patient becomes a FHIR ``Patient`` (with a ``Coverage``
   carrying the member id when the case is insured), except a fixed share that is
   withheld so that ``new`` is sometimes the right answer;
+* a patient can appear in several documents, each with its own phone and insurance.
+  The chart then holds all of them, like a chart that is kept up to date;
 * each patient also gets lookalikes (a relative at the same address, a namesake
   born another year, a near-miss name), the cases that make precision hard.
 
@@ -43,7 +45,7 @@ def is_withheld(patient_id: str) -> bool:
     return int(hashlib.sha256(patient_id.encode()).hexdigest()[:8], 16) % 100 < WITHHELD_PERCENT
 
 
-def _patient_resource(fhir_id: str, facts: PatientFacts) -> dict[str, Any]:
+def _patient_resource(fhir_id: str, facts: PatientFacts, phones: Sequence[str]) -> dict[str, Any]:
     resource: dict[str, Any] = {
         "resourceType": "Patient",
         "id": fhir_id,
@@ -59,17 +61,17 @@ def _patient_resource(fhir_id: str, facts: PatientFacts) -> dict[str, Any]:
         resource["birthDate"] = facts.birth_date.isoformat()
     if facts.sex:
         resource["gender"] = facts.sex
-    if facts.phone_e164:
-        resource["telecom"] = [{"system": "phone", "value": facts.phone_e164}]
+    if phones:
+        resource["telecom"] = [{"system": "phone", "value": phone} for phone in phones]
     if facts.postal_code:
         resource["address"] = [{"postalCode": facts.postal_code}]
     return resource
 
 
-def _coverage_resource(patient_id: str, member_id: str) -> dict[str, Any]:
+def _coverage_resource(patient_id: str, member_id: str, number: int) -> dict[str, Any]:
     return {
         "resourceType": "Coverage",
-        "id": f"cov-{patient_id}",
+        "id": f"cov-{patient_id}-{number}",
         "status": "active",
         "beneficiary": {"reference": f"Patient/{patient_id}"},
         "subscriberId": member_id,
@@ -97,29 +99,38 @@ class SyntheticEHR:
     """Synthea ids present in the EHR (the scorer's notion of ``existing``)."""
 
 
+def _first_with_birth_date(facts: Sequence[PatientFacts]) -> PatientFacts:
+    """One document may leave the birth date out on purpose; the chart still has it."""
+    return next((f for f in facts if f.birth_date), facts[0])
+
+
 def build_ehr(cases: Iterable[ReferralCase], *, seed: int = 42) -> SyntheticEHR:
-    people: dict[str, ReferralCase] = {}
+    referrals: dict[str, list[PatientFacts]] = {}
     for case in cases:
-        if case.synthea_patient_id and case.synthea_patient_id not in people:
-            people[case.synthea_patient_id] = case
-    ordered = sorted(people.items())
-    all_facts = [facts_from_case(c) for _, c in ordered]
+        if case.synthea_patient_id:
+            referrals.setdefault(case.synthea_patient_id, []).append(facts_from_case(case))
+    ordered = sorted(referrals.items())
+    all_facts = [_first_with_birth_date(facts) for _, facts in ordered]
 
     resources: list[dict[str, Any]] = []
     known: set[str] = set()
-    for (patient_id, case), facts in zip(ordered, all_facts, strict=True):
+    for (patient_id, seen), facts in zip(ordered, all_facts, strict=True):
         if not is_withheld(patient_id):
             known.add(patient_id)
-            resources.append(_patient_resource(patient_id, facts))
-            if case.coverage.member_id:
-                resources.append(_coverage_resource(patient_id, case.coverage.member_id))
+            phones = list(dict.fromkeys(f.phone_e164 for f in seen if f.phone_e164))
+            resources.append(_patient_resource(patient_id, facts, phones))
+            member_ids = dict.fromkeys(f.member_id for f in seen if f.member_id)
+            resources.extend(
+                _coverage_resource(patient_id, member_id, n)
+                for n, member_id in enumerate(member_ids, start=1)
+            )
         if facts.birth_date is None:
             continue
         rng = random.Random(f"{seed}:{patient_id}")  # noqa: S311  reproducible synthetic data
         for n in range(LOOKALIKES_PER_PATIENT):
-            resources.append(
-                _patient_resource(f"lookalike-{patient_id}-{n}", lookalike(rng, facts, all_facts))
-            )
+            other = lookalike(rng, facts, all_facts)
+            phones = [other.phone_e164] if other.phone_e164 else []
+            resources.append(_patient_resource(f"lookalike-{patient_id}-{n}", other, phones))
     return SyntheticEHR(resources=tuple(resources), known_patient_ids=frozenset(known))
 
 
