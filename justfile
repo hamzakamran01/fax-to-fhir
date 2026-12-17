@@ -130,6 +130,15 @@ test-integration:
 crash-test:
     uv run pytest -m integration apps/worker/tests/test_crash_writes.py -s -q
 
+# Backup and restore drill with several workers, in throwaway containers (RUNBOOK section 7; needs `just data-build`)
+drill *args:
+    docker build -q -f infra/docker/python-app.Dockerfile --build-arg PACKAGE=faxfhir-worker --build-arg "SYSTEM_PACKAGES=tesseract-ocr tesseract-ocr-eng" -t faxfhir/worker:drill .
+    uv run python infra/scripts/drill.py --image faxfhir/worker:drill {{args}}
+
+# Accessibility check: axe on every screen, light and dark (needs Chrome and `pnpm --filter @faxfhir/web build`)
+a11y:
+    pnpm --filter @faxfhir/web a11y
+
 # HAPI FHIR, the second write target (ADR 0020): start it and wait until it answers
 hapi-up:
     {{compose}} --profile hapi up -d hapi
