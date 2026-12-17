@@ -165,7 +165,7 @@ Considered and not chosen: prior authorization APIs (a broad integration with no
 - [x] 8.5 **Correct the sentences** the code does not back (F9): which pages a model sees, and the accuracy we may quote.
 - [ ] 8.6 **Accessibility check** (F6): axe on every screen of the running app, violations fixed, result recorded.
 - [x] 8.7 **Supply chain** (F8): actions pinned by commit, CodeQL on Python, TypeScript and the workflows, and a floor of 95% test coverage for `packages/core` (98% now). Dependabot alerts still need the owner.
-- [ ] 8.8 **Rate limits** (F7) on webhook and sign-in routes.
+- [x] 8.8 **Rate limits** (F7): an address whose webhook calls keep being rejected gets 429 before its body is read; signed calls are never slowed down. Sign-in is limited by Medplum. Our own sign-in routes call it only with a sealed cookie.
 - [x] 8.9 **Diagnosis codes** (F12): tried and dropped. Repairing the first letter from the ICD-10-CM set was never wrong on its 74,879 codes, but it also turned 5 of 30 common ICD-9 codes into a real and wrong diagnosis (`162.9` lung cancer into `I62.9` brain bleed). A misread code stays invalid and a person sees it.
 - [x] 8.10 **Second held-out run** (7.11), after everything above that changes results.
 - [ ] 8.11 **Restore drill and a run with several workers** (F10).
