@@ -28,20 +28,20 @@ Design principles: deterministic pipeline with bounded AI, humans own every writ
 
 ## Features
 
-| Area                | What it does                                                                                                                        |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Ingest              | Signed fax and email webhooks (HMAC, replay window), staff upload, SHA-256 dedupe, PDF and TIFF up to 30 pages                      |
-| Page preparation    | Split, auto-rotate, deskew, quality score, thumbnails, "needs re-fax" flag                                                          |
-| Classification      | Page types and packet splitting, so one fax with two referrals becomes two drafts                                                   |
-| Extraction          | Versioned prompts, schema-only model output, every value grounded in OCR text with a page and bounding box                          |
-| Validation          | NPI check digit and NPPES lookup, ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement       |
-| Routing             | Field confidence, reason codes, urgency from explicit text only, SLA due times                                                      |
-| Patient matching    | Precision-first matching against the EHR; possible duplicates go to a human                                                         |
-| Review app          | Queue with SLA badges and shortcuts, side-by-side evidence viewer, inline edit, approve, reject with reason, reassign (WCAG 2.1 AA) |
-| Write-back          | One FHIR transaction per approval, conditional create on every entry, Provenance, outbox relay with retries, kill switch            |
-| Missing information | Drafts a request letter and a FHIR CommunicationRequest for staff to approve and fax                                                |
-| MCP server          | Staff tools for agents over OAuth, with content-bound approval tokens for the one write tool                                        |
-| Operations          | Hash-chained audit log, OpenTelemetry tracing with PHI masking, cost per referral, ops dashboard                                    |
+| Area                | What it does                                                                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ingest              | Signed fax and email webhooks (HMAC, replay window), staff upload, SHA-256 dedupe, PDF and TIFF up to 30 pages                                                           |
+| Page preparation    | Split, auto-rotate, deskew, quality score, thumbnails, "needs re-fax" flag                                                                                               |
+| Classification      | Page types and packet splitting, so one fax with two referrals becomes two drafts                                                                                        |
+| Extraction          | Versioned prompts, schema-only model output, every value grounded in OCR text with a page and bounding box                                                               |
+| Validation          | NPI check digit and NPPES lookup, ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement                                            |
+| Routing             | Field confidence, reason codes, urgency from explicit text only, SLA due times                                                                                           |
+| Patient matching    | Precision-first matching against the EHR; possible duplicates go to a human                                                                                              |
+| Review app          | Queue with SLA badges and shortcuts, side-by-side evidence viewer, inline edit, approve, reject with reason, reassign. Every screen passes the axe rules for WCAG 2.2 AA |
+| Write-back          | One FHIR transaction per approval, conditional create on every entry, Provenance, outbox relay with retries, kill switch                                                 |
+| Missing information | Drafts a request letter and a FHIR CommunicationRequest for staff to approve and fax                                                                                     |
+| MCP server          | Staff tools for agents over OAuth, with content-bound approval tokens for the one write tool                                                                             |
+| Operations          | Hash-chained audit log, OpenTelemetry tracing with PHI masking, cost per referral, ops dashboard                                                                         |
 
 ## Stack
 
@@ -163,12 +163,13 @@ All 138 held-out documents, none of which was used for tuning. The model is `gpt
 
 ### Measured and not yet measured
 
-| Measured                                                                                                     | Not yet measured                                                    |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-2/README.md)) | Other models on held-out; the optional second read on held-out      |
-| Wrong critical fields shown without a highlight: 7 in 138 documents (model)                                  | Matching against a real clinic's charts                             |
-| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load beyond a single worker; a real EHR other than Medplum and HAPI |
-| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)                 |
+| Measured                                                                                                     | Not yet measured                                               |
+| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-2/README.md)) | Other models on held-out; the optional second read on held-out |
+| Wrong critical fields shown without a highlight: 7 in 138 documents (model)                                  | Matching against a real clinic's charts                        |
+| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load on a server; a real EHR other than Medplum and HAPI       |
+| Backup, total loss and restore: every row and file identical ([drill](docs/RUNBOOK.md#7-backup-and-restore)) | Screen reader use by a person                                  |
+| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)            |
 
 How the eval works, the tiers and the CI gate: [docs/EVALS.md](docs/EVALS.md).
 
