@@ -4,7 +4,13 @@ import { DropdownMenu as M } from 'radix-ui';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
-export const DropdownMenu = M.Root;
+/**
+ * Not modal: a modal menu hides the page behind it from screen readers but leaves its
+ * buttons focusable, which the accessibility check reports.
+ */
+export function DropdownMenu(props: ComponentProps<typeof M.Root>) {
+  return <M.Root modal={false} {...props} />;
+}
 export const DropdownMenuTrigger = M.Trigger;
 export const DropdownMenuRadioGroup = M.RadioGroup;
 
