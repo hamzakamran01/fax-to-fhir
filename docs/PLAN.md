@@ -163,13 +163,13 @@ Considered and not chosen: prior authorization APIs (a broad integration with no
 - [x] 8.3 **Heartbeat for long jobs** (F3): the worker renews its lease while a stage runs, for at most 30 minutes. Tested with a stage three leases long next to a second worker: it runs once.
 - [x] 8.4 **Read what a person can read** (F4): underexposed photos are brightened, and one weak page is flagged without stopping the fax. The dark development photo went from "stopped" to every critical field right; the model input of the 9 other development photos did not change.
 - [x] 8.5 **Correct the sentences** the code does not back (F9): which pages a model sees, and the accuracy we may quote.
-- [ ] 8.6 **Accessibility check** (F6): axe on every screen of the running app, violations fixed, result recorded.
+- [x] 8.6 **Accessibility check** (F6): axe (WCAG 2.2 A and AA) on every screen, tab, dialog and menu, light and dark, now part of CI. Found and fixed: small grey text too faint on white, and open menus that hid the page from screen readers. A screen reader pass by a person is still open.
 - [x] 8.7 **Supply chain** (F8): actions pinned by commit, CodeQL on Python, TypeScript and the workflows, and a floor of 95% test coverage for `packages/core` (98% now). Dependabot alerts still need the owner.
 - [x] 8.8 **Rate limits** (F7): an address whose webhook calls keep being rejected gets 429 before its body is read; signed calls are never slowed down. Sign-in is limited by Medplum. Our own sign-in routes call it only with a sealed cookie.
 - [x] 8.9 **Diagnosis codes** (F12): tried and dropped. Repairing the first letter from the ICD-10-CM set was never wrong on its 74,879 codes, but it also turned 5 of 30 common ICD-9 codes into a real and wrong diagnosis (`162.9` lung cancer into `I62.9` brain bleed). A misread code stays invalid and a person sees it.
 - [x] 8.10 **Second held-out run** (7.11), after everything above that changes results.
-- [ ] 8.11 **Restore drill and a run with several workers** (F10).
-- [ ] 8.12 **First release** (F11): changelog and tag. Topics, Dependabot alerts and the public demo need the owner.
+- [x] 8.11 **Restore drill and a run with several workers** (F10): `just drill`. Backup, total loss, restore into new containers: every row and file identical, audit chain intact. Three workers did the same 12 faxes 1.9 times as fast as one, and no stage ran twice.
+- [x] 8.12 **First release** (F11): [changelog](../CHANGELOG.md) and tag `v0.1.0`. Topics, Dependabot alerts and the public demo need the owner.
 - [x] 8.13 **Test records that agree with the fax**: the test chart holds every phone and insurance of a patient, and the matcher compares all phones of a chart. Held-out answers rescored: match recall 50.9% to 84.5%, still no wrong match.
 
 ## Open questions and PRD corrections
