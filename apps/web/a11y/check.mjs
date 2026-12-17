@@ -8,6 +8,7 @@
  * synthetic referrals. The session cookie is sealed with a secret made up for this run.
  * axe finds only part of all problems; a screen reader pass by a person is still needed.
  */
+/* eslint-disable no-console -- a command line script: printing is its output */
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
