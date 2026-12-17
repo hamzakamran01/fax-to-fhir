@@ -1,0 +1,3140 @@
+{
+  "documents": {
+    "review": "c3934827-c7b1-42f6-978a-06bc7f5cc350",
+    "attention": "f3361883-c06f-47dd-8f03-51de13c64365",
+    "written": "4519614b-68c8-4b73-a034-2d248522b258",
+    "failed": "dea741bc-0be6-484a-a90b-b96c87b174e1",
+    "rejected": "648ebd3a-0e62-4d23-908c-a99d839544cc"
+  },
+  "routes": {
+    "/v1/me": {
+      "practitioner": "Practitioner/cap",
+      "role": "supervisor",
+      "permissions": [
+        "audit:view",
+        "document:approve",
+        "document:reassign",
+        "document:reject",
+        "document:review",
+        "document:upload",
+        "metrics:view",
+        "outreach:request",
+        "patient:confirm",
+        "pipeline:replay",
+        "queue:view",
+        "writes:pause"
+      ]
+    },
+    "/v1/queue": {
+      "items": [
+        {
+          "document_id": "f3361883-c06f-47dd-8f03-51de13c64365",
+          "received_at": "2026-12-21T17:54:56.183421+00:00",
+          "source": "webhook",
+          "page_count": 1,
+          "state": "NEEDS_ATTENTION",
+          "priority": "urgent",
+          "sla_due_at": "2026-12-21T16:54:56.175206+00:00",
+          "sla_status": "overdue",
+          "attention_reason": "low_confidence",
+          "reasons": [],
+          "highlight_count": 1,
+          "assigned_to": null,
+          "segment_count": 1,
+          "patient_name": "Aurelia Quillfeather",
+          "specialty": "Cardiology"
+        },
+        {
+          "document_id": "c3934827-c7b1-42f6-978a-06bc7f5cc350",
+          "received_at": "2026-12-21T17:54:56.183421+00:00",
+          "source": "webhook",
+          "page_count": 1,
+          "state": "READY_FOR_REVIEW",
+          "priority": "urgent",
+          "sla_due_at": "2026-12-21T21:54:56.175206+00:00",
+          "sla_status": "on_track",
+          "attention_reason": null,
+          "reasons": [],
+          "highlight_count": 1,
+          "assigned_to": null,
+          "segment_count": 1,
+          "patient_name": "Aurelia Quillfeather",
+          "specialty": "Cardiology"
+        }
+      ],
+      "total": 2,
+      "counts": {
+        "NEEDS_ATTENTION": 1,
+        "READY_FOR_REVIEW": 1
+      },
+      "summary": {
+        "overdue": 1,
+        "due_soon": 0,
+        "unassigned": 2,
+        "mine": 0
+      },
+      "limit": 50,
+      "offset": 0
+    },
+    "/v1/queue?limit=1": {
+      "items": [
+        {
+          "document_id": "f3361883-c06f-47dd-8f03-51de13c64365",
+          "received_at": "2026-12-21T17:54:56.183421+00:00",
+          "source": "webhook",
+          "page_count": 1,
+          "state": "NEEDS_ATTENTION",
+          "priority": "urgent",
+          "sla_due_at": "2026-12-21T16:54:56.175206+00:00",
+          "sla_status": "overdue",
+          "attention_reason": "low_confidence",
+          "reasons": [],
+          "highlight_count": 1,
+          "assigned_to": null,
+          "segment_count": 1,
+          "patient_name": "Aurelia Quillfeather",
+          "specialty": "Cardiology"
+        }
+      ],
+      "total": 2,
+      "counts": {
+        "NEEDS_ATTENTION": 1,
+        "READY_FOR_REVIEW": 1
+      },
+      "summary": {
+        "overdue": 1,
+        "due_soon": 0,
+        "unassigned": 2,
+        "mine": 0
+      },
+      "limit": 1,
+      "offset": 0
+    },
+    "/v1/metrics/operations": {
+      "since": "2026-12-14T17:54:57.316613+00:00",
+      "now": "2026-12-21T17:54:57.316613+00:00",
+      "volume_by_day": [
+        {
+          "date": "2026-12-14",
+          "received": 0,
+          "approved": 0,
+          "rejected": 0
+        },
+        {
+          "date": "2026-12-15",
+          "received": 0,
+          "approved": 0,
+          "rejected": 0
+        },
+        {
+          "date": "2026-12-16",
+          "received": 0,
+          "approved": 0,
+          "rejected": 0
+        },
+        {
+          "date": "2026-12-17",
+          "received": 0,
+          "approved": 0,
+          "rejected": 0
+        },
+        {
+          "date": "2026-12-18",
+          "received": 0,
+          "approved": 0,
+          "rejected": 0
+        },
+        {
+          "date": "2026-12-19",
+          "received": 0,
+          "approved": 0,
+          "rejected": 0
+        },
+        {
+          "date": "2026-12-20",
+          "received": 0,
+          "approved": 0,
+          "rejected": 0
+        },
+        {
+          "date": "2026-12-21",
+          "received": 6,
+          "approved": 1,
+          "rejected": 0
+        }
+      ],
+      "turnaround": {
+        "received_to_decision": {
+          "count": 1,
+          "p50_ms": -8,
+          "p90_ms": -8
+        },
+        "received_to_written": {
+          "count": 1,
+          "p50_ms": -8,
+          "p90_ms": -8
+        }
+      },
+      "auto_draft": {
+        "reached_review": 5,
+        "auto_drafted": 4,
+        "rate": 0.8
+      },
+      "edits": {
+        "approved_documents": 2,
+        "fields": 24,
+        "edited_fields": 0,
+        "field_edit_rate": 0.0,
+        "documents_with_edits_rate": 0.0
+      },
+      "backlog": {
+        "open": 2,
+        "open_overdue": 1,
+        "urgent_open": 2,
+        "urgent_overdue": 1,
+        "oldest_urgent_age_minutes": 0
+      },
+      "cost": {
+        "documents": 1,
+        "total_usd": "0.006000",
+        "per_document_mean_usd": "0.006000",
+        "per_document_p50_usd": "0.006000",
+        "per_document_p95_usd": "0.006000",
+        "model_tokens": 7200,
+        "ocr_pages": 6
+      }
+    },
+    "/v1/metrics/pipeline": {
+      "since": "2026-12-14T17:54:57.601670+00:00",
+      "stages": [
+        {
+          "stage": "classify",
+          "runs": 1,
+          "failed_runs": 0,
+          "p50_ms": 4200,
+          "p95_ms": 4200,
+          "cost_usd": "0.001000"
+        },
+        {
+          "stage": "extract",
+          "runs": 1,
+          "failed_runs": 0,
+          "p50_ms": 9800,
+          "p95_ms": 9800,
+          "cost_usd": "0.001000"
+        },
+        {
+          "stage": "match",
+          "runs": 1,
+          "failed_runs": 0,
+          "p50_ms": 300,
+          "p95_ms": 300,
+          "cost_usd": "0.001000"
+        },
+        {
+          "stage": "prepare",
+          "runs": 1,
+          "failed_runs": 0,
+          "p50_ms": 900,
+          "p95_ms": 900,
+          "cost_usd": "0.001000"
+        },
+        {
+          "stage": "route",
+          "runs": 1,
+          "failed_runs": 0,
+          "p50_ms": 20,
+          "p95_ms": 20,
+          "cost_usd": "0.001000"
+        },
+        {
+          "stage": "validate",
+          "runs": 1,
+          "failed_runs": 0,
+          "p50_ms": 40,
+          "p95_ms": 40,
+          "cost_usd": "0.001000"
+        }
+      ],
+      "cost": {
+        "documents": 1,
+        "total_usd": "0.006000",
+        "per_document_mean_usd": "0.006000",
+        "per_document_p50_usd": "0.006000",
+        "per_document_p95_usd": "0.006000",
+        "model_tokens": 7200,
+        "ocr_pages": 6
+      },
+      "writes": {
+        "written": 1,
+        "approval_to_written_p50_ms": -8,
+        "approval_to_written_p95_ms": -8
+      }
+    },
+    "/v1/writes": {
+      "paused": false,
+      "counts": {
+        "pending": 0,
+        "sending": 0,
+        "written": 1,
+        "failed": 1
+      }
+    },
+    "/v1/writes/failed": {
+      "items": [
+        {
+          "document_id": "dea741bc-0be6-484a-a90b-b96c87b174e1",
+          "idempotency_key": "example",
+          "attempts": 8,
+          "last_error": "FHIRUnavailableError",
+          "approved_at": "2026-12-21T17:54:56.175206+00:00",
+          "received_at": "2026-12-21T17:54:56.183421+00:00"
+        }
+      ]
+    },
+    "/v1/pipeline/stuck": {
+      "items": []
+    },
+    "/v1/staff": {
+      "items": [
+        {
+          "practitioner_id": "cap",
+          "role": "supervisor"
+        },
+        {
+          "practitioner_id": "rev",
+          "role": "coordinator"
+        },
+        {
+          "practitioner_id": "rev2",
+          "role": "coordinator"
+        },
+        {
+          "practitioner_id": "sup",
+          "role": "supervisor"
+        }
+      ]
+    },
+    "/v1/documents/c3934827-c7b1-42f6-978a-06bc7f5cc350": {
+      "document_id": "c3934827-c7b1-42f6-978a-06bc7f5cc350",
+      "state": "READY_FOR_REVIEW",
+      "state_version": 0,
+      "priority": "urgent",
+      "received_at": "2026-12-21T17:54:56.183421+00:00",
+      "sla_due_at": "2026-12-21T21:54:56.175206+00:00",
+      "source": "webhook",
+      "page_count": 1,
+      "attention_reason": null,
+      "reasons": [],
+      "assigned_to": null,
+      "reviewed_by": null,
+      "reject_reason": null,
+      "purged_at": null,
+      "pages": [
+        {
+          "page_no": 1,
+          "doc_type": "referral_form",
+          "segment_no": 1,
+          "quality_score": null,
+          "needs_refax": false
+        }
+      ],
+      "segments": [
+        {
+          "segment_no": 1,
+          "fields": [
+            {
+              "path": "patient.given_name",
+              "kind": "text",
+              "model_value": "Aurelia",
+              "value": "Aurelia",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.1, 0.4, 0.13],
+                  "raw_text": "Aurelia",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.family_name",
+              "kind": "text",
+              "model_value": "Quillfeather",
+              "value": "Quillfeather",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.14, 0.4, 0.17],
+                  "raw_text": "Quillfeather",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.birth_date",
+              "kind": "date",
+              "model_value": "1961-04-02",
+              "value": "1961-04-02",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.18, 0.4, 0.21],
+                  "raw_text": "04/02/1961",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": 0.71,
+              "critical": true,
+              "highlight": true,
+              "reason": "low_confidence",
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.sex",
+              "kind": "sex",
+              "model_value": "female",
+              "value": "female",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.22, 0.4, 0.25],
+                  "raw_text": "F",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.phone",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.line",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.city",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.state",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.postal_code",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.payer_name",
+              "kind": "text",
+              "model_value": "Aetna",
+              "value": "Aetna",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.3, 0.4, 0.32999999999999996],
+                  "raw_text": "Aetna",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.member_id",
+              "kind": "text",
+              "model_value": "XQZ123456789",
+              "value": "XQZ123456789",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.34, 0.4, 0.37],
+                  "raw_text": "XQZ123456789",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.group_number",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.name",
+              "kind": "text",
+              "model_value": "Dr. Synthetic Example",
+              "value": "Dr. Synthetic Example",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.4, 0.4, 0.43000000000000005],
+                  "raw_text": "Dr. Synthetic Example",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.npi",
+              "kind": "text",
+              "model_value": "1234567893",
+              "value": "1234567893",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.44, 0.4, 0.47],
+                  "raw_text": "1234567893",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.practice",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.phone",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.fax",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.specialty",
+              "kind": "text",
+              "model_value": "Cardiology",
+              "value": "Cardiology",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.5, 0.4, 0.53],
+                  "raw_text": "Cardiology",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.service",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.reason_text",
+              "kind": "text",
+              "model_value": "Palpitations",
+              "value": "Palpitations",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.54, 0.4, 0.5700000000000001],
+                  "raw_text": "Palpitations",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.reason_icd10",
+              "kind": "codes",
+              "model_value": ["R00.2"],
+              "value": ["R00.2"],
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.58, 0.4, 0.61],
+                  "raw_text": "R00.2",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.priority",
+              "kind": "priority",
+              "model_value": "urgent",
+              "value": "urgent",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.62, 0.4, 0.65],
+                  "raw_text": "URGENT",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            }
+          ],
+          "missing": [],
+          "match": {
+            "decision": "possible_duplicate",
+            "best_fhir_id": "pat-1",
+            "best_score": 0.97,
+            "candidates": [
+              {
+                "fhir_id": "pat-1",
+                "score": 0.97
+              },
+              {
+                "fhir_id": "pat-2",
+                "score": 0.95
+              }
+            ]
+          }
+        }
+      ],
+      "write": null
+    },
+    "/v1/documents/c3934827-c7b1-42f6-978a-06bc7f5cc350/outreach": {
+      "document_id": "c3934827-c7b1-42f6-978a-06bc7f5cc350",
+      "request_id": "993bb660-d711-427a-a04f-54300dd0190e",
+      "reference": "MI-993BB660",
+      "rules_version": "1",
+      "all_items": [
+        {
+          "item": "patient_identity",
+          "request": "Patient's full legal name and date of birth",
+          "rule": "A new patient record needs a name and a date of birth"
+        },
+        {
+          "item": "insurance",
+          "request": "Insurance details: payer name and member ID (a copy of the front and back of the insurance card)",
+          "rule": "Eligibility and authorization need the payer and member ID"
+        },
+        {
+          "item": "reason",
+          "request": "Reason for the referral, with the diagnosis or ICD-10-CM code",
+          "rule": "Scheduling and authorization need the clinical reason"
+        },
+        {
+          "item": "requested_service",
+          "request": "Requested specialty or service",
+          "rule": "The referral must say which service is requested"
+        },
+        {
+          "item": "referrer_npi",
+          "request": "Referring provider's NPI",
+          "rule": "Claims and authorizations name the referring provider by a valid NPI"
+        },
+        {
+          "item": "clinical_notes",
+          "request": "Recent clinical notes that support the referral",
+          "rule": "Specialists triage referrals on the clinical notes"
+        }
+      ],
+      "segments": [
+        {
+          "segment_no": 1,
+          "items": [
+            {
+              "item": "clinical_notes",
+              "request": "Recent clinical notes that support the referral",
+              "rule": "Specialists triage referrals on the clinical notes"
+            }
+          ],
+          "letter": "REQUEST FOR MISSING REFERRAL INFORMATION\n\nTo: Dr. Synthetic Example\nFax: not on the referral, please confirm\nFrom: FaxToFHIR Demo Clinic, referral intake\nPhone: (202) 555-0100   Fax: (202) 555-0101\nDate: 2026-12-21\nReference: MI-993BB660\n\nRe: referral received 2026-12-21 for Aurelia Quillfeather, date of birth 1961-04-02\n\nThank you for your referral. Before we can schedule the patient, we need:\n\n1. Recent clinical notes that support the referral\n\nPlease fax the items to (202) 555-0101 and quote reference MI-993BB660.\nQuestions: call (202) 555-0100.\n\nThis fax may contain protected health information. If you received it in error, please notify the sender and destroy it."
+        }
+      ],
+      "requests": []
+    },
+    "/v1/documents/c3934827-c7b1-42f6-978a-06bc7f5cc350/confirmations": {
+      "document_id": "c3934827-c7b1-42f6-978a-06bc7f5cc350",
+      "eligible": false,
+      "provider": null,
+      "message": "FaxToFHIR Demo Clinic: we received a referral and would like to schedule a visit. Reply YES if this is the right number to reach you, or call (202) 555-0100. Reply STOP to opt out.",
+      "template_version": "1",
+      "confirmation_id": "b310f103-ff97-4060-b40e-caad70bf7469",
+      "segments": [],
+      "confirmations": []
+    },
+    "/v1/documents/c3934827-c7b1-42f6-978a-06bc7f5cc350/prior-auth": {
+      "document_id": "c3934827-c7b1-42f6-978a-06bc7f5cc350",
+      "referrals": [
+        {
+          "segment_no": 1,
+          "rules_version": "1",
+          "ready": false,
+          "checklist": [
+            {
+              "item": "coverage",
+              "level": "required",
+              "status": "met",
+              "label": "Payer and member ID",
+              "hint": "Every prior auth request names the plan and the member"
+            },
+            {
+              "item": "diagnosis",
+              "level": "required",
+              "status": "met",
+              "label": "Diagnosis (ICD-10-CM)",
+              "hint": "Medical necessity is judged against coded diagnoses"
+            },
+            {
+              "item": "requested_service",
+              "level": "required",
+              "status": "met",
+              "label": "Requested service",
+              "hint": "The request must say what is to be authorized"
+            },
+            {
+              "item": "ordering_provider",
+              "level": "required",
+              "status": "met",
+              "label": "Ordering provider NPI",
+              "hint": "Payers identify the requesting provider by a valid NPI"
+            },
+            {
+              "item": "clinical_notes",
+              "level": "required",
+              "status": "missing",
+              "label": "Clinical notes",
+              "hint": "Recent notes that support medical necessity"
+            },
+            {
+              "item": "supporting_results",
+              "level": "recommended",
+              "status": "missing",
+              "label": "Supporting results",
+              "hint": "Labs or imaging that back the request, when relevant"
+            },
+            {
+              "item": "insurance_card",
+              "level": "recommended",
+              "status": "missing",
+              "label": "Insurance card copy",
+              "hint": "Front and back, to confirm plan and group"
+            }
+          ],
+          "determinations": []
+        }
+      ],
+      "determinations": []
+    },
+    "/v1/documents/f3361883-c06f-47dd-8f03-51de13c64365": {
+      "document_id": "f3361883-c06f-47dd-8f03-51de13c64365",
+      "state": "NEEDS_ATTENTION",
+      "state_version": 0,
+      "priority": "urgent",
+      "received_at": "2026-12-21T17:54:56.183421+00:00",
+      "sla_due_at": "2026-12-21T16:54:56.175206+00:00",
+      "source": "webhook",
+      "page_count": 1,
+      "attention_reason": "low_confidence",
+      "reasons": [],
+      "assigned_to": null,
+      "reviewed_by": null,
+      "reject_reason": null,
+      "purged_at": null,
+      "pages": [
+        {
+          "page_no": 1,
+          "doc_type": "referral_form",
+          "segment_no": 1,
+          "quality_score": null,
+          "needs_refax": false
+        }
+      ],
+      "segments": [
+        {
+          "segment_no": 1,
+          "fields": [
+            {
+              "path": "patient.given_name",
+              "kind": "text",
+              "model_value": "Aurelia",
+              "value": "Aurelia",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.1, 0.4, 0.13],
+                  "raw_text": "Aurelia",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.family_name",
+              "kind": "text",
+              "model_value": "Quillfeather",
+              "value": "Quillfeather",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.14, 0.4, 0.17],
+                  "raw_text": "Quillfeather",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.birth_date",
+              "kind": "date",
+              "model_value": "1961-04-02",
+              "value": "1961-04-02",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.18, 0.4, 0.21],
+                  "raw_text": "04/02/1961",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": 0.71,
+              "critical": true,
+              "highlight": true,
+              "reason": "low_confidence",
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.sex",
+              "kind": "sex",
+              "model_value": "female",
+              "value": "female",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.22, 0.4, 0.25],
+                  "raw_text": "F",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.phone",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.line",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.city",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.state",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.postal_code",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.payer_name",
+              "kind": "text",
+              "model_value": "Aetna",
+              "value": "Aetna",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.3, 0.4, 0.32999999999999996],
+                  "raw_text": "Aetna",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.member_id",
+              "kind": "text",
+              "model_value": "XQZ123456789",
+              "value": "XQZ123456789",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.34, 0.4, 0.37],
+                  "raw_text": "XQZ123456789",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.group_number",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.name",
+              "kind": "text",
+              "model_value": "Dr. Synthetic Example",
+              "value": "Dr. Synthetic Example",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.4, 0.4, 0.43000000000000005],
+                  "raw_text": "Dr. Synthetic Example",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.npi",
+              "kind": "text",
+              "model_value": "1234567893",
+              "value": "1234567893",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.44, 0.4, 0.47],
+                  "raw_text": "1234567893",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.practice",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.phone",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.fax",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.specialty",
+              "kind": "text",
+              "model_value": "Cardiology",
+              "value": "Cardiology",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.5, 0.4, 0.53],
+                  "raw_text": "Cardiology",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.service",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.reason_text",
+              "kind": "text",
+              "model_value": "Palpitations",
+              "value": "Palpitations",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.54, 0.4, 0.5700000000000001],
+                  "raw_text": "Palpitations",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.reason_icd10",
+              "kind": "codes",
+              "model_value": ["R00.2"],
+              "value": ["R00.2"],
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.58, 0.4, 0.61],
+                  "raw_text": "R00.2",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.priority",
+              "kind": "priority",
+              "model_value": "urgent",
+              "value": "urgent",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.62, 0.4, 0.65],
+                  "raw_text": "URGENT",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            }
+          ],
+          "missing": [],
+          "match": {
+            "decision": "new",
+            "best_fhir_id": null,
+            "best_score": null,
+            "candidates": []
+          }
+        }
+      ],
+      "write": null
+    },
+    "/v1/documents/f3361883-c06f-47dd-8f03-51de13c64365/outreach": {
+      "document_id": "f3361883-c06f-47dd-8f03-51de13c64365",
+      "request_id": "be723b42-0158-4038-b9e0-d38e34087ed6",
+      "reference": "MI-BE723B42",
+      "rules_version": "1",
+      "all_items": [
+        {
+          "item": "patient_identity",
+          "request": "Patient's full legal name and date of birth",
+          "rule": "A new patient record needs a name and a date of birth"
+        },
+        {
+          "item": "insurance",
+          "request": "Insurance details: payer name and member ID (a copy of the front and back of the insurance card)",
+          "rule": "Eligibility and authorization need the payer and member ID"
+        },
+        {
+          "item": "reason",
+          "request": "Reason for the referral, with the diagnosis or ICD-10-CM code",
+          "rule": "Scheduling and authorization need the clinical reason"
+        },
+        {
+          "item": "requested_service",
+          "request": "Requested specialty or service",
+          "rule": "The referral must say which service is requested"
+        },
+        {
+          "item": "referrer_npi",
+          "request": "Referring provider's NPI",
+          "rule": "Claims and authorizations name the referring provider by a valid NPI"
+        },
+        {
+          "item": "clinical_notes",
+          "request": "Recent clinical notes that support the referral",
+          "rule": "Specialists triage referrals on the clinical notes"
+        }
+      ],
+      "segments": [
+        {
+          "segment_no": 1,
+          "items": [
+            {
+              "item": "clinical_notes",
+              "request": "Recent clinical notes that support the referral",
+              "rule": "Specialists triage referrals on the clinical notes"
+            }
+          ],
+          "letter": "REQUEST FOR MISSING REFERRAL INFORMATION\n\nTo: Dr. Synthetic Example\nFax: not on the referral, please confirm\nFrom: FaxToFHIR Demo Clinic, referral intake\nPhone: (202) 555-0100   Fax: (202) 555-0101\nDate: 2026-12-21\nReference: MI-BE723B42\n\nRe: referral received 2026-12-21 for Aurelia Quillfeather, date of birth 1961-04-02\n\nThank you for your referral. Before we can schedule the patient, we need:\n\n1. Recent clinical notes that support the referral\n\nPlease fax the items to (202) 555-0101 and quote reference MI-BE723B42.\nQuestions: call (202) 555-0100.\n\nThis fax may contain protected health information. If you received it in error, please notify the sender and destroy it."
+        }
+      ],
+      "requests": []
+    },
+    "/v1/documents/f3361883-c06f-47dd-8f03-51de13c64365/confirmations": {
+      "document_id": "f3361883-c06f-47dd-8f03-51de13c64365",
+      "eligible": false,
+      "provider": null,
+      "message": "FaxToFHIR Demo Clinic: we received a referral and would like to schedule a visit. Reply YES if this is the right number to reach you, or call (202) 555-0100. Reply STOP to opt out.",
+      "template_version": "1",
+      "confirmation_id": "ab5b67ad-1a34-432b-989c-4c2f08305125",
+      "segments": [],
+      "confirmations": []
+    },
+    "/v1/documents/f3361883-c06f-47dd-8f03-51de13c64365/prior-auth": {
+      "document_id": "f3361883-c06f-47dd-8f03-51de13c64365",
+      "referrals": [
+        {
+          "segment_no": 1,
+          "rules_version": "1",
+          "ready": false,
+          "checklist": [
+            {
+              "item": "coverage",
+              "level": "required",
+              "status": "met",
+              "label": "Payer and member ID",
+              "hint": "Every prior auth request names the plan and the member"
+            },
+            {
+              "item": "diagnosis",
+              "level": "required",
+              "status": "met",
+              "label": "Diagnosis (ICD-10-CM)",
+              "hint": "Medical necessity is judged against coded diagnoses"
+            },
+            {
+              "item": "requested_service",
+              "level": "required",
+              "status": "met",
+              "label": "Requested service",
+              "hint": "The request must say what is to be authorized"
+            },
+            {
+              "item": "ordering_provider",
+              "level": "required",
+              "status": "met",
+              "label": "Ordering provider NPI",
+              "hint": "Payers identify the requesting provider by a valid NPI"
+            },
+            {
+              "item": "clinical_notes",
+              "level": "required",
+              "status": "missing",
+              "label": "Clinical notes",
+              "hint": "Recent notes that support medical necessity"
+            },
+            {
+              "item": "supporting_results",
+              "level": "recommended",
+              "status": "missing",
+              "label": "Supporting results",
+              "hint": "Labs or imaging that back the request, when relevant"
+            },
+            {
+              "item": "insurance_card",
+              "level": "recommended",
+              "status": "missing",
+              "label": "Insurance card copy",
+              "hint": "Front and back, to confirm plan and group"
+            }
+          ],
+          "determinations": []
+        }
+      ],
+      "determinations": []
+    },
+    "/v1/documents/4519614b-68c8-4b73-a034-2d248522b258": {
+      "document_id": "4519614b-68c8-4b73-a034-2d248522b258",
+      "state": "WRITTEN",
+      "state_version": 0,
+      "priority": "urgent",
+      "received_at": "2026-12-21T17:54:56.183421+00:00",
+      "sla_due_at": "2026-12-21T21:54:56.328400+00:00",
+      "source": "webhook",
+      "page_count": 1,
+      "attention_reason": null,
+      "reasons": [],
+      "assigned_to": null,
+      "reviewed_by": "cap",
+      "reject_reason": null,
+      "purged_at": null,
+      "pages": [
+        {
+          "page_no": 1,
+          "doc_type": "referral_form",
+          "segment_no": 1,
+          "quality_score": null,
+          "needs_refax": false
+        }
+      ],
+      "segments": [
+        {
+          "segment_no": 1,
+          "fields": [
+            {
+              "path": "patient.given_name",
+              "kind": "text",
+              "model_value": "Aurelia",
+              "value": "Aurelia",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.1, 0.4, 0.13],
+                  "raw_text": "Aurelia",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.family_name",
+              "kind": "text",
+              "model_value": "Quillfeather",
+              "value": "Quillfeather",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.14, 0.4, 0.17],
+                  "raw_text": "Quillfeather",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.birth_date",
+              "kind": "date",
+              "model_value": "1961-04-02",
+              "value": "1961-04-02",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.18, 0.4, 0.21],
+                  "raw_text": "04/02/1961",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": 0.71,
+              "critical": true,
+              "highlight": true,
+              "reason": "low_confidence",
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.sex",
+              "kind": "sex",
+              "model_value": "female",
+              "value": "female",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.22, 0.4, 0.25],
+                  "raw_text": "F",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.phone",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.line",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.city",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.state",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.postal_code",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.payer_name",
+              "kind": "text",
+              "model_value": "Aetna",
+              "value": "Aetna",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.3, 0.4, 0.32999999999999996],
+                  "raw_text": "Aetna",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.member_id",
+              "kind": "text",
+              "model_value": "XQZ123456789",
+              "value": "XQZ123456789",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.34, 0.4, 0.37],
+                  "raw_text": "XQZ123456789",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.group_number",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.name",
+              "kind": "text",
+              "model_value": "Dr. Synthetic Example",
+              "value": "Dr. Synthetic Example",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.4, 0.4, 0.43000000000000005],
+                  "raw_text": "Dr. Synthetic Example",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.npi",
+              "kind": "text",
+              "model_value": "1234567893",
+              "value": "1234567893",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.44, 0.4, 0.47],
+                  "raw_text": "1234567893",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.practice",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.phone",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.fax",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.specialty",
+              "kind": "text",
+              "model_value": "Cardiology",
+              "value": "Cardiology",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.5, 0.4, 0.53],
+                  "raw_text": "Cardiology",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.service",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.reason_text",
+              "kind": "text",
+              "model_value": "Palpitations",
+              "value": "Palpitations",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.54, 0.4, 0.5700000000000001],
+                  "raw_text": "Palpitations",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.reason_icd10",
+              "kind": "codes",
+              "model_value": ["R00.2"],
+              "value": ["R00.2"],
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.58, 0.4, 0.61],
+                  "raw_text": "R00.2",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.priority",
+              "kind": "priority",
+              "model_value": "urgent",
+              "value": "urgent",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.62, 0.4, 0.65],
+                  "raw_text": "URGENT",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            }
+          ],
+          "missing": [],
+          "match": {
+            "decision": "new",
+            "best_fhir_id": null,
+            "best_score": null,
+            "candidates": []
+          }
+        }
+      ],
+      "write": {
+        "idempotency_key": "example",
+        "state": "written",
+        "attempts": 0,
+        "last_error": null,
+        "written_at": "2026-12-21T17:54:56.175206+00:00",
+        "created_count": 5,
+        "existing_count": 1,
+        "resource_ids": {
+          "ServiceRequest/1": "sr-1"
+        }
+      }
+    },
+    "/v1/documents/4519614b-68c8-4b73-a034-2d248522b258/outreach": {
+      "document_id": "4519614b-68c8-4b73-a034-2d248522b258",
+      "request_id": "b4450cf0-0954-4ceb-9aaa-190103814a9a",
+      "reference": "MI-B4450CF0",
+      "rules_version": "1",
+      "all_items": [
+        {
+          "item": "patient_identity",
+          "request": "Patient's full legal name and date of birth",
+          "rule": "A new patient record needs a name and a date of birth"
+        },
+        {
+          "item": "insurance",
+          "request": "Insurance details: payer name and member ID (a copy of the front and back of the insurance card)",
+          "rule": "Eligibility and authorization need the payer and member ID"
+        },
+        {
+          "item": "reason",
+          "request": "Reason for the referral, with the diagnosis or ICD-10-CM code",
+          "rule": "Scheduling and authorization need the clinical reason"
+        },
+        {
+          "item": "requested_service",
+          "request": "Requested specialty or service",
+          "rule": "The referral must say which service is requested"
+        },
+        {
+          "item": "referrer_npi",
+          "request": "Referring provider's NPI",
+          "rule": "Claims and authorizations name the referring provider by a valid NPI"
+        },
+        {
+          "item": "clinical_notes",
+          "request": "Recent clinical notes that support the referral",
+          "rule": "Specialists triage referrals on the clinical notes"
+        }
+      ],
+      "segments": [
+        {
+          "segment_no": 1,
+          "items": [
+            {
+              "item": "clinical_notes",
+              "request": "Recent clinical notes that support the referral",
+              "rule": "Specialists triage referrals on the clinical notes"
+            }
+          ],
+          "letter": "REQUEST FOR MISSING REFERRAL INFORMATION\n\nTo: Dr. Synthetic Example\nFax: not on the referral, please confirm\nFrom: FaxToFHIR Demo Clinic, referral intake\nPhone: (202) 555-0100   Fax: (202) 555-0101\nDate: 2026-12-21\nReference: MI-B4450CF0\n\nRe: referral received 2026-12-21 for Aurelia Quillfeather, date of birth 1961-04-02\n\nThank you for your referral. Before we can schedule the patient, we need:\n\n1. Recent clinical notes that support the referral\n\nPlease fax the items to (202) 555-0101 and quote reference MI-B4450CF0.\nQuestions: call (202) 555-0100.\n\nThis fax may contain protected health information. If you received it in error, please notify the sender and destroy it."
+        }
+      ],
+      "requests": []
+    },
+    "/v1/documents/4519614b-68c8-4b73-a034-2d248522b258/confirmations": {
+      "document_id": "4519614b-68c8-4b73-a034-2d248522b258",
+      "eligible": true,
+      "provider": null,
+      "message": "FaxToFHIR Demo Clinic: we received a referral and would like to schedule a visit. Reply YES if this is the right number to reach you, or call (202) 555-0100. Reply STOP to opt out.",
+      "template_version": "1",
+      "confirmation_id": "96988f20-7f7a-4be3-8f0d-78287d4804c5",
+      "segments": [
+        {
+          "segment_no": 1,
+          "phone": "(***) ***-0142",
+          "can_send": true,
+          "blocked_reason": null
+        }
+      ],
+      "confirmations": []
+    },
+    "/v1/documents/4519614b-68c8-4b73-a034-2d248522b258/prior-auth": {
+      "document_id": "4519614b-68c8-4b73-a034-2d248522b258",
+      "referrals": [
+        {
+          "segment_no": 1,
+          "rules_version": "1",
+          "ready": false,
+          "checklist": [
+            {
+              "item": "coverage",
+              "level": "required",
+              "status": "met",
+              "label": "Payer and member ID",
+              "hint": "Every prior auth request names the plan and the member"
+            },
+            {
+              "item": "diagnosis",
+              "level": "required",
+              "status": "met",
+              "label": "Diagnosis (ICD-10-CM)",
+              "hint": "Medical necessity is judged against coded diagnoses"
+            },
+            {
+              "item": "requested_service",
+              "level": "required",
+              "status": "met",
+              "label": "Requested service",
+              "hint": "The request must say what is to be authorized"
+            },
+            {
+              "item": "ordering_provider",
+              "level": "required",
+              "status": "met",
+              "label": "Ordering provider NPI",
+              "hint": "Payers identify the requesting provider by a valid NPI"
+            },
+            {
+              "item": "clinical_notes",
+              "level": "required",
+              "status": "missing",
+              "label": "Clinical notes",
+              "hint": "Recent notes that support medical necessity"
+            },
+            {
+              "item": "supporting_results",
+              "level": "recommended",
+              "status": "missing",
+              "label": "Supporting results",
+              "hint": "Labs or imaging that back the request, when relevant"
+            },
+            {
+              "item": "insurance_card",
+              "level": "recommended",
+              "status": "missing",
+              "label": "Insurance card copy",
+              "hint": "Front and back, to confirm plan and group"
+            }
+          ],
+          "determinations": []
+        }
+      ],
+      "determinations": []
+    },
+    "/v1/documents/dea741bc-0be6-484a-a90b-b96c87b174e1": {
+      "document_id": "dea741bc-0be6-484a-a90b-b96c87b174e1",
+      "state": "WRITE_FAILED",
+      "state_version": 0,
+      "priority": "urgent",
+      "received_at": "2026-12-21T17:54:56.183421+00:00",
+      "sla_due_at": "2026-12-21T21:54:56.404016+00:00",
+      "source": "webhook",
+      "page_count": 1,
+      "attention_reason": null,
+      "reasons": [],
+      "assigned_to": null,
+      "reviewed_by": null,
+      "reject_reason": null,
+      "purged_at": null,
+      "pages": [
+        {
+          "page_no": 1,
+          "doc_type": "referral_form",
+          "segment_no": 1,
+          "quality_score": null,
+          "needs_refax": false
+        }
+      ],
+      "segments": [
+        {
+          "segment_no": 1,
+          "fields": [
+            {
+              "path": "patient.given_name",
+              "kind": "text",
+              "model_value": "Aurelia",
+              "value": "Aurelia",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.1, 0.4, 0.13],
+                  "raw_text": "Aurelia",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.family_name",
+              "kind": "text",
+              "model_value": "Quillfeather",
+              "value": "Quillfeather",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.14, 0.4, 0.17],
+                  "raw_text": "Quillfeather",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.birth_date",
+              "kind": "date",
+              "model_value": "1961-04-02",
+              "value": "1961-04-02",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.18, 0.4, 0.21],
+                  "raw_text": "04/02/1961",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": 0.71,
+              "critical": true,
+              "highlight": true,
+              "reason": "low_confidence",
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.sex",
+              "kind": "sex",
+              "model_value": "female",
+              "value": "female",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.22, 0.4, 0.25],
+                  "raw_text": "F",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.phone",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.line",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.city",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.state",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.postal_code",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.payer_name",
+              "kind": "text",
+              "model_value": "Aetna",
+              "value": "Aetna",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.3, 0.4, 0.32999999999999996],
+                  "raw_text": "Aetna",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.member_id",
+              "kind": "text",
+              "model_value": "XQZ123456789",
+              "value": "XQZ123456789",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.34, 0.4, 0.37],
+                  "raw_text": "XQZ123456789",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.group_number",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.name",
+              "kind": "text",
+              "model_value": "Dr. Synthetic Example",
+              "value": "Dr. Synthetic Example",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.4, 0.4, 0.43000000000000005],
+                  "raw_text": "Dr. Synthetic Example",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.npi",
+              "kind": "text",
+              "model_value": "1234567893",
+              "value": "1234567893",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.44, 0.4, 0.47],
+                  "raw_text": "1234567893",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.practice",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.phone",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.fax",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.specialty",
+              "kind": "text",
+              "model_value": "Cardiology",
+              "value": "Cardiology",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.5, 0.4, 0.53],
+                  "raw_text": "Cardiology",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.service",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.reason_text",
+              "kind": "text",
+              "model_value": "Palpitations",
+              "value": "Palpitations",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.54, 0.4, 0.5700000000000001],
+                  "raw_text": "Palpitations",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.reason_icd10",
+              "kind": "codes",
+              "model_value": ["R00.2"],
+              "value": ["R00.2"],
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.58, 0.4, 0.61],
+                  "raw_text": "R00.2",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.priority",
+              "kind": "priority",
+              "model_value": "urgent",
+              "value": "urgent",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.62, 0.4, 0.65],
+                  "raw_text": "URGENT",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            }
+          ],
+          "missing": [],
+          "match": {
+            "decision": "new",
+            "best_fhir_id": null,
+            "best_score": null,
+            "candidates": []
+          }
+        }
+      ],
+      "write": {
+        "idempotency_key": "example",
+        "state": "failed",
+        "attempts": 8,
+        "last_error": "FHIRUnavailableError",
+        "written_at": null,
+        "created_count": null,
+        "existing_count": null,
+        "resource_ids": null
+      }
+    },
+    "/v1/documents/dea741bc-0be6-484a-a90b-b96c87b174e1/outreach": {
+      "document_id": "dea741bc-0be6-484a-a90b-b96c87b174e1",
+      "request_id": "8b72bae6-fdc6-4771-b4b3-af759be66a90",
+      "reference": "MI-8B72BAE6",
+      "rules_version": "1",
+      "all_items": [
+        {
+          "item": "patient_identity",
+          "request": "Patient's full legal name and date of birth",
+          "rule": "A new patient record needs a name and a date of birth"
+        },
+        {
+          "item": "insurance",
+          "request": "Insurance details: payer name and member ID (a copy of the front and back of the insurance card)",
+          "rule": "Eligibility and authorization need the payer and member ID"
+        },
+        {
+          "item": "reason",
+          "request": "Reason for the referral, with the diagnosis or ICD-10-CM code",
+          "rule": "Scheduling and authorization need the clinical reason"
+        },
+        {
+          "item": "requested_service",
+          "request": "Requested specialty or service",
+          "rule": "The referral must say which service is requested"
+        },
+        {
+          "item": "referrer_npi",
+          "request": "Referring provider's NPI",
+          "rule": "Claims and authorizations name the referring provider by a valid NPI"
+        },
+        {
+          "item": "clinical_notes",
+          "request": "Recent clinical notes that support the referral",
+          "rule": "Specialists triage referrals on the clinical notes"
+        }
+      ],
+      "segments": [
+        {
+          "segment_no": 1,
+          "items": [
+            {
+              "item": "clinical_notes",
+              "request": "Recent clinical notes that support the referral",
+              "rule": "Specialists triage referrals on the clinical notes"
+            }
+          ],
+          "letter": "REQUEST FOR MISSING REFERRAL INFORMATION\n\nTo: Dr. Synthetic Example\nFax: not on the referral, please confirm\nFrom: FaxToFHIR Demo Clinic, referral intake\nPhone: (202) 555-0100   Fax: (202) 555-0101\nDate: 2026-12-21\nReference: MI-8B72BAE6\n\nRe: referral received 2026-12-21 for Aurelia Quillfeather, date of birth 1961-04-02\n\nThank you for your referral. Before we can schedule the patient, we need:\n\n1. Recent clinical notes that support the referral\n\nPlease fax the items to (202) 555-0101 and quote reference MI-8B72BAE6.\nQuestions: call (202) 555-0100.\n\nThis fax may contain protected health information. If you received it in error, please notify the sender and destroy it."
+        }
+      ],
+      "requests": []
+    },
+    "/v1/documents/dea741bc-0be6-484a-a90b-b96c87b174e1/confirmations": {
+      "document_id": "dea741bc-0be6-484a-a90b-b96c87b174e1",
+      "eligible": false,
+      "provider": null,
+      "message": "FaxToFHIR Demo Clinic: we received a referral and would like to schedule a visit. Reply YES if this is the right number to reach you, or call (202) 555-0100. Reply STOP to opt out.",
+      "template_version": "1",
+      "confirmation_id": "3fc16325-c622-43b3-abbf-eb867c9b4dd1",
+      "segments": [],
+      "confirmations": []
+    },
+    "/v1/documents/dea741bc-0be6-484a-a90b-b96c87b174e1/prior-auth": {
+      "document_id": "dea741bc-0be6-484a-a90b-b96c87b174e1",
+      "referrals": [
+        {
+          "segment_no": 1,
+          "rules_version": "1",
+          "ready": false,
+          "checklist": [
+            {
+              "item": "coverage",
+              "level": "required",
+              "status": "met",
+              "label": "Payer and member ID",
+              "hint": "Every prior auth request names the plan and the member"
+            },
+            {
+              "item": "diagnosis",
+              "level": "required",
+              "status": "met",
+              "label": "Diagnosis (ICD-10-CM)",
+              "hint": "Medical necessity is judged against coded diagnoses"
+            },
+            {
+              "item": "requested_service",
+              "level": "required",
+              "status": "met",
+              "label": "Requested service",
+              "hint": "The request must say what is to be authorized"
+            },
+            {
+              "item": "ordering_provider",
+              "level": "required",
+              "status": "met",
+              "label": "Ordering provider NPI",
+              "hint": "Payers identify the requesting provider by a valid NPI"
+            },
+            {
+              "item": "clinical_notes",
+              "level": "required",
+              "status": "missing",
+              "label": "Clinical notes",
+              "hint": "Recent notes that support medical necessity"
+            },
+            {
+              "item": "supporting_results",
+              "level": "recommended",
+              "status": "missing",
+              "label": "Supporting results",
+              "hint": "Labs or imaging that back the request, when relevant"
+            },
+            {
+              "item": "insurance_card",
+              "level": "recommended",
+              "status": "missing",
+              "label": "Insurance card copy",
+              "hint": "Front and back, to confirm plan and group"
+            }
+          ],
+          "determinations": []
+        }
+      ],
+      "determinations": []
+    },
+    "/v1/documents/648ebd3a-0e62-4d23-908c-a99d839544cc": {
+      "document_id": "648ebd3a-0e62-4d23-908c-a99d839544cc",
+      "state": "REJECTED",
+      "state_version": 0,
+      "priority": "urgent",
+      "received_at": "2026-12-21T17:54:56.183421+00:00",
+      "sla_due_at": "2026-12-21T21:54:56.440963+00:00",
+      "source": "webhook",
+      "page_count": 1,
+      "attention_reason": null,
+      "reasons": [],
+      "assigned_to": null,
+      "reviewed_by": null,
+      "reject_reason": null,
+      "purged_at": null,
+      "pages": [
+        {
+          "page_no": 1,
+          "doc_type": "referral_form",
+          "segment_no": 1,
+          "quality_score": null,
+          "needs_refax": false
+        }
+      ],
+      "segments": [
+        {
+          "segment_no": 1,
+          "fields": [
+            {
+              "path": "patient.given_name",
+              "kind": "text",
+              "model_value": "Aurelia",
+              "value": "Aurelia",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.1, 0.4, 0.13],
+                  "raw_text": "Aurelia",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.family_name",
+              "kind": "text",
+              "model_value": "Quillfeather",
+              "value": "Quillfeather",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.14, 0.4, 0.17],
+                  "raw_text": "Quillfeather",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.birth_date",
+              "kind": "date",
+              "model_value": "1961-04-02",
+              "value": "1961-04-02",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.18, 0.4, 0.21],
+                  "raw_text": "04/02/1961",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": 0.71,
+              "critical": true,
+              "highlight": true,
+              "reason": "low_confidence",
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.sex",
+              "kind": "sex",
+              "model_value": "female",
+              "value": "female",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.22, 0.4, 0.25],
+                  "raw_text": "F",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.phone",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.line",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.city",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.state",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "patient.address.postal_code",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.payer_name",
+              "kind": "text",
+              "model_value": "Aetna",
+              "value": "Aetna",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.3, 0.4, 0.32999999999999996],
+                  "raw_text": "Aetna",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.member_id",
+              "kind": "text",
+              "model_value": "XQZ123456789",
+              "value": "XQZ123456789",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.34, 0.4, 0.37],
+                  "raw_text": "XQZ123456789",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "coverage.group_number",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.name",
+              "kind": "text",
+              "model_value": "Dr. Synthetic Example",
+              "value": "Dr. Synthetic Example",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.4, 0.4, 0.43000000000000005],
+                  "raw_text": "Dr. Synthetic Example",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.npi",
+              "kind": "text",
+              "model_value": "1234567893",
+              "value": "1234567893",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.44, 0.4, 0.47],
+                  "raw_text": "1234567893",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.practice",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.phone",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referrer.fax",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.specialty",
+              "kind": "text",
+              "model_value": "Cardiology",
+              "value": "Cardiology",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.5, 0.4, 0.53],
+                  "raw_text": "Cardiology",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.service",
+              "kind": "text",
+              "model_value": null,
+              "value": null,
+              "edited": false,
+              "evidence": [],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.reason_text",
+              "kind": "text",
+              "model_value": "Palpitations",
+              "value": "Palpitations",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.54, 0.4, 0.5700000000000001],
+                  "raw_text": "Palpitations",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.reason_icd10",
+              "kind": "codes",
+              "model_value": ["R00.2"],
+              "value": ["R00.2"],
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.58, 0.4, 0.61],
+                  "raw_text": "R00.2",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            },
+            {
+              "path": "referral.priority",
+              "kind": "priority",
+              "model_value": "urgent",
+              "value": "urgent",
+              "edited": false,
+              "evidence": [
+                {
+                  "page": 1,
+                  "bbox": [0.1, 0.62, 0.4, 0.65],
+                  "raw_text": "URGENT",
+                  "confidence": 0.93
+                }
+              ],
+              "confidence": null,
+              "critical": false,
+              "highlight": false,
+              "reason": null,
+              "second_reading": null,
+              "check": null
+            }
+          ],
+          "missing": [],
+          "match": {
+            "decision": "new",
+            "best_fhir_id": null,
+            "best_score": null,
+            "candidates": []
+          }
+        }
+      ],
+      "write": null
+    },
+    "/v1/documents/648ebd3a-0e62-4d23-908c-a99d839544cc/outreach": {
+      "document_id": "648ebd3a-0e62-4d23-908c-a99d839544cc",
+      "request_id": "d783a716-b77c-4073-803f-ebacfcf82cd3",
+      "reference": "MI-D783A716",
+      "rules_version": "1",
+      "all_items": [
+        {
+          "item": "patient_identity",
+          "request": "Patient's full legal name and date of birth",
+          "rule": "A new patient record needs a name and a date of birth"
+        },
+        {
+          "item": "insurance",
+          "request": "Insurance details: payer name and member ID (a copy of the front and back of the insurance card)",
+          "rule": "Eligibility and authorization need the payer and member ID"
+        },
+        {
+          "item": "reason",
+          "request": "Reason for the referral, with the diagnosis or ICD-10-CM code",
+          "rule": "Scheduling and authorization need the clinical reason"
+        },
+        {
+          "item": "requested_service",
+          "request": "Requested specialty or service",
+          "rule": "The referral must say which service is requested"
+        },
+        {
+          "item": "referrer_npi",
+          "request": "Referring provider's NPI",
+          "rule": "Claims and authorizations name the referring provider by a valid NPI"
+        },
+        {
+          "item": "clinical_notes",
+          "request": "Recent clinical notes that support the referral",
+          "rule": "Specialists triage referrals on the clinical notes"
+        }
+      ],
+      "segments": [
+        {
+          "segment_no": 1,
+          "items": [
+            {
+              "item": "clinical_notes",
+              "request": "Recent clinical notes that support the referral",
+              "rule": "Specialists triage referrals on the clinical notes"
+            }
+          ],
+          "letter": "REQUEST FOR MISSING REFERRAL INFORMATION\n\nTo: Dr. Synthetic Example\nFax: not on the referral, please confirm\nFrom: FaxToFHIR Demo Clinic, referral intake\nPhone: (202) 555-0100   Fax: (202) 555-0101\nDate: 2026-12-21\nReference: MI-D783A716\n\nRe: referral received 2026-12-21 for Aurelia Quillfeather, date of birth 1961-04-02\n\nThank you for your referral. Before we can schedule the patient, we need:\n\n1. Recent clinical notes that support the referral\n\nPlease fax the items to (202) 555-0101 and quote reference MI-D783A716.\nQuestions: call (202) 555-0100.\n\nThis fax may contain protected health information. If you received it in error, please notify the sender and destroy it."
+        }
+      ],
+      "requests": []
+    },
+    "/v1/documents/648ebd3a-0e62-4d23-908c-a99d839544cc/confirmations": {
+      "document_id": "648ebd3a-0e62-4d23-908c-a99d839544cc",
+      "eligible": false,
+      "provider": null,
+      "message": "FaxToFHIR Demo Clinic: we received a referral and would like to schedule a visit. Reply YES if this is the right number to reach you, or call (202) 555-0100. Reply STOP to opt out.",
+      "template_version": "1",
+      "confirmation_id": "a634bd98-5fba-4b89-8437-7dbad66315df",
+      "segments": [],
+      "confirmations": []
+    },
+    "/v1/documents/648ebd3a-0e62-4d23-908c-a99d839544cc/prior-auth": {
+      "document_id": "648ebd3a-0e62-4d23-908c-a99d839544cc",
+      "referrals": [
+        {
+          "segment_no": 1,
+          "rules_version": "1",
+          "ready": false,
+          "checklist": [
+            {
+              "item": "coverage",
+              "level": "required",
+              "status": "met",
+              "label": "Payer and member ID",
+              "hint": "Every prior auth request names the plan and the member"
+            },
+            {
+              "item": "diagnosis",
+              "level": "required",
+              "status": "met",
+              "label": "Diagnosis (ICD-10-CM)",
+              "hint": "Medical necessity is judged against coded diagnoses"
+            },
+            {
+              "item": "requested_service",
+              "level": "required",
+              "status": "met",
+              "label": "Requested service",
+              "hint": "The request must say what is to be authorized"
+            },
+            {
+              "item": "ordering_provider",
+              "level": "required",
+              "status": "met",
+              "label": "Ordering provider NPI",
+              "hint": "Payers identify the requesting provider by a valid NPI"
+            },
+            {
+              "item": "clinical_notes",
+              "level": "required",
+              "status": "missing",
+              "label": "Clinical notes",
+              "hint": "Recent notes that support medical necessity"
+            },
+            {
+              "item": "supporting_results",
+              "level": "recommended",
+              "status": "missing",
+              "label": "Supporting results",
+              "hint": "Labs or imaging that back the request, when relevant"
+            },
+            {
+              "item": "insurance_card",
+              "level": "recommended",
+              "status": "missing",
+              "label": "Insurance card copy",
+              "hint": "Front and back, to confirm plan and group"
+            }
+          ],
+          "determinations": []
+        }
+      ],
+      "determinations": []
+    }
+  }
+}
