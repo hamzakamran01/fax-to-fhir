@@ -135,15 +135,15 @@ Every number below is measured on synthetic data and links to how it was measure
 
 All 138 held-out documents, none of which was used for tuning. The model is `gpt-6-luna`; the baseline is OCR plus deterministic rules, with no model ([full report](evals/reports/release-2/README.md), [first run](evals/reports/release-1/README.md)).
 
-| Measure                                      | Target | Rules baseline | `gpt-6-luna`            |
-| -------------------------------------------- | ------ | -------------- | ----------------------- |
-| Critical fields correct                      | >= 95% | 70.2%          | **92.8%** (below)       |
-| Documents with zero critical errors          | >= 85% | 39.9%          | **78.3%** (below)       |
-| Page classification                          | >= 97% | 98.9%          | **100%**                |
-| Patient-match precision                      | >= 98% | 100%           | **100%** (recall 50.9%) |
-| Processing time p95                          | < 60 s | 11.5 s         | **57.7 s**              |
-| Silent critical errors (wrong, no highlight) |        | 0              | **7**                   |
-| Model cost per referral                      |        | 0              | 0.002 USD               |
+| Measure                                      | Target | Rules baseline | `gpt-6-luna`                       |
+| -------------------------------------------- | ------ | -------------- | ---------------------------------- |
+| Critical fields correct                      | >= 95% | 70.2%          | **92.8%** (below)                  |
+| Documents with zero critical errors          | >= 85% | 39.9%          | **78.3%** (below)                  |
+| Page classification                          | >= 97% | 98.9%          | **100%**                           |
+| Patient-match precision                      | >= 98% | 100%           | **100%** (recall 84.5%, see below) |
+| Processing time p95                          | < 60 s | 11.5 s         | **57.7 s**                         |
+| Silent critical errors (wrong, no highlight) |        | 0              | **7**                              |
+| Model cost per referral                      |        | 0              | 0.002 USD                          |
 
 | Tier                                     | Documents | Critical fields correct | Zero critical errors |
 | ---------------------------------------- | --------- | ----------------------- | -------------------- |
@@ -153,7 +153,7 @@ All 138 held-out documents, none of which was used for tuning. The model is `gpt
 | `packets_edge_cases`                     | 16        | 100%                    | 100%                 |
 | `real_world_capture` (phone, real paper) | 16        | 97.9%                   | 87.5%                |
 
-**Where it fails:** 51 of the 59 critical errors are in the 34 handwritten or heavily degraded documents. Member IDs are the weakest field (84.7%). Match recall is low mostly because the test EHR contradicts 54 of its 116 known patients; where it does not, 59 of 62 are matched ([details](evals/reports/release-2/README.md#patient-matching-half-of-this-test-contradicts-itself)).
+**Where it fails:** 51 of the 59 critical errors are in the 34 handwritten or heavily degraded documents. Member IDs are the weakest field (84.7%). Match recall was first measured at 50.9%, because the test charts contradicted 54 of the 116 known patients. The same answers scored against corrected charts give 84.5%, with no wrong match ([details](evals/reports/release-2/README.md#patient-matching-half-of-this-test-contradicts-itself)).
 
 **How the data is made:** Synthea patients rendered into referral forms, letters and packets, then degraded like real faxes. The ground truth comes from the same source, so labels are exact, and every document's checksum is committed.
 
@@ -163,12 +163,12 @@ All 138 held-out documents, none of which was used for tuning. The model is `gpt
 
 ### Measured and not yet measured
 
-| Measured                                                                                                     | Not yet measured                                                      |
-| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-2/README.md)) | Other models on held-out; the optional second read on held-out        |
-| Wrong critical fields shown without a highlight: 7 in 138 documents (model)                                  | Match recall against test records that agree with the fax (PLAN 8.13) |
-| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load beyond a single worker; a real EHR other than Medplum and HAPI   |
-| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)                   |
+| Measured                                                                                                     | Not yet measured                                                    |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-2/README.md)) | Other models on held-out; the optional second read on held-out      |
+| Wrong critical fields shown without a highlight: 7 in 138 documents (model)                                  | Matching against a real clinic's charts                             |
+| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load beyond a single worker; a real EHR other than Medplum and HAPI |
+| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)                 |
 
 How the eval works, the tiers and the CI gate: [docs/EVALS.md](docs/EVALS.md).
 

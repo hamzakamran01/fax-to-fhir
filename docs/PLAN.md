@@ -170,7 +170,7 @@ Considered and not chosen: prior authorization APIs (a broad integration with no
 - [x] 8.10 **Second held-out run** (7.11), after everything above that changes results.
 - [ ] 8.11 **Restore drill and a run with several workers** (F10).
 - [ ] 8.12 **First release** (F11): changelog and tag. Topics, Dependabot alerts and the public demo need the owner.
-- [ ] 8.13 **Test records that agree with the fax**: a synthetic patient appears in several documents with different phones, insurers and member IDs, and the test EHR keeps only the first. Give every patient one identity, or give the EHR all of them, before match recall is quoted again.
+- [x] 8.13 **Test records that agree with the fax**: the test chart holds every phone and insurance of a patient, and the matcher compares all phones of a chart. Held-out answers rescored: match recall 50.9% to 84.5%, still no wrong match.
 
 ## Open questions and PRD corrections
 
