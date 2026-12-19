@@ -2,7 +2,7 @@
 # Dataset generator: faxfhir-eval with the render extra (WeasyPrint needs Pango).
 # Build and run through the justfile: `just data-render` (mounts ./data).
 
-FROM python:3.12.16-slim AS base
+FROM python:3.15.3-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
