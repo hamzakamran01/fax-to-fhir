@@ -55,6 +55,8 @@ class DocumentOutcome(_Frozen):
     format: str = OUTCOME_FORMAT
     document_id: str
     tier: str
+    profile: str = ""
+    """Degradation profile of the document (``fax_standard``, ``scan``, ...)."""
     pages: tuple[PageOutcome, ...] = ()
     segments: tuple[SegmentOutcome, ...] = ()
     target: DocumentState | None = None
@@ -63,6 +65,8 @@ class DocumentOutcome(_Frozen):
     stage_ms: dict[str, float] = Field(default_factory=dict)
     """Wall time per stage in milliseconds (prepare, ocr, classify, extract, ...)."""
     cost_usd: float = 0.0
+    input_tokens: int = 0
+    output_tokens: int = 0
     error: str | None = None
     """Exception class name when the pipeline failed for this document. Never a message."""
 

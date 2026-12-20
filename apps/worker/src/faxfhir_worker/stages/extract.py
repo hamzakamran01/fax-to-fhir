@@ -24,6 +24,7 @@ from sqlalchemy.orm import Session
 from faxfhir_core.extraction_draft import PROMPT_ID, PROMPT_VERSION
 from faxfhir_core.providers import LLMProvider, ObjectStore, OCRPage, PageImage
 from faxfhir_core.schemas import SCHEMA_VERSION, DocType
+from faxfhir_core.second_read import Verdict, to_json
 from faxfhir_core.state import DocumentState
 from faxfhir_platform.db.models import Extraction, InboundDocument, Page
 from faxfhir_platform.documents import transition
@@ -46,9 +47,10 @@ class MissingOCRError(RuntimeError):
 
 
 class ExtractStage:
-    def __init__(self, store: ObjectStore, llm: LLMProvider) -> None:
+    def __init__(self, store: ObjectStore, llm: LLMProvider, *, second_read: bool = False) -> None:
         self.store = store
         self.llm = llm
+        self.second_read = second_read
 
     def __call__(self, session: Session, job: ClaimedJob) -> None:
         doc = session.execute(
@@ -97,7 +99,9 @@ class ExtractStage:
             )
 
         labels = {p.page_no: DocType(p.doc_type) for p in pages if p.doc_type is not None}
-        extracted = extract_segment(self.llm, images, recognized, labels)
+        extracted = extract_segment(
+            self.llm, images, recognized, labels, second_read=self.second_read
+        )
         result, usage = extracted.result, extracted.usage
         record_model_usage(
             input_tokens=usage.input_tokens,
@@ -105,6 +109,7 @@ class ExtractStage:
             cost_usd=usage.cost_usd,
         )
         outcome_counts = extracted.outcome_counts
+        verdicts = extracted.second_read
 
         values = {
             "schema_version": SCHEMA_VERSION,
@@ -118,6 +123,7 @@ class ExtractStage:
             "latency_ms": usage.latency_ms,
             "result": result.model_dump(mode="json"),
             "checks": outcome_counts,
+            "second_read": None if verdicts is None else to_json(verdicts),
         }
         stmt = insert(Extraction).values(document_id=doc.id, segment_no=segment_no, **values)
         session.execute(
@@ -131,6 +137,9 @@ class ExtractStage:
                 "pages": len(pages),
                 "missing_critical": len(result.missing),
                 **{f"fields_{k}": v for k, v in outcome_counts.items()},
+                "readers_differ": sum(
+                    v.verdict is Verdict.DIFFERS for v in (verdicts or {}).values()
+                ),
                 "input_tokens": usage.input_tokens,
                 "output_tokens": usage.output_tokens,
             },

@@ -6,6 +6,7 @@ from faxfhir_core.providers import OCRWord
 from faxfhir_core.reference.payers import payer_by_id
 from faxfhir_core.schemas.extraction import BoundingBox
 from faxfhir_core.validators.agreement import (
+    exact_agreement,
     levenshtein,
     ocr_agreement,
     similarity,
@@ -195,3 +196,26 @@ def test_agreement_flags_mismatch_and_empty_box() -> None:
     empty = BoundingBox(x0=0.8, y0=0.8, x1=0.9, y1=0.9)
     result = ocr_agreement("anything", WORDS, empty)
     assert (result.agrees, result.ocr_found, result.score) == (False, False, 0.0)
+
+
+def _box_words(*texts: str) -> list[OCRWord]:
+    step = 0.38 / len(texts)
+    return [
+        OCRWord(text=t, confidence=0.9, bbox=(0.11 + i * step, 0.21, 0.10 + (i + 1) * step, 0.24))
+        for i, t in enumerate(texts)
+    ]
+
+
+def test_one_wrong_digit_is_not_agreement_for_an_identifier() -> None:
+    words = _box_words("231491357759")
+    assert ocr_agreement("231491357750", words, BOX).agrees  # 92 percent similar
+    result = exact_agreement("231491357750", words, BOX)
+    assert not result.agrees
+    assert result.ocr_found
+
+
+def test_exact_agreement_ignores_labels_and_punctuation_only() -> None:
+    assert exact_agreement("(413) 555-0100", _box_words("Phone:", "(413)", "555-0100"), BOX).agrees
+    assert exact_agreement("W123", _box_words("ID:W123"), BOX).agrees
+    assert not exact_agreement("45678", _box_words("12345678"), BOX).agrees  # part of a number
+    assert not exact_agreement("9IU3YS6TUO7", _box_words("9IU3YS6TU07"), BOX).agrees  # O for 0

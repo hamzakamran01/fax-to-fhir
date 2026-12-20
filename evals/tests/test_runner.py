@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import io
 import json
+import time
 from collections.abc import Sequence
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -17,12 +19,14 @@ from faxfhir_core.extraction_draft import ReferralDraft
 from faxfhir_core.matching import MatchDecision
 from faxfhir_core.providers import LLMUsage, OCRPage, OCRWord, PageImage
 from faxfhir_core.schemas import DocType
+from faxfhir_core.second_read import SECOND_READ_FIELDS, IdentifierRead
 from faxfhir_evals.cli import main
 from faxfhir_evals.ehr import InMemoryEHR, build_ehr, is_withheld
 from faxfhir_evals.ground_truth import DocumentTruth, PageTruth, ReferralCase
 from faxfhir_evals.metrics import compute_metrics, truth_values
+from faxfhir_evals.outcomes import DocumentOutcome
 from faxfhir_evals.recordings import EvalRecording, recording_path
-from faxfhir_evals.runner import record_document, replay_document
+from faxfhir_evals.runner import Timer, record_document, replay_document, run_all, timed_ocr
 from faxfhir_platform.ocr import CachedOCR
 from faxfhir_platform.storage import InMemoryObjectStore
 
@@ -88,6 +92,7 @@ class OracleLLM:
     def __init__(self, case: ReferralCase) -> None:
         self.case = case
         self.calls = 0
+        self.second_read_errors: dict[str, str] = {}
 
     def extract[M: BaseModel](
         self,
@@ -113,6 +118,11 @@ class OracleLLM:
             return output_schema.model_validate(
                 PacketClassification(pages=labels).model_dump()
             ), usage
+        if output_schema is IdentifierRead:
+            assert ocr_text == ""
+            values = truth_values(self.case)
+            answer = {name: values.get(path) for path, name in SECOND_READ_FIELDS.items()}
+            return output_schema.model_validate(answer | self.second_read_errors), usage
         assert output_schema is ReferralDraft
         return output_schema.model_validate(self._draft(pages[0].page)), usage
 
@@ -166,6 +176,27 @@ class OracleLLM:
                 "priority": f("referral.priority"),
             },
         }
+
+
+def test_second_read_is_recorded_replayed_and_flags_a_difference(tmp_path: Path) -> None:
+    document = tmp_path / "doc-t-1.pdf"
+    document.write_bytes(pdf_bytes())
+    model = OracleLLM(CASE)
+    model.second_read_errors = {"member_id": "000000000"}
+    ehr = InMemoryEHR(build_ehr([CASE]))
+    outcome, recording = record_document(
+        document,
+        truth_for(CASE),
+        ocr=CachedOCR(TruthOCR(CASE), InMemoryObjectStore()),
+        llm=model,
+        ehr=ehr,
+        second_read=True,
+    )
+    flag = outcome.segments[0].fields["coverage.member_id"]
+    assert (flag.highlight, flag.reason) == (True, "readers_disagree")
+    assert outcome.segments[0].fields["referrer.npi"].reason is None
+    replayed = replay_document(recording, ehr=ehr)
+    assert _without_timing(replayed) == _without_timing(outcome)
 
 
 def record(tmp_path: Path) -> tuple[DocumentTruth, EvalRecording, Any, InMemoryEHR]:
@@ -269,3 +300,35 @@ def test_held_out_replay_needs_release(tmp_path: Path) -> None:
 
     with pytest.raises(HeldOutAccessError):
         main(["run", "--split", "held_out", "--replay", "--recordings", str(tmp_path)])
+
+
+def test_cached_ocr_keeps_the_engine_time(tmp_path: Path) -> None:
+    ocr = CachedOCR(TruthOCR(CASE), InMemoryObjectStore())
+    _, first = timed_ocr(ocr, 1, b"png")
+    _, second = timed_ocr(ocr, 1, b"png")
+    assert (ocr.misses, ocr.hits) == (1, 1)
+    assert second == pytest.approx(first, abs=0.001)
+
+
+def test_model_latency_is_counted_once() -> None:
+    live, cached = Timer(), Timer()
+    with live.stage("extract"):
+        time.sleep(0.03)  # the call itself
+    measured = live.stage_ms["extract"]
+    live.at_least("extract", measured - 5)
+    assert live.stage_ms["extract"] == measured
+    with cached.stage("extract"):
+        pass  # a cached answer returns at once
+    cached.at_least("extract", 900)
+    assert cached.stage_ms["extract"] == 900
+
+
+def test_parallel_runs_keep_the_input_order() -> None:
+    truths = [truth_for(CASE, f"doc-t-{n}") for n in range(6)]
+
+    def run(n: int) -> DocumentOutcome:
+        time.sleep(0.01 * (6 - n))  # later documents finish first
+        return DocumentOutcome(document_id=f"doc-t-{n}", tier="clean")
+
+    results = run_all([(t, partial(run, n)) for n, t in enumerate(truths)], workers=3)
+    assert [o.document_id for _, o in results] == [t.document_id for t in truths]

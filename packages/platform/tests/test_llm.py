@@ -29,8 +29,9 @@ from faxfhir_platform.llm import (
     ReplayMissError,
     ReplayProvider,
     build_llm_provider,
+    second_read_enabled,
 )
-from faxfhir_platform.llm.common import UNTRUSTED_NOTICE, parse_json_output
+from faxfhir_platform.llm.common import UNTRUSTED_NOTICE, parse_json_output, user_text
 from faxfhir_platform.llm.replay import recording_key
 
 
@@ -317,3 +318,47 @@ def test_pipeline_schemas_are_valid_openai_strict_schemas(schema_name: str) -> N
     body = param["json_schema"]
     assert body["strict"] is True
     assert body["schema"]["additionalProperties"] is False
+
+
+def test_openai_optional_settings_and_safe_errors() -> None:
+    seen: dict[str, Any] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(json.loads(request.content))
+        return httpx.Response(
+            429, json={"error": {"message": "TESTPATIENT", "code": "insufficient_quota"}}
+        )
+
+    provider = OpenAIProvider(
+        model="m",
+        client=_openai_client(handler),
+        reasoning_effort="low",
+        image_detail="original",
+        prompt_loader=fake_prompt,
+    )
+    with pytest.raises(LLMError) as err:
+        provider.extract(
+            prompt_id="classify_page",
+            prompt_version="v1",
+            pages=PAGES,
+            ocr_text=OCR,
+            output_schema=PageLabel,
+        )
+    assert seen["reasoning_effort"] == "low"
+    assert seen["messages"][1]["content"][1]["image_url"]["detail"] == "original"
+    assert str(err.value) == "OpenAI call failed (RateLimitError, 429, insufficient_quota)"
+
+
+def test_second_read_switch() -> None:
+    assert not second_read_enabled({})
+    assert not second_read_enabled({"FAXFHIR_SECOND_READ": "off"})
+    assert second_read_enabled({"FAXFHIR_SECOND_READ": "on", "FAXFHIR_LLM_PROVIDER": "openai"})
+    with pytest.raises(ValueError, match="vision model"):
+        second_read_enabled({"FAXFHIR_SECOND_READ": "on", "FAXFHIR_LLM_PROVIDER": "rules"})
+    with pytest.raises(ValueError, match="on or off"):
+        second_read_enabled({"FAXFHIR_SECOND_READ": "yes"})
+
+
+def test_image_only_prompt_carries_no_ocr_block() -> None:
+    assert user_text("", [1, 2]) == "Page images attached: 1, 2."
+    assert "<ocr_text>" in user_text("DOB", [1])

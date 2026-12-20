@@ -11,11 +11,13 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from faxfhir_evals.dataset import (
+    CHECKSUMS_NAME,
     SPLITS_NAME,
     ManifestEntry,
     Status,
     assign_splits,
     patient_ids,
+    write_checksums,
     write_manifest,
     write_splits,
 )
@@ -79,6 +81,7 @@ def write_dataset(
     final = assign_splits(entries, plan.seed)
     write_manifest(dataset_dir, final)
     write_splits(dataset_dir / SPLITS_NAME, final)
+    write_checksums(dataset_dir / CHECKSUMS_NAME, final)
     return final
 
 

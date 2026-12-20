@@ -35,6 +35,7 @@ def build_handlers(
     icd10_codes: Collection[str] | None = None,
     npi_registry: NpiRegistryCheck | None = None,
     fhir: FHIRAdapter | None = None,
+    second_read: bool = False,
 ) -> Mapping[str, Handler]:
     """Wire every implemented stage to its dependencies.
 
@@ -49,7 +50,7 @@ def build_handlers(
     }
     if ocr is not None and llm is not None:
         handlers[CLASSIFY] = ClassifyStage(store, ocr, llm)
-        handlers[EXTRACT] = ExtractStage(store, llm)
+        handlers[EXTRACT] = ExtractStage(store, llm, second_read=second_read)
     if fhir is not None:
         handlers[MATCH] = MatchStage(fhir)
     return handlers

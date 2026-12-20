@@ -16,8 +16,10 @@ from faxfhir_core.classification import PacketClassification, PageLabel
 from faxfhir_core.extraction_draft import ReferralDraft
 from faxfhir_core.providers import LLMUsage, OCRPage, OCRWord, PageImage
 from faxfhir_core.schemas import DocType as D
+from faxfhir_core.second_read import IdentifierRead
 from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import Extraction, InboundDocument, Job
+from faxfhir_platform.llm import LLMRefusalError
 from faxfhir_platform.ocr import CachedOCR
 from faxfhir_platform.queue import ClaimedJob
 from faxfhir_platform.storage import InMemoryObjectStore
@@ -87,9 +89,15 @@ class ScriptedModel:
     def __init__(self, kinds: Sequence[tuple[D, bool]]) -> None:
         self.kinds = kinds
         self.extract_calls: list[list[int]] = []
+        self.second_read_text: str | None = None
 
     def extract(
-        self, *, pages: Sequence[PageImage], output_schema: type[BaseModel], **_: Any
+        self,
+        *,
+        pages: Sequence[PageImage],
+        output_schema: type[BaseModel],
+        ocr_text: str,
+        **_: Any,
     ) -> tuple[Any, LLMUsage]:
         usage = LLMUsage("scripted-1", 500, 50, 0.0012, 3)
         if output_schema is PacketClassification:
@@ -98,6 +106,11 @@ class ScriptedModel:
                 for i, (k, new) in enumerate(self.kinds, start=1)
             ]
             return PacketClassification(pages=labels), usage
+        if output_schema is IdentifierRead:
+            self.second_read_text = ocr_text
+            names = IdentifierRead.model_fields
+            answer = {n: None for n in names} | {"referrer_npi": "1234567898"}
+            return IdentifierRead.model_validate(answer), usage
         assert output_schema is ReferralDraft
         numbers = [p.page for p in pages]
         self.extract_calls.append(numbers)
@@ -105,7 +118,7 @@ class ScriptedModel:
 
 
 def run_all(
-    factory: sessionmaker[Session], kinds: Sequence[tuple[D, bool]]
+    factory: sessionmaker[Session], kinds: Sequence[tuple[D, bool]], *, second_read: bool = False
 ) -> tuple[uuid.UUID, ScriptedModel]:
     store = InMemoryObjectStore()
     model = ScriptedModel(kinds)
@@ -113,9 +126,10 @@ def run_all(
     doc_id = ingest_bytes(
         session_factory=factory, store=store, data=data, source="upload", actor="user:test"
     ).document_id
-    runner = Runner(
-        factory, build_handlers(store, ocr=CachedOCR(FakeOCR(), store), llm=model), worker_id="w"
+    handlers = build_handlers(
+        store, ocr=CachedOCR(FakeOCR(), store), llm=model, second_read=second_read
     )
+    runner = Runner(factory, handlers, worker_id="w")
     for _ in range(3):  # prepare, classify, extract
         assert runner.run_once() is RunResult.SUCCEEDED
     return doc_id, model
@@ -159,6 +173,61 @@ def test_each_referral_segment_is_extracted_with_evidence(
         assert first.checks["grounded"] == 3
         stages = set(session.execute(select(Job.stage).where(Job.document_id == doc_id)).scalars())
         assert "validate" in stages
+
+
+def test_second_read_sees_no_ocr_text_and_is_stored(
+    session_factory: sessionmaker[Session],
+) -> None:
+    doc_id, model = run_all(session_factory, [(D.REFERRAL_FORM, True)], second_read=True)
+    assert model.second_read_text == ""  # nothing to copy from
+    with session_scope(session_factory) as session:
+        row = session.execute(
+            select(Extraction).where(Extraction.document_id == doc_id)
+        ).scalar_one()
+        assert row.second_read == {
+            "prompt": "verify_identifiers/v1",
+            "fields": {
+                "patient.given_name": {"verdict": "unread", "value": None},
+                "patient.family_name": {"verdict": "unread", "value": None},
+                "referrer.npi": {"verdict": "differs", "value": "1234567898"},
+            },
+        }
+        assert row.result["referrer"]["npi"]["value"] == "1234567893"  # never replaced
+        assert (row.input_tokens, row.latency_ms) == (1000, 6)  # both calls are counted
+
+
+def test_a_refused_second_read_keeps_the_extraction(
+    session_factory: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    answer = ScriptedModel.extract
+
+    def refuse(self: ScriptedModel, **call: Any) -> tuple[Any, LLMUsage]:
+        if call["output_schema"] is IdentifierRead:
+            raise LLMRefusalError("model refused")
+        return answer(self, **call)
+
+    monkeypatch.setattr(ScriptedModel, "extract", refuse)
+    doc_id, model = run_all(session_factory, [(D.REFERRAL_FORM, True)], second_read=True)
+    assert model.extract_calls == [[1]]  # paid for once
+    with session_scope(session_factory) as session:
+        row = session.execute(
+            select(Extraction).where(Extraction.document_id == doc_id)
+        ).scalar_one()
+        assert row.second_read is not None
+        verdicts = {v["verdict"] for v in row.second_read["fields"].values()}
+        assert verdicts == {"unread"}  # nothing was confirmed, and it says so
+
+
+def test_second_read_is_off_by_default(session_factory: sessionmaker[Session]) -> None:
+    doc_id, model = run_all(session_factory, [(D.REFERRAL_FORM, True)])
+    assert model.second_read_text is None
+    with session_scope(session_factory) as session:
+        row = session.execute(
+            select(Extraction).where(
+                Extraction.document_id == doc_id, Extraction.second_read.is_(None)
+            )
+        ).scalar_one()  # SQL NULL, not a JSON null
+        assert row.second_read is None
 
 
 def test_rerun_of_extract_is_a_no_op(session_factory: sessionmaker[Session]) -> None:

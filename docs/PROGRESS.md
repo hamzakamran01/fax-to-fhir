@@ -14,6 +14,31 @@ Next:
 
 ---
 
+## 2026-12-20: Live eval harness, safety fixes and the second read (Phase 2 task 2.8, Phase 7)
+
+Done:
+
+- Harness: answer cache, hard spending limit, parallel runs, four outcomes per field, breakdowns by degradation and layout, FHIR validity of every bundle, `compare`, `report.md`, upper limits for small samples ([EVAL_PLAN.md](EVAL_PLAN.md)).
+- Dataset: live runs refuse documents that differ from the committed checksums; the Synthea release, its run date and the patient order are pinned.
+- Safety: identifiers must equal the OCR text to count as confirmed; referral pages OCR can hardly read are flagged for a re-fax; silent critical errors are counted in every document.
+- Phase 7 started: independent second read of identifiers (ADR 0024, migration 0015, `FAXFHIR_SECOND_READ`), off by default.
+
+Verified:
+
+- ruff, mypy (164 files), 742 unit tests, 129 integration tests on Postgres, web lint, types, tests and production build.
+- 40 development documents: `gpt-6-luna` 96.6% of critical fields against 84.6% for the rules baseline. Tuning data, not a release number.
+- All 5 unhighlighted errors in that run were OCR mistakes the model had copied.
+
+Not done / blocked:
+
+- The smoke recordings, the armed CI gate (2.8) and the held-out run (2.9) wait for the dataset rebuilt with the pinned Synthea release.
+- The second read has not been measured on real model answers yet (7.4).
+- Mistakes worth remembering: the first paid runs used stale, partly unreadable renders (about 0.15 USD), and live latency was counted twice until it was checked.
+
+Next:
+
+- Rebuild the dataset, record the smoke split, measure the second read on it, then one held-out release run.
+
 ## 2026-12-10: Patient confirmation by SMS (Phase 5, task 5.3)
 
 Done:

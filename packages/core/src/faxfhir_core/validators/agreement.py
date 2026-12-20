@@ -4,6 +4,9 @@ The model reads the page image and the OCR text; the OCR engine reads only the
 image. When the model's value and the OCR words under the cited box disagree,
 either the model hallucinated or the OCR misread, and a human should look. The
 score is a normalized edit similarity in [0, 1].
+
+Similarity is the wrong test for identifiers: a 12-digit member ID with one wrong
+digit is 92 percent similar and entirely wrong. Those fields use :func:`exact_agreement`.
 """
 
 from __future__ import annotations
@@ -70,6 +73,31 @@ class Agreement:
     agrees: bool
     ocr_found: bool
     """False when no OCR word falls inside the cited box (evidence points at nothing)."""
+
+
+_SEPARATORS = re.compile(r"[\s:#|]+")
+
+
+def exact_agreement(value: str, words: Sequence[OCRWord], box: BoundingBox) -> Agreement:
+    """For identifiers, numbers, dates and codes: both readers saw the same characters.
+
+    ``value`` must equal a run of whole OCR tokens in the box. A label in the box is
+    fine ("ID: W123"); a value cut out of a longer number is not.
+    """
+    ocr_text = words_in_box(words, box)
+    if not normalize(ocr_text):
+        return Agreement(score=0.0, agrees=False, ocr_found=False)
+    target = normalize(value)
+    tokens = [t for part in _SEPARATORS.split(ocr_text) if (t := normalize(part))]
+    for start in range(len(tokens)):
+        joined = ""
+        for token in tokens[start:]:
+            joined += token
+            if joined == target:
+                return Agreement(score=1.0, agrees=True, ocr_found=True)
+            if len(joined) > len(target):
+                break
+    return Agreement(score=round(similarity(value, ocr_text), 4), agrees=False, ocr_found=True)
 
 
 def ocr_agreement(value: str, words: Sequence[OCRWord], box: BoundingBox) -> Agreement:

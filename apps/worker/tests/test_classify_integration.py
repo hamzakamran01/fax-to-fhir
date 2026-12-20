@@ -106,6 +106,25 @@ def test_two_referral_packet_is_classified_and_extract_enqueued(
     assert ocr.calls == 3
 
 
+def test_illegible_referral_page_is_flagged_and_still_extracted(
+    session_factory: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    noise = [OCRWord(t, 0.2, (0.1, 0.1, 0.2, 0.12)) for t in ("ry", "oo.", "au")]
+    monkeypatch.setattr(
+        FakeOCR, "recognize", lambda self, *, page, png: OCRPage(page, noise, "fake", "1")
+    )
+    kinds = [(D.REFERRAL_FORM, True), (D.INSURANCE_CARD, False)]
+    doc_id, _, _ = run_pipeline(session_factory, kinds, pages=2)
+    with session_scope(session_factory) as session:
+        doc = session.get(InboundDocument, doc_id)
+        assert doc is not None
+        assert doc.state == "CLASSIFIED"
+        flags = session.execute(
+            select(Page.needs_refax).where(Page.document_id == doc_id).order_by(Page.page_no)
+        ).scalars()
+        assert list(flags) == [True, False]  # a card has little text by nature
+
+
 def test_packet_without_referral_needs_attention(session_factory: sessionmaker[Session]) -> None:
     doc_id, _, _ = run_pipeline(session_factory, [(D.REFILL_REQUEST, True)], pages=1)
     with session_scope(session_factory) as session:

@@ -22,7 +22,8 @@ from faxfhir_core.providers import OCRPage
 from faxfhir_core.reference.payers import Payer, normalize_payer
 from faxfhir_core.routing import FieldInput
 from faxfhir_core.schemas.extraction import Extracted, ExtractionResult
-from faxfhir_core.validators.agreement import Agreement, ocr_agreement
+from faxfhir_core.second_read import SecondRead, Verdict
+from faxfhir_core.validators.agreement import Agreement, exact_agreement, ocr_agreement
 from faxfhir_core.validators.base import Check, Status, ok
 from faxfhir_core.validators.fields import (
     check_birth_date,
@@ -39,6 +40,36 @@ NpiRegistryCheck = Callable[[str, str | None], Check]
 
 VALIDATION_FORMAT = 1
 _SECTIONS = ("patient", "coverage", "referrer", "referral")
+_BIRTH_DATE = "patient.birth_date"
+EXACT_FIELDS = frozenset(
+    {
+        _BIRTH_DATE,
+        "patient.phone",
+        "patient.address.postal_code",
+        "coverage.member_id",
+        "coverage.group_number",
+        "referrer.npi",
+        "referrer.phone",
+        "referrer.fax",
+    }
+)
+"""One wrong character makes these wrong, so "similar to the OCR" is not agreement."""
+
+
+def is_exact_field(path: str) -> bool:
+    return path in EXACT_FIELDS or path.startswith("referral.reason_icd10")
+
+
+def _agreement(path: str, field: Extracted[Any], page: OCRPage) -> Agreement | None:
+    evidence = field.evidence
+    if evidence is None:
+        return None
+    if not is_exact_field(path):
+        return ocr_agreement(evidence.raw_text, page.words, evidence.bbox)
+    # The stored value is what gets written, so it is compared, not the model's quote. Only
+    # the birth date differs by design: ISO in the value, as printed in the quote.
+    text = evidence.raw_text if path == _BIRTH_DATE else str(field.value)
+    return exact_agreement(text, page.words, evidence.bbox)
 
 
 def iter_fields(result: ExtractionResult) -> Iterator[tuple[str, Extracted[Any]]]:
@@ -82,6 +113,7 @@ def validate_extraction(
     today: dt.date,
     icd10_codes: Collection[str] | None = None,
     npi_registry: NpiRegistryCheck | None = None,
+    second_read: Mapping[str, SecondRead] | None = None,
 ) -> list[FieldInput]:
     payer_check, payer = _payer_check(_text(result.coverage.payer_name))
     state_text = _text(result.patient.address.state)
@@ -112,13 +144,14 @@ def validate_extraction(
             return check_icd10(text, code_set=icd10_codes)
         return None
 
+    reads = second_read or {}
     inputs: list[FieldInput] = []
     for path, field in iter_fields(result):
         agreement: Agreement | None = None
         if field.value is not None and field.evidence is not None:
             page = ocr_pages.get(field.evidence.page)
             if page is not None:
-                agreement = ocr_agreement(field.evidence.raw_text, page.words, field.evidence.bbox)
+                agreement = _agreement(path, field, page)
         inputs.append(
             FieldInput(
                 field_path=path,
@@ -126,6 +159,7 @@ def validate_extraction(
                 model_confidence=field.confidence,
                 check=check_for(path, field),
                 agreement=agreement,
+                second_read=second.verdict if (second := reads.get(path)) else None,
             )
         )
     return inputs
@@ -156,6 +190,7 @@ def inputs_to_json(inputs: Sequence[FieldInput]) -> dict[str, Any]:
                     "agrees": f.agreement.agrees,
                     "ocr_found": f.agreement.ocr_found,
                 },
+                "second_read": f.second_read.value if f.second_read else None,
             }
             for f in inputs
         ],
@@ -181,6 +216,8 @@ def inputs_from_json(data: Mapping[str, Any]) -> list[FieldInput]:
                     agrees=bool(a["agrees"]),
                     ocr_found=bool(a["ocr_found"]),
                 ),
+                # Absent in results stored before the second read existed.
+                second_read=Verdict(f["second_read"]) if f.get("second_read") else None,
             )
         )
     return out

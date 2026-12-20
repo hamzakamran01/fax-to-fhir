@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from faxfhir_core.classification import PROMPT_ID as CLASSIFY_PROMPT_ID
 from faxfhir_core.classification import PROMPT_VERSION as CLASSIFY_PROMPT_VERSION
@@ -19,6 +19,7 @@ from faxfhir_core.classification import PacketClassification, Segment, split_pac
 from faxfhir_core.extraction_draft import PROMPT_ID as EXTRACT_PROMPT_ID
 from faxfhir_core.extraction_draft import PROMPT_VERSION as EXTRACT_PROMPT_VERSION
 from faxfhir_core.extraction_draft import FieldCheck, ReferralDraft, draft_to_result
+from faxfhir_core.legibility import is_legible
 from faxfhir_core.matching import MatchDecision, MatchResult, match_patient
 from faxfhir_core.patient_search import (
     SearchOutcome,
@@ -29,7 +30,10 @@ from faxfhir_core.patient_search import (
 )
 from faxfhir_core.providers import FHIRAdapter, LLMProvider, LLMUsage, OCRPage, PageImage
 from faxfhir_core.schemas import DocType, ExtractionResult
-from faxfhir_platform.llm import LLMOutputError
+from faxfhir_core.second_read import PROMPT_ID as SECOND_READ_PROMPT_ID
+from faxfhir_core.second_read import PROMPT_VERSION as SECOND_READ_PROMPT_VERSION
+from faxfhir_core.second_read import IdentifierRead, SecondRead, compare_reads, nothing_read
+from faxfhir_platform.llm import LLMOutputError, LLMRefusalError
 
 
 def ocr_text(pages: Sequence[OCRPage]) -> str:
@@ -74,6 +78,15 @@ def classify_packet(
     )
 
 
+def illegible_pages(packet: ClassifiedPacket, ocr_pages: Sequence[OCRPage]) -> frozenset[int]:
+    """Referral form pages that should be faxed again (:mod:`faxfhir_core.legibility`).
+
+    Other page types (an insurance card photo, a lab chart) may have little text by nature.
+    """
+    forms = {p.page for p in packet.labels.pages if p.doc_type is DocType.REFERRAL_FORM}
+    return frozenset(p.page for p in ocr_pages if p.page in forms and not is_legible(p))
+
+
 # --------------------------------------------------------------------------- extract
 
 
@@ -82,6 +95,9 @@ class ExtractedSegment:
     result: ExtractionResult
     checks: tuple[FieldCheck, ...]
     usage: LLMUsage
+    """Tokens, cost and latency of every call made for the segment."""
+    second_read: Mapping[str, SecondRead] | None = None
+    """Verdicts of the independent second read (ADR 0024); None when it is off."""
 
     @property
     def outcome_counts(self) -> dict[str, int]:
@@ -93,10 +109,13 @@ def extract_segment(
     images: Sequence[PageImage],
     ocr_pages: Mapping[int, OCRPage],
     page_labels: Mapping[int, DocType],
+    *,
+    second_read: bool = False,
 ) -> ExtractedSegment:
     """One model call for a referral segment, then the deterministic evidence checks.
 
     ``images``, ``ocr_pages`` and ``page_labels`` cover the segment's pages only.
+    ``second_read`` adds a small call that sees the images and nothing else.
     """
     draft, usage = llm.extract(
         prompt_id=EXTRACT_PROMPT_ID,
@@ -106,7 +125,32 @@ def extract_segment(
         output_schema=ReferralDraft,
     )
     result, checks = draft_to_result(draft, ocr_pages=ocr_pages, page_labels=page_labels)
-    return ExtractedSegment(result=result, checks=tuple(checks), usage=usage)
+    if not second_read:
+        return ExtractedSegment(result=result, checks=tuple(checks), usage=usage)
+    try:
+        read, extra = llm.extract(
+            prompt_id=SECOND_READ_PROMPT_ID,
+            prompt_version=SECOND_READ_PROMPT_VERSION,
+            pages=images,
+            ocr_text="",  # the whole point: nothing to copy from
+            output_schema=IdentifierRead,
+        )
+    except (LLMRefusalError, LLMOutputError):
+        # A retry would pay for the good extraction again and could end in the dead-letter
+        # queue. Nothing is confirmed, which the stored verdicts say. Outages still retry.
+        read, extra = nothing_read(), LLMUsage(usage.model, 0, 0, 0.0, 0)
+    return ExtractedSegment(
+        result=result,
+        checks=tuple(checks),
+        usage=replace(
+            usage,
+            input_tokens=usage.input_tokens + extra.input_tokens,
+            output_tokens=usage.output_tokens + extra.output_tokens,
+            cost_usd=usage.cost_usd + extra.cost_usd,
+            latency_ms=usage.latency_ms + extra.latency_ms,
+        ),
+        second_read=compare_reads(result, read),
+    )
 
 
 # --------------------------------------------------------------------------- match

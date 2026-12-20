@@ -36,6 +36,7 @@ __all__ = [
     "ReplayProvider",
     "RulesProvider",
     "build_llm_provider",
+    "second_read_enabled",
 ]
 
 PROVIDERS = ("openai", "bedrock", "replay", "rules")
@@ -46,6 +47,18 @@ def _pricing(env: Mapping[str, str]) -> Pricing:
         input_per_mtok=float(env.get("FAXFHIR_LLM_PRICE_INPUT_PER_MTOK", "0") or 0),
         output_per_mtok=float(env.get("FAXFHIR_LLM_PRICE_OUTPUT_PER_MTOK", "0") or 0),
     )
+
+
+def second_read_enabled(env: Mapping[str, str]) -> bool:
+    """``FAXFHIR_SECOND_READ=on`` adds the independent second read (ADR 0024)."""
+    value = env.get("FAXFHIR_SECOND_READ", "").strip().lower()
+    if value in ("", "off"):
+        return False
+    if value != "on":
+        raise ValueError("FAXFHIR_SECOND_READ must be on or off")
+    if env.get("FAXFHIR_LLM_PROVIDER", "").strip().lower() == "rules":
+        raise ValueError("FAXFHIR_SECOND_READ needs a vision model; the rules baseline reads OCR")
+    return True
 
 
 def build_llm_provider(env: Mapping[str, str], *, ocr: OCRProvider | None = None) -> LLMProvider:
@@ -70,6 +83,8 @@ def build_llm_provider(env: Mapping[str, str], *, ocr: OCRProvider | None = None
             model=env.get("FAXFHIR_OPENAI_MODEL", ""),
             api_key=env.get("OPENAI_API_KEY") or None,
             pricing=_pricing(env),
+            image_detail=env.get("FAXFHIR_OPENAI_IMAGE_DETAIL") or "high",
+            reasoning_effort=env.get("FAXFHIR_OPENAI_REASONING_EFFORT") or None,
         )
     elif choice == "bedrock":
         live = BedrockProvider(

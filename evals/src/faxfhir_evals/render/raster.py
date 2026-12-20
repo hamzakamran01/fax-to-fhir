@@ -13,7 +13,7 @@ from collections.abc import Sequence
 import pypdfium2 as pdfium
 from PIL import Image
 
-from faxfhir_evals.generator.cases import REFERENCE_DATE
+from faxfhir_evals.generator.synthea import REFERENCE_DATE
 
 FAX_FINE_DPI = (204, 196)
 FAX_STANDARD_DPI = (204, 98)

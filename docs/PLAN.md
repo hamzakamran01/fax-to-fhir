@@ -114,7 +114,7 @@ Unblocked work, in priority order:
 - [x] 6.1 **First browser click-through** of every screen on the running stack (queue, review, prior auth, outreach, confirm, dashboard, operations). Log every defect. Until now no screen added after 3.3 has been opened in a browser. Done: every validated field showed a red 'Ok: ok' error badge (web expected 'pass', API sends 'ok'); evidence boxes covered the words; raw reason codes in the banner and queue; one chip per flagged field; truncated tile caption; unread values styled inconsistently; the baseline read garbled form headers as values; uploads failed on small disks (SeaweedFS volume size).
 - [x] 6.2 **Deterministic baseline provider** (`FAXFHIR_LLM_PROVIDER=rules`): classifies pages and extracts fields from the OCR words with real evidence boxes, through the same `LLMProvider` interface. No key, no network. Purposes: the stack works end to end on a fresh clone, and the eval gets a number the model has to beat. Clearly labeled as a baseline wherever it shows.
 - [x] 6.3 **First eval report** with the baseline on the dev and held-out splits, per tier, committed. Honest numbers, low ones included. The README results table stops saying "pending". Done: [`evals/reports/rules-v1`](../evals/reports/rules-v1/README.md), held-out critical fields 76.2%, zero critical errors 45.5%, silent critical errors 0.
-- [ ] 6.3a **Pin the Synthea build** the dataset is generated with (checksum in the generator, documented download). The unpinned jar gave different patients from the committed split file: 124 of 340 assignments differ.
+- [~] 6.3a **Pin the Synthea build** the dataset is generated with (checksum in the generator, documented download). The unpinned jar gave different patients from the committed split file: 124 of 340 assignments differ. Cause found 2026-12-20: Synthea uses the current date unless told otherwise. Release, date and patient order are now pinned; left: regenerate the dataset with the pinned release.
 - [x] 6.4 **UI fixes and enrichment** from the 6.1 findings (defects first, then the gaps that matter in a demo). Done for every 6.1 finding, each in its own commit.
 - [x] 6.5 **Dead-letter replay** (threat model R4): a supervisor can requeue a dead-lettered document from the operations page; audited, idempotent, permission-checked.
 - [x] 6.6 **Scripted demo**: a Playwright script drives the demo path (fax in, review with evidence, correct a field, approve, write tracked) and captures the README screenshots and a silent walkthrough video. DEMO.md becomes the final script.
@@ -130,6 +130,18 @@ Blocked on the owner (in order of value):
 5. Confirm or reject the proposed PRD corrections C2 to C10 below.
 
 Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
+
+## Phase 7: Verification you can trust (direction set 2026-12-20)
+
+**Why this phase.** The product promise is that a reviewer can trust what is not highlighted. The first model runs showed that promise was not tested: every unhighlighted error was an OCR mistake the model had copied, and the OCR agreement check then confirmed it ([ADR 0024](adr/0024-independent-second-read.md)). More features would not fix that. This phase makes the safety claim real and gives it a number.
+
+- [x] 7.1 **Honest safety metric**: count every wrong critical field shown without a highlight, whatever queue the document is in. Identifiers must match the OCR exactly to count as confirmed.
+- [x] 7.2 **Independent second read** of identifiers from the page image only, compared in code, off by default.
+- [x] 7.3 **Bound the risk**: report the share of referrals with an unhighlighted error together with its 95 percent upper limit (exact binomial, one referral as the unit), so a small sample cannot look like proof.
+- [ ] 7.4 **Measure it** on development documents: errors caught, extra highlights, cost, latency. Turn it on only if the trade is good, then publish a held-out report.
+- [ ] 7.5 **Show both readings** in the review app when the readers disagree.
+
+Considered and not chosen: prior authorization APIs (a broad integration with nothing to measure against without a payer), a scale test (one clinic's volume is small), more document types (more surface with the same unproven safety claim).
 
 ---
 

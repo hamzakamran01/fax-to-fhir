@@ -27,3 +27,4 @@ Short records of significant decisions. Create one with the template [0000-templ
 | [0021](0021-prior-auth-packet.md)                        | Prior auth packets from a rule-based parser, linked by staff      | accepted |
 | [0022](0022-patient-confirmation-at-most-once.md)        | Patient confirmation by SMS, staff-approved and sent at most once | accepted |
 | [0023](0023-rules-baseline.md)                           | A rule-based baseline behind the model interface                  | accepted |
+| [0024](0024-independent-second-read.md)                  | An independent second read of identifiers                         | accepted |

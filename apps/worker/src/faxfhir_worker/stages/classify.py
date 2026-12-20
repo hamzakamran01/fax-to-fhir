@@ -10,6 +10,7 @@ Idempotent by construction:
 Routing:
 
 * At least one referral segment: ``CLASSIFIED`` and the ``extract`` job is enqueued.
+* A referral page OCR can hardly read is flagged ``needs_refax`` and still extracted.
 * No referral in the packet: ``NEEDS_ATTENTION`` with ``no_referral``, so a person
   files the refill or records request; ``prior_auth_decision`` when the packet
   holds payer determinations, which a person links to their referral (F18).
@@ -39,7 +40,7 @@ from faxfhir_platform.ocr import CachedOCR
 from faxfhir_platform.prior_auth import save_determination
 from faxfhir_platform.queue import ClaimedJob, enqueue
 from faxfhir_platform.telemetry import record_model_usage
-from faxfhir_worker.steps import classify_packet
+from faxfhir_worker.steps import classify_packet, illegible_pages
 
 STAGE = "classify"
 STAGE_VERSION = "1"
@@ -89,9 +90,13 @@ class ClassifyStage:
             page.doc_type = label.doc_type.value
             page.doc_type_confidence = label.confidence
             page.segment_no = packet.page_segments[page.page_no]
+        by_page = {ocr_page.page: ocr_page for ocr_page in recognized}
+        illegible = illegible_pages(packet, recognized)
+        for page in pages:
+            if page.page_no in illegible:  # still extracted; routing asks a person to look
+                page.needs_refax = True
         session.flush()
 
-        by_page = {ocr_page.page: ocr_page for ocr_page in recognized}
         decisions = [s for s in packet.segments if s.kind is DocType.PRIOR_AUTH_DECISION]
         for segment in decisions:
             determination = parse_determination([by_page[p] for p in segment.pages])
@@ -110,6 +115,7 @@ class ClassifyStage:
                 "pages": len(pages),
                 "segments": len(packet.segments),
                 "referral_segments": referrals,
+                "illegible_pages": len(illegible),
                 "prior_auth_segments": len(decisions),
                 "input_tokens": usage.input_tokens,
                 "output_tokens": usage.output_tokens,

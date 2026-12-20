@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import io
 import tempfile
 from collections import Counter
@@ -16,15 +17,18 @@ from faxfhir_core.schemas import CRITICAL_FIELD_PATHS, DocType
 from faxfhir_evals.cli import main
 from faxfhir_evals.dataset import (
     AttachError,
+    DatasetDriftError,
     ManifestEntry,
     SplitMismatchError,
     Status,
     assign_splits,
     attach_capture,
+    check_checksums,
     check_splits,
     read_manifest,
     select,
     summary,
+    write_checksums,
     write_manifest,
     write_splits,
 )
@@ -86,6 +90,11 @@ def workdir() -> Iterator[Path]:
 def fake_pdf(html: str, pages: int) -> bytes:
     """Stand-in for WeasyPrint: ``pages`` blank letter pages at 72 dpi."""
     return images_to_pdf([Image.new("L", (612, 792), 255)] * pages, 72)
+
+
+def tiny_pdf(html: str, pages: int) -> bytes:
+    """Like ``fake_pdf`` with thumbnail pages: for tests that only need the files to exist."""
+    return images_to_pdf([Image.new("L", (61, 79), 255)] * pages, 72)
 
 
 def identity(image: Image.Image, profile: Profile, seed: int) -> Image.Image:
@@ -404,7 +413,7 @@ def test_manifest_round_trip(workdir: Path) -> None:
 def built_dataset(plan: DatasetPlan) -> Iterator[Path]:
     with tempfile.TemporaryDirectory() as name:
         root = Path(name) / "docs" / str(SEED)
-        write_dataset(plan, root, to_pdf=fake_pdf, degrade=identity)
+        write_dataset(plan, root, to_pdf=tiny_pdf, degrade=identity)
         yield root
 
 
@@ -485,3 +494,22 @@ def test_attach_command(built_dataset: Path, workdir: Path) -> None:
         seed,
     ]
     assert main(ok) == 0
+
+
+def test_stale_renders_are_refused(workdir: Path) -> None:
+    (workdir / "clean").mkdir()
+    entries = []
+    for entry in [e for e in synthetic_entries() if e.source == "generated"][:3]:
+        body = f"%PDF {entry.document_id}".encode()
+        relative = f"clean/{entry.document_id}.pdf"
+        (workdir / relative).write_bytes(body)
+        entries.append(
+            dataclasses.replace(entry, file=relative, sha256=hashlib.sha256(body).hexdigest())
+        )
+    committed = write_checksums(workdir / "seed.sha256.json", entries)
+    check_checksums(workdir, entries, committed)
+    stale = entries[1]
+    assert stale.file is not None
+    (workdir / stale.file).write_bytes(b"%PDF rendered by older code")  # the manifest still agrees
+    with pytest.raises(DatasetDriftError, match=stale.document_id):
+        check_checksums(workdir, entries, committed)

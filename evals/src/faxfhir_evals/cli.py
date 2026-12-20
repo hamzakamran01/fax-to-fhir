@@ -6,6 +6,7 @@ faxfhir-eval dataset --seed 42                    cases -> 340 documents + truth
 faxfhir-eval attach DOC_ID scan.pdf              register an owner capture (task 1.11)
 faxfhir-eval run --split smoke --replay          CI gate: replay committed recordings
 faxfhir-eval run --split smoke --mode record     live OCR and model, write recordings
+faxfhir-eval compare REPORT_A REPORT_B           headline and per-field deltas
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ import os
 import sys
 from pathlib import Path
 
-from faxfhir_evals.splits import Split, assert_split_allowed
+from faxfhir_evals.splits import Split, Tier, assert_split_allowed
 
 DATA_DIR = Path("data")
 
@@ -121,8 +122,22 @@ def run_command(args: argparse.Namespace) -> int:
             tolerance=args.tolerance,
             limit=args.limit,
             env=read_env_file(args.env_file),
+            tier=args.tier,
+            workers=args.workers,
+            max_cost_usd=args.max_cost,
+            cache_dir=args.cache,
+            splits_dir=args.splits_dir,
+            allow_drift=args.allow_drift,
         )
     )
+
+
+def compare_command(args: argparse.Namespace) -> int:
+    from faxfhir_evals.compare_runs import compare_lines, load_metrics
+
+    lines = compare_lines(load_metrics(args.run_a), load_metrics(args.run_b))
+    sys.stdout.write("\n".join(lines) + "\n")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -143,6 +158,21 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--update-baseline", action="store_true")
     run.add_argument("--tolerance", type=float, default=0.0)
     run.add_argument("--limit", type=int, default=None, help="first N documents only")
+    run.add_argument("--tier", choices=[t.value for t in Tier], default=None)
+    run.add_argument("--workers", type=int, default=1, help="documents in flight (live, record)")
+    run.add_argument(
+        "--max-cost", type=float, default=1.0, help="stop new model calls after this many USD"
+    )
+    run.add_argument(
+        "--cache",
+        type=Path,
+        default=DATA_DIR / "eval-cache",
+        help="OCR and model answers already paid for (live, record)",
+    )
+    run.add_argument("--splits-dir", type=Path, default=Path("evals/splits"))
+    run.add_argument(
+        "--allow-drift", action="store_true", help="run on a dataset that is not the committed one"
+    )
     run.add_argument("--env-file", type=Path, default=None, help="KEY=VALUE file (infra/.env)")
 
     gen = sub.add_parser("generate", help="generate synthetic referral cases and ground truth")
@@ -171,7 +201,13 @@ def main(argv: list[str] | None = None) -> int:
     me.add_argument("--possible", type=float, default=0.75)
     me.add_argument("--min-precision", type=float, default=0.98)
 
+    cmp = sub.add_parser("compare", help="what changed between two reports")
+    cmp.add_argument("run_a", type=Path, help="report folder or metrics.json")
+    cmp.add_argument("run_b", type=Path)
+
     args = parser.parse_args(argv)
+    if args.command == "compare":
+        return compare_command(args)
     if args.command == "dataset":
         return dataset(args)
     if args.command == "attach":
