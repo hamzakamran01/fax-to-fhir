@@ -1,0 +1,1621 @@
+{
+ "calls": {
+  "2824268c9371bea75804b8fcd836ee6672f7b41b9d248f696827acaffcb04c56": {
+   "format": 1,
+   "output": {
+    "group_number": "77425-795",
+    "member_id": "9LR4TR2KW44",
+    "patient_birth_date": "1942-08-29",
+    "patient_family_name": "Hettinger",
+    "patient_given_name": "Rosella",
+    "patient_phone": "(508) 555-0117",
+    "referrer_fax": "(774) 555-0113",
+    "referrer_npi": "1311656676",
+    "referrer_phone": "(617) 555-0151"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000403,
+    "input_tokens": 3520,
+    "latency_ms": 2566,
+    "model": "gpt-6-luna",
+    "output_tokens": 102
+   }
+  },
+  "a27c73dce42c5ef8a84a25473d80f6768199ea21eb581925cbc4a1ec31991a52": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.714,
+       "x1": 0.795,
+       "y0": 0.287,
+       "y1": 0.301
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "77425-795",
+      "value": "77425-795"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.358,
+       "x1": 0.479,
+       "y0": 0.287,
+       "y1": 0.301
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "9LR4TR2KW44",
+      "value": "9LR4TR2KW44"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.13,
+       "x1": 0.19,
+       "y0": 0.287,
+       "y1": 0.301
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Medicare",
+      "value": "Medicare"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.128,
+        "x1": 0.183,
+        "y0": 0.236,
+        "y1": 0.249
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Wakefield",
+       "value": "Wakefield"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.155,
+        "x1": 0.265,
+        "y0": 0.215,
+        "y1": 0.228
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "789 Weissnat Burg",
+       "value": "789 Weissnat Burg"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.691,
+        "x1": 0.737,
+        "y0": 0.236,
+        "y1": 0.249
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "01880",
+       "value": "01880"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.514,
+        "x1": 0.534,
+        "y0": 0.236,
+        "y1": 0.249
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.595,
+       "x1": 0.684,
+       "y0": 0.194,
+       "y1": 0.206
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "08/29/1942",
+      "value": "1942-08-29"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.186,
+       "x1": 0.247,
+       "y0": 0.193,
+       "y1": 0.206
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Hettinger",
+      "value": "Hettinger"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.249,
+       "x1": 0.328,
+       "y0": 0.193,
+       "y1": 0.206
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Rosella",
+      "value": "Rosella"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.602,
+       "x1": 0.713,
+       "y0": 0.215,
+       "y1": 0.228
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0117",
+      "value": "(508) 555-0117"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.871,
+       "x1": 0.884,
+       "y0": 0.194,
+       "y1": 0.206
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "F",
+      "value": "female"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": null,
+      "confidence": 1.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.224,
+        "x1": 0.278,
+        "y0": 0.433,
+        "y1": 0.447
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "M17.11",
+       "value": "M17.11"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.224,
+       "x1": 0.528,
+       "y0": 0.41,
+       "y1": 0.424
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Right knee osteoarthritis, worsening pain",
+      "value": "Right knee osteoarthritis, worsening pain"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.224,
+       "x1": 0.284,
+       "y0": 0.387,
+       "y1": 0.402
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Consult",
+      "value": "Consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.1,
+       "x1": 0.186,
+       "y0": 0.369,
+       "y1": 0.383
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Orthopedics",
+      "value": "Orthopedics"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.55,
+       "x1": 0.66,
+       "y0": 0.533,
+       "y1": 0.547
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(774) 555-0113",
+      "value": "(774) 555-0113"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.156,
+       "x1": 0.283,
+       "y0": 0.489,
+       "y1": 0.503
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Valeria Umarov, MD",
+      "value": "Valeria Umarov, MD"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.631,
+       "x1": 0.704,
+       "y0": 0.489,
+       "y1": 0.503
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1311656676",
+      "value": "1311656676"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.143,
+       "x1": 0.253,
+       "y0": 0.533,
+       "y1": 0.547
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(617) 555-0151",
+      "value": "(617) 555-0151"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.155,
+       "x1": 0.322,
+       "y0": 0.511,
+       "y1": 0.525
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Kingsbury Family Medicine",
+      "value": "Kingsbury Family Medicine"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001431,
+    "input_tokens": 4972,
+    "latency_ms": 11951,
+    "model": "gpt-6-luna",
+    "output_tokens": 1868
+   }
+  },
+  "b10624e0ad736379efe6c6e12a754d7c68bfc915bc2ba7cca3290136fc402b27": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000405,
+    "input_tokens": 3876,
+    "latency_ms": 1855,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  }
+ },
+ "document_id": "doc-42-degraded-0043",
+ "document_sha256": "b62c7e486d45a953fa7fab9a8417cf9e35e595b477d7d45629f2d122f61fc320",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.073212,
+       0.046832,
+       0.148695,
+       0.054178
+      ],
+      "confidence": 0.7785,
+      "text": "12/01/2826"
+     },
+     {
+      "bbox": [
+       0.158343,
+       0.047291,
+       0.194665,
+       0.054178
+      ],
+      "confidence": 0.9646,
+      "text": "14:53"
+     },
+     {
+      "bbox": [
+       0.263905,
+       0.047291,
+       0.297957,
+       0.054178
+      ],
+      "confidence": 0.9594,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.31101,
+       0.046832,
+       0.34563,
+       0.056015
+      ],
+      "confidence": 0.9634,
+      "text": "(774)"
+     },
+     {
+      "bbox": [
+       0.356413,
+       0.047291,
+       0.416005,
+       0.054178
+      ],
+      "confidence": 0.9023,
+      "text": "555-0113"
+     },
+     {
+      "bbox": [
+       0.425653,
+       0.046832,
+       0.49319,
+       0.056474
+      ],
+      "confidence": 0.9659,
+      "text": "Kingsbury"
+     },
+     {
+      "bbox": [
+       0.50227,
+       0.046832,
+       0.547673,
+       0.056015
+      ],
+      "confidence": 0.9651,
+      "text": "Family"
+     },
+     {
+      "bbox": [
+       0.556754,
+       0.046832,
+       0.616913,
+       0.054637
+      ],
+      "confidence": 0.9672,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.685585,
+       0.047291,
+       0.704313,
+       0.054637
+      ],
+      "confidence": 0.8882,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.717367,
+       0.046832,
+       0.751419,
+       0.056474
+      ],
+      "confidence": 0.9673,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.76277,
+       0.047291,
+       0.822361,
+       0.054637
+      ],
+      "confidence": 0.8693,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.891033,
+       0.046832,
+       0.927923,
+       0.054637
+      ],
+      "confidence": 0.0,
+      "text": "P.i/1"
+     },
+     {
+      "bbox": [
+       0.304767,
+       0.078053,
+       0.435868,
+       0.091827
+      ],
+      "confidence": 0.9559,
+      "text": "SPECIALTY"
+     },
+     {
+      "bbox": [
+       0.444381,
+       0.078512,
+       0.57378,
+       0.091827
+      ],
+      "confidence": 0.9602,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.58286,
+       0.078053,
+       0.697503,
+       0.095041
+      ],
+      "confidence": 0.9621,
+      "text": "REQUEST"
+     },
+     {
+      "bbox": [
+       0.295687,
+       0.097796,
+       0.317253,
+       0.105142
+      ],
+      "confidence": 0.9599,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.321226,
+       0.097337,
+       0.383655,
+       0.107438
+      ],
+      "confidence": 0.9599,
+      "text": "completed"
+     },
+     {
+      "bbox": [
+       0.388195,
+       0.097337,
+       0.414869,
+       0.105601
+      ],
+      "confidence": 0.9663,
+      "text": "form"
+     },
+     {
+      "bbox": [
+       0.41941,
+       0.098714,
+       0.43076,
+       0.105601
+      ],
+      "confidence": 0.9613,
+      "text": "to"
+     },
+     {
+      "bbox": [
+       0.435301,
+       0.097337,
+       0.49546,
+       0.105601
+      ],
+      "confidence": 0.9613,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.501135,
+       0.097337,
+       0.555619,
+       0.107897
+      ],
+      "confidence": 0.9286,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.560726,
+       0.097796,
+       0.56924,
+       0.105601
+      ],
+      "confidence": 0.902,
+      "text": "C"
+     },
+     {
+      "bbox": [
+       0.597049,
+       0.098714,
+       0.607832,
+       0.105601
+      ],
+      "confidence": 0.9648,
+      "text": "at"
+     },
+     {
+      "bbox": [
+       0.61294,
+       0.097337,
+       0.643587,
+       0.107897
+      ],
+      "confidence": 0.9673,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.648695,
+       0.097796,
+       0.706016,
+       0.105601
+      ],
+      "confidence": 0.8147,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.088536,
+       0.12764,
+       0.148695,
+       0.138659
+      ],
+      "confidence": 0.9688,
+      "text": "Urgency"
+     },
+     {
+      "bbox": [
+       0.085698,
+       0.141414,
+       0.157775,
+       0.151515
+      ],
+      "confidence": 0.2663,
+      "text": "ORoutine"
+     },
+     {
+      "bbox": [
+       0.182179,
+       0.140955,
+       0.248581,
+       0.153811
+      ],
+      "confidence": 0.821,
+      "text": "OUrgent"
+     },
+     {
+      "bbox": [
+       0.272985,
+       0.140955,
+       0.330306,
+       0.151515
+      ],
+      "confidence": 0.763,
+      "text": "OSTAT"
+     },
+     {
+      "bbox": [
+       0.360953,
+       0.14371,
+       0.396708,
+       0.152893
+      ],
+      "confidence": 0.3562,
+      "text": "(leave"
+     },
+     {
+      "bbox": [
+       0.401816,
+       0.14371,
+       0.433598,
+       0.151515
+      ],
+      "confidence": 0.9521,
+      "text": "blank"
+     },
+     {
+      "bbox": [
+       0.439274,
+       0.143251,
+       0.444949,
+       0.151056
+      ],
+      "confidence": 0.9341,
+      "text": "if"
+     },
+     {
+      "bbox": [
+       0.449489,
+       0.144628,
+       0.467083,
+       0.151515
+      ],
+      "confidence": 0.9315,
+      "text": "not"
+     },
+     {
+      "bbox": [
+       0.471623,
+       0.14371,
+       0.528944,
+       0.153352
+      ],
+      "confidence": 0.9479,
+      "text": "specified)"
+     },
+     {
+      "bbox": [
+       0.926788,
+       0.138659,
+       0.929058,
+       0.161616
+      ],
+      "confidence": 0.7569,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.088536,
+       0.173554,
+       0.138479,
+       0.189164
+      ],
+      "confidence": 0.9659,
+      "text": "Patient"
+     },
+     {
+      "bbox": [
+       0.910329,
+       0.168503,
+       0.929058,
+       0.194215
+      ],
+      "confidence": 0.4076,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.088536,
+       0.194674,
+       0.132236,
+       0.203398
+      ],
+      "confidence": 0.9648,
+      "text": "Patient"
+     },
+     {
+      "bbox": [
+       0.137344,
+       0.19697,
+       0.175369,
+       0.203857
+      ],
+      "confidence": 0.9672,
+      "text": "name:"
+     },
+     {
+      "bbox": [
+       0.187855,
+       0.189624,
+       0.261067,
+       0.206612
+      ],
+      "confidence": 0.9668,
+      "text": "Hettinger,"
+     },
+     {
+      "bbox": [
+       0.269012,
+       0.189624,
+       0.326334,
+       0.205234
+      ],
+      "confidence": 0.9645,
+      "text": "Rosella"
+     },
+     {
+      "bbox": [
+       0.551078,
+       0.192837,
+       0.583995,
+       0.206612
+      ],
+      "confidence": 0.9577,
+      "text": "DOB:"
+     },
+     {
+      "bbox": [
+       0.595914,
+       0.19146,
+       0.683314,
+       0.20202
+      ],
+      "confidence": 0.9461,
+      "text": "08/29/1942"
+     },
+     {
+      "bbox": [
+       0.834847,
+       0.195133,
+       0.862089,
+       0.203398
+      ],
+      "confidence": 0.9595,
+      "text": "Sex:"
+     },
+     {
+      "bbox": [
+       0.087401,
+       0.216253,
+       0.143587,
+       0.224977
+      ],
+      "confidence": 0.9628,
+      "text": "Address:"
+     },
+     {
+      "bbox": [
+       0.155505,
+       0.213958,
+       0.182747,
+       0.224059
+      ],
+      "confidence": 0.9191,
+      "text": "789"
+     },
+     {
+      "bbox": [
+       0.18899,
+       0.213499,
+       0.261067,
+       0.224059
+      ],
+      "confidence": 0.9191,
+      "text": "Weissnat"
+     },
+     {
+      "bbox": [
+       0.26731,
+       0.213958,
+       0.302497,
+       0.226354
+      ],
+      "confidence": 0.9652,
+      "text": "Burg"
+     },
+     {
+      "bbox": [
+       0.548241,
+       0.216713,
+       0.591941,
+       0.224977
+      ],
+      "confidence": 0.9545,
+      "text": "Phone:"
+     },
+     {
+      "bbox": [
+       0.603292,
+       0.213499,
+       0.643587,
+       0.226814
+      ],
+      "confidence": 0.9622,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.64983,
+       0.213958,
+       0.721907,
+       0.224059
+      ],
+      "confidence": 0.9582,
+      "text": "555-0117"
+     },
+     {
+      "bbox": [
+       0.088536,
+       0.238751,
+       0.11521,
+       0.249311
+      ],
+      "confidence": 0.7319,
+      "text": "City:"
+     },
+     {
+      "bbox": [
+       0.126561,
+       0.235537,
+       0.202611,
+       0.246097
+      ],
+      "confidence": 0.969,
+      "text": "Wakefield"
+     },
+     {
+      "bbox": [
+       0.466515,
+       0.238751,
+       0.50227,
+       0.247016
+      ],
+      "confidence": 0.6782,
+      "text": "State."
+     },
+     {
+      "bbox": [
+       0.515323,
+       0.235996,
+       0.540295,
+       0.246097
+      ],
+      "confidence": 0.9689,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.656073,
+       0.238751,
+       0.680477,
+       0.247016
+      ],
+      "confidence": 0.771,
+      "text": "zip:"
+     },
+     {
+      "bbox": [
+       0.692395,
+       0.235537,
+       0.740636,
+       0.246097
+      ],
+      "confidence": 0.9602,
+      "text": "01880"
+     },
+     {
+      "bbox": [
+       0.920545,
+       0.24472,
+       0.929058,
+       0.259412
+      ],
+      "confidence": 0.9579,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.26584,
+       0.07832,
+       0.274105
+      ],
+      "confidence": 0.7259,
+      "text": "r"
+     },
+     {
+      "bbox": [
+       0.088536,
+       0.273186,
+       0.15891,
+       0.282369
+      ],
+      "confidence": 0.7751,
+      "text": "Insurance"
+     },
+     {
+      "bbox": [
+       0.087968,
+       0.29247,
+       0.11975,
+       0.301194
+      ],
+      "confidence": 0.8919,
+      "text": "Plan:"
+     },
+     {
+      "bbox": [
+       0.131669,
+       0.289256,
+       0.202043,
+       0.300275
+      ],
+      "confidence": 0.9598,
+      "text": "Medicare"
+     },
+     {
+      "bbox": [
+       0.316118,
+       0.29247,
+       0.34563,
+       0.301194
+      ],
+      "confidence": 0.5805,
+      "text": "io#"
+     },
+     {
+      "bbox": [
+       0.356413,
+       0.289715,
+       0.479001,
+       0.300275
+      ],
+      "confidence": 0.303,
+      "text": "SLR4ATR2ZKW44"
+     },
+     {
+      "bbox": [
+       0.657208,
+       0.29247,
+       0.699205,
+       0.30303
+      ],
+      "confidence": 0.8865,
+      "text": "Group:"
+     },
+     {
+      "bbox": [
+       0.711124,
+       0.289715,
+       0.794552,
+       0.300275
+      ],
+      "confidence": 0.8865,
+      "text": "77425-795"
+     },
+     {
+      "bbox": [
+       0.07151,
+       0.320018,
+       0.077753,
+       0.342516
+      ],
+      "confidence": 0.6907,
+      "text": "["
+     },
+     {
+      "bbox": [
+       0.087968,
+       0.326905,
+       0.15437,
+       0.338384
+      ],
+      "confidence": 0.9628,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.15891,
+       0.326905,
+       0.230988,
+       0.338384
+      ],
+      "confidence": 0.9665,
+      "text": "requested"
+     },
+     {
+      "bbox": [
+       0.236095,
+       0.326905,
+       0.283768,
+       0.338384
+      ],
+      "confidence": 0.9685,
+      "text": "(check"
+     },
+     {
+      "bbox": [
+       0.289444,
+       0.326905,
+       0.321226,
+       0.338384
+      ],
+      "confidence": 0.941,
+      "text": "one}"
+     },
+     {
+      "bbox": [
+       0.084563,
+       0.341139,
+       0.095346,
+       0.350321
+      ],
+      "confidence": 0.2668,
+      "text": "O"
+     },
+     {
+      "bbox": [
+       0.101022,
+       0.341139,
+       0.174234,
+       0.352617
+      ],
+      "confidence": 0.9556,
+      "text": "Cardiology"
+     },
+     {
+      "bbox": [
+       0.360386,
+       0.341139,
+       0.371169,
+       0.350321
+      ],
+      "confidence": 0.4298,
+      "text": "C"
+     },
+     {
+      "bbox": [
+       0.377412,
+       0.341139,
+       0.462543,
+       0.352617
+      ],
+      "confidence": 0.8648,
+      "text": "Dermatology"
+     },
+     {
+      "bbox": [
+       0.635074,
+       0.341139,
+       0.645289,
+       0.350321
+      ],
+      "confidence": 0.7993,
+      "text": "O"
+     },
+     {
+      "bbox": [
+       0.6521,
+       0.341139,
+       0.748581,
+       0.352617
+      ],
+      "confidence": 0.9651,
+      "text": "Endocrinology"
+     },
+     {
+      "bbox": [
+       0.100454,
+       0.355372,
+       0.217367,
+       0.370523
+      ],
+      "confidence": 0.9632,
+      "text": "Gastroenterology"
+     },
+     {
+      "bbox": [
+       0.376844,
+       0.357208,
+       0.45403,
+       0.368228
+      ],
+      "confidence": 0.9589,
+      "text": "Nephrology"
+     },
+     {
+      "bbox": [
+       0.634506,
+       0.357208,
+       0.645289,
+       0.365932
+      ],
+      "confidence": 0.6859,
+      "text": "OC"
+     },
+     {
+      "bbox": [
+       0.651532,
+       0.357208,
+       0.721339,
+       0.368687
+      ],
+      "confidence": 0.7894,
+      "text": "Neurology"
+     },
+     {
+      "bbox": [
+       0.086266,
+       0.374656,
+       0.093076,
+       0.380165
+      ],
+      "confidence": 0.7712,
+      "text": "X]"
+     },
+     {
+      "bbox": [
+       0.101022,
+       0.372819,
+       0.182747,
+       0.384298
+      ],
+      "confidence": 0.9641,
+      "text": "Orthopedics"
+     },
+     {
+      "bbox": [
+       0.376277,
+       0.370983,
+       0.479001,
+       0.386593
+      ],
+      "confidence": 0.9503,
+      "text": "Otolaryngology"
+     },
+     {
+      "bbox": [
+       0.635074,
+       0.372819,
+       0.645857,
+       0.382002
+      ],
+      "confidence": 0.6402,
+      "text": "0"
+     },
+     {
+      "bbox": [
+       0.6521,
+       0.372819,
+       0.740068,
+       0.384298
+      ],
+      "confidence": 0.9169,
+      "text": "Pulmonology"
+     },
+     {
+      "bbox": [
+       0.087968,
+       0.389807,
+       0.138479,
+       0.406336
+      ],
+      "confidence": 0.9498,
+      "text": "Service:"
+     },
+     {
+      "bbox": [
+       0.224745,
+       0.390725,
+       0.283768,
+       0.400826
+      ],
+      "confidence": 0.9536,
+      "text": "Consult"
+     },
+     {
+      "bbox": [
+       0.088536,
+       0.41506,
+       0.213394,
+       0.42562
+      ],
+      "confidence": 0.7774,
+      "text": "Reason"
+     },
+     {
+      "bbox": [
+       0.137911,
+       0.410468,
+       0.144154,
+       0.427916
+      ],
+      "confidence": 0.7774,
+      "text": "/"
+     },
+     {
+      "bbox": [
+       0.148695,
+       0.41506,
+       0.213394,
+       0.42562
+      ],
+      "confidence": 0.959,
+      "text": "diagnosis:"
+     },
+     {
+      "bbox": [
+       0.22588,
+       0.412305,
+       0.265607,
+       0.426079
+      ],
+      "confidence": 0.9642,
+      "text": "Right"
+     },
+     {
+      "bbox": [
+       0.271283,
+       0.412764,
+       0.307605,
+       0.422865
+      ],
+      "confidence": 0.9655,
+      "text": "knee"
+     },
+     {
+      "bbox": [
+       0.314415,
+       0.412305,
+       0.418842,
+       0.424242
+      ],
+      "confidence": 0.8579,
+      "text": "osteoarthritis,"
+     },
+     {
+      "bbox": [
+       0.425085,
+       0.412764,
+       0.503973,
+       0.42562
+      ],
+      "confidence": 0.9642,
+      "text": "worsening"
+     },
+     {
+      "bbox": [
+       0.511351,
+       0.412764,
+       0.542565,
+       0.42562
+      ],
+      "confidence": 0.97,
+      "text": "pain"
+     },
+     {
+      "bbox": [
+       0.088536,
+       0.437557,
+       0.132804,
+       0.445822
+      ],
+      "confidence": 0.9056,
+      "text": "ICD-10"
+     },
+     {
+      "bbox": [
+       0.137344,
+       0.437098,
+       0.188422,
+       0.447658
+      ],
+      "confidence": 0.9448,
+      "text": "code(s):"
+     },
+     {
+      "bbox": [
+       0.225312,
+       0.435262,
+       0.280931,
+       0.444904
+      ],
+      "confidence": 0.5443,
+      "text": "M17.11"
+     },
+     {
+      "bbox": [
+       0.087968,
+       0.471993,
+       0.15437,
+       0.483012
+      ],
+      "confidence": 0.9633,
+      "text": "Referring"
+     },
+     {
+      "bbox": [
+       0.160045,
+       0.471993,
+       0.220204,
+       0.483012
+      ],
+      "confidence": 0.9676,
+      "text": "provider"
+     },
+     {
+      "bbox": [
+       0.07151,
+       0.465106,
+       0.07605,
+       0.485308
+      ],
+      "confidence": 0.6407,
+      "text": "\u2014"
+     },
+     {
+      "bbox": [
+       0.087968,
+       0.492195,
+       0.128831,
+       0.5
+      ],
+      "confidence": 0.9649,
+      "text": "Name:"
+     },
+     {
+      "bbox": [
+       0.139614,
+       0.488062,
+       0.19353,
+       0.498623
+      ],
+      "confidence": 0.9324,
+      "text": "Valeria"
+     },
+     {
+      "bbox": [
+       0.200341,
+       0.488062,
+       0.262202,
+       0.499541
+      ],
+      "confidence": 0.9059,
+      "text": "Umarov,"
+     },
+     {
+      "bbox": [
+       0.26958,
+       0.488062,
+       0.295687,
+       0.498623
+      ],
+      "confidence": 0.9596,
+      "text": "MD"
+     },
+     {
+      "bbox": [
+       0.594211,
+       0.491736,
+       0.620318,
+       0.5
+      ],
+      "confidence": 0.0623,
+      "text": "NPI:"
+     },
+     {
+      "bbox": [
+       0.632236,
+       0.488062,
+       0.727015,
+       0.498623
+      ],
+      "confidence": 0.9501,
+      "text": "1311656676"
+     },
+     {
+      "bbox": [
+       0.087968,
+       0.512856,
+       0.142452,
+       0.521579
+      ],
+      "confidence": 0.9504,
+      "text": "Practice:"
+     },
+     {
+      "bbox": [
+       0.15437,
+       0.510101,
+       0.232123,
+       0.523416
+      ],
+      "confidence": 0.9504,
+      "text": "Kingsbury"
+     },
+     {
+      "bbox": [
+       0.237798,
+       0.51056,
+       0.288876,
+       0.523416
+      ],
+      "confidence": 0.9624,
+      "text": "Family"
+     },
+     {
+      "bbox": [
+       0.295119,
+       0.510101,
+       0.363791,
+       0.520661
+      ],
+      "confidence": 0.964,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.087968,
+       0.535354,
+       0.131669,
+       0.543618
+      ],
+      "confidence": 0.9677,
+      "text": "Phone:"
+     },
+     {
+      "bbox": [
+       0.144154,
+       0.53214,
+       0.182747,
+       0.545455
+      ],
+      "confidence": 0.962,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.190125,
+       0.532599,
+       0.26277,
+       0.542241
+      ],
+      "confidence": 0.9215,
+      "text": "555-0151"
+     },
+     {
+      "bbox": [
+       0.515891,
+       0.535354,
+       0.542565,
+       0.543618
+      ],
+      "confidence": 0.9334,
+      "text": "Fax:"
+     },
+     {
+      "bbox": [
+       0.554484,
+       0.53214,
+       0.593644,
+       0.545455
+      ],
+      "confidence": 0.96,
+      "text": "(774)"
+     },
+     {
+      "bbox": [
+       0.600454,
+       0.532599,
+       0.672531,
+       0.542241
+      ],
+      "confidence": 0.96,
+      "text": "555-0113"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.565657,
+       0.132236,
+       0.580808
+      ],
+      "confidence": 0.9648,
+      "text": "Signature:"
+     },
+     {
+      "bbox": [
+       0.366061,
+       0.568411,
+       0.396708,
+       0.576217
+      ],
+      "confidence": 0.9661,
+      "text": "Date:"
+     },
+     {
+      "bbox": [
+       0.402951,
+       0.567952,
+       0.469921,
+       0.576217
+      ],
+      "confidence": 0.9649,
+      "text": "12/01/2026"
+     }
+    ]
+   },
+   "ocr_ms": 1915.54,
+   "page_no": 1,
+   "prepare_ms": 962.21
+  }
+ ],
+ "profile": "fax_fine",
+ "tier": "degraded",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0123",
+    "coverage": {
+     "group_number": "77425-795",
+     "member_id": "9LR4TR2KW44",
+     "payer_id": "payer:medicare",
+     "payer_name": "Medicare"
+    },
+    "patient": {
+     "address_line": "789 Weissnat Burg",
+     "birth_date": "1942-08-29",
+     "city": "Wakefield",
+     "family_name": "Hettinger",
+     "given_name": "Rosella",
+     "phone": "(508) 555-0117",
+     "postal_code": "01880",
+     "sex": "female",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": null,
+     "reason_icd10": [
+      "M17.11"
+     ],
+     "reason_text": "Right knee osteoarthritis, worsening pain",
+     "service": "Consult",
+     "specialty": "Orthopedics"
+    },
+    "referrer": {
+     "fax": "(774) 555-0113",
+     "name": "Valeria Umarov, MD",
+     "npi": "1311656676",
+     "phone": "(617) 555-0151",
+     "practice": "Kingsbury Family Medicine"
+    },
+    "synthea_patient_id": "715724a5-2018-a4ef-8f62-42ec13f9c91d"
+   }
+  ],
+  "document_id": "doc-42-degraded-0043",
+  "expected_missing": [],
+  "layout": "checkbox_form",
+  "pages": [
+   {
+    "case_id": "case-42-0123",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "degraded",
+  "version": "1"
+ }
+}

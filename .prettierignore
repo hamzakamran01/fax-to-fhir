@@ -14,3 +14,8 @@ docs/PRD.md
 evals/reports/**/metrics.json
 evals/reports/**/outcomes.jsonl
 evals/reports/**/index.html
+
+# Machine-written eval data: rewritten by the recorder, never by hand
+evals/recordings/
+evals/baselines/
+evals/splits/

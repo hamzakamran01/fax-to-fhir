@@ -1,0 +1,1596 @@
+{
+ "calls": {
+  "7b5a866f3531d2c7cf52483ab98b7546c76dc904d8299f913183054c7f210052": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000408,
+    "input_tokens": 3901,
+    "latency_ms": 9143,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "8df61a23527ca2ed4216907b7d034366f180bd8e84863086daaa59fecaf96284": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.62,
+       "x1": 0.69,
+       "y0": 0.46,
+       "y1": 0.48
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "64559-837",
+      "value": "64559-837"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.45,
+       "x1": 0.51,
+       "y0": 0.46,
+       "y1": 0.48
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "756220863",
+      "value": "756220863"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.17,
+       "x1": 0.29,
+       "y0": 0.46,
+       "y1": 0.48
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Unitedhealthcare",
+      "value": "Unitedhealthcare"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.77,
+        "x1": 0.83,
+        "y0": 0.41,
+        "y1": 0.43
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Cohasset",
+       "value": "Cohasset"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.64,
+        "x1": 0.75,
+        "y0": 0.41,
+        "y1": 0.43
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "370 Bayer Camp",
+       "value": "370 Bayer Camp"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.07,
+        "x1": 0.11,
+        "y0": 0.43,
+        "y1": 0.45
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "02692",
+       "value": "02692"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.93,
+        "x1": 0.95,
+        "y0": 0.41,
+        "y1": 0.43
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.42,
+       "y0": 0.34,
+       "y1": 0.36
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Mar 23, 2016",
+      "value": "2016-03-23"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.34,
+       "y0": 0.31,
+       "y1": 0.33
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Thiel",
+      "value": "Thiel"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.35,
+       "x1": 0.44,
+       "y0": 0.31,
+       "y1": 0.33
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Meridith",
+      "value": "Meridith"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.35,
+       "x1": 0.46,
+       "y0": 0.41,
+       "y1": 0.43
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(774) 555-0134",
+      "value": "(774) 555-0134"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.49,
+       "x1": 0.55,
+       "y0": 0.34,
+       "y1": 0.36
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Female",
+      "value": "female"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.29,
+       "x1": 0.36,
+       "y0": 0.37,
+       "y1": 0.39
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Routine",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.64,
+        "x1": 0.69,
+        "y0": 0.38,
+        "y1": 0.4
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "R51.9",
+       "value": "R51.9"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.27,
+       "x1": 0.62,
+       "y0": 0.38,
+       "y1": 0.4
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "New daily headache, please evaluate",
+      "value": "New daily headache, please evaluate"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.83,
+       "x1": 0.88,
+       "y0": 0.36,
+       "y1": 0.38
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "consult",
+      "value": "consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.2,
+       "x1": 0.29,
+       "y0": 0.2,
+       "y1": 0.22
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Neurology",
+      "value": "Neurology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.57,
+       "x1": 0.7,
+       "y0": 0.13,
+       "y1": 0.15
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(978) 555-0164",
+      "value": "(978) 555-0164"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.07,
+       "x1": 0.22,
+       "y0": 0.59,
+       "y1": 0.61
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Nadia Bhatt, MD",
+      "value": "Nadia Bhatt, MD"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.09,
+       "x1": 0.19,
+       "y0": 0.61,
+       "y1": 0.63
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1104332188",
+      "value": "1104332188"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.36,
+       "x1": 0.49,
+       "y0": 0.13,
+       "y1": 0.15
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0127",
+      "value": "(508) 555-0127"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.07,
+       "x1": 0.42,
+       "y0": 0.63,
+       "y1": 0.65
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Harborview Community Health Center",
+      "value": "Harborview Community Health Center"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.00145,
+    "input_tokens": 4997,
+    "latency_ms": 14328,
+    "model": "gpt-6-luna",
+    "output_tokens": 1900
+   }
+  },
+  "f8ca978854cda8d455367dc4ab4e3a58b6f8ce4aaa5773ce0851932d12a82589": {
+   "format": 1,
+   "output": {
+    "group_number": "64559-837",
+    "member_id": "756220863",
+    "patient_birth_date": "2016-03-23",
+    "patient_family_name": "Thiel",
+    "patient_given_name": "Meridith",
+    "patient_phone": "(774) 555-0134",
+    "referrer_fax": "(978) 555-0164",
+    "referrer_npi": "1104332188",
+    "referrer_phone": "(508) 555-0127"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000406,
+    "input_tokens": 3572,
+    "latency_ms": 10860,
+    "model": "gpt-6-luna",
+    "output_tokens": 98
+   }
+  }
+ },
+ "document_id": "doc-42-degraded-0058",
+ "document_sha256": "664e97abbf1505d2eaab2005290cce4b9fe6922fdd9d1645fa930fe813838572",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.072506,
+       0.046889,
+       0.147912,
+       0.054554
+      ],
+      "confidence": 0.9625,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.157193,
+       0.047791,
+       0.194316,
+       0.054554
+      ],
+      "confidence": 0.9685,
+      "text": "08:43"
+     },
+     {
+      "bbox": [
+       0.240139,
+       0.047791,
+       0.274362,
+       0.054554
+      ],
+      "confidence": 0.9655,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.287123,
+       0.04734,
+       0.321346,
+       0.056357
+      ],
+      "confidence": 0.9625,
+      "text": "(978)"
+     },
+     {
+      "bbox": [
+       0.332947,
+       0.047791,
+       0.392691,
+       0.054554
+      ],
+      "confidence": 0.9644,
+      "text": "555-0164"
+     },
+     {
+      "bbox": [
+       0.401972,
+       0.04734,
+       0.478538,
+       0.054554
+      ],
+      "confidence": 0.9619,
+      "text": "Harborview"
+     },
+     {
+      "bbox": [
+       0.487239,
+       0.04734,
+       0.555104,
+       0.056808
+      ],
+      "confidence": 0.961,
+      "text": "Community"
+     },
+     {
+      "bbox": [
+       0.564385,
+       0.04734,
+       0.609049,
+       0.055005
+      ],
+      "confidence": 0.9625,
+      "text": "Health"
+     },
+     {
+      "bbox": [
+       0.618329,
+       0.047791,
+       0.662993,
+       0.055005
+      ],
+      "confidence": 0.9654,
+      "text": "Center"
+     },
+     {
+      "bbox": [
+       0.708817,
+       0.047791,
+       0.727958,
+       0.054554
+      ],
+      "confidence": 0.9612,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.740719,
+       0.04734,
+       0.774942,
+       0.056808
+      ],
+      "confidence": 0.966,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.785963,
+       0.047791,
+       0.846288,
+       0.055005
+      ],
+      "confidence": 0.9639,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.891531,
+       0.04734,
+       0.929234,
+       0.055005
+      ],
+      "confidence": 0.1047,
+      "text": "P.a/1"
+     },
+     {
+      "bbox": [
+       0.203596,
+       0.078449,
+       0.382251,
+       0.094229
+      ],
+      "confidence": 0.9592,
+      "text": "HARBORVIEW"
+     },
+     {
+      "bbox": [
+       0.393271,
+       0.078449,
+       0.561485,
+       0.094229
+      ],
+      "confidence": 0.9585,
+      "text": "COMMUNITY"
+     },
+     {
+      "bbox": [
+       0.571926,
+       0.0789,
+       0.678074,
+       0.094229
+      ],
+      "confidence": 0.9614,
+      "text": "HEALTH"
+     },
+     {
+      "bbox": [
+       0.689675,
+       0.078449,
+       0.798144,
+       0.09468
+      ],
+      "confidence": 0.9606,
+      "text": "CENTER"
+     },
+     {
+      "bbox": [
+       0.345128,
+       0.106853,
+       0.386311,
+       0.114968
+      ],
+      "confidence": 0.9672,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.393271,
+       0.106853,
+       0.427494,
+       0.116321
+      ],
+      "confidence": 0.964,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.433295,
+       0.107304,
+       0.4971,
+       0.114968
+      ],
+      "confidence": 0.9488,
+      "text": "555-0127"
+     },
+     {
+      "bbox": [
+       0.508701,
+       0.106853,
+       0.509861,
+       0.117674
+      ],
+      "confidence": 0.9606,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.521462,
+       0.107304,
+       0.545244,
+       0.114968
+      ],
+      "confidence": 0.9689,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.551044,
+       0.107304,
+       0.585267,
+       0.116321
+      ],
+      "confidence": 0.9623,
+      "text": "(978)"
+     },
+     {
+      "bbox": [
+       0.591647,
+       0.107304,
+       0.655452,
+       0.115419
+      ],
+      "confidence": 0.9607,
+      "text": "555-0164"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.146979,
+       0.104408,
+       0.157349
+      ],
+      "confidence": 0.9675,
+      "text": "Dec"
+     },
+     {
+      "bbox": [
+       0.113689,
+       0.146979,
+       0.12587,
+       0.158702
+      ],
+      "confidence": 0.9675,
+      "text": "1,"
+     },
+     {
+      "bbox": [
+       0.134571,
+       0.146979,
+       0.178074,
+       0.157349
+      ],
+      "confidence": 0.9678,
+      "text": "2026"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.175834,
+       0.162413,
+       0.186655
+      ],
+      "confidence": 0.96,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.169954,
+       0.175834,
+       0.25174,
+       0.189811
+      ],
+      "confidence": 0.9683,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.258121,
+       0.176285,
+       0.308585,
+       0.186655
+      ],
+      "confidence": 0.9667,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.196123,
+       0.143852,
+       0.206943
+      ],
+      "confidence": 0.9631,
+      "text": "Referral"
+     },
+     {
+      "bbox": [
+       0.151392,
+       0.196123,
+       0.211137,
+       0.208296
+      ],
+      "confidence": 0.9604,
+      "text": "Intake,"
+     },
+     {
+      "bbox": [
+       0.219838,
+       0.196573,
+       0.313225,
+       0.210099
+      ],
+      "confidence": 0.9631,
+      "text": "Neurology"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.216411,
+       0.102088,
+       0.226781
+      ],
+      "confidence": 0.9687,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.109629,
+       0.216411,
+       0.154292,
+       0.228584
+      ],
+      "confidence": 0.945,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.162993,
+       0.216411,
+       0.24536,
+       0.226781
+      ],
+      "confidence": 0.9597,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.250676,
+       0.104408,
+       0.261046
+      ],
+      "confidence": 0.962,
+      "text": "RE:"
+     },
+     {
+      "bbox": [
+       0.294664,
+       0.249775,
+       0.342807,
+       0.262399
+      ],
+      "confidence": 0.9329,
+      "text": "Thiel,"
+     },
+     {
+      "bbox": [
+       0.350928,
+       0.250225,
+       0.428074,
+       0.260595
+      ],
+      "confidence": 0.926,
+      "text": "Meridith"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.270514,
+       0.12181,
+       0.286294
+      ],
+      "confidence": 0.9661,
+      "text": "DOB:"
+     },
+     {
+      "bbox": [
+       0.295244,
+       0.272317,
+       0.331206,
+       0.282687
+      ],
+      "confidence": 0.9532,
+      "text": "Mar"
+     },
+     {
+      "bbox": [
+       0.338167,
+       0.272317,
+       0.363109,
+       0.284491
+      ],
+      "confidence": 0.9532,
+      "text": "23,"
+     },
+     {
+      "bbox": [
+       0.37181,
+       0.272317,
+       0.414733,
+       0.282687
+      ],
+      "confidence": 0.9199,
+      "text": "2016"
+     },
+     {
+      "bbox": [
+       0.439675,
+       0.272317,
+       0.477958,
+       0.282687
+      ],
+      "confidence": 0.9403,
+      "text": "Sex:"
+     },
+     {
+      "bbox": [
+       0.486079,
+       0.272317,
+       0.549884,
+       0.282687
+      ],
+      "confidence": 0.9653,
+      "text": "Female"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.292155,
+       0.151972,
+       0.309288
+      ],
+      "confidence": 0.9574,
+      "text": "Priority:"
+     },
+     {
+      "bbox": [
+       0.295244,
+       0.294409,
+       0.363689,
+       0.304779
+      ],
+      "confidence": 0.9656,
+      "text": "Routine"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.328224,
+       0.114269,
+       0.338593
+      ],
+      "confidence": 0.9681,
+      "text": "Dear"
+     },
+     {
+      "bbox": [
+       0.12123,
+       0.327773,
+       0.214037,
+       0.341749
+      ],
+      "confidence": 0.9578,
+      "text": "Colleague,"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.35798,
+       0.109629,
+       0.36835
+      ],
+      "confidence": 0.9396,
+      "text": "Iam"
+     },
+     {
+      "bbox": [
+       0.116589,
+       0.357529,
+       0.196636,
+       0.371506
+      ],
+      "confidence": 0.9328,
+      "text": "referring"
+     },
+     {
+      "bbox": [
+       0.204176,
+       0.357529,
+       0.280742,
+       0.36835
+      ],
+      "confidence": 0.9111,
+      "text": "Meridith"
+     },
+     {
+      "bbox": [
+       0.287703,
+       0.357529,
+       0.336427,
+       0.370153
+      ],
+      "confidence": 0.9658,
+      "text": "Thiel,"
+     },
+     {
+      "bbox": [
+       0.345128,
+       0.360685,
+       0.353828,
+       0.36835
+      ],
+      "confidence": 0.9686,
+      "text": "a"
+     },
+     {
+      "bbox": [
+       0.362529,
+       0.35798,
+       0.460557,
+       0.371506
+      ],
+      "confidence": 0.9634,
+      "text": "10-year-old"
+     },
+     {
+      "bbox": [
+       0.467517,
+       0.358431,
+       0.534803,
+       0.371055
+      ],
+      "confidence": 0.9663,
+      "text": "patient,"
+     },
+     {
+      "bbox": [
+       0.542923,
+       0.358882,
+       0.559165,
+       0.36835
+      ],
+      "confidence": 0.9673,
+      "text": "to"
+     },
+     {
+      "bbox": [
+       0.565545,
+       0.361136,
+       0.606148,
+       0.371506
+      ],
+      "confidence": 0.9671,
+      "text": "your"
+     },
+     {
+      "bbox": [
+       0.612529,
+       0.35798,
+       0.705336,
+       0.371506
+      ],
+      "confidence": 0.9622,
+      "text": "Neurology"
+     },
+     {
+      "bbox": [
+       0.712297,
+       0.358431,
+       0.774942,
+       0.368801
+      ],
+      "confidence": 0.9622,
+      "text": "service"
+     },
+     {
+      "bbox": [
+       0.781903,
+       0.35798,
+       0.806845,
+       0.368801
+      ],
+      "confidence": 0.9672,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.813805,
+       0.35798,
+       0.882251,
+       0.368801
+      ],
+      "confidence": 0.9487,
+      "text": "consult."
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.377818,
+       0.135151,
+       0.388188
+      ],
+      "confidence": 0.9599,
+      "text": "Reason"
+     },
+     {
+      "bbox": [
+       0.142111,
+       0.377367,
+       0.167053,
+       0.388188
+      ],
+      "confidence": 0.9599,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.173434,
+       0.377367,
+       0.24594,
+       0.388188
+      ],
+      "confidence": 0.9608,
+      "text": "referral:"
+     },
+     {
+      "bbox": [
+       0.25464,
+       0.377818,
+       0.294664,
+       0.388188
+      ],
+      "confidence": 0.9694,
+      "text": "New"
+     },
+     {
+      "bbox": [
+       0.301624,
+       0.377367,
+       0.343387,
+       0.390893
+      ],
+      "confidence": 0.9654,
+      "text": "daily"
+     },
+     {
+      "bbox": [
+       0.349768,
+       0.377367,
+       0.439675,
+       0.389991
+      ],
+      "confidence": 0.9645,
+      "text": "headache,"
+     },
+     {
+      "bbox": [
+       0.447216,
+       0.377818,
+       0.50348,
+       0.390893
+      ],
+      "confidence": 0.9682,
+      "text": "please"
+     },
+     {
+      "bbox": [
+       0.511601,
+       0.377818,
+       0.585267,
+       0.388638
+      ],
+      "confidence": 0.9169,
+      "text": "evaluate"
+     },
+     {
+      "bbox": [
+       0.593968,
+       0.377818,
+       0.661833,
+       0.389991
+      ],
+      "confidence": 0.909,
+      "text": "(ICD-10"
+     },
+     {
+      "bbox": [
+       0.669954,
+       0.377818,
+       0.732599,
+       0.389991
+      ],
+      "confidence": 0.8973,
+      "text": "R51.9)."
+     },
+     {
+      "bbox": [
+       0.070766,
+       0.406673,
+       0.102668,
+       0.417493
+      ],
+      "confidence": 0.9601,
+      "text": "The"
+     },
+     {
+      "bbox": [
+       0.110209,
+       0.407124,
+       0.173434,
+       0.420198
+      ],
+      "confidence": 0.9658,
+      "text": "patient"
+     },
+     {
+      "bbox": [
+       0.180394,
+       0.409829,
+       0.210557,
+       0.417493
+      ],
+      "confidence": 0.9625,
+      "text": "can"
+     },
+     {
+      "bbox": [
+       0.216937,
+       0.406673,
+       0.237239,
+       0.417493
+      ],
+      "confidence": 0.9587,
+      "text": "be"
+     },
+     {
+      "bbox": [
+       0.24478,
+       0.407124,
+       0.316705,
+       0.417493
+      ],
+      "confidence": 0.9632,
+      "text": "reached"
+     },
+     {
+      "bbox": [
+       0.324246,
+       0.408025,
+       0.340487,
+       0.417493
+      ],
+      "confidence": 0.9698,
+      "text": "at"
+     },
+     {
+      "bbox": [
+       0.348028,
+       0.407124,
+       0.392111,
+       0.419297
+      ],
+      "confidence": 0.963,
+      "text": "(774)"
+     },
+     {
+      "bbox": [
+       0.401392,
+       0.407124,
+       0.487819,
+       0.417493
+      ],
+      "confidence": 0.9569,
+      "text": "555-0134."
+     },
+     {
+      "bbox": [
+       0.49652,
+       0.407574,
+       0.547564,
+       0.417493
+      ],
+      "confidence": 0.9655,
+      "text": "Home"
+     },
+     {
+      "bbox": [
+       0.555104,
+       0.407124,
+       0.62935,
+       0.417944
+      ],
+      "confidence": 0.9635,
+      "text": "address:"
+     },
+     {
+      "bbox": [
+       0.638631,
+       0.407124,
+       0.668794,
+       0.417944
+      ],
+      "confidence": 0.9672,
+      "text": "370"
+     },
+     {
+      "bbox": [
+       0.677494,
+       0.407574,
+       0.728538,
+       0.420649
+      ],
+      "confidence": 0.956,
+      "text": "Bayer"
+     },
+     {
+      "bbox": [
+       0.735499,
+       0.407574,
+       0.790023,
+       0.420649
+      ],
+      "confidence": 0.9647,
+      "text": "Camp,"
+     },
+     {
+      "bbox": [
+       0.798724,
+       0.407124,
+       0.883411,
+       0.419297
+      ],
+      "confidence": 0.9641,
+      "text": "Cohasset,"
+     },
+     {
+      "bbox": [
+       0.892111,
+       0.407574,
+       0.922274,
+       0.417944
+      ],
+      "confidence": 0.9642,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.426961,
+       0.13109,
+       0.437331
+      ],
+      "confidence": 0.9659,
+      "text": "02692."
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.456267,
+       0.164153,
+       0.466637
+      ],
+      "confidence": 0.933,
+      "text": "Insurance:"
+     },
+     {
+      "bbox": [
+       0.172854,
+       0.455816,
+       0.332947,
+       0.46844
+      ],
+      "confidence": 0.9149,
+      "text": "Unitedhealthcare,"
+     },
+     {
+      "bbox": [
+       0.340487,
+       0.456267,
+       0.414733,
+       0.466637
+      ],
+      "confidence": 0.9559,
+      "text": "member"
+     },
+     {
+      "bbox": [
+       0.421114,
+       0.456718,
+       0.440255,
+       0.466637
+      ],
+      "confidence": 0.9547,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.448956,
+       0.456267,
+       0.552204,
+       0.46844
+      ],
+      "confidence": 0.9547,
+      "text": "756220863,"
+     },
+     {
+      "bbox": [
+       0.560905,
+       0.459423,
+       0.611949,
+       0.469793
+      ],
+      "confidence": 0.9235,
+      "text": "group"
+     },
+     {
+      "bbox": [
+       0.62007,
+       0.456267,
+       0.719258,
+       0.467087
+      ],
+      "confidence": 0.9235,
+      "text": "64559-837."
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.485573,
+       0.149652,
+       0.496393
+      ],
+      "confidence": 0.9645,
+      "text": "Relevant"
+     },
+     {
+      "bbox": [
+       0.156613,
+       0.485573,
+       0.203016,
+       0.496393
+      ],
+      "confidence": 0.9659,
+      "text": "office"
+     },
+     {
+      "bbox": [
+       0.210557,
+       0.486925,
+       0.257541,
+       0.496393
+      ],
+      "confidence": 0.9652,
+      "text": "notes"
+     },
+     {
+      "bbox": [
+       0.265661,
+       0.488729,
+       0.292923,
+       0.496393
+      ],
+      "confidence": 0.9677,
+      "text": "are"
+     },
+     {
+      "bbox": [
+       0.301044,
+       0.485573,
+       0.37877,
+       0.496393
+      ],
+      "confidence": 0.9646,
+      "text": "available"
+     },
+     {
+      "bbox": [
+       0.386891,
+       0.489179,
+       0.407193,
+       0.496393
+      ],
+      "confidence": 0.962,
+      "text": "on"
+     },
+     {
+      "bbox": [
+       0.414153,
+       0.486925,
+       0.486079,
+       0.499098
+      ],
+      "confidence": 0.962,
+      "text": "request."
+     },
+     {
+      "bbox": [
+       0.493039,
+       0.486023,
+       0.549304,
+       0.496393
+      ],
+      "confidence": 0.9647,
+      "text": "Thank"
+     },
+     {
+      "bbox": [
+       0.555104,
+       0.489179,
+       0.585847,
+       0.499549
+      ],
+      "confidence": 0.9646,
+      "text": "you"
+     },
+     {
+      "bbox": [
+       0.593387,
+       0.486023,
+       0.618329,
+       0.496393
+      ],
+      "confidence": 0.9656,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.62471,
+       0.486474,
+       0.681555,
+       0.499549
+      ],
+      "confidence": 0.9632,
+      "text": "seeing"
+     },
+     {
+      "bbox": [
+       0.688515,
+       0.486023,
+       0.720418,
+       0.496844
+      ],
+      "confidence": 0.9643,
+      "text": "this"
+     },
+     {
+      "bbox": [
+       0.727958,
+       0.486474,
+       0.795244,
+       0.499549
+      ],
+      "confidence": 0.9565,
+      "text": "patient."
+     },
+     {
+      "bbox": [
+       0.072506,
+       0.529757,
+       0.156032,
+       0.543282
+      ],
+      "confidence": 0.9611,
+      "text": "Sincerely,"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.577998,
+       0.12355,
+       0.588819
+      ],
+      "confidence": 0.9677,
+      "text": "Nadia"
+     },
+     {
+      "bbox": [
+       0.13109,
+       0.577998,
+       0.182715,
+       0.590622
+      ],
+      "confidence": 0.9592,
+      "text": "Bhatt,"
+     },
+     {
+      "bbox": [
+       0.191995,
+       0.578449,
+       0.221578,
+       0.588819
+      ],
+      "confidence": 0.9671,
+      "text": "MD"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.598287,
+       0.103828,
+       0.608656
+      ],
+      "confidence": 0.9628,
+      "text": "NPI"
+     },
+     {
+      "bbox": [
+       0.113109,
+       0.598287,
+       0.222158,
+       0.608656
+      ],
+      "confidence": 0.9628,
+      "text": "1104332188"
+     },
+     {
+      "bbox": [
+       0.071926,
+       0.617674,
+       0.176334,
+       0.628494
+      ],
+      "confidence": 0.9598,
+      "text": "Harborview"
+     },
+     {
+      "bbox": [
+       0.183875,
+       0.618124,
+       0.285383,
+       0.631199
+      ],
+      "confidence": 0.9554,
+      "text": "Community"
+     },
+     {
+      "bbox": [
+       0.292343,
+       0.618124,
+       0.350928,
+       0.628494
+      ],
+      "confidence": 0.9634,
+      "text": "Health"
+     },
+     {
+      "bbox": [
+       0.359049,
+       0.618124,
+       0.419374,
+       0.628494
+      ],
+      "confidence": 0.9674,
+      "text": "Center"
+     }
+    ]
+   },
+   "ocr_ms": 2263.595,
+   "page_no": 1,
+   "prepare_ms": 983.182
+  }
+ ],
+ "profile": "scan",
+ "tier": "degraded",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0138",
+    "coverage": {
+     "group_number": "64559-837",
+     "member_id": "756220863",
+     "payer_id": "payer:uhc",
+     "payer_name": "Unitedhealthcare"
+    },
+    "patient": {
+     "address_line": "370 Bayer Camp",
+     "birth_date": "2016-03-23",
+     "city": "Cohasset",
+     "family_name": "Thiel",
+     "given_name": "Meridith",
+     "phone": "(774) 555-0134",
+     "postal_code": "02692",
+     "sex": "female",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "R51.9"
+     ],
+     "reason_text": "New daily headache, please evaluate",
+     "service": "Consult",
+     "specialty": "Neurology"
+    },
+    "referrer": {
+     "fax": "(978) 555-0164",
+     "name": "Nadia Bhatt, MD",
+     "npi": "1104332188",
+     "phone": "(508) 555-0127",
+     "practice": "Harborview Community Health Center"
+    },
+    "synthea_patient_id": "56f9aa9c-814a-a5fa-defa-c4f5540dc0a8"
+   }
+  ],
+  "document_id": "doc-42-degraded-0058",
+  "expected_missing": [],
+  "layout": "letter",
+  "pages": [
+   {
+    "case_id": "case-42-0138",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "degraded",
+  "version": "1"
+ }
+}

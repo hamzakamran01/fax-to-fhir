@@ -54,8 +54,8 @@ Goal: first honest eval report on the held-out set, with per-tier numbers.
 - [x] 2.5 **F5 validators**: NPI check digit + NPPES lookup (cached, stub in CI), ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement (validate stage stores checks per field; CMS FY2027 code set via `just icd10-download`)
 - [x] 2.6 **F6 confidence and routing**, SLA timers, urgency flags (route stage persists priority, SLA and the decision; packets routed per segment)
 - [x] 2.7 **F7 patient matching** (Jaro-Winkler and weighted features), threshold tuned on dev for precision (precision 1.0, recall 0.94 on 170 generated patients; Medplum client-credentials adapter, `match` stage per segment, `patient_matches` table, ADR 0010)
-- [~] 2.8 **F11 eval runner**: metrics, per-tier breakdown, HTML report, smoke baseline, CI gate wired (runner, metrics, report, replay gate and eval image done, ADR 0011; left: record the smoke split and commit the baseline, needs `OPENAI_API_KEY`)
-- [ ] 2.9 First held-out release run and report
+- [x] 2.8 **F11 eval runner**: metrics, per-tier breakdown, HTML report, smoke baseline, CI gate wired (ADR 0011; 40 documents recorded with `gpt-6-luna`, gate armed and shown to fail on a damaged recording, 2026-12-20)
+- [x] 2.9 First held-out release run and report: [release-1](../evals/reports/release-1/README.md). Critical fields 92.0% and zero critical errors 76.4% are below target; classification, match precision and p95 time meet it.
 
 Acceptance (targets from PRD section 7, measured on held-out):
 
@@ -114,7 +114,7 @@ Unblocked work, in priority order:
 - [x] 6.1 **First browser click-through** of every screen on the running stack (queue, review, prior auth, outreach, confirm, dashboard, operations). Log every defect. Until now no screen added after 3.3 has been opened in a browser. Done: every validated field showed a red 'Ok: ok' error badge (web expected 'pass', API sends 'ok'); evidence boxes covered the words; raw reason codes in the banner and queue; one chip per flagged field; truncated tile caption; unread values styled inconsistently; the baseline read garbled form headers as values; uploads failed on small disks (SeaweedFS volume size).
 - [x] 6.2 **Deterministic baseline provider** (`FAXFHIR_LLM_PROVIDER=rules`): classifies pages and extracts fields from the OCR words with real evidence boxes, through the same `LLMProvider` interface. No key, no network. Purposes: the stack works end to end on a fresh clone, and the eval gets a number the model has to beat. Clearly labeled as a baseline wherever it shows.
 - [x] 6.3 **First eval report** with the baseline on the dev and held-out splits, per tier, committed. Honest numbers, low ones included. The README results table stops saying "pending". Done: [`evals/reports/rules-v1`](../evals/reports/rules-v1/README.md), held-out critical fields 76.2%, zero critical errors 45.5%, silent critical errors 0.
-- [~] 6.3a **Pin the Synthea build** the dataset is generated with (checksum in the generator, documented download). The unpinned jar gave different patients from the committed split file: 124 of 340 assignments differ. Cause found 2026-12-20: Synthea uses the current date unless told otherwise. Release, date and patient order are now pinned; left: regenerate the dataset with the pinned release.
+- [x] 6.3a **Pin the Synthea build** the dataset is generated with (checksum in the generator, documented download). The unpinned jar gave different patients from the committed split file: 124 of 340 assignments differ. Cause found 2026-12-20: Synthea uses the current date unless told otherwise. Release, date and patient order are pinned and the dataset is rebuilt ([ADR 0025](adr/0025-dataset-rebuilt-with-pinned-synthea.md)).
 - [x] 6.4 **UI fixes and enrichment** from the 6.1 findings (defects first, then the gaps that matter in a demo). Done for every 6.1 finding, each in its own commit.
 - [x] 6.5 **Dead-letter replay** (threat model R4): a supervisor can requeue a dead-lettered document from the operations page; audited, idempotent, permission-checked.
 - [x] 6.6 **Scripted demo**: a Playwright script drives the demo path (fax in, review with evidence, correct a field, approve, write tracked) and captures the README screenshots and a silent walkthrough video. DEMO.md becomes the final script.
@@ -123,11 +123,10 @@ Unblocked work, in priority order:
 
 Blocked on the owner (in order of value):
 
-1. `OPENAI_API_KEY` (or Bedrock access): finishes 2.8 and 2.9, and the README gets model-versus-baseline numbers. This is the single most valuable remaining step.
-2. Voice-over recording of the 3-minute demo (6.6 makes the silent version).
-3. VM and DNS for the public demo (3.9).
-4. Hand-filled and phone-captured documents (1.11). Until then the handwritten and real-world tiers are generated, not physical.
-5. Confirm or reject the proposed PRD corrections C2 to C10 below.
+1. Voice-over recording of the 3-minute demo (6.6 makes the silent version).
+2. VM and DNS for the public demo (3.9).
+3. Hand-filled and phone-captured documents (1.11). Until then the handwritten and real-world tiers are generated, not physical.
+4. Confirm or reject the proposed PRD corrections C2 to C10 below.
 
 Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
 
@@ -138,8 +137,11 @@ Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
 - [x] 7.1 **Honest safety metric**: count every wrong critical field shown without a highlight, whatever queue the document is in. Identifiers must match the OCR exactly to count as confirmed.
 - [x] 7.2 **Independent second read** of identifiers from the page image only, compared in code, off by default.
 - [x] 7.3 **Bound the risk**: report the share of referrals with an unhighlighted error together with its 95 percent upper limit (exact binomial, one referral as the unit), so a small sample cannot look like proof.
-- [ ] 7.4 **Measure it** on development documents: errors caught, extra highlights, cost, latency. Turn it on only if the trade is good, then publish a held-out report.
-- [ ] 7.5 **Show both readings** in the review app when the readers disagree.
+- [x] 7.4 **Measure it** on development documents: errors caught, extra highlights, cost, latency. Result: disagreed with 4 of 4 wrong identifiers and 2 of 325 right ones, but every error was already highlighted, so it stays off.
+- [x] 7.5 **Show both readings** in the review app when the readers disagree.
+- [ ] 7.6 **Re-fax check for badly degraded pages**: only 1 of 10 `fax_heavy` held-out documents was flagged. Tune on development documents only.
+- [ ] 7.7 **Look-alike characters in identifiers**: use payer formats (Medicare IDs have a fixed pattern) and highlight or repair `0`/`O` and `1`/`I`.
+- [ ] 7.8 **Fewer needless duplicate warnings**: match recall is 59%, and 12 of 64 flagged documents had no other reason.
 
 Considered and not chosen: prior authorization APIs (a broad integration with nothing to measure against without a payer), a scale test (one clinic's volume is small), more document types (more surface with the same unproven safety claim).
 

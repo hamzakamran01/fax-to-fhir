@@ -1,0 +1,1423 @@
+{
+ "calls": {
+  "113b5be92e59d755cbece0975ea468a4013f4460f0e8eb5f4490daa0853944f4": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.374,
+       "x1": 0.489,
+       "y0": 0.388,
+       "y1": 0.404
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "1SA9QM2JB58",
+      "value": "1SA9QM2JB58"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.086,
+       "x1": 0.174,
+       "y0": 0.388,
+       "y1": 0.404
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "Cms Medicare",
+      "value": "Cms Medicare"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.078,
+        "x1": 0.155,
+        "y0": 0.303,
+        "y1": 0.318
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Arlington",
+       "value": "Arlington"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.078,
+        "x1": 0.187,
+        "y0": 0.266,
+        "y1": 0.281
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "891 Ebert Fort",
+       "value": "891 Ebert Fort"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.182,
+        "x1": 0.226,
+        "y0": 0.303,
+        "y1": 0.318
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "02476",
+       "value": "02476"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.158,
+        "x1": 0.179,
+        "y0": 0.303,
+        "y1": 0.318
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.078,
+       "x1": 0.18,
+       "y0": 0.177,
+       "y1": 0.193
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "09/21/1980",
+      "value": "1980-09-21"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.131,
+       "x1": 0.19,
+       "y0": 0.143,
+       "y1": 0.158
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Rohan",
+      "value": "Rohan"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.078,
+       "x1": 0.13,
+       "y0": 0.143,
+       "y1": 0.158
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Jamar",
+      "value": "Jamar"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.078,
+       "x1": 0.218,
+       "y0": 0.235,
+       "y1": 0.251
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(617) 555-0190",
+      "value": "(617) 555-0190"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.079,
+       "x1": 0.094,
+       "y0": 0.207,
+       "y1": 0.222
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "M",
+      "value": "male"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.796,
+       "x1": 0.914,
+       "y0": 0.078,
+       "y1": 0.092
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "ROUTINE",
+      "value": "routine"
+     },
+     "reason_icd10": [],
+     "reason_text": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.078,
+       "x1": 0.145,
+       "y0": 0.501,
+       "y1": 0.516
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Consult",
+      "value": "Consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.078,
+       "x1": 0.169,
+       "y0": 0.471,
+       "y1": 0.486
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Neurology",
+      "value": "Neurology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.527,
+       "x1": 0.666,
+       "y0": 0.266,
+       "y1": 0.281
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(978) 555-0147",
+      "value": "(978) 555-0147"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.527,
+       "x1": 0.71,
+       "y0": 0.144,
+       "y1": 0.159
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Quentin Iwasaki, DO",
+      "value": "Quentin Iwasaki, DO"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.527,
+       "x1": 0.628,
+       "y0": 0.176,
+       "y1": 0.192
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1510799111",
+      "value": "1510799111"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.527,
+       "x1": 0.666,
+       "y0": 0.236,
+       "y1": 0.251
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(774) 555-0108",
+      "value": "(774) 555-0108"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.527,
+       "x1": 0.698,
+       "y0": 0.206,
+       "y1": 0.221
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Bayside Primary Care",
+      "value": "Bayside Primary Care"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001358,
+    "input_tokens": 4917,
+    "latency_ms": 13827,
+    "model": "gpt-6-luna",
+    "output_tokens": 1732
+   }
+  },
+  "50daf69d06ef3648bdafe6665a9e574155dfd7b5a2d41e47ca6a5f3b74a08507": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.0004,
+    "input_tokens": 3821,
+    "latency_ms": 3650,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "c294d6fa9a7bb381457a6ab2a2158bc397cdabbf034a1938c17feb30a1a09fcf": {
+   "format": 1,
+   "output": {
+    "group_number": null,
+    "member_id": "1SA9QM2JB58",
+    "patient_birth_date": "1980-09-21",
+    "patient_family_name": "Rohan",
+    "patient_given_name": "Jamar",
+    "patient_phone": "(617) 555-0190",
+    "referrer_fax": "(978) 555-0147",
+    "referrer_npi": "1510799111",
+    "referrer_phone": "(774) 555-0108"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000401,
+    "input_tokens": 3520,
+    "latency_ms": 5974,
+    "model": "gpt-6-luna",
+    "output_tokens": 98
+   }
+  }
+ },
+ "document_id": "doc-42-packets_edge_cases-0010",
+ "document_sha256": "91cda28a0c0e60d2e9fa52b855f196e6eb4daedac60f2df31cf4eb11b9c41ca7",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.068312,
+       0.043438,
+       0.144661,
+       0.051294
+      ],
+      "confidence": 0.9311,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.15442,
+       0.0439,
+       0.192308,
+       0.051294
+      ],
+      "confidence": 0.8287,
+      "text": "07:23"
+     },
+     {
+      "bbox": [
+       0.273823,
+       0.0439,
+       0.309414,
+       0.051294
+      ],
+      "confidence": 0.9668,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.322618,
+       0.0439,
+       0.356487,
+       0.053142
+      ],
+      "confidence": 0.9619,
+      "text": "(978)"
+     },
+     {
+      "bbox": [
+       0.367394,
+       0.0439,
+       0.428243,
+       0.051756
+      ],
+      "confidence": 0.8945,
+      "text": "555-0147"
+     },
+     {
+      "bbox": [
+       0.437428,
+       0.0439,
+       0.490815,
+       0.053142
+      ],
+      "confidence": 0.962,
+      "text": "Bayside"
+     },
+     {
+      "bbox": [
+       0.500574,
+       0.0439,
+       0.553387,
+       0.053604
+      ],
+      "confidence": 0.962,
+      "text": "Primary"
+     },
+     {
+      "bbox": [
+       0.561998,
+       0.0439,
+       0.592423,
+       0.051756
+      ],
+      "confidence": 0.9672,
+      "text": "Care"
+     },
+     {
+      "bbox": [
+       0.674512,
+       0.044362,
+       0.694604,
+       0.051756
+      ],
+      "confidence": 0.9479,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.707233,
+       0.0439,
+       0.74225,
+       0.053604
+      ],
+      "confidence": 0.6134,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.752583,
+       0.044362,
+       0.814007,
+       0.051756
+      ],
+      "confidence": 0.8535,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.895522,
+       0.044362,
+       0.93341,
+       0.052218
+      ],
+      "confidence": 0.1103,
+      "text": "P.d/2"
+     },
+     {
+      "bbox": [
+       0.06946,
+       0.068392,
+       0.16992,
+       0.082255
+      ],
+      "confidence": 0.9296,
+      "text": "Referral"
+     },
+     {
+      "bbox": [
+       0.179104,
+       0.069316,
+       0.187141,
+       0.083641
+      ],
+      "confidence": 0.8977,
+      "text": "/"
+     },
+     {
+      "bbox": [
+       0.196326,
+       0.068854,
+       0.356487,
+       0.082717
+      ],
+      "confidence": 0.9663,
+      "text": "Consultation"
+     },
+     {
+      "bbox": [
+       0.368542,
+       0.069316,
+       0.471297,
+       0.086414
+      ],
+      "confidence": 0.9694,
+      "text": "Request"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.088262,
+       0.084386,
+       0.096118
+      ],
+      "confidence": 0.9684,
+      "text": "To:"
+     },
+     {
+      "bbox": [
+       0.091848,
+       0.0878,
+       0.160161,
+       0.096118
+      ],
+      "confidence": 0.9692,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.165901,
+       0.088262,
+       0.228473,
+       0.098891
+      ],
+      "confidence": 0.9665,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.234788,
+       0.0878,
+       0.269805,
+       0.09658
+      ],
+      "confidence": 0.9312,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.276693,
+       0.091959,
+       0.278416,
+       0.092884
+      ],
+      "confidence": 0.9026,
+      "text": "-"
+     },
+     {
+      "bbox": [
+       0.285878,
+       0.088262,
+       0.307118,
+       0.096118
+      ],
+      "confidence": 0.9649,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.313433,
+       0.088262,
+       0.347876,
+       0.097505
+      ],
+      "confidence": 0.9586,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.354765,
+       0.088262,
+       0.419633,
+       0.09658
+      ],
+      "confidence": 0.9514,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.77899,
+       0.068392,
+       0.809414,
+       0.076248
+      ],
+      "confidence": 0.9675,
+      "text": "Date"
+     },
+     {
+      "bbox": [
+       0.816303,
+       0.068854,
+       0.84845,
+       0.07671
+      ],
+      "confidence": 0.9679,
+      "text": "sent:"
+     },
+     {
+      "bbox": [
+       0.855913,
+       0.06793,
+       0.93341,
+       0.077634
+      ],
+      "confidence": 0.9602,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.796785,
+       0.080869,
+       0.858783,
+       0.091497
+      ],
+      "confidence": 0.9632,
+      "text": "Priority:"
+     },
+     {
+      "bbox": [
+       0.866246,
+       0.080869,
+       0.93341,
+       0.089649
+      ],
+      "confidence": 0.9633,
+      "text": "ROUTINE"
+     },
+     {
+      "bbox": [
+       0.080367,
+       0.115527,
+       0.15729,
+       0.125231
+      ],
+      "confidence": 0.9567,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.079219,
+       0.133549,
+       0.122273,
+       0.141405
+      ],
+      "confidence": 0.9607,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.128014,
+       0.135397,
+       0.155568,
+       0.140943
+      ],
+      "confidence": 0.9633,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.077497,
+       0.145102,
+       0.129162,
+       0.158503
+      ],
+      "confidence": 0.9542,
+      "text": "Jamar"
+     },
+     {
+      "bbox": [
+       0.137199,
+       0.145102,
+       0.190586,
+       0.15573
+      ],
+      "confidence": 0.9605,
+      "text": "Rohan"
+     },
+     {
+      "bbox": [
+       0.079219,
+       0.164048,
+       0.106774,
+       0.171442
+      ],
+      "confidence": 0.9521,
+      "text": "Date"
+     },
+     {
+      "bbox": [
+       0.111366,
+       0.165434,
+       0.124569,
+       0.17098
+      ],
+      "confidence": 0.8584,
+      "text": "oF"
+     },
+     {
+      "bbox": [
+       0.129736,
+       0.165434,
+       0.159587,
+       0.171442
+      ],
+      "confidence": 0.1953,
+      "text": "e1RTH"
+     },
+     {
+      "bbox": [
+       0.079219,
+       0.175601,
+       0.180253,
+       0.187616
+      ],
+      "confidence": 0.9634,
+      "text": "09/21/1980"
+     },
+     {
+      "bbox": [
+       0.079793,
+       0.195009,
+       0.099311,
+       0.202403
+      ],
+      "confidence": 0.9574,
+      "text": "SEX"
+     },
+     {
+      "bbox": [
+       0.080367,
+       0.206562,
+       0.091848,
+       0.21719
+      ],
+      "confidence": 0.9217,
+      "text": "M"
+     },
+     {
+      "bbox": [
+       0.079219,
+       0.225046,
+       0.115385,
+       0.232902
+      ],
+      "confidence": 0.967,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.079793,
+       0.236137,
+       0.125144,
+       0.249076
+      ],
+      "confidence": 0.858,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.133754,
+       0.237061,
+       0.216418,
+       0.247227
+      ],
+      "confidence": 0.9667,
+      "text": "555-0190"
+     },
+     {
+      "bbox": [
+       0.078645,
+       0.255545,
+       0.128588,
+       0.262939
+      ],
+      "confidence": 0.9651,
+      "text": "ADDRESS"
+     },
+     {
+      "bbox": [
+       0.079219,
+       0.267098,
+       0.110218,
+       0.278189
+      ],
+      "confidence": 0.9688,
+      "text": "891"
+     },
+     {
+      "bbox": [
+       0.118829,
+       0.267098,
+       0.164753,
+       0.278189
+      ],
+      "confidence": 0.957,
+      "text": "Ebert"
+     },
+     {
+      "bbox": [
+       0.17279,
+       0.26756,
+       0.206085,
+       0.278189
+      ],
+      "confidence": 0.9698,
+      "text": "Fort"
+     },
+     {
+      "bbox": [
+       0.078645,
+       0.286044,
+       0.105626,
+       0.294362
+      ],
+      "confidence": 0.9578,
+      "text": "City,"
+     },
+     {
+      "bbox": [
+       0.11194,
+       0.287893,
+       0.145809,
+       0.294362
+      ],
+      "confidence": 0.8859,
+      "text": "state,"
+     },
+     {
+      "bbox": [
+       0.152124,
+       0.286969,
+       0.171642,
+       0.2939
+      ],
+      "confidence": 0.9627,
+      "text": "ZIP"
+     },
+     {
+      "bbox": [
+       0.078645,
+       0.297597,
+       0.163605,
+       0.310536
+      ],
+      "confidence": 0.9569,
+      "text": "Arlington,"
+     },
+     {
+      "bbox": [
+       0.171642,
+       0.298059,
+       0.198048,
+       0.308226
+      ],
+      "confidence": 0.9569,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.204937,
+       0.297597,
+       0.260046,
+       0.308688
+      ],
+      "confidence": 0.9663,
+      "text": "02476"
+     },
+     {
+      "bbox": [
+       0.528129,
+       0.115989,
+       0.624569,
+       0.125231
+      ],
+      "confidence": 0.9621,
+      "text": "REFERRED"
+     },
+     {
+      "bbox": [
+       0.634328,
+       0.115989,
+       0.656716,
+       0.125231
+      ],
+      "confidence": 0.9644,
+      "text": "BY"
+     },
+     {
+      "bbox": [
+       0.52698,
+       0.134473,
+       0.586108,
+       0.141867
+      ],
+      "confidence": 0.9651,
+      "text": "REFERRING"
+     },
+     {
+      "bbox": [
+       0.592423,
+       0.13586,
+       0.645235,
+       0.141867
+      ],
+      "confidence": 0.9664,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.52698,
+       0.145102,
+       0.595867,
+       0.158041
+      ],
+      "confidence": 0.9585,
+      "text": "Quentin"
+     },
+     {
+      "bbox": [
+       0.603904,
+       0.145564,
+       0.67279,
+       0.157579
+      ],
+      "confidence": 0.7049,
+      "text": "Iwasaki,"
+     },
+     {
+      "bbox": [
+       0.681975,
+       0.146026,
+       0.707233,
+       0.156192
+      ],
+      "confidence": 0.9654,
+      "text": "DO"
+     },
+     {
+      "bbox": [
+       0.52698,
+       0.16451,
+       0.547072,
+       0.171904
+      ],
+      "confidence": 0.8166,
+      "text": "NPt"
+     },
+     {
+      "bbox": [
+       0.528129,
+       0.176063,
+       0.638921,
+       0.187153
+      ],
+      "confidence": 0.9557,
+      "text": "1510799111"
+     },
+     {
+      "bbox": [
+       0.527555,
+       0.195933,
+       0.577497,
+       0.202865
+      ],
+      "confidence": 0.9492,
+      "text": "PRACTICE"
+     },
+     {
+      "bbox": [
+       0.528129,
+       0.206562,
+       0.594719,
+       0.219963
+      ],
+      "confidence": 0.9649,
+      "text": "Bayside"
+     },
+     {
+      "bbox": [
+       0.60333,
+       0.206562,
+       0.671068,
+       0.219963
+      ],
+      "confidence": 0.9657,
+      "text": "Primary"
+     },
+     {
+      "bbox": [
+       0.67853,
+       0.206562,
+       0.71814,
+       0.21719
+      ],
+      "confidence": 0.965,
+      "text": "Care"
+     },
+     {
+      "bbox": [
+       0.526406,
+       0.22597,
+       0.564294,
+       0.233364
+      ],
+      "confidence": 0.9554,
+      "text": "OFFICE"
+     },
+     {
+      "bbox": [
+       0.570034,
+       0.226895,
+       0.605052,
+       0.233364
+      ],
+      "confidence": 0.9647,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.527555,
+       0.237061,
+       0.572905,
+       0.249538
+      ],
+      "confidence": 0.9657,
+      "text": "(774)"
+     },
+     {
+      "bbox": [
+       0.581515,
+       0.237061,
+       0.664179,
+       0.247689
+      ],
+      "confidence": 0.1854,
+      "text": "555-6108"
+     },
+     {
+      "bbox": [
+       0.526406,
+       0.256007,
+       0.564294,
+       0.263401
+      ],
+      "confidence": 0.9575,
+      "text": "OFFICE"
+     },
+     {
+      "bbox": [
+       0.570034,
+       0.257394,
+       0.58783,
+       0.263401
+      ],
+      "confidence": 0.9577,
+      "text": "FAX"
+     },
+     {
+      "bbox": [
+       0.527555,
+       0.267098,
+       0.572905,
+       0.280037
+      ],
+      "confidence": 0.9623,
+      "text": "(978)"
+     },
+     {
+      "bbox": [
+       0.581515,
+       0.26756,
+       0.664179,
+       0.278651
+      ],
+      "confidence": 0.954,
+      "text": "555-0147"
+     },
+     {
+      "bbox": [
+       0.079793,
+       0.345194,
+       0.198622,
+       0.355823
+      ],
+      "confidence": 0.9526,
+      "text": "INSURANCE"
+     },
+     {
+      "bbox": [
+       0.078071,
+       0.36414,
+       0.079219,
+       0.380314
+      ],
+      "confidence": 0.622,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.086682,
+       0.365989,
+       0.137773,
+       0.380776
+      ],
+      "confidence": 0.9571,
+      "text": "Carrier"
+     },
+     {
+      "bbox": [
+       0.65442,
+       0.365065,
+       0.655568,
+       0.381238
+      ],
+      "confidence": 0.8436,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.663031,
+       0.369224,
+       0.706659,
+       0.378466
+      ],
+      "confidence": 0.9641,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.712974,
+       0.368299,
+       0.769231,
+       0.377079
+      ],
+      "confidence": 0.9583,
+      "text": "number"
+     },
+     {
+      "bbox": [
+       0.374282,
+       0.368299,
+       0.43341,
+       0.376617
+      ],
+      "confidence": 0.9676,
+      "text": "Member"
+     },
+     {
+      "bbox": [
+       0.438576,
+       0.368762,
+       0.452928,
+       0.376155
+      ],
+      "confidence": 0.8359,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.374856,
+       0.387708,
+       0.487945,
+       0.399261
+      ],
+      "confidence": 0.8131,
+      "text": "1SA9QM2JB58"
+     },
+     {
+      "bbox": [
+       0.077497,
+       0.382163,
+       0.079793,
+       0.403882
+      ],
+      "confidence": 0.6977,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.087256,
+       0.387246,
+       0.120551,
+       0.39695
+      ],
+      "confidence": 0.9043,
+      "text": "Cms"
+     },
+     {
+      "bbox": [
+       0.128014,
+       0.387246,
+       0.200918,
+       0.39695
+      ],
+      "confidence": 0.9636,
+      "text": "Medicare"
+     },
+     {
+      "bbox": [
+       0.646383,
+       0.383087,
+       0.686567,
+       0.404344
+      ],
+      "confidence": 0.4612,
+      "text": "="
+     },
+     {
+      "bbox": [
+       0.06659,
+       0.427911,
+       0.068886,
+       0.444547
+      ],
+      "confidence": 0.627,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.078645,
+       0.437153,
+       0.233639,
+       0.448244
+      ],
+      "confidence": 0.9604,
+      "text": "CONSULTATION"
+     },
+     {
+      "bbox": [
+       0.243972,
+       0.437153,
+       0.367394,
+       0.44963
+      ],
+      "confidence": 0.9677,
+      "text": "REQUESTED"
+     },
+     {
+      "bbox": [
+       0.079219,
+       0.455638,
+       0.133754,
+       0.463494
+      ],
+      "confidence": 0.9673,
+      "text": "SPECIALTY"
+     },
+     {
+      "bbox": [
+       0.079793,
+       0.46719,
+       0.168772,
+       0.481054
+      ],
+      "confidence": 0.9593,
+      "text": "Neurology"
+     },
+     {
+      "bbox": [
+       0.078645,
+       0.486599,
+       0.122847,
+       0.493993
+      ],
+      "confidence": 0.9619,
+      "text": "SERVICE"
+     },
+     {
+      "bbox": [
+       0.079219,
+       0.497689,
+       0.144661,
+       0.50878
+      ],
+      "confidence": 0.9578,
+      "text": "Consult"
+     },
+     {
+      "bbox": [
+       0.078071,
+       0.516636,
+       0.126866,
+       0.524492
+      ],
+      "confidence": 0.9548,
+      "text": "CLINICAL"
+     },
+     {
+      "bbox": [
+       0.132032,
+       0.518484,
+       0.173364,
+       0.524492
+      ],
+      "confidence": 0.9633,
+      "text": "REASON"
+     },
+     {
+      "bbox": [
+       0.078645,
+       0.547597,
+       0.121125,
+       0.555453
+      ],
+      "confidence": 0.8545,
+      "text": "ICD-10"
+     },
+     {
+      "bbox": [
+       0.067738,
+       0.608133,
+       0.128014,
+       0.618762
+      ],
+      "confidence": 0.9601,
+      "text": "Referring"
+     },
+     {
+      "bbox": [
+       0.134902,
+       0.608595,
+       0.19116,
+       0.618762
+      ],
+      "confidence": 0.9601,
+      "text": "provider"
+     },
+     {
+      "bbox": [
+       0.1969,
+       0.608595,
+       0.264064,
+       0.619224
+      ],
+      "confidence": 0.9637,
+      "text": "signature:"
+     },
+     {
+      "bbox": [
+       0.881745,
+       0.486137,
+       0.941447,
+       0.580407
+      ],
+      "confidence": 0.2344,
+      "text": "Po"
+     },
+     {
+      "bbox": [
+       0.89667,
+       0.338725,
+       0.93341,
+       0.406192
+      ],
+      "confidence": 0.4864,
+      "text": "LU"
+     },
+     {
+      "bbox": [
+       0.900689,
+       0.106747,
+       0.933984,
+       0.108595
+      ],
+      "confidence": 0.8822,
+      "text": "|"
+     }
+    ]
+   },
+   "ocr_ms": 1186.882,
+   "page_no": 1,
+   "prepare_ms": 454.805
+  }
+ ],
+ "profile": "fax_fine",
+ "tier": "packets_edge_cases",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0312",
+    "coverage": {
+     "group_number": null,
+     "member_id": "1SA9QM2JB58",
+     "payer_id": "payer:medicare",
+     "payer_name": "Cms Medicare"
+    },
+    "patient": {
+     "address_line": "891 Ebert Fort",
+     "birth_date": "1980-09-21",
+     "city": "Arlington",
+     "family_name": "Rohan",
+     "given_name": "Jamar",
+     "phone": "(617) 555-0190",
+     "postal_code": "02476",
+     "sex": "male",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [],
+     "reason_text": null,
+     "service": "Consult",
+     "specialty": "Neurology"
+    },
+    "referrer": {
+     "fax": "(978) 555-0147",
+     "name": "Quentin Iwasaki, DO",
+     "npi": "1510799111",
+     "phone": "(774) 555-0108",
+     "practice": "Bayside Primary Care"
+    },
+    "synthea_patient_id": "6c56f201-20c5-05fc-0fdd-c613ce93b885"
+   }
+  ],
+  "document_id": "doc-42-packets_edge_cases-0010",
+  "expected_missing": [
+   "referral.reason_text"
+  ],
+  "layout": "edge:missing_critical",
+  "pages": [
+   {
+    "case_id": "case-42-0312",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "packets_edge_cases",
+  "version": "1"
+ }
+}

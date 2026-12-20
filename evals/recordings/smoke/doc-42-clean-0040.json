@@ -1,0 +1,1621 @@
+{
+ "calls": {
+  "4effa1cd8d2524c42ed209151e5598171b4ff181e58f3fb2129b1be7169916fe": {
+   "format": 1,
+   "output": {
+    "group_number": null,
+    "member_id": "H59782071",
+    "patient_birth_date": "1987-02-16",
+    "patient_family_name": "Price",
+    "patient_given_name": "Agnes",
+    "patient_phone": "(774) 555-0191",
+    "referrer_fax": "(508) 555-0170",
+    "referrer_npi": "1351161553",
+    "referrer_phone": "(508) 555-0148"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000398,
+    "input_tokens": 3505,
+    "latency_ms": 1977,
+    "model": "gpt-6-luna",
+    "output_tokens": 94
+   }
+  },
+  "5e7f145365452ee8da5e08233771b3fad1f6904f901a19a5cc842b8e5f4d1b3a": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000401,
+    "input_tokens": 3833,
+    "latency_ms": 2720,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "cf76f210aa0c3b3e6f681cab6972f8860711bbbc589b5c7a96b7580affdbf180": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.365,
+       "x1": 0.451,
+       "y0": 0.458,
+       "y1": 0.472
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "H59782071",
+      "value": "H59782071"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.168,
+       "x1": 0.231,
+       "y0": 0.458,
+       "y1": 0.472
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Humana",
+      "value": "Humana"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.065,
+        "x1": 0.135,
+        "y0": 0.435,
+        "y1": 0.449
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Grafton",
+       "value": "Grafton"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.492,
+        "x1": 0.908,
+        "y0": 0.406,
+        "y1": 0.421
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "324 Reinger Highlands Apt 29",
+       "value": "324 Reinger Highlands Apt 29"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.174,
+        "x1": 0.225,
+        "y0": 0.435,
+        "y1": 0.449
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "01173",
+       "value": "01173"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.145,
+        "x1": 0.169,
+        "y0": 0.435,
+        "y1": 0.449
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.294,
+       "x1": 0.412,
+       "y0": 0.271,
+       "y1": 0.286
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Feb 16, 1987",
+      "value": "1987-02-16"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.294,
+       "x1": 0.331,
+       "y0": 0.248,
+       "y1": 0.264
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Price",
+      "value": "Price"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.329,
+       "x1": 0.385,
+       "y0": 0.248,
+       "y1": 0.264
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Agnes",
+      "value": "Agnes"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.346,
+       "x1": 0.445,
+       "y0": 0.406,
+       "y1": 0.421
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(774) 555-0191",
+      "value": "(774) 555-0191"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.483,
+       "x1": 0.55,
+       "y0": 0.271,
+       "y1": 0.286
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Female",
+      "value": "female"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.294,
+       "x1": 0.367,
+       "y0": 0.294,
+       "y1": 0.307
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Routine",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.59,
+        "x1": 0.641,
+        "y0": 0.377,
+        "y1": 0.392
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "E11.9",
+       "value": "E11.9"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.065,
+       "x1": 0.467,
+       "y0": 0.377,
+       "y1": 0.392
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Type 2 diabetes, A1c above goal",
+      "value": "Type 2 diabetes, A1c above goal"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.84,
+       "x1": 0.892,
+       "y0": 0.356,
+       "y1": 0.369
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "consult",
+      "value": "consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.065,
+       "x1": 0.186,
+       "y0": 0.194,
+       "y1": 0.207
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Endocrinology",
+      "value": "Endocrinology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.536,
+       "x1": 0.637,
+       "y0": 0.103,
+       "y1": 0.117
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0170",
+      "value": "(508) 555-0170"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.065,
+       "x1": 0.212,
+       "y0": 0.578,
+       "y1": 0.594
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Zoe Bhatt, PA-C",
+      "value": "Zoe Bhatt, PA-C"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.104,
+       "x1": 0.22,
+       "y0": 0.599,
+       "y1": 0.614
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1351161553",
+      "value": "1351161553"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.39,
+       "x1": 0.491,
+       "y0": 0.103,
+       "y1": 0.117
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0148",
+      "value": "(508) 555-0148"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.065,
+       "x1": 0.447,
+       "y0": 0.618,
+       "y1": 0.633
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Old Colony Internal Medicine Associates",
+      "value": "Old Colony Internal Medicine Associates"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001502,
+    "input_tokens": 4929,
+    "latency_ms": 11207,
+    "model": "gpt-6-luna",
+    "output_tokens": 2018
+   }
+  }
+ },
+ "document_id": "doc-42-clean-0040",
+ "document_sha256": "042e012fae8868b04a8580ee32daaee14bfb5227e74cb04b6f4496181e065972",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.065882,
+       0.043636,
+       0.142353,
+       0.050909
+      ],
+      "confidence": 0.9649,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.152353,
+       0.044091,
+       0.189412,
+       0.050909
+      ],
+      "confidence": 0.9644,
+      "text": "15:04"
+     },
+     {
+      "bbox": [
+       0.222941,
+       0.044091,
+       0.257647,
+       0.050909
+      ],
+      "confidence": 0.964,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.271176,
+       0.043636,
+       0.305882,
+       0.053182
+      ],
+      "confidence": 0.962,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.317059,
+       0.044091,
+       0.377647,
+       0.050909
+      ],
+      "confidence": 0.9605,
+      "text": "555-0170"
+     },
+     {
+      "bbox": [
+       0.387059,
+       0.043636,
+       0.408235,
+       0.050909
+      ],
+      "confidence": 0.9661,
+      "text": "Old"
+     },
+     {
+      "bbox": [
+       0.418235,
+       0.043636,
+       0.464118,
+       0.053182
+      ],
+      "confidence": 0.963,
+      "text": "Colony"
+     },
+     {
+      "bbox": [
+       0.473529,
+       0.043636,
+       0.534706,
+       0.050909
+      ],
+      "confidence": 0.9622,
+      "text": "Internal"
+     },
+     {
+      "bbox": [
+       0.543529,
+       0.043636,
+       0.605294,
+       0.050909
+      ],
+      "confidence": 0.9623,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.613529,
+       0.043636,
+       0.691176,
+       0.050909
+      ],
+      "confidence": 0.9613,
+      "text": "Associates"
+     },
+     {
+      "bbox": [
+       0.724118,
+       0.044091,
+       0.744118,
+       0.050909
+      ],
+      "confidence": 0.9608,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.757059,
+       0.043636,
+       0.792353,
+       0.053182
+      ],
+      "confidence": 0.9683,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.802941,
+       0.044091,
+       0.864118,
+       0.050909
+      ],
+      "confidence": 0.9627,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.897059,
+       0.043636,
+       0.934706,
+       0.050909
+      ],
+      "confidence": 0.4754,
+      "text": "P.a/1"
+     },
+     {
+      "bbox": [
+       0.174706,
+       0.075,
+       0.229412,
+       0.091364
+      ],
+      "confidence": 0.9689,
+      "text": "OLD"
+     },
+     {
+      "bbox": [
+       0.241765,
+       0.075,
+       0.352941,
+       0.091364
+      ],
+      "confidence": 0.9661,
+      "text": "COLONY"
+     },
+     {
+      "bbox": [
+       0.364118,
+       0.075455,
+       0.498824,
+       0.091364
+      ],
+      "confidence": 0.9485,
+      "text": "INTERNAL"
+     },
+     {
+      "bbox": [
+       0.510588,
+       0.075455,
+       0.648824,
+       0.091364
+      ],
+      "confidence": 0.9485,
+      "text": "MEDICINE"
+     },
+     {
+      "bbox": [
+       0.66,
+       0.075455,
+       0.824706,
+       0.091364
+      ],
+      "confidence": 0.9645,
+      "text": "ASSOCIATES"
+     },
+     {
+      "bbox": [
+       0.342353,
+       0.103636,
+       0.384706,
+       0.111818
+      ],
+      "confidence": 0.9622,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.391176,
+       0.103636,
+       0.425882,
+       0.113182
+      ],
+      "confidence": 0.9622,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.432353,
+       0.103636,
+       0.496471,
+       0.111818
+      ],
+      "confidence": 0.948,
+      "text": "555-0148"
+     },
+     {
+      "bbox": [
+       0.508235,
+       0.103636,
+       0.509412,
+       0.114545
+      ],
+      "confidence": 0.948,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.521176,
+       0.104091,
+       0.545294,
+       0.111818
+      ],
+      "confidence": 0.9665,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.551176,
+       0.103636,
+       0.585882,
+       0.113182
+      ],
+      "confidence": 0.9555,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.592941,
+       0.103636,
+       0.657059,
+       0.111818
+      ],
+      "confidence": 0.9555,
+      "text": "555-0170"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.144545,
+       0.098824,
+       0.154545
+      ],
+      "confidence": 0.9609,
+      "text": "Dec"
+     },
+     {
+      "bbox": [
+       0.107647,
+       0.144091,
+       0.120588,
+       0.156364
+      ],
+      "confidence": 0.9609,
+      "text": "1,"
+     },
+     {
+      "bbox": [
+       0.129412,
+       0.144091,
+       0.173529,
+       0.154545
+      ],
+      "confidence": 0.9632,
+      "text": "2026"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.173636,
+       0.157647,
+       0.184091
+      ],
+      "confidence": 0.9613,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.165294,
+       0.173636,
+       0.247647,
+       0.187273
+      ],
+      "confidence": 0.9637,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.254706,
+       0.173636,
+       0.305882,
+       0.184091
+      ],
+      "confidence": 0.9635,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.194091,
+       0.138824,
+       0.204545
+      ],
+      "confidence": 0.9634,
+      "text": "Referral"
+     },
+     {
+      "bbox": [
+       0.146471,
+       0.194091,
+       0.207059,
+       0.206364
+      ],
+      "confidence": 0.9618,
+      "text": "Intake,"
+     },
+     {
+      "bbox": [
+       0.215882,
+       0.194091,
+       0.347059,
+       0.207727
+      ],
+      "confidence": 0.9651,
+      "text": "Endocrinology"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.214545,
+       0.096471,
+       0.224545
+      ],
+      "confidence": 0.9679,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.103529,
+       0.214091,
+       0.149412,
+       0.226818
+      ],
+      "confidence": 0.9629,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.158235,
+       0.214091,
+       0.241176,
+       0.224545
+      ],
+      "confidence": 0.9663,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.062941,
+       0.247273,
+       0.098235,
+       0.264091
+      ],
+      "confidence": 0.9634,
+      "text": "RE:"
+     },
+     {
+      "bbox": [
+       0.294706,
+       0.248636,
+       0.344118,
+       0.260455
+      ],
+      "confidence": 0.9621,
+      "text": "Price,"
+     },
+     {
+      "bbox": [
+       0.351765,
+       0.248636,
+       0.407059,
+       0.261818
+      ],
+      "confidence": 0.9641,
+      "text": "Agnes"
+     },
+     {
+      "bbox": [
+       0.065294,
+       0.268636,
+       0.115882,
+       0.284545
+      ],
+      "confidence": 0.9672,
+      "text": "DOB:"
+     },
+     {
+      "bbox": [
+       0.294706,
+       0.270455,
+       0.325882,
+       0.280909
+      ],
+      "confidence": 0.961,
+      "text": "Feb"
+     },
+     {
+      "bbox": [
+       0.335294,
+       0.270455,
+       0.411176,
+       0.282727
+      ],
+      "confidence": 0.9025,
+      "text": "16,1987"
+     },
+     {
+      "bbox": [
+       0.437059,
+       0.270455,
+       0.475882,
+       0.280909
+      ],
+      "confidence": 0.9025,
+      "text": "Sex:"
+     },
+     {
+      "bbox": [
+       0.484118,
+       0.270455,
+       0.548824,
+       0.280909
+      ],
+      "confidence": 0.9655,
+      "text": "Female"
+     },
+     {
+      "bbox": [
+       0.065294,
+       0.290909,
+       0.146471,
+       0.308182
+      ],
+      "confidence": 0.9635,
+      "text": "Priority:"
+     },
+     {
+      "bbox": [
+       0.294706,
+       0.293182,
+       0.364118,
+       0.303182
+      ],
+      "confidence": 0.9678,
+      "text": "Routine"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.327273,
+       0.108824,
+       0.337273
+      ],
+      "confidence": 0.969,
+      "text": "Dear"
+     },
+     {
+      "bbox": [
+       0.115882,
+       0.326818,
+       0.21,
+       0.340455
+      ],
+      "confidence": 0.9568,
+      "text": "Colleague,"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.357273,
+       0.104118,
+       0.367273
+      ],
+      "confidence": 0.9338,
+      "text": "Iam"
+     },
+     {
+      "bbox": [
+       0.111176,
+       0.356818,
+       0.192353,
+       0.370455
+      ],
+      "confidence": 0.9338,
+      "text": "referring"
+     },
+     {
+      "bbox": [
+       0.198824,
+       0.357273,
+       0.253529,
+       0.370455
+      ],
+      "confidence": 0.9643,
+      "text": "Agnes"
+     },
+     {
+      "bbox": [
+       0.261176,
+       0.357273,
+       0.311765,
+       0.369091
+      ],
+      "confidence": 0.9628,
+      "text": "Price,"
+     },
+     {
+      "bbox": [
+       0.32,
+       0.36,
+       0.329412,
+       0.367273
+      ],
+      "confidence": 0.9641,
+      "text": "a"
+     },
+     {
+      "bbox": [
+       0.337059,
+       0.356818,
+       0.438235,
+       0.370455
+      ],
+      "confidence": 0.9652,
+      "text": "39-year-old"
+     },
+     {
+      "bbox": [
+       0.444706,
+       0.357273,
+       0.512941,
+       0.37
+      ],
+      "confidence": 0.9662,
+      "text": "patient,"
+     },
+     {
+      "bbox": [
+       0.521176,
+       0.357727,
+       0.537647,
+       0.367273
+      ],
+      "confidence": 0.9661,
+      "text": "to"
+     },
+     {
+      "bbox": [
+       0.544118,
+       0.36,
+       0.585294,
+       0.370455
+      ],
+      "confidence": 0.9567,
+      "text": "your"
+     },
+     {
+      "bbox": [
+       0.592353,
+       0.356818,
+       0.722941,
+       0.370455
+      ],
+      "confidence": 0.9568,
+      "text": "Endocrinology"
+     },
+     {
+      "bbox": [
+       0.73,
+       0.357273,
+       0.793529,
+       0.367273
+      ],
+      "confidence": 0.9656,
+      "text": "service"
+     },
+     {
+      "bbox": [
+       0.800588,
+       0.356818,
+       0.825882,
+       0.367273
+      ],
+      "confidence": 0.967,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.831765,
+       0.356818,
+       0.902353,
+       0.367273
+      ],
+      "confidence": 0.9556,
+      "text": "consult."
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.377273,
+       0.13,
+       0.387273
+      ],
+      "confidence": 0.965,
+      "text": "Reason"
+     },
+     {
+      "bbox": [
+       0.137059,
+       0.376818,
+       0.162353,
+       0.387273
+      ],
+      "confidence": 0.9676,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.168824,
+       0.376818,
+       0.242941,
+       0.387273
+      ],
+      "confidence": 0.964,
+      "text": "referral:"
+     },
+     {
+      "bbox": [
+       0.250588,
+       0.377273,
+       0.294118,
+       0.390455
+      ],
+      "confidence": 0.9634,
+      "text": "Type"
+     },
+     {
+      "bbox": [
+       0.301765,
+       0.376818,
+       0.31,
+       0.387273
+      ],
+      "confidence": 0.9556,
+      "text": "2"
+     },
+     {
+      "bbox": [
+       0.317647,
+       0.376818,
+       0.398824,
+       0.389091
+      ],
+      "confidence": 0.9556,
+      "text": "diabetes,"
+     },
+     {
+      "bbox": [
+       0.406471,
+       0.376818,
+       0.44,
+       0.387273
+      ],
+      "confidence": 0.9611,
+      "text": "Alc"
+     },
+     {
+      "bbox": [
+       0.447059,
+       0.376818,
+       0.499412,
+       0.387273
+      ],
+      "confidence": 0.9651,
+      "text": "above"
+     },
+     {
+      "bbox": [
+       0.506471,
+       0.376818,
+       0.544118,
+       0.390455
+      ],
+      "confidence": 0.9328,
+      "text": "goal"
+     },
+     {
+      "bbox": [
+       0.551765,
+       0.376818,
+       0.620588,
+       0.389091
+      ],
+      "confidence": 0.9185,
+      "text": "(ICD-10"
+     },
+     {
+      "bbox": [
+       0.628824,
+       0.376818,
+       0.692353,
+       0.389545
+      ],
+      "confidence": 0.9182,
+      "text": "E11.9)."
+     },
+     {
+      "bbox": [
+       0.064706,
+       0.406364,
+       0.097647,
+       0.416818
+      ],
+      "confidence": 0.963,
+      "text": "The"
+     },
+     {
+      "bbox": [
+       0.104706,
+       0.406818,
+       0.168824,
+       0.419545
+      ],
+      "confidence": 0.963,
+      "text": "patient"
+     },
+     {
+      "bbox": [
+       0.175294,
+       0.409545,
+       0.206471,
+       0.416818
+      ],
+      "confidence": 0.964,
+      "text": "can"
+     },
+     {
+      "bbox": [
+       0.212941,
+       0.406364,
+       0.234118,
+       0.416818
+      ],
+      "confidence": 0.9671,
+      "text": "be"
+     },
+     {
+      "bbox": [
+       0.241176,
+       0.406364,
+       0.314118,
+       0.416818
+      ],
+      "confidence": 0.968,
+      "text": "reached"
+     },
+     {
+      "bbox": [
+       0.321176,
+       0.407273,
+       0.338235,
+       0.416818
+      ],
+      "confidence": 0.9577,
+      "text": "at"
+     },
+     {
+      "bbox": [
+       0.345294,
+       0.406364,
+       0.391176,
+       0.419091
+      ],
+      "confidence": 0.9618,
+      "text": "(774)"
+     },
+     {
+      "bbox": [
+       0.4,
+       0.406364,
+       0.487647,
+       0.416818
+      ],
+      "confidence": 0.9618,
+      "text": "555-0191."
+     },
+     {
+      "bbox": [
+       0.496471,
+       0.406818,
+       0.548824,
+       0.416818
+      ],
+      "confidence": 0.961,
+      "text": "Home"
+     },
+     {
+      "bbox": [
+       0.555294,
+       0.406364,
+       0.631176,
+       0.416818
+      ],
+      "confidence": 0.961,
+      "text": "address:"
+     },
+     {
+      "bbox": [
+       0.64,
+       0.406364,
+       0.671765,
+       0.416818
+      ],
+      "confidence": 0.9304,
+      "text": "324"
+     },
+     {
+      "bbox": [
+       0.679412,
+       0.406818,
+       0.750588,
+       0.42
+      ],
+      "confidence": 0.9224,
+      "text": "Reinger"
+     },
+     {
+      "bbox": [
+       0.757059,
+       0.406364,
+       0.848235,
+       0.42
+      ],
+      "confidence": 0.9659,
+      "text": "Highlands"
+     },
+     {
+      "bbox": [
+       0.855294,
+       0.406818,
+       0.887059,
+       0.419545
+      ],
+      "confidence": 0.9695,
+      "text": "Apt"
+     },
+     {
+      "bbox": [
+       0.894118,
+       0.406364,
+       0.92,
+       0.418636
+      ],
+      "confidence": 0.9651,
+      "text": "29,"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.426364,
+       0.138235,
+       0.438636
+      ],
+      "confidence": 0.9567,
+      "text": "Grafton,"
+     },
+     {
+      "bbox": [
+       0.146471,
+       0.426818,
+       0.177059,
+       0.436818
+      ],
+      "confidence": 0.9595,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.184118,
+       0.426364,
+       0.244706,
+       0.436818
+      ],
+      "confidence": 0.9677,
+      "text": "01173."
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.456364,
+       0.159412,
+       0.466364
+      ],
+      "confidence": 0.9446,
+      "text": "Insurance:"
+     },
+     {
+      "bbox": [
+       0.168235,
+       0.456364,
+       0.248235,
+       0.468182
+      ],
+      "confidence": 0.9446,
+      "text": "Humana,"
+     },
+     {
+      "bbox": [
+       0.256471,
+       0.455909,
+       0.331176,
+       0.466364
+      ],
+      "confidence": 0.9673,
+      "text": "member"
+     },
+     {
+      "bbox": [
+       0.338235,
+       0.456364,
+       0.357647,
+       0.466364
+      ],
+      "confidence": 0.8994,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.365882,
+       0.455909,
+       0.475882,
+       0.466364
+      ],
+      "confidence": 0.8994,
+      "text": "H59782071."
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.485909,
+       0.144706,
+       0.496364
+      ],
+      "confidence": 0.9612,
+      "text": "Relevant"
+     },
+     {
+      "bbox": [
+       0.151176,
+       0.485909,
+       0.199412,
+       0.496364
+      ],
+      "confidence": 0.9596,
+      "text": "office"
+     },
+     {
+      "bbox": [
+       0.206471,
+       0.486818,
+       0.254118,
+       0.496364
+      ],
+      "confidence": 0.9668,
+      "text": "notes"
+     },
+     {
+      "bbox": [
+       0.261765,
+       0.489091,
+       0.290588,
+       0.496364
+      ],
+      "confidence": 0.9635,
+      "text": "are"
+     },
+     {
+      "bbox": [
+       0.297647,
+       0.485909,
+       0.377647,
+       0.496364
+      ],
+      "confidence": 0.961,
+      "text": "available"
+     },
+     {
+      "bbox": [
+       0.384706,
+       0.489091,
+       0.405882,
+       0.496364
+      ],
+      "confidence": 0.965,
+      "text": "on"
+     },
+     {
+      "bbox": [
+       0.412941,
+       0.486818,
+       0.485882,
+       0.499091
+      ],
+      "confidence": 0.9671,
+      "text": "request."
+     },
+     {
+      "bbox": [
+       0.492941,
+       0.485909,
+       0.55,
+       0.496364
+      ],
+      "confidence": 0.9584,
+      "text": "Thank"
+     },
+     {
+      "bbox": [
+       0.555882,
+       0.489091,
+       0.587647,
+       0.499545
+      ],
+      "confidence": 0.9678,
+      "text": "you"
+     },
+     {
+      "bbox": [
+       0.594706,
+       0.485909,
+       0.62,
+       0.496364
+      ],
+      "confidence": 0.9687,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.626471,
+       0.486364,
+       0.684706,
+       0.499545
+      ],
+      "confidence": 0.9638,
+      "text": "seeing"
+     },
+     {
+      "bbox": [
+       0.691176,
+       0.485909,
+       0.723529,
+       0.496364
+      ],
+      "confidence": 0.9644,
+      "text": "this"
+     },
+     {
+      "bbox": [
+       0.731176,
+       0.486364,
+       0.799412,
+       0.499091
+      ],
+      "confidence": 0.9657,
+      "text": "patient."
+     },
+     {
+      "bbox": [
+       0.066471,
+       0.530455,
+       0.151765,
+       0.544091
+      ],
+      "confidence": 0.956,
+      "text": "Sincerely,"
+     },
+     {
+      "bbox": [
+       0.065294,
+       0.579545,
+       0.097647,
+       0.589545
+      ],
+      "confidence": 0.9641,
+      "text": "Zoe"
+     },
+     {
+      "bbox": [
+       0.105294,
+       0.579091,
+       0.158235,
+       0.591364
+      ],
+      "confidence": 0.933,
+      "text": "Bhatt,"
+     },
+     {
+      "bbox": [
+       0.167059,
+       0.579091,
+       0.207647,
+       0.589545
+      ],
+      "confidence": 0.9289,
+      "text": "PA-C"
+     },
+     {
+      "bbox": [
+       0.065294,
+       0.599545,
+       0.098235,
+       0.609545
+      ],
+      "confidence": 0.9467,
+      "text": "NPI"
+     },
+     {
+      "bbox": [
+       0.107647,
+       0.599091,
+       0.218235,
+       0.609545
+      ],
+      "confidence": 0.9467,
+      "text": "1351161553"
+     },
+     {
+      "bbox": [
+       0.065882,
+       0.619091,
+       0.095882,
+       0.629545
+      ],
+      "confidence": 0.9604,
+      "text": "Old"
+     },
+     {
+      "bbox": [
+       0.103529,
+       0.619091,
+       0.164706,
+       0.632727
+      ],
+      "confidence": 0.9654,
+      "text": "Colony"
+     },
+     {
+      "bbox": [
+       0.171765,
+       0.619091,
+       0.242941,
+       0.629545
+      ],
+      "confidence": 0.9629,
+      "text": "Internal"
+     },
+     {
+      "bbox": [
+       0.25,
+       0.619091,
+       0.332941,
+       0.629545
+      ],
+      "confidence": 0.964,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.339412,
+       0.619545,
+       0.434706,
+       0.629545
+      ],
+      "confidence": 0.9623,
+      "text": "Associates"
+     }
+    ]
+   },
+   "ocr_ms": 1805.157,
+   "page_no": 1,
+   "prepare_ms": 425.27
+  }
+ ],
+ "profile": "none",
+ "tier": "clean",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0040",
+    "coverage": {
+     "group_number": null,
+     "member_id": "H59782071",
+     "payer_id": "payer:humana",
+     "payer_name": "Humana"
+    },
+    "patient": {
+     "address_line": "324 Reinger Highlands Apt 29",
+     "birth_date": "1987-02-16",
+     "city": "Grafton",
+     "family_name": "Price",
+     "given_name": "Agnes",
+     "phone": "(774) 555-0191",
+     "postal_code": "01173",
+     "sex": "female",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "E11.9"
+     ],
+     "reason_text": "Type 2 diabetes, A1c above goal",
+     "service": "Consult",
+     "specialty": "Endocrinology"
+    },
+    "referrer": {
+     "fax": "(508) 555-0170",
+     "name": "Zoe Bhatt, PA-C",
+     "npi": "1351161553",
+     "phone": "(508) 555-0148",
+     "practice": "Old Colony Internal Medicine Associates"
+    },
+    "synthea_patient_id": "922fb35e-148d-9e82-7e65-bfa05e3b3515"
+   }
+  ],
+  "document_id": "doc-42-clean-0040",
+  "expected_missing": [],
+  "layout": "letter",
+  "pages": [
+   {
+    "case_id": "case-42-0040",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "clean",
+  "version": "1"
+ }
+}

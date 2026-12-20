@@ -1,0 +1,1796 @@
+{
+ "calls": {
+  "1a79cfa34609a85295bc0eef54579bf353b7811fee720309356d886eaef6adc8": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.707,
+       "x1": 0.784,
+       "y0": 0.302,
+       "y1": 0.315
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "27978-528",
+      "value": "27978-528"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.403,
+       "x1": 0.509,
+       "y0": 0.302,
+       "y1": 0.315
+      },
+      "confidence": 0.9,
+      "page": 1,
+      "raw_text": "3WVOJN1VQ49",
+      "value": "3WVOJN1VQ49"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.088,
+       "x1": 0.171,
+       "y0": 0.302,
+       "y1": 0.315
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "Dual Eligible",
+      "value": "Dual Eligible"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.385,
+        "x1": 0.44,
+        "y0": 0.201,
+        "y1": 0.214
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Wareham",
+       "value": "Wareham"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.088,
+        "x1": 0.182,
+        "y0": 0.201,
+        "y1": 0.214
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "314 Robel Quay",
+       "value": "314 Robel Quay"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.792,
+        "x1": 0.831,
+        "y0": 0.201,
+        "y1": 0.214
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "02473",
+       "value": "02473"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.574,
+        "x1": 0.599,
+        "y0": 0.201,
+        "y1": 0.214
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.573,
+       "x1": 0.661,
+       "y0": 0.165,
+       "y1": 0.177
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1967-01-21",
+      "value": "1967-01-21"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.088,
+       "x1": 0.166,
+       "y0": 0.165,
+       "y1": 0.177
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Aufderhar",
+      "value": "Aufderhar"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.385,
+       "x1": 0.449,
+       "y0": 0.165,
+       "y1": 0.177
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Chester",
+      "value": "Chester"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.088,
+       "x1": 0.181,
+       "y0": 0.238,
+       "y1": 0.25
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0165",
+      "value": "(508) 555-0165"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.792,
+       "x1": 0.829,
+       "y0": 0.165,
+       "y1": 0.177
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Male",
+      "value": "male"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.801,
+       "x1": 0.855,
+       "y0": 0.376,
+       "y1": 0.389
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Routine",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.562,
+        "x1": 0.603,
+        "y0": 0.412,
+        "y1": 0.425
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "J44.9",
+       "value": "J44.9"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.088,
+       "x1": 0.319,
+       "y0": 0.412,
+       "y1": 0.425
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "COPD with frequent exacerbations",
+      "value": "COPD with frequent exacerbations"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.562,
+       "x1": 0.61,
+       "y0": 0.376,
+       "y1": 0.389
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Consult",
+      "value": "Consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.088,
+       "x1": 0.166,
+       "y0": 0.376,
+       "y1": 0.389
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Pulmonology",
+      "value": "Pulmonology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.726,
+       "x1": 0.821,
+       "y0": 0.533,
+       "y1": 0.546
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(351) 555-0164",
+      "value": "(351) 555-0164"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.088,
+       "x1": 0.201,
+       "y0": 0.497,
+       "y1": 0.509
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "Benjamin Xiong, NP",
+      "value": "Benjamin Xiong, NP"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.53,
+       "x1": 0.61,
+       "y0": 0.497,
+       "y1": 0.509
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1872343094",
+      "value": "1872343094"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.53,
+       "x1": 0.625,
+       "y0": 0.533,
+       "y1": 0.546
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(617) 555-0106",
+      "value": "(617) 555-0106"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.088,
+       "x1": 0.283,
+       "y0": 0.533,
+       "y1": 0.546
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Kingsbury Community Health Center",
+      "value": "Kingsbury Community Health Center"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001462,
+    "input_tokens": 5087,
+    "latency_ms": 13575,
+    "model": "gpt-6-luna",
+    "output_tokens": 1907
+   }
+  },
+  "728bf6063f6fdb9fa5902702978edaf93b57ea570a2a976da8fe1a01cef4d39d": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000417,
+    "input_tokens": 3991,
+    "latency_ms": 3198,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "bb90b8f671516585109feb7a0bc7994a4ffad79cf23606d4e940a0b7f6cd8b65": {
+   "format": 1,
+   "output": {
+    "group_number": "27978-528",
+    "member_id": "3WV0JN1VQ49",
+    "patient_birth_date": "1967-01-21",
+    "patient_family_name": "Aufderhar",
+    "patient_given_name": "Chester",
+    "patient_phone": "(508) 555-0165",
+    "referrer_fax": "(351) 555-0164",
+    "referrer_npi": "1872343094",
+    "referrer_phone": "(617) 555-0106"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.00041,
+    "input_tokens": 3586,
+    "latency_ms": 2295,
+    "model": "gpt-6-luna",
+    "output_tokens": 103
+   }
+  }
+ },
+ "document_id": "doc-42-degraded-0105",
+ "document_sha256": "0642083b7270ada459393b49d8c91d9b5adb27d79b91fbd7c8df3e872994ca70",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.082873,
+       0.054603,
+       0.155801,
+       0.061823
+      ],
+      "confidence": 0.8036,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.165193,
+       0.055054,
+       0.201105,
+       0.061823
+      ],
+      "confidence": 0.9314,
+      "text": "14:25"
+     },
+     {
+      "bbox": [
+       0.247514,
+       0.055054,
+       0.281215,
+       0.061823
+      ],
+      "confidence": 0.9634,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.29337,
+       0.054603,
+       0.327624,
+       0.064079
+      ],
+      "confidence": 0.9247,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.337569,
+       0.055054,
+       0.396685,
+       0.061823
+      ],
+      "confidence": 0.6317,
+      "text": "655-0164"
+     },
+     {
+      "bbox": [
+       0.404972,
+       0.054603,
+       0.471271,
+       0.064079
+      ],
+      "confidence": 0.9641,
+      "text": "Kingsbury"
+     },
+     {
+      "bbox": [
+       0.48011,
+       0.054603,
+       0.546409,
+       0.063177
+      ],
+      "confidence": 0.9554,
+      "text": "Community"
+     },
+     {
+      "bbox": [
+       0.555801,
+       0.054603,
+       0.598895,
+       0.061823
+      ],
+      "confidence": 0.9533,
+      "text": "Health"
+     },
+     {
+      "bbox": [
+       0.607735,
+       0.055054,
+       0.650829,
+       0.061823
+      ],
+      "confidence": 0.9612,
+      "text": "Center"
+     },
+     {
+      "bbox": [
+       0.698343,
+       0.055054,
+       0.717127,
+       0.061823
+      ],
+      "confidence": 0.9327,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.729282,
+       0.054603,
+       0.762983,
+       0.063628
+      ],
+      "confidence": 0.9082,
+      "text": "(413}"
+     },
+     {
+      "bbox": [
+       0.773481,
+       0.055054,
+       0.832597,
+       0.061823
+      ],
+      "confidence": 0.5887,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.877901,
+       0.054603,
+       0.914365,
+       0.061823
+      ],
+      "confidence": 0.0,
+      "text": "P.A/2"
+     },
+     {
+      "bbox": [
+       0.081768,
+       0.083935,
+       0.238122,
+       0.098375
+      ],
+      "confidence": 0.9537,
+      "text": "OUTPATIENT"
+     },
+     {
+      "bbox": [
+       0.245304,
+       0.083935,
+       0.38011,
+       0.098375
+      ],
+      "confidence": 0.9674,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.388398,
+       0.083935,
+       0.460221,
+       0.098375
+      ],
+      "confidence": 0.9564,
+      "text": "FORM"
+     },
+     {
+      "bbox": [
+       0.700552,
+       0.088448,
+       0.758011,
+       0.098375
+      ],
+      "confidence": 0.9611,
+      "text": "Kingsbury"
+     },
+     {
+      "bbox": [
+       0.763536,
+       0.087996,
+       0.828729,
+       0.097924
+      ],
+      "confidence": 0.9305,
+      "text": "Community"
+     },
+     {
+      "bbox": [
+       0.834254,
+       0.087996,
+       0.871271,
+       0.096119
+      ],
+      "confidence": 0.3199,
+      "text": "Health"
+     },
+     {
+      "bbox": [
+       0.875691,
+       0.087996,
+       0.914365,
+       0.096119
+      ],
+      "confidence": 0.9601,
+      "text": "Center"
+     },
+     {
+      "bbox": [
+       0.079558,
+       0.097473,
+       0.126519,
+       0.118231
+      ],
+      "confidence": 0.1497,
+      "text": "\u2014\u2014\u2014$\u2014"
+     },
+     {
+      "bbox": [
+       0.130387,
+       0.097473,
+       0.139227,
+       0.118231
+      ],
+      "confidence": 0.1792,
+      "text": "$<"
+     },
+     {
+      "bbox": [
+       0.143094,
+       0.097473,
+       0.155801,
+       0.118231
+      ],
+      "confidence": 0.0005,
+      "text": "\u2014"
+     },
+     {
+      "bbox": [
+       0.081768,
+       0.099278,
+       0.916022,
+       0.111913
+      ],
+      "confidence": 0.584,
+      "text": "one"
+     },
+     {
+      "bbox": [
+       0.69558,
+       0.097473,
+       0.727624,
+       0.118231
+      ],
+      "confidence": 0.6278,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.731492,
+       0.097473,
+       0.782873,
+       0.118231
+      ],
+      "confidence": 0.6278,
+      "text": "555-0108"
+     },
+     {
+      "bbox": [
+       0.795028,
+       0.097473,
+       0.818785,
+       0.118231
+      ],
+      "confidence": 0.3263,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.827072,
+       0.097473,
+       0.854696,
+       0.118231
+      ],
+      "confidence": 0.5817,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.860773,
+       0.097473,
+       0.918232,
+       0.118231
+      ],
+      "confidence": 0.8073,
+      "text": "555-0264"
+     },
+     {
+      "bbox": [
+       0.654144,
+       0.099729,
+       0.69116,
+       0.107401
+      ],
+      "confidence": 0.9678,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.700552,
+       0.099729,
+       0.721547,
+       0.107401
+      ],
+      "confidence": 0.953,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.731492,
+       0.099729,
+       0.792818,
+       0.107401
+      ],
+      "confidence": 0.8967,
+      "text": "555-0106"
+     },
+     {
+      "bbox": [
+       0.790055,
+       0.097924,
+       0.796133,
+       0.111913
+      ],
+      "confidence": 0.8967,
+      "text": "-"
+     },
+     {
+      "bbox": [
+       0.799448,
+       0.099729,
+       0.81989,
+       0.107401
+      ],
+      "confidence": 0.9366,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.829282,
+       0.099729,
+       0.850276,
+       0.107401
+      ],
+      "confidence": 0.9366,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.860221,
+       0.099729,
+       0.914917,
+       0.107401
+      ],
+      "confidence": 0.9356,
+      "text": "555-0164"
+     },
+     {
+      "bbox": [
+       0.082873,
+       0.124097,
+       0.111602,
+       0.131769
+      ],
+      "confidence": 0.9661,
+      "text": "Date:"
+     },
+     {
+      "bbox": [
+       0.11768,
+       0.123646,
+       0.183978,
+       0.131769
+      ],
+      "confidence": 0.8817,
+      "text": "2026-12-01"
+     },
+     {
+      "bbox": [
+       0.200552,
+       0.123646,
+       0.216022,
+       0.131318
+      ],
+      "confidence": 0.7994,
+      "text": "To:"
+     },
+     {
+      "bbox": [
+       0.221547,
+       0.123646,
+       0.280663,
+       0.131769
+      ],
+      "confidence": 0.9598,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.286188,
+       0.123646,
+       0.338674,
+       0.133574
+      ],
+      "confidence": 0.9628,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.343646,
+       0.123646,
+       0.374586,
+       0.131769
+      ],
+      "confidence": 0.7264,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.39116,
+       0.123646,
+       0.414365,
+       0.131318
+      ],
+      "confidence": 0.6624,
+      "text": "Fax:"
+     },
+     {
+      "bbox": [
+       0.41989,
+       0.123646,
+       0.450276,
+       0.133574
+      ],
+      "confidence": 0.9582,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.455249,
+       0.123646,
+       0.51105,
+       0.131769
+      ],
+      "confidence": 0.9259,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.088398,
+       0.148466,
+       0.148619,
+       0.156588
+      ],
+      "confidence": 0.9678,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.154144,
+       0.148014,
+       0.256354,
+       0.156588
+      ],
+      "confidence": 0.9555,
+      "text": "INFORMATION"
+     },
+     {
+      "bbox": [
+       0.08895,
+       0.166516,
+       0.11768,
+       0.173285
+      ],
+      "confidence": 0.9486,
+      "text": "LAST"
+     },
+     {
+      "bbox": [
+       0.121547,
+       0.166516,
+       0.154144,
+       0.173285
+      ],
+      "confidence": 0.7978,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.08895,
+       0.1787,
+       0.163536,
+       0.189079
+      ],
+      "confidence": 0.9198,
+      "text": "Aufderhar"
+     },
+     {
+      "bbox": [
+       0.385635,
+       0.166065,
+       0.418785,
+       0.173285
+      ],
+      "confidence": 0.952,
+      "text": "FIRST"
+     },
+     {
+      "bbox": [
+       0.423204,
+       0.166065,
+       0.454696,
+       0.172834
+      ],
+      "confidence": 0.952,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.385635,
+       0.1787,
+       0.444751,
+       0.188628
+      ],
+      "confidence": 0.9691,
+      "text": "Chester"
+     },
+     {
+      "bbox": [
+       0.572928,
+       0.166065,
+       0.601657,
+       0.173285
+      ],
+      "confidence": 0.9495,
+      "text": "DATE"
+     },
+     {
+      "bbox": [
+       0.606077,
+       0.166065,
+       0.620994,
+       0.173285
+      ],
+      "confidence": 0.9495,
+      "text": "OF"
+     },
+     {
+      "bbox": [
+       0.625414,
+       0.166065,
+       0.659669,
+       0.173285
+      ],
+      "confidence": 0.9619,
+      "text": "BIRTH"
+     },
+     {
+      "bbox": [
+       0.574033,
+       0.179152,
+       0.659116,
+       0.188628
+      ],
+      "confidence": 0.9596,
+      "text": "1967-01-21"
+     },
+     {
+      "bbox": [
+       0.089503,
+       0.20713,
+       0.134807,
+       0.213899
+      ],
+      "confidence": 0.9374,
+      "text": "STREET"
+     },
+     {
+      "bbox": [
+       0.138122,
+       0.206679,
+       0.193923,
+       0.213899
+      ],
+      "confidence": 0.9374,
+      "text": "ADDRESS"
+     },
+     {
+      "bbox": [
+       0.089503,
+       0.219765,
+       0.117127,
+       0.229693
+      ],
+      "confidence": 0.9289,
+      "text": "314"
+     },
+     {
+      "bbox": [
+       0.123757,
+       0.219314,
+       0.166851,
+       0.230144
+      ],
+      "confidence": 0.895,
+      "text": "Robel"
+     },
+     {
+      "bbox": [
+       0.172928,
+       0.219765,
+       0.213812,
+       0.231949
+      ],
+      "confidence": 0.9623,
+      "text": "Quay"
+     },
+     {
+      "bbox": [
+       0.385083,
+       0.20713,
+       0.411602,
+       0.213899
+      ],
+      "confidence": 0.7605,
+      "text": "CITY"
+     },
+     {
+      "bbox": [
+       0.385083,
+       0.219314,
+       0.458564,
+       0.230144
+      ],
+      "confidence": 0.9574,
+      "text": "Wareham"
+     },
+     {
+      "bbox": [
+       0.573481,
+       0.206679,
+       0.607735,
+       0.213899
+      ],
+      "confidence": 0.9629,
+      "text": "STATE"
+     },
+     {
+      "bbox": [
+       0.574033,
+       0.219765,
+       0.598343,
+       0.229242
+      ],
+      "confidence": 0.9696,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.089503,
+       0.247744,
+       0.130387,
+       0.254513
+      ],
+      "confidence": 0.9688,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.089503,
+       0.260379,
+       0.128729,
+       0.272563
+      ],
+      "confidence": 0.4057,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.134807,
+       0.260379,
+       0.20663,
+       0.270307
+      ],
+      "confidence": 0.9564,
+      "text": "555-0165"
+     },
+     {
+      "bbox": [
+       0.08895,
+       0.29648,
+       0.176243,
+       0.305505
+      ],
+      "confidence": 0.9636,
+      "text": "INSURANCE"
+     },
+     {
+      "bbox": [
+       0.089503,
+       0.314982,
+       0.157459,
+       0.321751
+      ],
+      "confidence": 0.9596,
+      "text": "INSURANCE"
+     },
+     {
+      "bbox": [
+       0.162431,
+       0.314531,
+       0.214365,
+       0.321751
+      ],
+      "confidence": 0.9683,
+      "text": "CARRIER"
+     },
+     {
+      "bbox": [
+       0.403315,
+       0.314531,
+       0.453039,
+       0.321751
+      ],
+      "confidence": 0.7558,
+      "text": "MEMBCR"
+     },
+     {
+      "bbox": [
+       0.458011,
+       0.314531,
+       0.468508,
+       0.321751
+      ],
+      "confidence": 0.931,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.707182,
+       0.314531,
+       0.749171,
+       0.3213
+      ],
+      "confidence": 0.8812,
+      "text": "GROUP"
+     },
+     {
+      "bbox": [
+       0.753039,
+       0.316336,
+       0.758564,
+       0.320848
+      ],
+      "confidence": 0.8556,
+      "text": "#"
+     },
+     {
+      "bbox": [
+       0.090055,
+       0.328069,
+       0.123757,
+       0.337996
+      ],
+      "confidence": 0.958,
+      "text": "Dual"
+     },
+     {
+      "bbox": [
+       0.129834,
+       0.327617,
+       0.18453,
+       0.340704
+      ],
+      "confidence": 0.9627,
+      "text": "Eligible"
+     },
+     {
+      "bbox": [
+       0.403315,
+       0.325812,
+       0.523204,
+       0.343412
+      ],
+      "confidence": 0.3109,
+      "text": "3WVOIN1VOQ49"
+     },
+     {
+      "bbox": [
+       0.707182,
+       0.327617,
+       0.788398,
+       0.337996
+      ],
+      "confidence": 0.9225,
+      "text": "27978-528"
+     },
+     {
+      "bbox": [
+       0.08895,
+       0.364621,
+       0.169061,
+       0.372744
+      ],
+      "confidence": 0.9597,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.090055,
+       0.382671,
+       0.154144,
+       0.38944
+      ],
+      "confidence": 0.953,
+      "text": "REFERRED"
+     },
+     {
+      "bbox": [
+       0.158011,
+       0.382671,
+       0.172376,
+       0.38944
+      ],
+      "confidence": 0.9354,
+      "text": "TO"
+     },
+     {
+      "bbox": [
+       0.176243,
+       0.38222,
+       0.247514,
+       0.391245
+      ],
+      "confidence": 0.9354,
+      "text": "(SPECIALTY)"
+     },
+     {
+      "bbox": [
+       0.562431,
+       0.38222,
+       0.612155,
+       0.38944
+      ],
+      "confidence": 0.955,
+      "text": "SERVICE"
+     },
+     {
+      "bbox": [
+       0.616575,
+       0.38222,
+       0.688398,
+       0.390794
+      ],
+      "confidence": 0.954,
+      "text": "REQUESTED"
+     },
+     {
+      "bbox": [
+       0.800552,
+       0.38222,
+       0.854696,
+       0.38944
+      ],
+      "confidence": 0.6147,
+      "text": "PRIORITY."
+     },
+     {
+      "bbox": [
+       0.090608,
+       0.394856,
+       0.189503,
+       0.407942
+      ],
+      "confidence": 0.9566,
+      "text": "Pulmonology"
+     },
+     {
+      "bbox": [
+       0.562431,
+       0.393051,
+       0.61989,
+       0.409747
+      ],
+      "confidence": 0.9666,
+      "text": "Consult"
+     },
+     {
+      "bbox": [
+       0.801105,
+       0.395307,
+       0.858011,
+       0.405235
+      ],
+      "confidence": 0.9661,
+      "text": "Routine"
+     },
+     {
+      "bbox": [
+       0.090055,
+       0.423285,
+       0.138122,
+       0.430054
+      ],
+      "confidence": 0.9605,
+      "text": "REASON"
+     },
+     {
+      "bbox": [
+       0.143094,
+       0.423285,
+       0.166851,
+       0.430054
+      ],
+      "confidence": 0.9521,
+      "text": "FOR"
+     },
+     {
+      "bbox": [
+       0.171271,
+       0.423285,
+       0.232044,
+       0.430054
+      ],
+      "confidence": 0.9498,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.562431,
+       0.422834,
+       0.625967,
+       0.430054
+      ],
+      "confidence": 0.9329,
+      "text": "DIAGNOSIS"
+     },
+     {
+      "bbox": [
+       0.630387,
+       0.422834,
+       0.674033,
+       0.431408
+      ],
+      "confidence": 0.727,
+      "text": "(ICD-10)"
+     },
+     {
+      "bbox": [
+       0.090055,
+       0.435921,
+       0.138674,
+       0.445848
+      ],
+      "confidence": 0.8194,
+      "text": "COPD"
+     },
+     {
+      "bbox": [
+       0.144199,
+       0.435921,
+       0.174586,
+       0.445848
+      ],
+      "confidence": 0.9633,
+      "text": "with"
+     },
+     {
+      "bbox": [
+       0.18011,
+       0.435921,
+       0.243094,
+       0.448556
+      ],
+      "confidence": 0.9591,
+      "text": "frequent"
+     },
+     {
+      "bbox": [
+       0.248066,
+       0.435469,
+       0.354696,
+       0.4463
+      ],
+      "confidence": 0.9631,
+      "text": "exacerbations"
+     },
+     {
+      "bbox": [
+       0.561878,
+       0.435921,
+       0.603315,
+       0.445848
+      ],
+      "confidence": 0.2912,
+      "text": "344.9"
+     },
+     {
+      "bbox": [
+       0.08895,
+       0.472473,
+       0.174586,
+       0.481047
+      ],
+      "confidence": 0.9601,
+      "text": "REFERRING"
+     },
+     {
+      "bbox": [
+       0.180663,
+       0.472473,
+       0.257459,
+       0.481498
+      ],
+      "confidence": 0.9658,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.090055,
+       0.490523,
+       0.150829,
+       0.497744
+      ],
+      "confidence": 0.9545,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.155249,
+       0.490975,
+       0.187293,
+       0.497744
+      ],
+      "confidence": 0.6531,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.51989,
+       0.490523,
+       0.548619,
+       0.536552
+      ],
+      "confidence": 0.4451,
+      "text": "[3"
+     },
+     {
+      "bbox": [
+       0.090608,
+       0.50361,
+       0.161326,
+       0.516245
+      ],
+      "confidence": 0.9572,
+      "text": "Benjamin"
+     },
+     {
+      "bbox": [
+       0.167403,
+       0.50361,
+       0.213812,
+       0.516245
+      ],
+      "confidence": 0.9606,
+      "text": "Xiong,"
+     },
+     {
+      "bbox": [
+       0.220994,
+       0.50361,
+       0.243094,
+       0.513538
+      ],
+      "confidence": 0.967,
+      "text": "NP"
+     },
+     {
+      "bbox": [
+       0.530939,
+       0.50361,
+       0.624862,
+       0.513538
+      ],
+      "confidence": 0.9633,
+      "text": "1872343094"
+     },
+     {
+      "bbox": [
+       0.090608,
+       0.531137,
+       0.148619,
+       0.538357
+      ],
+      "confidence": 0.9398,
+      "text": "PRACTICE"
+     },
+     {
+      "bbox": [
+       0.530939,
+       0.531137,
+       0.571271,
+       0.538357
+      ],
+      "confidence": 0.9412,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.718785,
+       0.526625,
+       0.747514,
+       0.538357
+      ],
+      "confidence": 0.6468,
+      "text": "Teax"
+     },
+     {
+      "bbox": [
+       0.09116,
+       0.544224,
+       0.166298,
+       0.556859
+      ],
+      "confidence": 0.9614,
+      "text": "Kingsbury"
+     },
+     {
+      "bbox": [
+       0.172376,
+       0.544224,
+       0.258564,
+       0.556859
+      ],
+      "confidence": 0.933,
+      "text": "Community"
+     },
+     {
+      "bbox": [
+       0.264641,
+       0.543773,
+       0.312707,
+       0.554152
+      ],
+      "confidence": 0.7475,
+      "text": "Healih"
+     },
+     {
+      "bbox": [
+       0.318785,
+       0.544224,
+       0.369061,
+       0.554152
+      ],
+      "confidence": 0.9651,
+      "text": "Center"
+     },
+     {
+      "bbox": [
+       0.530939,
+       0.544224,
+       0.569613,
+       0.556859
+      ],
+      "confidence": 0.433,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.575691,
+       0.544224,
+       0.646961,
+       0.554152
+      ],
+      "confidence": 0.6604,
+      "text": "555-0106"
+     },
+     {
+      "bbox": [
+       0.710497,
+       0.537004,
+       0.721547,
+       0.568141
+      ],
+      "confidence": 0.9649,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.727072,
+       0.544224,
+       0.766298,
+       0.556859
+      ],
+      "confidence": 0.9623,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.771823,
+       0.544224,
+       0.843646,
+       0.554152
+      ],
+      "confidence": 0.9616,
+      "text": "555-0164"
+     },
+     {
+      "bbox": [
+       0.08453,
+       0.589801,
+       0.132044,
+       0.597473
+      ],
+      "confidence": 0.9616,
+      "text": "Provider"
+     },
+     {
+      "bbox": [
+       0.137017,
+       0.590253,
+       0.19337,
+       0.599729
+      ],
+      "confidence": 0.5712,
+      "text": "signature:"
+     },
+     {
+      "bbox": [
+       0.431492,
+       0.589801,
+       0.461878,
+       0.597924
+      ],
+      "confidence": 0.9674,
+      "text": "Date:"
+     },
+     {
+      "bbox": [
+       0.467403,
+       0.589801,
+       0.534807,
+       0.597924
+      ],
+      "confidence": 0.9572,
+      "text": "2026-12-01"
+     },
+     {
+      "bbox": [
+       0.08453,
+       0.612365,
+       0.122652,
+       0.619585
+      ],
+      "confidence": 0.1077,
+      "text": "Plese"
+     },
+     {
+      "bbox": [
+       0.128177,
+       0.612816,
+       0.162983,
+       0.619585
+      ],
+      "confidence": 0.633,
+      "text": "amach"
+     },
+     {
+      "bbox": [
+       0.168508,
+       0.613267,
+       0.203315,
+       0.619585
+      ],
+      "confidence": 0.5791,
+      "text": "recent"
+     },
+     {
+      "bbox": [
+       0.20884,
+       0.611462,
+       0.238674,
+       0.619134
+      ],
+      "confidence": 0.3197,
+      "text": "offee"
+     },
+     {
+      "bbox": [
+       0.322099,
+       0.612365,
+       0.332597,
+       0.618682
+      ],
+      "confidence": 0.303,
+      "text": "rab"
+     },
+     {
+      "bbox": [
+       0.341436,
+       0.613718,
+       0.382873,
+       0.620036
+      ],
+      "confidence": 0.0,
+      "text": "onacpag"
+     },
+     {
+      "bbox": [
+       0.412155,
+       0.613718,
+       0.435359,
+       0.619585
+      ],
+      "confidence": 0.3758,
+      "text": "PTI"
+     },
+     {
+      "bbox": [
+       0.440331,
+       0.612365,
+       0.481215,
+       0.619585
+      ],
+      "confidence": 0.1593,
+      "text": "OTE"
+     },
+     {
+      "bbox": [
+       0.472928,
+       0.61056,
+       0.48232,
+       0.622744
+      ],
+      "confidence": 0.1721,
+      "text": "cL"
+     },
+     {
+      "bbox": [
+       0.49337,
+       0.612816,
+       0.542541,
+       0.619585
+      ],
+      "confidence": 0.0,
+      "text": "CUCL"
+     },
+     {
+      "bbox": [
+       0.556906,
+       0.613718,
+       0.578453,
+       0.619585
+      ],
+      "confidence": 0.279,
+      "text": "CAP"
+     },
+     {
+      "bbox": [
+       0.58453,
+       0.61417,
+       0.608287,
+       0.620939
+      ],
+      "confidence": 0.2459,
+      "text": "OLS"
+     },
+     {
+      "bbox": [
+       0.617127,
+       0.613267,
+       0.639779,
+       0.619585
+      ],
+      "confidence": 0.0,
+      "text": "ORS"
+     }
+    ]
+   },
+   "ocr_ms": 2014.679,
+   "page_no": 1,
+   "prepare_ms": 501.215
+  }
+ ],
+ "profile": "fax_heavy",
+ "tier": "degraded",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0185",
+    "coverage": {
+     "group_number": "27978-528",
+     "member_id": "3WV0JN1VQ49",
+     "payer_id": "payer:dual-eligible",
+     "payer_name": "Dual Eligible"
+    },
+    "patient": {
+     "address_line": "314 Robel Quay",
+     "birth_date": "1967-01-21",
+     "city": "Wareham",
+     "family_name": "Aufderhar",
+     "given_name": "Chester",
+     "phone": "(508) 555-0165",
+     "postal_code": "02473",
+     "sex": "male",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "J44.9"
+     ],
+     "reason_text": "COPD with frequent exacerbations",
+     "service": "Consult",
+     "specialty": "Pulmonology"
+    },
+    "referrer": {
+     "fax": "(351) 555-0164",
+     "name": "Benjamin Xiong, NP",
+     "npi": "1872343094",
+     "phone": "(617) 555-0106",
+     "practice": "Kingsbury Community Health Center"
+    },
+    "synthea_patient_id": "080b069b-5108-46b6-ecef-6aacd3b9ef3f"
+   }
+  ],
+  "document_id": "doc-42-degraded-0105",
+  "expected_missing": [],
+  "layout": "boxed_form",
+  "pages": [
+   {
+    "case_id": "case-42-0185",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "degraded",
+  "version": "1"
+ }
+}

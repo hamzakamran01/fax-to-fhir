@@ -31,6 +31,7 @@ from faxfhir_core.review import (
     parse_edit,
 )
 from faxfhir_core.schemas import ExtractionResult
+from faxfhir_core.second_read import from_json as second_reads
 from faxfhir_core.state import DocumentState
 from faxfhir_platform.audit import object_ref, record_event
 from faxfhir_platform.db.models import (
@@ -156,6 +157,7 @@ def review_detail(session: Session, document_id: uuid.UUID) -> dict[str, Any]:
         current = final_values(result, segment_edits)
         flags = _field_flags(doc, extraction.segment_no)
         checks = _checks(extraction)
+        readings = second_reads(extraction.second_read)
         fields = []
         for path, kind in EDITABLE_FIELDS.items():
             flag = flags.get(path) or flags.get(f"{path}[0]") or {}
@@ -172,6 +174,8 @@ def review_detail(session: Session, document_id: uuid.UUID) -> dict[str, Any]:
                     "critical": bool(flag.get("critical")),
                     "highlight": bool(flag.get("highlight")),
                     "reason": flag.get("reason"),
+                    # Set only when the two readers differ. A hint: it never replaces the value.
+                    "second_reading": readings[path].value if path in readings else None,
                     "check": None
                     if check is None
                     else {"status": check.get("status"), "code": check.get("code")},

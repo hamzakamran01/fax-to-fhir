@@ -1,6 +1,6 @@
 # ADR 0024: An independent second read of identifiers
 
-- Status: accepted (off by default until measured, see "Rollout")
+- Status: accepted (measured, stays off by default, see "Measurement")
 - Date: 2026-12-20
 - Deciders: Hamza Kamran
 
@@ -34,8 +34,23 @@ Read the fields again with a reader that cannot copy: a second, small model call
 - Both readers are the same model, so they can still misread the same blurred digit the same way. The check lowers the risk; it does not remove it, and the report keeps counting unhighlighted errors.
 - More highlights means more reviewer work. The check is only worth having if it catches errors at a small increase in highlighted fields; both numbers are published.
 
+## Measurement
+
+40 development documents, `gpt-6-luna`, 39 referrals, 2026-12-20:
+
+| Measure                                              | Result                       |
+| ---------------------------------------------------- | ---------------------------- |
+| Wrong identifiers where the second reader disagreed  | 4 of 4 (all member IDs)      |
+| Correct identifiers where it disagreed (false alarm) | 2 of 325                     |
+| Unhighlighted errors it added a highlight to         | 0 (there were none to catch) |
+| Second value was the right one                       | 2 of the 4                   |
+| Extra cost per referral                              | 0.0005 USD (about 24%)       |
+| Extra time per referral (median)                     | 2.8 s                        |
+
+It is a sharp signal, but the stricter checks of thresholds v3 had already highlighted all four errors, so this sample shows no extra safety. It stays off. The held-out set is not used to decide this. What would change the answer: a development sample that contains unhighlighted errors.
+
 ## Rollout
 
-`FAXFHIR_SECOND_READ=on` enables it. It stays off until a development run shows how many unhighlighted errors it catches and how many correct fields it highlights.
+`FAXFHIR_SECOND_READ=on` enables it.
 
 One more condition before it is on by default with several workers: the extract stage then makes two model calls inside one five-minute job lease, so a very slow provider could let a second worker reclaim the job and pay twice (no duplicate rows or writes). The stage needs a heartbeat between the calls.

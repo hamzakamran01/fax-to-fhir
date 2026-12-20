@@ -1,0 +1,30 @@
+{
+  "format": "1",
+  "headline": {
+    "classification_accuracy": 1.0,
+    "critical_field_accuracy": 0.9829059829059829,
+    "failed_documents": 0.0,
+    "field_accuracy": 0.9906759906759907,
+    "match_precision": 1.0,
+    "match_recall": 0.8529411764705882,
+    "silent_critical_errors": 0.0,
+    "split_accuracy": 1.0,
+    "zero_critical_error_rate": 0.9
+  },
+  "run": {
+    "documents": 40,
+    "git_sha": "local",
+    "mode": "replay",
+    "prompt_sha256": {
+      "classify_page/v1": "c245750cdadc44a8ea96d7d3de2ac818d43cb6e3cdc5a2a0e503dff32ce1c597",
+      "extract_referral/v1": "c251a8df57b58a79969682d78f6a99f95c2834a4a989d36e211a78ba2e944610"
+    },
+    "prompts": [
+      "classify_page/v1",
+      "extract_referral/v1"
+    ],
+    "schema_version": "0.1.0",
+    "split": "smoke"
+  },
+  "split": "smoke"
+}

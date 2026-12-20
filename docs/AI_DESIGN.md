@@ -39,7 +39,7 @@ Field rules (from PRD Appendix A):
 
 1. **Evidence or nothing.** The schema rejects a non-null value with no evidence. The pipeline discards it and records the field as not found.
 2. **Unknown beats a guess.** The prompt says so explicitly and the eval counts a wrong value as worse than a missing one.
-3. **Agreement check.** The value must be supported by OCR words inside (or near) the cited bbox. Disagreement lowers confidence and routes to `NEEDS_ATTENTION`.
+3. **Agreement check.** The value must be supported by OCR words inside (or near) the cited bbox. Disagreement lowers confidence and routes to `NEEDS_ATTENTION`. Identifiers must match exactly. This check is not independent, because the model also sees the OCR text and can copy its mistakes. An optional second read from the image only (`FAXFHIR_SECOND_READ`, [ADR 0024](adr/0024-independent-second-read.md)) is.
 4. **Citations are checked, not trusted.** A cited page outside the document or a bbox outside the page invalidates the field.
 
 ## 4. Guardrails

@@ -1,0 +1,1613 @@
+{
+ "calls": {
+  "10db2a3bfb77a7cc61f73d03e01faa9cee061660c4684c1468e970a76f1b8095": {
+   "format": 1,
+   "output": {
+    "group_number": "20254-635",
+    "member_id": "BBS751S71284",
+    "patient_birth_date": null,
+    "patient_family_name": "Mraz",
+    "patient_given_name": "Jammie",
+    "patient_phone": "(508) 555-0131",
+    "referrer_fax": "(617) 555-0179",
+    "referrer_npi": "1820812190",
+    "referrer_phone": "(978) 555-0174"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000405,
+    "input_tokens": 3572,
+    "latency_ms": 7698,
+    "model": "gpt-6-luna",
+    "output_tokens": 96
+   }
+  },
+  "6c53e0751e9d16c36374c619cd4f707cb039e4d083f3c8e070453b9cf4589d7a": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.375,
+       "y0": 0.396,
+       "y1": 0.409
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "20254-635",
+      "value": "20254-635"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.393,
+       "y0": 0.378,
+       "y1": 0.39
+      },
+      "confidence": 0.97,
+      "page": 1,
+      "raw_text": "BBS751571284",
+      "value": "BBS751571284"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.386,
+       "y0": 0.358,
+       "y1": 0.37
+      },
+      "confidence": 0.97,
+      "page": 1,
+      "raw_text": "Anthem Bcbs",
+      "value": "Anthem Bcbs"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.292,
+        "x1": 0.347,
+        "y0": 0.306,
+        "y1": 0.318
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Boston",
+       "value": "Boston"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.292,
+        "x1": 0.515,
+        "y0": 0.286,
+        "y1": 0.299
+       },
+       "confidence": 0.94,
+       "page": 1,
+       "raw_text": "845 Streich View Unit 45",
+       "value": "845 Streich View Unit 45"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.382,
+        "x1": 0.438,
+        "y0": 0.306,
+        "y1": 0.318
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "02109",
+       "value": "02109"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.354,
+        "x1": 0.377,
+        "y0": 0.306,
+        "y1": 0.318
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": null,
+      "confidence": 1.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.354,
+       "x1": 0.391,
+       "y0": 0.215,
+       "y1": 0.226
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "Mraz",
+      "value": "Mraz"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.35,
+       "y0": 0.215,
+       "y1": 0.226
+      },
+      "confidence": 0.97,
+      "page": 1,
+      "raw_text": "Jammie",
+      "value": "Jammie"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.416,
+       "y0": 0.267,
+       "y1": 0.279
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0131",
+      "value": "(508) 555-0131"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.346,
+       "y0": 0.247,
+       "y1": 0.258
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Female",
+      "value": "female"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.349,
+       "y0": 0.487,
+       "y1": 0.5
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Routine",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.292,
+        "x1": 0.354,
+        "y0": 0.526,
+        "y1": 0.538
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "J45.909",
+       "value": "J45.909"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.691,
+       "y0": 0.506,
+       "y1": 0.519
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "Asthma poorly controlled on inhaled steroid",
+      "value": "Asthma poorly controlled on inhaled steroid"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.349,
+       "y0": 0.467,
+       "y1": 0.48
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Consult",
+      "value": "Consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.391,
+       "y0": 0.448,
+       "y1": 0.461
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "Pulmonology",
+      "value": "Pulmonology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.416,
+       "y0": 0.646,
+       "y1": 0.658
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(617) 555-0179",
+      "value": "(617) 555-0179"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.418,
+       "y0": 0.57,
+       "y1": 0.582
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Hana Mbeki, MD",
+      "value": "Hana Mbeki, MD"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.381,
+       "y0": 0.589,
+       "y1": 0.601
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "1820812190",
+      "value": "1820812190"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.416,
+       "y0": 0.627,
+       "y1": 0.639
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(978) 555-0174",
+      "value": "(978) 555-0174"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.292,
+       "x1": 0.511,
+       "y0": 0.608,
+       "y1": 0.62
+      },
+      "confidence": 0.98,
+      "page": 1,
+      "raw_text": "Harborview Medical Group",
+      "value": "Harborview Medical Group"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001147,
+    "input_tokens": 5041,
+    "latency_ms": 13474,
+    "model": "gpt-6-luna",
+    "output_tokens": 1286
+   }
+  },
+  "8587a2924c6de2d693518ceef047aeac066661dcf4b9a2d3d325c99478d786fd": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000412,
+    "input_tokens": 3945,
+    "latency_ms": 3525,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  }
+ },
+ "document_id": "doc-42-packets_edge_cases-0014",
+ "document_sha256": "9ff8a3d0e93bfe1aca79dd1ffd475ff2b32af2b2e2f78561583923474fd56e4d",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.073212,
+       0.046337,
+       0.148695,
+       0.054722
+      ],
+      "confidence": 0.9472,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.15891,
+       0.04722,
+       0.194665,
+       0.054722
+      ],
+      "confidence": 0.9414,
+      "text": "11:55"
+     },
+     {
+      "bbox": [
+       0.265607,
+       0.04722,
+       0.300795,
+       0.054722
+      ],
+      "confidence": 0.9313,
+      "text": "FROM;"
+     },
+     {
+      "bbox": [
+       0.312713,
+       0.045896,
+       0.3479,
+       0.056046
+      ],
+      "confidence": 0.9564,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.358116,
+       0.046778,
+       0.418842,
+       0.054722
+      ],
+      "confidence": 0.6785,
+      "text": "555-9279"
+     },
+     {
+      "bbox": [
+       0.426788,
+       0.046337,
+       0.503973,
+       0.054722
+      ],
+      "confidence": 0.9076,
+      "text": "Harhorview"
+     },
+     {
+      "bbox": [
+       0.512486,
+       0.046337,
+       0.564699,
+       0.054722
+      ],
+      "confidence": 0.9235,
+      "text": "Medical"
+     },
+     {
+      "bbox": [
+       0.57378,
+       0.04722,
+       0.611805,
+       0.056487
+      ],
+      "confidence": 0.9542,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.682179,
+       0.046778,
+       0.702043,
+       0.054722
+      ],
+      "confidence": 0.9053,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.714529,
+       0.046337,
+       0.749149,
+       0.056046
+      ],
+      "confidence": 0.953,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.759364,
+       0.046778,
+       0.820091,
+       0.054722
+      ],
+      "confidence": 0.8859,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.890465,
+       0.046778,
+       0.92849,
+       0.055163
+      ],
+      "confidence": 0.1062,
+      "text": "P.1/4"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.076787,
+       0.143587,
+       0.086055
+      ],
+      "confidence": 0.959,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.153802,
+       0.077229,
+       0.199773,
+       0.085613
+      ],
+      "confidence": 0.967,
+      "text": "ORDER"
+     },
+     {
+      "bbox": [
+       0.211124,
+       0.076346,
+       0.299092,
+       0.08782
+      ],
+      "confidence": 0.7522,
+      "text": "(OUTGOING)"
+     },
+     {
+      "bbox": [
+       0.708854,
+       0.076346,
+       0.799659,
+       0.086055
+      ],
+      "confidence": 0.9538,
+      "text": "Harborview"
+     },
+     {
+      "bbox": [
+       0.809308,
+       0.076346,
+       0.872304,
+       0.086055
+      ],
+      "confidence": 0.9559,
+      "text": "Medical"
+     },
+     {
+      "bbox": [
+       0.883087,
+       0.077229,
+       0.927923,
+       0.088261
+      ],
+      "confidence": 0.9656,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.106796,
+       0.115778,
+       0.116064
+      ],
+      "confidence": 0.9559,
+      "text": "Order"
+     },
+     {
+      "bbox": [
+       0.126561,
+       0.106355,
+       0.168558,
+       0.116064
+      ],
+      "confidence": 0.9665,
+      "text": "date:"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.106796,
+       0.381952,
+       0.116505
+      ],
+      "confidence": 0.9618,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.121359,
+       0.115778,
+       0.131068
+      ],
+      "confidence": 0.9657,
+      "text": "Order"
+     },
+     {
+      "bbox": [
+       0.127128,
+       0.122683,
+       0.187855,
+       0.131509
+      ],
+      "confidence": 0.9625,
+      "text": "status:"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.121801,
+       0.34563,
+       0.133274
+      ],
+      "confidence": 0.9667,
+      "text": "Signed"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.137246,
+       0.116345,
+       0.146955
+      ],
+      "confidence": 0.9652,
+      "text": "Refer"
+     },
+     {
+      "bbox": [
+       0.128263,
+       0.137688,
+       0.150965,
+       0.146072
+      ],
+      "confidence": 0.9641,
+      "text": "to:"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.137246,
+       0.372304,
+       0.146955
+      ],
+      "confidence": 0.9534,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.383655,
+       0.137688,
+       0.464813,
+       0.14872
+      ],
+      "confidence": 0.9464,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.475596,
+       0.137688,
+       0.528944,
+       0.146955
+      ],
+      "confidence": 0.9618,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.163283,
+       0.143019,
+       0.177405
+      ],
+      "confidence": 0.7096,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.167423,
+       0.17564,
+       0.204881,
+       0.177405
+      ],
+      "confidence": 0.0,
+      "text": "nn"
+     },
+     {
+      "bbox": [
+       0.236095,
+       0.17564,
+       0.298524,
+       0.177405
+      ],
+      "confidence": 0.0,
+      "text": "iececcece"
+     },
+     {
+      "bbox": [
+       0.318388,
+       0.17564,
+       0.393303,
+       0.177405
+      ],
+      "confidence": 0.0,
+      "text": "ceeecceecee"
+     },
+     {
+      "bbox": [
+       0.405221,
+       0.161518,
+       0.480136,
+       0.182259
+      ],
+      "confidence": 0.0,
+      "text": "dueeceeecee"
+     },
+     {
+      "bbox": [
+       0.496595,
+       0.161518,
+       0.57378,
+       0.182259
+      ],
+      "confidence": 0.0,
+      "text": "sueeueeeees"
+     },
+     {
+      "bbox": [
+       0.591941,
+       0.161518,
+       0.667991,
+       0.182259
+      ],
+      "confidence": 0.0,
+      "text": "seceeeceece"
+     },
+     {
+      "bbox": [
+       0.685017,
+       0.161518,
+       0.761635,
+       0.182259
+      ],
+      "confidence": 0.0,
+      "text": "Geeecceetee"
+     },
+     {
+      "bbox": [
+       0.780931,
+       0.161518,
+       0.855846,
+       0.182259
+      ],
+      "confidence": 0.0,
+      "text": "deeeeeeeees"
+     },
+     {
+      "bbox": [
+       0.874007,
+       0.161518,
+       0.92849,
+       0.182259
+      ],
+      "confidence": 0.0,
+      "text": "neeeeees"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.180936,
+       0.102157,
+       0.196381
+      ],
+      "confidence": 0.8298,
+      "text": "Nane"
+     },
+     {
+      "bbox": [
+       0.1084,
+       0.184907,
+       0.114075,
+       0.19241
+      ],
+      "confidence": 0.7163,
+      "text": ";"
+     },
+     {
+      "bbox": [
+       0.293417,
+       0.182701,
+       0.345062,
+       0.19241
+      ],
+      "confidence": 0.8642,
+      "text": "Jammie"
+     },
+     {
+      "bbox": [
+       0.355846,
+       0.183142,
+       0.390465,
+       0.19241
+      ],
+      "confidence": 0.9507,
+      "text": "Mraz"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.198588,
+       0.104994,
+       0.207414
+      ],
+      "confidence": 0.9634,
+      "text": "DOB:"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.214475,
+       0.104427,
+       0.22286
+      ],
+      "confidence": 0.9027,
+      "text": "Sex;"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.213151,
+       0.34563,
+       0.22286
+      ],
+      "confidence": 0.9568,
+      "text": "Female"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.229038,
+       0.107264,
+       0.237864
+      ],
+      "confidence": 0.9646,
+      "text": "Home"
+     },
+     {
+      "bbox": [
+       0.11748,
+       0.228597,
+       0.169126,
+       0.240071
+      ],
+      "confidence": 0.9639,
+      "text": "phone:"
+     },
+     {
+      "bbox": [
+       0.293984,
+       0.228597,
+       0.334847,
+       0.240071
+      ],
+      "confidence": 0.9604,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.346765,
+       0.228597,
+       0.41941,
+       0.238305
+      ],
+      "confidence": 0.5437,
+      "text": "555-0131"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.243601,
+       0.141884,
+       0.254192
+      ],
+      "confidence": 0.9459,
+      "text": "Address:"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.245366,
+       0.317821,
+       0.254192
+      ],
+      "confidence": 0.9296,
+      "text": "845"
+     },
+     {
+      "bbox": [
+       0.328604,
+       0.244042,
+       0.389898,
+       0.254192
+      ],
+      "confidence": 0.9087,
+      "text": "Streich"
+     },
+     {
+      "bbox": [
+       0.401816,
+       0.244484,
+       0.437003,
+       0.253751
+      ],
+      "confidence": 0.9617,
+      "text": "View"
+     },
+     {
+      "bbox": [
+       0.447787,
+       0.244042,
+       0.481271,
+       0.254192
+      ],
+      "confidence": 0.953,
+      "text": "Unit"
+     },
+     {
+      "bbox": [
+       0.494325,
+       0.245366,
+       0.510783,
+       0.253751
+      ],
+      "confidence": 0.9687,
+      "text": "45"
+     },
+     {
+      "bbox": [
+       0.292281,
+       0.260371,
+       0.351305,
+       0.270079
+      ],
+      "confidence": 0.9561,
+      "text": "Boston,"
+     },
+     {
+      "bbox": [
+       0.365494,
+       0.260371,
+       0.38252,
+       0.268756
+      ],
+      "confidence": 0.969,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.392736,
+       0.259929,
+       0.437571,
+       0.269197
+      ],
+      "confidence": 0.9633,
+      "text": "02109"
+     },
+     {
+      "bbox": [
+       0.07151,
+       0.285966,
+       0.11067,
+       0.299206
+      ],
+      "confidence": 0.1101,
+      "text": "Od"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.305384,
+       0.135074,
+       0.316417
+      ],
+      "confidence": 0.96,
+      "text": "Primary"
+     },
+     {
+      "bbox": [
+       0.145857,
+       0.307149,
+       0.197503,
+       0.316858
+      ],
+      "confidence": 0.9066,
+      "text": "payer:"
+     },
+     {
+      "bbox": [
+       0.291714,
+       0.304943,
+       0.34563,
+       0.314651
+      ],
+      "confidence": 0.9329,
+      "text": "Anthem"
+     },
+     {
+      "bbox": [
+       0.356413,
+       0.305384,
+       0.391033,
+       0.314651
+      ],
+      "confidence": 0.3128,
+      "text": "Bcbs"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.319947,
+       0.161748,
+       0.329656
+      ],
+      "confidence": 0.9652,
+      "text": "Subscriber"
+     },
+     {
+      "bbox": [
+       0.173666,
+       0.32083,
+       0.196935,
+       0.329656
+      ],
+      "confidence": 0.7947,
+      "text": "Ib:"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.32083,
+       0.400114,
+       0.329656
+      ],
+      "confidence": 0.4071,
+      "text": "BBS751571284"
+     },
+     {
+      "bbox": [
+       0.07151,
+       0.336717,
+       0.116345,
+       0.346867
+      ],
+      "confidence": 0.9613,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.127128,
+       0.337599,
+       0.160045,
+       0.345102
+      ],
+      "confidence": 0.5759,
+      "text": "no."
+     },
+     {
+      "bbox": [
+       0.15437,
+       0.333628,
+       0.16118,
+       0.349515
+      ],
+      "confidence": 0.5004,
+      "text": ":"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.336275,
+       0.374007,
+       0.345543
+      ],
+      "confidence": 0.6877,
+      "text": "20254-635"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.361871,
+       0.120885,
+       0.37158
+      ],
+      "confidence": 0.965,
+      "text": "ORDER"
+     },
+     {
+      "bbox": [
+       0.133371,
+       0.361871,
+       0.203178,
+       0.37158
+      ],
+      "confidence": 0.9624,
+      "text": "DETAILS"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.381289,
+       0.160045,
+       0.392763
+      ],
+      "confidence": 0.9504,
+      "text": "Specialty:"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.381289,
+       0.3916,
+       0.392763
+      ],
+      "confidence": 0.6749,
+      "text": "Pulmonology"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.396293,
+       0.141884,
+       0.406002
+      ],
+      "confidence": 0.9615,
+      "text": "Service:"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.396734,
+       0.354143,
+       0.406002
+      ],
+      "confidence": 0.9275,
+      "text": "Consult"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.411739,
+       0.150965,
+       0.423654
+      ],
+      "confidence": 0.9616,
+      "text": "Priority:"
+     },
+     {
+      "bbox": [
+       0.292281,
+       0.41218,
+       0.355278,
+       0.421447
+      ],
+      "confidence": 0.9612,
+      "text": "Routine"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.427626,
+       0.132236,
+       0.436011
+      ],
+      "confidence": 0.9542,
+      "text": "Reason:"
+     },
+     {
+      "bbox": [
+       0.291714,
+       0.427184,
+       0.345062,
+       0.436452
+      ],
+      "confidence": 0.9556,
+      "text": "Asthma"
+     },
+     {
+      "bbox": [
+       0.356413,
+       0.427626,
+       0.409194,
+       0.4391
+      ],
+      "confidence": 0.9502,
+      "text": "poorly"
+     },
+     {
+      "bbox": [
+       0.419977,
+       0.427184,
+       0.509648,
+       0.436452
+      ],
+      "confidence": 0.8824,
+      "text": "controlled"
+     },
+     {
+      "bbox": [
+       0.520999,
+       0.42895,
+       0.537457,
+       0.436452
+      ],
+      "confidence": 0.9608,
+      "text": "on"
+     },
+     {
+      "bbox": [
+       0.548808,
+       0.426743,
+       0.610102,
+       0.436452
+      ],
+      "confidence": 0.9531,
+      "text": "inhaled"
+     },
+     {
+      "bbox": [
+       0.62202,
+       0.427626,
+       0.684449,
+       0.436452
+      ],
+      "confidence": 0.9531,
+      "text": "steroid"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.442189,
+       0.160045,
+       0.453222
+      ],
+      "confidence": 0.9346,
+      "text": "Diagnoses;"
+     },
+     {
+      "bbox": [
+       0.293417,
+       0.44263,
+       0.355278,
+       0.451898
+      ],
+      "confidence": 0.7708,
+      "text": "345.909"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.485878,
+       0.150965,
+       0.502207
+      ],
+      "confidence": 0.2914,
+      "text": "Provider:"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.488967,
+       0.326901,
+       0.497352
+      ],
+      "confidence": 0.9615,
+      "text": "Hana"
+     },
+     {
+      "bbox": [
+       0.337684,
+       0.488085,
+       0.388195,
+       0.498235
+      ],
+      "confidence": 0.9568,
+      "text": "Mbeki,"
+     },
+     {
+      "bbox": [
+       0.402384,
+       0.488526,
+       0.41941,
+       0.497352
+      ],
+      "confidence": 0.9642,
+      "text": "MD"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.503972,
+       0.104427,
+       0.512357
+      ],
+      "confidence": 0.9104,
+      "text": "NPI:"
+     },
+     {
+      "bbox": [
+       0.292849,
+       0.50353,
+       0.381952,
+       0.512798
+      ],
+      "confidence": 0.9612,
+      "text": "1820812190"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.518535,
+       0.150965,
+       0.528244
+      ],
+      "confidence": 0.9631,
+      "text": "Practice:"
+     },
+     {
+      "bbox": [
+       0.292281,
+       0.518535,
+       0.381952,
+       0.528244
+      ],
+      "confidence": 0.9613,
+      "text": "Harborview"
+     },
+     {
+      "bbox": [
+       0.392168,
+       0.518535,
+       0.454597,
+       0.528244
+      ],
+      "confidence": 0.9603,
+      "text": "Medical"
+     },
+     {
+      "bbox": [
+       0.465948,
+       0.519417,
+       0.510783,
+       0.53045
+      ],
+      "confidence": 0.9656,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.533098,
+       0.123156,
+       0.542807
+      ],
+      "confidence": 0.8357,
+      "text": "Phone:"
+     },
+     {
+      "bbox": [
+       0.293984,
+       0.533539,
+       0.334279,
+       0.545455
+      ],
+      "confidence": 0.9662,
+      "text": "(978)"
+     },
+     {
+      "bbox": [
+       0.347333,
+       0.534422,
+       0.418842,
+       0.543248
+      ],
+      "confidence": 0.9525,
+      "text": "555-0174"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.549868,
+       0.104994,
+       0.558252
+      ],
+      "confidence": 0.9628,
+      "text": "Fax:"
+     },
+     {
+      "bbox": [
+       0.293984,
+       0.549426,
+       0.334279,
+       0.5609
+      ],
+      "confidence": 0.9594,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.346765,
+       0.549426,
+       0.41941,
+       0.558694
+      ],
+      "confidence": 0.9573,
+      "text": "555-0179"
+     },
+     {
+      "bbox": [
+       0.072077,
+       0.589144,
+       0.178774,
+       0.599735
+      ],
+      "confidence": 0.4238,
+      "text": "Electronically"
+     },
+     {
+      "bbox": [
+       0.18899,
+       0.589144,
+       0.233258,
+       0.599294
+      ],
+      "confidence": 0.9614,
+      "text": "signed"
+     },
+     {
+      "bbox": [
+       0.241771,
+       0.589585,
+       0.256527,
+       0.599735
+      ],
+      "confidence": 0.9629,
+      "text": "by"
+     },
+     {
+      "bbox": [
+       0.264472,
+       0.590468,
+       0.295119,
+       0.59797
+      ],
+      "confidence": 0.8605,
+      "text": "Hana"
+     },
+     {
+      "bbox": [
+       0.303632,
+       0.589585,
+       0.346198,
+       0.598853
+      ],
+      "confidence": 0.9533,
+      "text": "Mbeki,"
+     },
+     {
+      "bbox": [
+       0.356981,
+       0.590026,
+       0.372304,
+       0.59797
+      ],
+      "confidence": 0.9556,
+      "text": "MD"
+     },
+     {
+      "bbox": [
+       0.380817,
+       0.591792,
+       0.395006,
+       0.597529
+      ],
+      "confidence": 0.9582,
+      "text": "on"
+     },
+     {
+      "bbox": [
+       0.404654,
+       0.589585,
+       0.485812,
+       0.59797
+      ],
+      "confidence": 0.7213,
+      "text": "12/01/2026."
+     },
+     {
+      "bbox": [
+       0.496595,
+       0.589585,
+       0.548808,
+       0.59797
+      ],
+      "confidence": 0.9687,
+      "text": "Printed"
+     },
+     {
+      "bbox": [
+       0.559024,
+       0.589585,
+       0.634506,
+       0.59797
+      ],
+      "confidence": 0.8959,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.644154,
+       0.590468,
+       0.686152,
+       0.59797
+      ],
+      "confidence": 0.691,
+      "text": "11:55."
+     },
+     {
+      "bbox": [
+       0.696935,
+       0.589585,
+       0.794552,
+       0.59797
+      ],
+      "confidence": 0.9301,
+      "text": "CONFIDENTIAL:"
+     },
+     {
+      "bbox": [
+       0.805902,
+       0.589144,
+       0.865494,
+       0.59797
+      ],
+      "confidence": 0.9631,
+      "text": "contains"
+     },
+     {
+      "bbox": [
+       0.072645,
+       0.600618,
+       0.140749,
+       0.610768
+      ],
+      "confidence": 0.6335,
+      "text": "protected"
+     },
+     {
+      "bbox": [
+       0.14983,
+       0.600177,
+       0.194098,
+       0.609003
+      ],
+      "confidence": 0.9543,
+      "text": "health"
+     },
+     {
+      "bbox": [
+       0.203746,
+       0.600618,
+       0.292281,
+       0.609003
+      ],
+      "confidence": 0.8319,
+      "text": "information."
+     }
+    ]
+   },
+   "ocr_ms": 2131.559,
+   "page_no": 1,
+   "prepare_ms": 482.075
+  }
+ ],
+ "profile": "fax_standard",
+ "tier": "packets_edge_cases",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0316",
+    "coverage": {
+     "group_number": "20254-635",
+     "member_id": "BBS751S71284",
+     "payer_id": "payer:anthem",
+     "payer_name": "Anthem Bcbs"
+    },
+    "patient": {
+     "address_line": "845 Streich View Unit 45",
+     "birth_date": null,
+     "city": "Boston",
+     "family_name": "Mraz",
+     "given_name": "Jammie",
+     "phone": "(508) 555-0131",
+     "postal_code": "02109",
+     "sex": "female",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "J45.909"
+     ],
+     "reason_text": "Asthma poorly controlled on inhaled steroid",
+     "service": "Consult",
+     "specialty": "Pulmonology"
+    },
+    "referrer": {
+     "fax": "(617) 555-0179",
+     "name": "Hana Mbeki, MD",
+     "npi": "1820812190",
+     "phone": "(978) 555-0174",
+     "practice": "Harborview Medical Group"
+    },
+    "synthea_patient_id": "6e6a4d89-4709-5549-d696-94a38122b047"
+   }
+  ],
+  "document_id": "doc-42-packets_edge_cases-0014",
+  "expected_missing": [
+   "patient.birth_date"
+  ],
+  "layout": "edge:missing_critical",
+  "pages": [
+   {
+    "case_id": "case-42-0316",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "packets_edge_cases",
+  "version": "1"
+ }
+}

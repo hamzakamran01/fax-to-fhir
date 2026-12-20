@@ -1,0 +1,1746 @@
+{
+ "calls": {
+  "6ad57a18debcbe9ae87bb8085eeda7fdfb2a65eac911ed540a2ee4256ae25bdc": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000404,
+    "input_tokens": 3865,
+    "latency_ms": 2377,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "92160af75253513272f298fd9c6a94b37eda60945641a3fd64330ef17ec29346": {
+   "format": 1,
+   "output": {
+    "group_number": "43902-842",
+    "member_id": "H84282417",
+    "patient_birth_date": "1982-09-29",
+    "patient_family_name": "Reichel",
+    "patient_given_name": "Tristan",
+    "patient_phone": "(781) 555-0187",
+    "referrer_fax": "(978) 555-0108",
+    "referrer_npi": "1714345588",
+    "referrer_phone": "(781) 555-0190"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000401,
+    "input_tokens": 3520,
+    "latency_ms": 2013,
+    "model": "gpt-6-luna",
+    "output_tokens": 98
+   }
+  },
+  "9cf6ff722b1141fea70e17c43468b697267c39a759a1e548e7d2d916c51f5fcb": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.578,
+       "x1": 0.676,
+       "y0": 0.504,
+       "y1": 0.52
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "43902-842",
+      "value": "43902-842"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.4,
+       "x1": 0.493,
+       "y0": 0.504,
+       "y1": 0.52
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "H84282417",
+      "value": "H84282417"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.176,
+       "x1": 0.267,
+       "y0": 0.504,
+       "y1": 0.52
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Humana Inc",
+      "value": "Humana Inc"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.074,
+        "x1": 0.16,
+        "y0": 0.48,
+        "y1": 0.496
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Burlington",
+       "value": "Burlington"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.5,
+        "x1": 0.742,
+        "y0": 0.456,
+        "y1": 0.472
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "1089 Casper Branch Apt 85",
+       "value": "1089 Casper Branch Apt 85"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.188,
+        "x1": 0.242,
+        "y0": 0.48,
+        "y1": 0.496
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "01730",
+       "value": "01730"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.162,
+        "x1": 0.186,
+        "y0": 0.48,
+        "y1": 0.496
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.312,
+       "x1": 0.428,
+       "y0": 0.274,
+       "y1": 0.29
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Sep 29, 1982",
+      "value": "1982-09-29"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.38,
+       "x1": 0.45,
+       "y0": 0.251,
+       "y1": 0.267
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Reichel",
+      "value": "Reichel"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.312,
+       "x1": 0.38,
+       "y0": 0.251,
+       "y1": 0.267
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Tristan",
+      "value": "Tristan"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.344,
+       "x1": 0.489,
+       "y0": 0.456,
+       "y1": 0.472
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(781) 555-0187",
+      "value": "(781) 555-0187"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.493,
+       "x1": 0.544,
+       "y0": 0.274,
+       "y1": 0.29
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Male",
+      "value": "male"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.312,
+       "x1": 0.359,
+       "y0": 0.296,
+       "y1": 0.312
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "STAT",
+      "value": "stat"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.074,
+        "x1": 0.135,
+        "y0": 0.407,
+        "y1": 0.423
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "G47.33",
+       "value": "G47.33"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.287,
+       "x1": 0.782,
+       "y0": 0.383,
+       "y1": 0.399
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Snoring and daytime sleepiness, suspected sleep apnea",
+      "value": "Snoring and daytime sleepiness, suspected sleep apnea"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.824,
+       "x1": 0.901,
+       "y0": 0.359,
+       "y1": 0.375
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "sleep study",
+      "value": "sleep study"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.076,
+       "x1": 0.206,
+       "y0": 0.197,
+       "y1": 0.213
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Pulmonology",
+      "value": "Pulmonology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.52,
+       "x1": 0.658,
+       "y0": 0.106,
+       "y1": 0.122
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(978) 555-0108",
+      "value": "(978) 555-0108"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.074,
+       "x1": 0.256,
+       "y0": 0.628,
+       "y1": 0.644
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Elijah Haddad, PA-C",
+      "value": "Elijah Haddad, PA-C"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.112,
+       "x1": 0.208,
+       "y0": 0.651,
+       "y1": 0.667
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1714345588",
+      "value": "1714345588"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.346,
+       "x1": 0.483,
+       "y0": 0.106,
+       "y1": 0.122
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(781) 555-0190",
+      "value": "(781) 555-0190"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.074,
+       "x1": 0.278,
+       "y0": 0.675,
+       "y1": 0.691
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Harborview Primary Care",
+      "value": "Harborview Primary Care"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001456,
+    "input_tokens": 4961,
+    "latency_ms": 14370,
+    "model": "gpt-6-luna",
+    "output_tokens": 1920
+   }
+  }
+ },
+ "document_id": "doc-42-degraded-0097",
+ "document_sha256": "25c3e206020f07f6fe5695f85283ee981fe9cb2561459f8be9b0c4187ed011db",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.074095,
+       0.049451,
+       0.149887,
+       0.057234
+      ],
+      "confidence": 0.95,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.158937,
+       0.049908,
+       0.196267,
+       0.057234
+      ],
+      "confidence": 0.9519,
+      "text": "12:26"
+     },
+     {
+      "bbox": [
+       0.269231,
+       0.049908,
+       0.303733,
+       0.057234
+      ],
+      "confidence": 0.9669,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.316742,
+       0.049451,
+       0.350679,
+       0.058608
+      ],
+      "confidence": 0.9682,
+      "text": "(978)"
+     },
+     {
+      "bbox": [
+       0.361425,
+       0.049908,
+       0.42138,
+       0.057234
+      ],
+      "confidence": 0.9451,
+      "text": "555-0108"
+     },
+     {
+      "bbox": [
+       0.430995,
+       0.049451,
+       0.506787,
+       0.057234
+      ],
+      "confidence": 0.9558,
+      "text": "Harborview"
+     },
+     {
+      "bbox": [
+       0.515271,
+       0.049451,
+       0.567873,
+       0.058608
+      ],
+      "confidence": 0.9558,
+      "text": "Primary"
+     },
+     {
+      "bbox": [
+       0.576357,
+       0.049908,
+       0.605769,
+       0.057234
+      ],
+      "confidence": 0.968,
+      "text": "Care"
+     },
+     {
+      "bbox": [
+       0.679864,
+       0.049451,
+       0.699095,
+       0.057234
+      ],
+      "confidence": 0.9489,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.711538,
+       0.049451,
+       0.746041,
+       0.058608
+      ],
+      "confidence": 0.957,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.756222,
+       0.049451,
+       0.816742,
+       0.057234
+      ],
+      "confidence": 0.8651,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.889706,
+       0.048993,
+       0.926471,
+       0.057234
+      ],
+      "confidence": 0.0,
+      "text": "P.1/l"
+     },
+     {
+      "bbox": [
+       0.306561,
+       0.080586,
+       0.484729,
+       0.096612
+      ],
+      "confidence": 0.9616,
+      "text": "HARBORVIEW"
+     },
+     {
+      "bbox": [
+       0.495475,
+       0.081044,
+       0.613122,
+       0.096612
+      ],
+      "confidence": 0.9659,
+      "text": "PRIMARY"
+     },
+     {
+      "bbox": [
+       0.623303,
+       0.080128,
+       0.692873,
+       0.096612
+      ],
+      "confidence": 0.9615,
+      "text": "CARE"
+     },
+     {
+      "bbox": [
+       0.345588,
+       0.108516,
+       0.386878,
+       0.117216
+      ],
+      "confidence": 0.962,
+      "text": "Phone"
+     },
+     {
+      "bbox": [
+       0.393665,
+       0.108974,
+       0.428167,
+       0.118132
+      ],
+      "confidence": 0.9326,
+      "text": "(781)"
+     },
+     {
+      "bbox": [
+       0.433824,
+       0.108974,
+       0.497172,
+       0.117216
+      ],
+      "confidence": 0.9326,
+      "text": "555-0190"
+     },
+     {
+      "bbox": [
+       0.507919,
+       0.108974,
+       0.510181,
+       0.119048
+      ],
+      "confidence": 0.9549,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.521493,
+       0.108974,
+       0.544683,
+       0.117216
+      ],
+      "confidence": 0.9628,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.550339,
+       0.108974,
+       0.584842,
+       0.11859
+      ],
+      "confidence": 0.947,
+      "text": "(978)"
+     },
+     {
+      "bbox": [
+       0.591063,
+       0.108516,
+       0.654412,
+       0.117216
+      ],
+      "confidence": 0.947,
+      "text": "555-0108"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.14881,
+       0.106335,
+       0.159341
+      ],
+      "confidence": 0.9641,
+      "text": "Dec"
+     },
+     {
+      "bbox": [
+       0.115385,
+       0.14881,
+       0.127262,
+       0.160714
+      ],
+      "confidence": 0.9614,
+      "text": "1,"
+     },
+     {
+      "bbox": [
+       0.136878,
+       0.14881,
+       0.179299,
+       0.159341
+      ],
+      "confidence": 0.9614,
+      "text": "2026"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.177656,
+       0.164027,
+       0.188645
+      ],
+      "confidence": 0.9671,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.171946,
+       0.177656,
+       0.252828,
+       0.191392
+      ],
+      "confidence": 0.9687,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.259615,
+       0.177656,
+       0.309389,
+       0.188645
+      ],
+      "confidence": 0.9585,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.197802,
+       0.145928,
+       0.208791
+      ],
+      "confidence": 0.9636,
+      "text": "Referral"
+     },
+     {
+      "bbox": [
+       0.153281,
+       0.197802,
+       0.21267,
+       0.210165
+      ],
+      "confidence": 0.958,
+      "text": "Intake,"
+     },
+     {
+      "bbox": [
+       0.221154,
+       0.197802,
+       0.336538,
+       0.211538
+      ],
+      "confidence": 0.9598,
+      "text": "Pulmonology"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.217949,
+       0.104638,
+       0.22848
+      ],
+      "confidence": 0.9498,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.111425,
+       0.217949,
+       0.156674,
+       0.230311
+      ],
+      "confidence": 0.9498,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.164593,
+       0.217949,
+       0.246606,
+       0.22848
+      ],
+      "confidence": 0.9561,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.251832,
+       0.1069,
+       0.262821
+      ],
+      "confidence": 0.962,
+      "text": "RE:"
+     },
+     {
+      "bbox": [
+       0.311086,
+       0.251374,
+       0.373869,
+       0.262363
+      ],
+      "confidence": 0.9687,
+      "text": "Tristan"
+     },
+     {
+      "bbox": [
+       0.381222,
+       0.250916,
+       0.446267,
+       0.261905
+      ],
+      "confidence": 0.9552,
+      "text": "Reichel"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.27152,
+       0.123869,
+       0.288919
+      ],
+      "confidence": 0.9652,
+      "text": "DOB:"
+     },
+     {
+      "bbox": [
+       0.312217,
+       0.273352,
+       0.343891,
+       0.287088
+      ],
+      "confidence": 0.9574,
+      "text": "Sep"
+     },
+     {
+      "bbox": [
+       0.350679,
+       0.273352,
+       0.427036,
+       0.285714
+      ],
+      "confidence": 0.858,
+      "text": "29,1982"
+     },
+     {
+      "bbox": [
+       0.451923,
+       0.273352,
+       0.49095,
+       0.284341
+      ],
+      "confidence": 0.9477,
+      "text": "Sex:"
+     },
+     {
+      "bbox": [
+       0.498869,
+       0.273352,
+       0.541855,
+       0.284341
+      ],
+      "confidence": 0.9635,
+      "text": "Male"
+     },
+     {
+      "bbox": [
+       0.073529,
+       0.29304,
+       0.153281,
+       0.310897
+      ],
+      "confidence": 0.964,
+      "text": "Priority:"
+     },
+     {
+      "bbox": [
+       0.312783,
+       0.29533,
+       0.357466,
+       0.306319
+      ],
+      "confidence": 0.9683,
+      "text": "STAT"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.329212,
+       0.116516,
+       0.339744
+      ],
+      "confidence": 0.9647,
+      "text": "Dear"
+     },
+     {
+      "bbox": [
+       0.123303,
+       0.328755,
+       0.215498,
+       0.342949
+      ],
+      "confidence": 0.9643,
+      "text": "Colleague,"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.359432,
+       0.079186,
+       0.369505
+      ],
+      "confidence": 0.6892,
+      "text": "I"
+     },
+     {
+      "bbox": [
+       0.085973,
+       0.361722,
+       0.111991,
+       0.369505
+      ],
+      "confidence": 0.8738,
+      "text": "am"
+     },
+     {
+      "bbox": [
+       0.118778,
+       0.358516,
+       0.197964,
+       0.372253
+      ],
+      "confidence": 0.9655,
+      "text": "referring"
+     },
+     {
+      "bbox": [
+       0.204751,
+       0.358974,
+       0.2681,
+       0.369505
+      ],
+      "confidence": 0.9678,
+      "text": "Tristan"
+     },
+     {
+      "bbox": [
+       0.274887,
+       0.358059,
+       0.344457,
+       0.370421
+      ],
+      "confidence": 0.961,
+      "text": "Reichel,"
+     },
+     {
+      "bbox": [
+       0.352941,
+       0.361722,
+       0.361991,
+       0.369505
+      ],
+      "confidence": 0.9658,
+      "text": "a"
+     },
+     {
+      "bbox": [
+       0.368778,
+       0.358516,
+       0.468891,
+       0.372253
+      ],
+      "confidence": 0.9626,
+      "text": "44-year-old"
+     },
+     {
+      "bbox": [
+       0.475113,
+       0.358974,
+       0.542421,
+       0.372253
+      ],
+      "confidence": 0.9633,
+      "text": "patient,"
+     },
+     {
+      "bbox": [
+       0.549774,
+       0.359432,
+       0.566742,
+       0.369505
+      ],
+      "confidence": 0.969,
+      "text": "to"
+     },
+     {
+      "bbox": [
+       0.572398,
+       0.361264,
+       0.613122,
+       0.371795
+      ],
+      "confidence": 0.9675,
+      "text": "your"
+     },
+     {
+      "bbox": [
+       0.618778,
+       0.358059,
+       0.734163,
+       0.371795
+      ],
+      "confidence": 0.9568,
+      "text": "Pulmonology"
+     },
+     {
+      "bbox": [
+       0.740385,
+       0.358974,
+       0.803733,
+       0.369505
+      ],
+      "confidence": 0.9609,
+      "text": "service"
+     },
+     {
+      "bbox": [
+       0.81052,
+       0.358059,
+       0.835973,
+       0.369048
+      ],
+      "confidence": 0.9691,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.841063,
+       0.358059,
+       0.887443,
+       0.372253
+      ],
+      "confidence": 0.9678,
+      "text": "sleep"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.378205,
+       0.122738,
+       0.392399
+      ],
+      "confidence": 0.9646,
+      "text": "study."
+     },
+     {
+      "bbox": [
+       0.131222,
+       0.378663,
+       0.195136,
+       0.389194
+      ],
+      "confidence": 0.9616,
+      "text": "Reason"
+     },
+     {
+      "bbox": [
+       0.201923,
+       0.378205,
+       0.22681,
+       0.389194
+      ],
+      "confidence": 0.9664,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.233032,
+       0.378205,
+       0.30543,
+       0.389194
+      ],
+      "confidence": 0.9637,
+      "text": "referral:"
+     },
+     {
+      "bbox": [
+       0.313914,
+       0.378663,
+       0.382353,
+       0.392399
+      ],
+      "confidence": 0.9562,
+      "text": "Snoring"
+     },
+     {
+      "bbox": [
+       0.389706,
+       0.378205,
+       0.42138,
+       0.389194
+      ],
+      "confidence": 0.9691,
+      "text": "and"
+     },
+     {
+      "bbox": [
+       0.428733,
+       0.378205,
+       0.498869,
+       0.391941
+      ],
+      "confidence": 0.9613,
+      "text": "daytime"
+     },
+     {
+      "bbox": [
+       0.50509,
+       0.377747,
+       0.600679,
+       0.391484
+      ],
+      "confidence": 0.9652,
+      "text": "sleepiness,"
+     },
+     {
+      "bbox": [
+       0.609163,
+       0.377747,
+       0.697398,
+       0.391484
+      ],
+      "confidence": 0.9638,
+      "text": "suspected"
+     },
+     {
+      "bbox": [
+       0.704186,
+       0.378205,
+       0.75,
+       0.391484
+      ],
+      "confidence": 0.9626,
+      "text": "sleep"
+     },
+     {
+      "bbox": [
+       0.757353,
+       0.380952,
+       0.809955,
+       0.391941
+      ],
+      "confidence": 0.8974,
+      "text": "apnea"
+     },
+     {
+      "bbox": [
+       0.817308,
+       0.378205,
+       0.885747,
+       0.390568
+      ],
+      "confidence": 0.8974,
+      "text": "(ICD-10"
+     },
+     {
+      "bbox": [
+       0.073529,
+       0.398352,
+       0.148756,
+       0.410256
+      ],
+      "confidence": 0.8394,
+      "text": "G47.33)."
+     },
+     {
+      "bbox": [
+       0.072964,
+       0.427198,
+       0.109729,
+       0.438187
+      ],
+      "confidence": 0.9651,
+      "text": "This"
+     },
+     {
+      "bbox": [
+       0.11595,
+       0.427198,
+       0.183824,
+       0.438187
+      ],
+      "confidence": 0.9636,
+      "text": "referral"
+     },
+     {
+      "bbox": [
+       0.190611,
+       0.427656,
+       0.204186,
+       0.438187
+      ],
+      "confidence": 0.9675,
+      "text": "is"
+     },
+     {
+      "bbox": [
+       0.211538,
+       0.427198,
+       0.258484,
+       0.438187
+      ],
+      "confidence": 0.9646,
+      "text": "STAT."
+     },
+     {
+      "bbox": [
+       0.266968,
+       0.427198,
+       0.322964,
+       0.438187
+      ],
+      "confidence": 0.9668,
+      "text": "Please"
+     },
+     {
+      "bbox": [
+       0.331448,
+       0.428114,
+       0.395362,
+       0.438187
+      ],
+      "confidence": 0.9654,
+      "text": "contact"
+     },
+     {
+      "bbox": [
+       0.402149,
+       0.42674,
+       0.429864,
+       0.438187
+      ],
+      "confidence": 0.9666,
+      "text": "the"
+     },
+     {
+      "bbox": [
+       0.436086,
+       0.427656,
+       0.498869,
+       0.440934
+      ],
+      "confidence": 0.9659,
+      "text": "patient"
+     },
+     {
+      "bbox": [
+       0.505656,
+       0.429945,
+       0.523756,
+       0.438187
+      ],
+      "confidence": 0.9645,
+      "text": "as"
+     },
+     {
+      "bbox": [
+       0.530543,
+       0.429945,
+       0.571267,
+       0.438187
+      ],
+      "confidence": 0.966,
+      "text": "soon"
+     },
+     {
+      "bbox": [
+       0.57862,
+       0.429945,
+       0.596154,
+       0.438187
+      ],
+      "confidence": 0.9598,
+      "text": "as"
+     },
+     {
+      "bbox": [
+       0.602941,
+       0.42674,
+       0.679864,
+       0.440476
+      ],
+      "confidence": 0.9651,
+      "text": "possible."
+     },
+     {
+      "bbox": [
+       0.072964,
+       0.456044,
+       0.105204,
+       0.467491
+      ],
+      "confidence": 0.964,
+      "text": "The"
+     },
+     {
+      "bbox": [
+       0.111991,
+       0.45696,
+       0.175339,
+       0.470238
+      ],
+      "confidence": 0.964,
+      "text": "patient"
+     },
+     {
+      "bbox": [
+       0.182127,
+       0.459249,
+       0.212104,
+       0.467491
+      ],
+      "confidence": 0.9685,
+      "text": "can"
+     },
+     {
+      "bbox": [
+       0.21776,
+       0.456502,
+       0.239253,
+       0.467491
+      ],
+      "confidence": 0.9588,
+      "text": "be"
+     },
+     {
+      "bbox": [
+       0.246606,
+       0.456502,
+       0.317873,
+       0.467491
+      ],
+      "confidence": 0.9642,
+      "text": "reached"
+     },
+     {
+      "bbox": [
+       0.325226,
+       0.457418,
+       0.341629,
+       0.467491
+      ],
+      "confidence": 0.9654,
+      "text": "at"
+     },
+     {
+      "bbox": [
+       0.348982,
+       0.456502,
+       0.3931,
+       0.468864
+      ],
+      "confidence": 0.9654,
+      "text": "(781)"
+     },
+     {
+      "bbox": [
+       0.401584,
+       0.456502,
+       0.488122,
+       0.467491
+      ],
+      "confidence": 0.9267,
+      "text": "555-0187."
+     },
+     {
+      "bbox": [
+       0.496041,
+       0.45696,
+       0.547511,
+       0.467491
+      ],
+      "confidence": 0.9589,
+      "text": "Home"
+     },
+     {
+      "bbox": [
+       0.554864,
+       0.456502,
+       0.628959,
+       0.467491
+      ],
+      "confidence": 0.9593,
+      "text": "address:"
+     },
+     {
+      "bbox": [
+       0.638575,
+       0.456502,
+       0.679864,
+       0.467491
+      ],
+      "confidence": 0.9624,
+      "text": "1089"
+     },
+     {
+      "bbox": [
+       0.687217,
+       0.456502,
+       0.749434,
+       0.46978
+      ],
+      "confidence": 0.9646,
+      "text": "Casper"
+     },
+     {
+      "bbox": [
+       0.756222,
+       0.456044,
+       0.818439,
+       0.467033
+      ],
+      "confidence": 0.9639,
+      "text": "Branch"
+     },
+     {
+      "bbox": [
+       0.824661,
+       0.45696,
+       0.855769,
+       0.46978
+      ],
+      "confidence": 0.9648,
+      "text": "Apt"
+     },
+     {
+      "bbox": [
+       0.863122,
+       0.456502,
+       0.888009,
+       0.468407
+      ],
+      "confidence": 0.9688,
+      "text": "85,"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.476648,
+       0.171946,
+       0.489927
+      ],
+      "confidence": 0.962,
+      "text": "Burlington,"
+     },
+     {
+      "bbox": [
+       0.18043,
+       0.477106,
+       0.210407,
+       0.487637
+      ],
+      "confidence": 0.9667,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.217195,
+       0.476648,
+       0.276584,
+       0.487637
+      ],
+      "confidence": 0.961,
+      "text": "01730."
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.50641,
+       0.16629,
+       0.516941
+      ],
+      "confidence": 0.9675,
+      "text": "Insurance:"
+     },
+     {
+      "bbox": [
+       0.174208,
+       0.50641,
+       0.248303,
+       0.516941
+      ],
+      "confidence": 0.9617,
+      "text": "Humana"
+     },
+     {
+      "bbox": [
+       0.255656,
+       0.50641,
+       0.286765,
+       0.517857
+      ],
+      "confidence": 0.9544,
+      "text": "Inc,"
+     },
+     {
+      "bbox": [
+       0.294683,
+       0.505495,
+       0.367647,
+       0.516484
+      ],
+      "confidence": 0.9661,
+      "text": "member"
+     },
+     {
+      "bbox": [
+       0.375,
+       0.505952,
+       0.393665,
+       0.516484
+      ],
+      "confidence": 0.9301,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.402149,
+       0.505495,
+       0.509615,
+       0.518315
+      ],
+      "confidence": 0.908,
+      "text": "H84282417,"
+     },
+     {
+      "bbox": [
+       0.517534,
+       0.5087,
+       0.569005,
+       0.519689
+      ],
+      "confidence": 0.9327,
+      "text": "group"
+     },
+     {
+      "bbox": [
+       0.575792,
+       0.505495,
+       0.675339,
+       0.516941
+      ],
+      "confidence": 0.9196,
+      "text": "43902-842."
+     },
+     {
+      "bbox": [
+       0.073529,
+       0.535256,
+       0.151584,
+       0.545788
+      ],
+      "confidence": 0.9636,
+      "text": "Relevant"
+     },
+     {
+      "bbox": [
+       0.157805,
+       0.535256,
+       0.204751,
+       0.545788
+      ],
+      "confidence": 0.9638,
+      "text": "office"
+     },
+     {
+      "bbox": [
+       0.211538,
+       0.536172,
+       0.259615,
+       0.545788
+      ],
+      "confidence": 0.9641,
+      "text": "notes"
+     },
+     {
+      "bbox": [
+       0.266403,
+       0.538004,
+       0.294118,
+       0.545788
+      ],
+      "confidence": 0.9666,
+      "text": "are"
+     },
+     {
+      "bbox": [
+       0.301471,
+       0.534799,
+       0.38009,
+       0.545788
+      ],
+      "confidence": 0.9573,
+      "text": "available"
+     },
+     {
+      "bbox": [
+       0.386878,
+       0.538004,
+       0.40724,
+       0.54533
+      ],
+      "confidence": 0.9573,
+      "text": "on"
+     },
+     {
+      "bbox": [
+       0.414593,
+       0.535714,
+       0.48586,
+       0.548077
+      ],
+      "confidence": 0.9616,
+      "text": "request."
+     },
+     {
+      "bbox": [
+       0.492647,
+       0.534799,
+       0.548643,
+       0.545788
+      ],
+      "confidence": 0.958,
+      "text": "Thank"
+     },
+     {
+      "bbox": [
+       0.554864,
+       0.538004,
+       0.585407,
+       0.548535
+      ],
+      "confidence": 0.9655,
+      "text": "you"
+     },
+     {
+      "bbox": [
+       0.59276,
+       0.534799,
+       0.617647,
+       0.54533
+      ],
+      "confidence": 0.9618,
+      "text": "for"
+     },
+     {
+      "bbox": [
+       0.623303,
+       0.535256,
+       0.679864,
+       0.548535
+      ],
+      "confidence": 0.9618,
+      "text": "seeing"
+     },
+     {
+      "bbox": [
+       0.687217,
+       0.534799,
+       0.720023,
+       0.54533
+      ],
+      "confidence": 0.9651,
+      "text": "this"
+     },
+     {
+      "bbox": [
+       0.72681,
+       0.535256,
+       0.793552,
+       0.548077
+      ],
+      "confidence": 0.9675,
+      "text": "patient."
+     },
+     {
+      "bbox": [
+       0.074661,
+       0.578755,
+       0.157805,
+       0.592949
+      ],
+      "confidence": 0.9595,
+      "text": "Sincerely,"
+     },
+     {
+      "bbox": [
+       0.074095,
+       0.626832,
+       0.123869,
+       0.640568
+      ],
+      "confidence": 0.9664,
+      "text": "Elijah"
+     },
+     {
+      "bbox": [
+       0.13009,
+       0.626832,
+       0.204186,
+       0.639652
+      ],
+      "confidence": 0.9279,
+      "text": "Haddad,"
+     },
+     {
+      "bbox": [
+       0.21267,
+       0.627289,
+       0.252828,
+       0.637821
+      ],
+      "confidence": 0.9167,
+      "text": "PA-C"
+     },
+     {
+      "bbox": [
+       0.073529,
+       0.646978,
+       0.105769,
+       0.657967
+      ],
+      "confidence": 0.9591,
+      "text": "NPI"
+     },
+     {
+      "bbox": [
+       0.114819,
+       0.646978,
+       0.223416,
+       0.657967
+      ],
+      "confidence": 0.9591,
+      "text": "1714345588"
+     },
+     {
+      "bbox": [
+       0.073529,
+       0.667125,
+       0.177602,
+       0.677656
+      ],
+      "confidence": 0.9633,
+      "text": "Harborview"
+     },
+     {
+      "bbox": [
+       0.184389,
+       0.667125,
+       0.255656,
+       0.680403
+      ],
+      "confidence": 0.9633,
+      "text": "Primary"
+     },
+     {
+      "bbox": [
+       0.262443,
+       0.666667,
+       0.303733,
+       0.677656
+      ],
+      "confidence": 0.9679,
+      "text": "Care"
+     }
+    ]
+   },
+   "ocr_ms": 1749.407,
+   "page_no": 1,
+   "prepare_ms": 505.516
+  }
+ ],
+ "profile": "fax_fine",
+ "tier": "degraded",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0177",
+    "coverage": {
+     "group_number": "43902-842",
+     "member_id": "H84282417",
+     "payer_id": "payer:humana",
+     "payer_name": "Humana Inc"
+    },
+    "patient": {
+     "address_line": "1089 Casper Branch Apt 85",
+     "birth_date": "1982-09-29",
+     "city": "Burlington",
+     "family_name": "Reichel",
+     "given_name": "Tristan",
+     "phone": "(781) 555-0187",
+     "postal_code": "01730",
+     "sex": "male",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "stat",
+     "reason_icd10": [
+      "G47.33"
+     ],
+     "reason_text": "Snoring and daytime sleepiness, suspected sleep apnea",
+     "service": "Sleep study",
+     "specialty": "Pulmonology"
+    },
+    "referrer": {
+     "fax": "(978) 555-0108",
+     "name": "Elijah Haddad, PA-C",
+     "npi": "1714345588",
+     "phone": "(781) 555-0190",
+     "practice": "Harborview Primary Care"
+    },
+    "synthea_patient_id": "d3cb6736-0991-40ed-a220-7c714aba4c37"
+   }
+  ],
+  "document_id": "doc-42-degraded-0097",
+  "expected_missing": [],
+  "layout": "letter",
+  "pages": [
+   {
+    "case_id": "case-42-0177",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "degraded",
+  "version": "1"
+ }
+}

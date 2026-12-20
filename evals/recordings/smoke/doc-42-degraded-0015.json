@@ -1,0 +1,1466 @@
+{
+ "calls": {
+  "6810c9d9d83cc40e4aa952aa645caaef0cc7c1318601dd3abe06bf73d318bf94": {
+   "format": 1,
+   "output": {
+    "group_number": "57088-415",
+    "member_id": "9WG6HR5YJ67",
+    "patient_birth_date": "2009-06-10",
+    "patient_family_name": "Jenkins",
+    "patient_given_name": "Dawn",
+    "patient_phone": "(413) 555-0146",
+    "referrer_fax": "(413) 555-0198",
+    "referrer_npi": "1226916694",
+    "referrer_phone": "(508) 555-0187"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.00041,
+    "input_tokens": 3586,
+    "latency_ms": 5305,
+    "model": "gpt-6-luna",
+    "output_tokens": 102
+   }
+  },
+  "c6d49c33de2bf8102a5490d795dfba45f88545a142317d6a128c5708b1fb339e": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000407,
+    "input_tokens": 3898,
+    "latency_ms": 2609,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "f83bfd3aabb452de9a80a1648c3c6a5ce1982b89e9c49b9dc28c44274abda735": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.632,
+       "x1": 0.703,
+       "y0": 0.405,
+       "y1": 0.419
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "57088-415",
+      "value": "57088-415"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.31,
+       "x1": 0.402,
+       "y0": 0.405,
+       "y1": 0.419
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "9WG6HR5YJ67",
+      "value": "9WG6HR5YJ67"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.092,
+       "x1": 0.155,
+       "y0": 0.405,
+       "y1": 0.419
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Medicare",
+      "value": "Medicare"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.085,
+        "x1": 0.14,
+        "y0": 0.33,
+        "y1": 0.345
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Belmont",
+       "value": "Belmont"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.085,
+        "x1": 0.24,
+        "y0": 0.296,
+        "y1": 0.311
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "1077 Luettgen Glen",
+       "value": "1077 Luettgen Glen"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.167,
+        "x1": 0.212,
+        "y0": 0.33,
+        "y1": 0.345
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "02478",
+       "value": "02478"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.144,
+        "x1": 0.163,
+        "y0": 0.33,
+        "y1": 0.345
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.085,
+       "x1": 0.19,
+       "y0": 0.184,
+       "y1": 0.198
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "06/10/2009",
+      "value": "2009-06-10"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.13,
+       "x1": 0.203,
+       "y0": 0.15,
+       "y1": 0.166
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Jenkins",
+      "value": "Jenkins"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.085,
+       "x1": 0.13,
+       "y0": 0.15,
+       "y1": 0.166
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Dawn",
+      "value": "Dawn"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.085,
+       "x1": 0.226,
+       "y0": 0.26,
+       "y1": 0.275
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(413) 555-0146",
+      "value": "(413) 555-0146"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.085,
+       "x1": 0.096,
+       "y0": 0.219,
+       "y1": 0.232
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "F",
+      "value": "female"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.792,
+       "x1": 0.928,
+       "y0": 0.086,
+       "y1": 0.102
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "ROUTINE",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.085,
+        "x1": 0.14,
+        "y0": 0.618,
+        "y1": 0.632
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "J35.01",
+       "value": "J35.01"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.085,
+       "x1": 0.448,
+       "y0": 0.584,
+       "y1": 0.599
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Chronic tonsillitis, consider tonsillectomy",
+      "value": "Chronic tonsillitis, consider tonsillectomy"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.085,
+       "x1": 0.147,
+       "y0": 0.55,
+       "y1": 0.565
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Consult",
+      "value": "Consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.085,
+       "x1": 0.223,
+       "y0": 0.518,
+       "y1": 0.532
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Otolaryngology",
+      "value": "Otolaryngology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.527,
+       "x1": 0.671,
+       "y0": 0.295,
+       "y1": 0.31
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(413) 555-0198",
+      "value": "(413) 555-0198"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.527,
+       "x1": 0.716,
+       "y0": 0.15,
+       "y1": 0.166
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Isaac Rasmussen, MD",
+      "value": "Isaac Rasmussen, MD"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.527,
+       "x1": 0.621,
+       "y0": 0.184,
+       "y1": 0.198
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1226916694",
+      "value": "1226916694"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.527,
+       "x1": 0.671,
+       "y0": 0.26,
+       "y1": 0.275
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0187",
+      "value": "(508) 555-0187"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.527,
+       "x1": 0.83,
+       "y0": 0.219,
+       "y1": 0.232
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Summit Community Health Center",
+      "value": "Summit Community Health Center"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.00146,
+    "input_tokens": 4994,
+    "latency_ms": 15120,
+    "model": "gpt-6-luna",
+    "output_tokens": 1921
+   }
+  }
+ },
+ "document_id": "doc-42-degraded-0015",
+ "document_sha256": "f925948d6943507a70b4a2a93d52b4255f00c7a045d5d688b970b18600d8531d",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.074887,
+       0.049315,
+       0.149775,
+       0.057534
+      ],
+      "confidence": 0.9514,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.158784,
+       0.049772,
+       0.195946,
+       0.057078
+      ],
+      "confidence": 0.5837,
+      "text": "67:20"
+     },
+     {
+      "bbox": [
+       0.251126,
+       0.049772,
+       0.285473,
+       0.057078
+      ],
+      "confidence": 0.9658,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.298423,
+       0.049315,
+       0.332207,
+       0.058904
+      ],
+      "confidence": 0.956,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.342905,
+       0.049315,
+       0.40259,
+       0.057078
+      ],
+      "confidence": 0.6811,
+      "text": "565-0198"
+     },
+     {
+      "bbox": [
+       0.411599,
+       0.049315,
+       0.455518,
+       0.057078
+      ],
+      "confidence": 0.9544,
+      "text": "Summit"
+     },
+     {
+      "bbox": [
+       0.46509,
+       0.048858,
+       0.532658,
+       0.058904
+      ],
+      "confidence": 0.9602,
+      "text": "Community"
+     },
+     {
+      "bbox": [
+       0.541667,
+       0.048858,
+       0.586149,
+       0.057078
+      ],
+      "confidence": 0.9602,
+      "text": "Health"
+     },
+     {
+      "bbox": [
+       0.595721,
+       0.049315,
+       0.639077,
+       0.057078
+      ],
+      "confidence": 0.9596,
+      "text": "Center"
+     },
+     {
+      "bbox": [
+       0.69482,
+       0.049772,
+       0.714527,
+       0.057078
+      ],
+      "confidence": 0.9564,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.726351,
+       0.048858,
+       0.761261,
+       0.058447
+      ],
+      "confidence": 0.9313,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.771396,
+       0.049315,
+       0.831644,
+       0.057078
+      ],
+      "confidence": 0.7107,
+      "text": "$55-0100"
+     },
+     {
+      "bbox": [
+       0.886261,
+       0.049315,
+       0.923423,
+       0.057078
+      ],
+      "confidence": 0.0,
+      "text": "P.a/a"
+     },
+     {
+      "bbox": [
+       0.07545,
+       0.073973,
+       0.17455,
+       0.087671
+      ],
+      "confidence": 0.9153,
+      "text": "Referral"
+     },
+     {
+      "bbox": [
+       0.182995,
+       0.074886,
+       0.191441,
+       0.089041
+      ],
+      "confidence": 0.9153,
+      "text": "/"
+     },
+     {
+      "bbox": [
+       0.199887,
+       0.073973,
+       0.356982,
+       0.087671
+      ],
+      "confidence": 0.9596,
+      "text": "Consultation"
+     },
+     {
+      "bbox": [
+       0.368243,
+       0.074429,
+       0.470721,
+       0.091324
+      ],
+      "confidence": 0.9629,
+      "text": "Request"
+     },
+     {
+      "bbox": [
+       0.073761,
+       0.093151,
+       0.090653,
+       0.101826
+      ],
+      "confidence": 0.9655,
+      "text": "To:"
+     },
+     {
+      "bbox": [
+       0.097973,
+       0.093151,
+       0.164977,
+       0.101826
+      ],
+      "confidence": 0.9579,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.171171,
+       0.093607,
+       0.231982,
+       0.10411
+      ],
+      "confidence": 0.9234,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.237613,
+       0.093151,
+       0.271959,
+       0.101826
+      ],
+      "confidence": 0.9271,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.279842,
+       0.091324,
+       0.28491,
+       0.105936
+      ],
+      "confidence": 0.4153,
+      "text": "-"
+     },
+     {
+      "bbox": [
+       0.287725,
+       0.093607,
+       0.308559,
+       0.101826
+      ],
+      "confidence": 0.9624,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.315315,
+       0.093151,
+       0.349099,
+       0.103196
+      ],
+      "confidence": 0.9533,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.355856,
+       0.093151,
+       0.419482,
+       0.101826
+      ],
+      "confidence": 0.9533,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.771959,
+       0.073059,
+       0.801802,
+       0.081735
+      ],
+      "confidence": 0.9664,
+      "text": "Date"
+     },
+     {
+      "bbox": [
+       0.807995,
+       0.073516,
+       0.839527,
+       0.081735
+      ],
+      "confidence": 0.9551,
+      "text": "sent:"
+     },
+     {
+      "bbox": [
+       0.847973,
+       0.072603,
+       0.92286,
+       0.081735
+      ],
+      "confidence": 0.9606,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.789414,
+       0.085388,
+       0.850225,
+       0.096347
+      ],
+      "confidence": 0.7996,
+      "text": "Priority:"
+     },
+     {
+      "bbox": [
+       0.856982,
+       0.085388,
+       0.92286,
+       0.094064
+      ],
+      "confidence": 0.9611,
+      "text": "ROUTINE"
+     },
+     {
+      "bbox": [
+       0.086149,
+       0.120548,
+       0.162162,
+       0.12968
+      ],
+      "confidence": 0.9621,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.525338,
+       0.120091,
+       0.621059,
+       0.12968
+      ],
+      "confidence": 0.9536,
+      "text": "REFERRED"
+     },
+     {
+      "bbox": [
+       0.630631,
+       0.120091,
+       0.65259,
+       0.12968
+      ],
+      "confidence": 0.9661,
+      "text": "BY"
+     },
+     {
+      "bbox": [
+       0.085586,
+       0.138813,
+       0.127815,
+       0.146119
+      ],
+      "confidence": 0.9465,
+      "text": "PATIENT"
+     },
+     {
+      "bbox": [
+       0.133446,
+       0.140183,
+       0.161036,
+       0.146119
+      ],
+      "confidence": 0.9583,
+      "text": "NAME"
+     },
+     {
+      "bbox": [
+       0.086149,
+       0.150228,
+       0.133446,
+       0.160274
+      ],
+      "confidence": 0.9562,
+      "text": "Dawn"
+     },
+     {
+      "bbox": [
+       0.139077,
+       0.149315,
+       0.201577,
+       0.163014
+      ],
+      "confidence": 0.8924,
+      "text": "Jenkins"
+     },
+     {
+      "bbox": [
+       0.085586,
+       0.16895,
+       0.112613,
+       0.176256
+      ],
+      "confidence": 0.9611,
+      "text": "DATE"
+     },
+     {
+      "bbox": [
+       0.11768,
+       0.17032,
+       0.130068,
+       0.175799
+      ],
+      "confidence": 0.9638,
+      "text": "OF"
+     },
+     {
+      "bbox": [
+       0.135698,
+       0.17032,
+       0.164414,
+       0.176256
+      ],
+      "confidence": 0.9492,
+      "text": "BIRTH"
+     },
+     {
+      "bbox": [
+       0.085586,
+       0.179909,
+       0.184685,
+       0.192237
+      ],
+      "confidence": 0.9499,
+      "text": "06/10/2009"
+     },
+     {
+      "bbox": [
+       0.085586,
+       0.199087,
+       0.105293,
+       0.206393
+      ],
+      "confidence": 0.9585,
+      "text": "SEX"
+     },
+     {
+      "bbox": [
+       0.086712,
+       0.210502,
+       0.094595,
+       0.220548
+      ],
+      "confidence": 0.9277,
+      "text": "F"
+     },
+     {
+      "bbox": [
+       0.085586,
+       0.229224,
+       0.121059,
+       0.23653
+      ],
+      "confidence": 0.9651,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.086149,
+       0.240183,
+       0.131194,
+       0.252511
+      ],
+      "confidence": 0.9572,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.139077,
+       0.240183,
+       0.221284,
+       0.251142
+      ],
+      "confidence": 0.9589,
+      "text": "555-0146"
+     },
+     {
+      "bbox": [
+       0.085586,
+       0.259361,
+       0.135135,
+       0.266667
+      ],
+      "confidence": 0.5186,
+      "text": "ADDRESS"
+     },
+     {
+      "bbox": [
+       0.087275,
+       0.27032,
+       0.128378,
+       0.281279
+      ],
+      "confidence": 0.933,
+      "text": "1077"
+     },
+     {
+      "bbox": [
+       0.136261,
+       0.270776,
+       0.212275,
+       0.284018
+      ],
+      "confidence": 0.921,
+      "text": "Luettgen"
+     },
+     {
+      "bbox": [
+       0.219595,
+       0.27032,
+       0.257883,
+       0.281279
+      ],
+      "confidence": 0.9548,
+      "text": "Glen"
+     },
+     {
+      "bbox": [
+       0.085586,
+       0.289954,
+       0.112613,
+       0.297717
+      ],
+      "confidence": 0.9338,
+      "text": "City,"
+     },
+     {
+      "bbox": [
+       0.118806,
+       0.290411,
+       0.152027,
+       0.29726
+      ],
+      "confidence": 0.8676,
+      "text": "state,"
+     },
+     {
+      "bbox": [
+       0.158221,
+       0.289498,
+       0.177365,
+       0.296804
+      ],
+      "confidence": 0.9565,
+      "text": "ZIP"
+     },
+     {
+      "bbox": [
+       0.086712,
+       0.300457,
+       0.162162,
+       0.312329
+      ],
+      "confidence": 0.9585,
+      "text": "Belmont,"
+     },
+     {
+      "bbox": [
+       0.171171,
+       0.300457,
+       0.196509,
+       0.311416
+      ],
+      "confidence": 0.9346,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.203829,
+       0.300457,
+       0.25732,
+       0.311416
+      ],
+      "confidence": 0.9346,
+      "text": "02478"
+     },
+     {
+      "bbox": [
+       0.525338,
+       0.138813,
+       0.583333,
+       0.146119
+      ],
+      "confidence": 0.9619,
+      "text": "REFERRING"
+     },
+     {
+      "bbox": [
+       0.588964,
+       0.139726,
+       0.640766,
+       0.146119
+      ],
+      "confidence": 0.9562,
+      "text": "PROVIDER"
+     },
+     {
+      "bbox": [
+       0.525338,
+       0.150228,
+       0.567568,
+       0.160274
+      ],
+      "confidence": 0.9589,
+      "text": "Isaac"
+     },
+     {
+      "bbox": [
+       0.576577,
+       0.149772,
+       0.678491,
+       0.161644
+      ],
+      "confidence": 0.9605,
+      "text": "Rasmussen,"
+     },
+     {
+      "bbox": [
+       0.6875,
+       0.149772,
+       0.714527,
+       0.160274
+      ],
+      "confidence": 0.9582,
+      "text": "MD"
+     },
+     {
+      "bbox": [
+       0.525901,
+       0.168493,
+       0.544482,
+       0.175799
+      ],
+      "confidence": 0.9411,
+      "text": "NPI"
+     },
+     {
+      "bbox": [
+       0.526464,
+       0.179909,
+       0.634572,
+       0.190868
+      ],
+      "confidence": 0.9624,
+      "text": "1226916694"
+     },
+     {
+      "bbox": [
+       0.525338,
+       0.199087,
+       0.574324,
+       0.206393
+      ],
+      "confidence": 0.9636,
+      "text": "PRACTICE"
+     },
+     {
+      "bbox": [
+       0.525901,
+       0.210046,
+       0.591779,
+       0.220548
+      ],
+      "confidence": 0.9586,
+      "text": "Summit"
+     },
+     {
+      "bbox": [
+       0.599099,
+       0.209589,
+       0.698198,
+       0.223288
+      ],
+      "confidence": 0.9571,
+      "text": "Community"
+     },
+     {
+      "bbox": [
+       0.706081,
+       0.209589,
+       0.761824,
+       0.220548
+      ],
+      "confidence": 0.9612,
+      "text": "Health"
+     },
+     {
+      "bbox": [
+       0.769144,
+       0.209589,
+       0.827703,
+       0.220548
+      ],
+      "confidence": 0.9612,
+      "text": "Center"
+     },
+     {
+      "bbox": [
+       0.524775,
+       0.229224,
+       0.561374,
+       0.23653
+      ],
+      "confidence": 0.9535,
+      "text": "OFFICE"
+     },
+     {
+      "bbox": [
+       0.567005,
+       0.230137,
+       0.601351,
+       0.23653
+      ],
+      "confidence": 0.966,
+      "text": "PHONE"
+     },
+     {
+      "bbox": [
+       0.525901,
+       0.239726,
+       0.570383,
+       0.252055
+      ],
+      "confidence": 0.9647,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.578829,
+       0.239726,
+       0.65991,
+       0.250685
+      ],
+      "confidence": 0.9619,
+      "text": "555-0187"
+     },
+     {
+      "bbox": [
+       0.525338,
+       0.259361,
+       0.561937,
+       0.26621
+      ],
+      "confidence": 0.9555,
+      "text": "OFFICE"
+     },
+     {
+      "bbox": [
+       0.567005,
+       0.259817,
+       0.585023,
+       0.265753
+      ],
+      "confidence": 0.9269,
+      "text": "FAX"
+     },
+     {
+      "bbox": [
+       0.525901,
+       0.27032,
+       0.570383,
+       0.282648
+      ],
+      "confidence": 0.9467,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.578829,
+       0.27032,
+       0.661036,
+       0.281279
+      ],
+      "confidence": 0.9467,
+      "text": "555-0198"
+     },
+     {
+      "bbox": [
+       0.086712,
+       0.347489,
+       0.203266,
+       0.358447
+      ],
+      "confidence": 0.9651,
+      "text": "INSURANCE"
+     },
+     {
+      "bbox": [
+       0.085586,
+       0.365753,
+       0.087275,
+       0.382648
+      ],
+      "confidence": 0.8878,
+      "text": "["
+     },
+     {
+      "bbox": [
+       0.094032,
+       0.37032,
+       0.144144,
+       0.378539
+      ],
+      "confidence": 0.9477,
+      "text": "Carrier"
+     },
+     {
+      "bbox": [
+       0.309685,
+       0.37032,
+       0.367117,
+       0.378539
+      ],
+      "confidence": 0.9621,
+      "text": "Member"
+     },
+     {
+      "bbox": [
+       0.373311,
+       0.37032,
+       0.386824,
+       0.378539
+      ],
+      "confidence": 0.9492,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.621622,
+       0.36484,
+       0.623874,
+       0.382192
+      ],
+      "confidence": 0.7911,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.631194,
+       0.37032,
+       0.673423,
+       0.379909
+      ],
+      "confidence": 0.95,
+      "text": "Group"
+     },
+     {
+      "bbox": [
+       0.679617,
+       0.37032,
+       0.734797,
+       0.378539
+      ],
+      "confidence": 0.95,
+      "text": "number"
+     },
+     {
+      "bbox": [
+       0.095158,
+       0.389041,
+       0.165541,
+       0.39863
+      ],
+      "confidence": 0.9674,
+      "text": "Medicare"
+     },
+     {
+      "bbox": [
+       0.309685,
+       0.389041,
+       0.42455,
+       0.40137
+      ],
+      "confidence": 0.6644,
+      "text": "SWG6HR5Y)67"
+     },
+     {
+      "bbox": [
+       0.621622,
+       0.384018,
+       0.623311,
+       0.403653
+      ],
+      "confidence": 0.7787,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.631757,
+       0.389041,
+       0.715653,
+       0.39863
+      ],
+      "confidence": 0.919,
+      "text": "57088-415"
+     },
+     {
+      "bbox": [
+       0.086149,
+       0.438356,
+       0.239302,
+       0.448858
+      ],
+      "confidence": 0.9617,
+      "text": "CONSULTATION"
+     },
+     {
+      "bbox": [
+       0.248874,
+       0.438356,
+       0.369369,
+       0.451142
+      ],
+      "confidence": 0.9662,
+      "text": "REQUESTED"
+     },
+     {
+      "bbox": [
+       0.086712,
+       0.457078,
+       0.140203,
+       0.464384
+      ],
+      "confidence": 0.9587,
+      "text": "SPECIALTY"
+     },
+     {
+      "bbox": [
+       0.086712,
+       0.468037,
+       0.219032,
+       0.481735
+      ],
+      "confidence": 0.9569,
+      "text": "Otolaryngology"
+     },
+     {
+      "bbox": [
+       0.086712,
+       0.487215,
+       0.129505,
+       0.494521
+      ],
+      "confidence": 0.965,
+      "text": "SERVICE"
+     },
+     {
+      "bbox": [
+       0.086712,
+       0.498174,
+       0.151464,
+       0.509132
+      ],
+      "confidence": 0.961,
+      "text": "Consult"
+     },
+     {
+      "bbox": [
+       0.086712,
+       0.517352,
+       0.134572,
+       0.524658
+      ],
+      "confidence": 0.9603,
+      "text": "CLINICAL"
+     },
+     {
+      "bbox": [
+       0.139077,
+       0.518721,
+       0.179617,
+       0.524658
+      ],
+      "confidence": 0.9632,
+      "text": "REASON"
+     },
+     {
+      "bbox": [
+       0.086712,
+       0.528767,
+       0.150901,
+       0.539269
+      ],
+      "confidence": 0.9329,
+      "text": "Chronic"
+     },
+     {
+      "bbox": [
+       0.158221,
+       0.528311,
+       0.239302,
+       0.540639
+      ],
+      "confidence": 0.9008,
+      "text": "tonsillitis,"
+     },
+     {
+      "bbox": [
+       0.248311,
+       0.528311,
+       0.322072,
+       0.539269
+      ],
+      "confidence": 0.9641,
+      "text": "consider"
+     },
+     {
+      "bbox": [
+       0.328266,
+       0.528311,
+       0.44482,
+       0.542009
+      ],
+      "confidence": 0.9593,
+      "text": "tonsillectomy"
+     },
+     {
+      "bbox": [
+       0.086712,
+       0.547489,
+       0.128378,
+       0.555251
+      ],
+      "confidence": 0.496,
+      "text": "1CD-10"
+     },
+     {
+      "bbox": [
+       0.085586,
+       0.558447,
+       0.13964,
+       0.572146
+      ],
+      "confidence": 0.7713,
+      "text": "J35.01"
+     },
+     {
+      "bbox": [
+       0.076577,
+       0.607306,
+       0.135698,
+       0.618265
+      ],
+      "confidence": 0.9636,
+      "text": "Referring"
+     },
+     {
+      "bbox": [
+       0.142455,
+       0.607306,
+       0.197635,
+       0.617808
+      ],
+      "confidence": 0.9596,
+      "text": "provider"
+     },
+     {
+      "bbox": [
+       0.203266,
+       0.607763,
+       0.269144,
+       0.617808
+      ],
+      "confidence": 0.9665,
+      "text": "signature:"
+     }
+    ]
+   },
+   "ocr_ms": 2026.302,
+   "page_no": 1,
+   "prepare_ms": 710.114
+  }
+ ],
+ "profile": "fax_fine",
+ "tier": "degraded",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0095",
+    "coverage": {
+     "group_number": "57088-415",
+     "member_id": "9WG6HR5YJ67",
+     "payer_id": "payer:medicare",
+     "payer_name": "Medicare"
+    },
+    "patient": {
+     "address_line": "1077 Luettgen Glen",
+     "birth_date": "2009-06-10",
+     "city": "Belmont",
+     "family_name": "Jenkins",
+     "given_name": "Dawn",
+     "phone": "(413) 555-0146",
+     "postal_code": "02478",
+     "sex": "female",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "J35.01"
+     ],
+     "reason_text": "Chronic tonsillitis, consider tonsillectomy",
+     "service": "Consult",
+     "specialty": "Otolaryngology"
+    },
+    "referrer": {
+     "fax": "(413) 555-0198",
+     "name": "Isaac Rasmussen, MD",
+     "npi": "1226916694",
+     "phone": "(508) 555-0187",
+     "practice": "Summit Community Health Center"
+    },
+    "synthea_patient_id": "a0c03c21-c7e2-54b4-175d-a01e8ba6de7b"
+   }
+  ],
+  "document_id": "doc-42-degraded-0015",
+  "expected_missing": [],
+  "layout": "two_column",
+  "pages": [
+   {
+    "case_id": "case-42-0095",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "degraded",
+  "version": "1"
+ }
+}

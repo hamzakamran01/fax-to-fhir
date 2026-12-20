@@ -1,0 +1,1713 @@
+{
+ "calls": {
+  "bb053d0032d0e7c1405afa09b69a9bd545440318a63992c2179e40e626ef9806": {
+   "format": 1,
+   "output": {
+    "group_number": null,
+    "member_id": null,
+    "patient_birth_date": "2010-05-22",
+    "patient_family_name": "Kozey",
+    "patient_given_name": "Lavette",
+    "patient_phone": "(351) 555-0122",
+    "referrer_fax": "(617) 555-0111",
+    "referrer_npi": "1333872624",
+    "referrer_phone": "(508) 555-0106"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.000404,
+    "input_tokens": 3572,
+    "latency_ms": 3167,
+    "model": "gpt-6-luna",
+    "output_tokens": 93
+   }
+  },
+  "c3e70e37bdc40c90923ab4e9d05dc65b5f6292ab26d8181dabac611875a98167": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.00041,
+    "input_tokens": 3921,
+    "latency_ms": 10888,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  },
+  "d9c74ca8a0b747a538ca223c91a5481305cafbfe52f7f4c12642d506b4d90d8d": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "member_id": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     },
+     "payer_name": {
+      "bbox": null,
+      "confidence": 0.0,
+      "page": null,
+      "raw_text": null,
+      "value": null
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.132,
+        "x1": 0.214,
+        "y0": 0.23,
+        "y1": 0.243
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Somerville",
+       "value": "Somerville"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.16,
+        "x1": 0.359,
+        "y0": 0.204,
+        "y1": 0.218
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "976 Kilback Lodge Apt 46",
+       "value": "976 Kilback Lodge Apt 46"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.694,
+        "x1": 0.743,
+        "y0": 0.23,
+        "y1": 0.243
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "02143",
+       "value": "02143"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.526,
+        "x1": 0.55,
+        "y0": 0.23,
+        "y1": 0.243
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.506,
+       "x1": 0.594,
+       "y0": 0.181,
+       "y1": 0.194
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "05/22/2010",
+      "value": "2010-05-22"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.249,
+       "x1": 0.302,
+       "y0": 0.181,
+       "y1": 0.194
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Kozey",
+      "value": "Kozey"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.193,
+       "x1": 0.247,
+       "y0": 0.181,
+       "y1": 0.194
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Lavette",
+      "value": "Lavette"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.647,
+       "x1": 0.765,
+       "y0": 0.205,
+       "y1": 0.218
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(351) 555-0122",
+      "value": "(351) 555-0122"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.765,
+       "x1": 0.819,
+       "y0": 0.181,
+       "y1": 0.194
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Female",
+      "value": "female"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.109,
+       "x1": 0.163,
+       "y0": 0.133,
+       "y1": 0.146
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Routine",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.228,
+        "x1": 0.28,
+        "y0": 0.412,
+        "y1": 0.425
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "M25.511",
+       "value": "M25.511"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.228,
+       "x1": 0.426,
+       "y0": 0.39,
+       "y1": 0.404
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Right shoulder pain after fall",
+      "value": "Right shoulder pain after fall"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.228,
+       "x1": 0.284,
+       "y0": 0.369,
+       "y1": 0.382
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Consult",
+      "value": "Consult"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.107,
+       "x1": 0.192,
+       "y0": 0.356,
+       "y1": 0.369
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Orthopedics",
+      "value": "Orthopedics"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.556,
+       "x1": 0.665,
+       "y0": 0.626,
+       "y1": 0.64
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(617) 555-0111",
+      "value": "(617) 555-0111"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.145,
+       "x1": 0.327,
+       "y0": 0.576,
+       "y1": 0.59
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Hana Castellano, PA-C",
+      "value": "Hana Castellano, PA-C"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.652,
+       "x1": 0.748,
+       "y0": 0.576,
+       "y1": 0.59
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1333872624",
+      "value": "1333872624"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.148,
+       "x1": 0.263,
+       "y0": 0.626,
+       "y1": 0.64
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(508) 555-0106",
+      "value": "(508) 555-0106"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.16,
+       "x1": 0.35,
+       "y0": 0.601,
+       "y1": 0.615
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Pioneer Valley Pediatrics",
+      "value": "Pioneer Valley Pediatrics"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001391,
+    "input_tokens": 5017,
+    "latency_ms": 12322,
+    "model": "gpt-6-luna",
+    "output_tokens": 1778
+   }
+  }
+ },
+ "document_id": "doc-42-packets_edge_cases-0035",
+ "document_sha256": "7a4eb7aa3f3297d8c28ffc5614f26755f5ffc99c0d52ac54dfabb762966c8bbe",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.079888,
+       0.049869,
+       0.153631,
+       0.058618
+      ],
+      "confidence": 0.5466,
+      "text": "12/04/2026"
+     },
+     {
+      "bbox": [
+       0.163687,
+       0.050744,
+       0.198883,
+       0.05818
+      ],
+      "confidence": 0.9644,
+      "text": "12:12"
+     },
+     {
+      "bbox": [
+       0.267039,
+       0.050306,
+       0.301117,
+       0.05818
+      ],
+      "confidence": 0.9539,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.313966,
+       0.050306,
+       0.346927,
+       0.060367
+      ],
+      "confidence": 0.9539,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.358101,
+       0.050306,
+       0.41676,
+       0.058618
+      ],
+      "confidence": 0.7621,
+      "text": "556-0111"
+     },
+     {
+      "bbox": [
+       0.426816,
+       0.050306,
+       0.477095,
+       0.058618
+      ],
+      "confidence": 0.9519,
+      "text": "Pioneer"
+     },
+     {
+      "bbox": [
+       0.487151,
+       0.050744,
+       0.530726,
+       0.060367
+      ],
+      "confidence": 0.9641,
+      "text": "Valley"
+     },
+     {
+      "bbox": [
+       0.540782,
+       0.050306,
+       0.614525,
+       0.058618
+      ],
+      "confidence": 0.9611,
+      "text": "Pediatrics"
+     },
+     {
+      "bbox": [
+       0.682123,
+       0.050744,
+       0.700559,
+       0.058618
+      ],
+      "confidence": 0.9466,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.713408,
+       0.050306,
+       0.747486,
+       0.060367
+      ],
+      "confidence": 0.8238,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.758101,
+       0.050744,
+       0.817318,
+       0.058618
+      ],
+      "confidence": 0.7099,
+      "text": "555-0200"
+     },
+     {
+      "bbox": [
+       0.884916,
+       0.050306,
+       0.921229,
+       0.058618
+      ],
+      "confidence": 0.341,
+      "text": "Pod."
+     },
+     {
+      "bbox": [
+       0.307263,
+       0.080927,
+       0.436872,
+       0.095363
+      ],
+      "confidence": 0.9567,
+      "text": "SPECIALTY"
+     },
+     {
+      "bbox": [
+       0.445251,
+       0.081365,
+       0.571508,
+       0.095801
+      ],
+      "confidence": 0.9518,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.581006,
+       0.081365,
+       0.693855,
+       0.098863
+      ],
+      "confidence": 0.9626,
+      "text": "REQUEST"
+     },
+     {
+      "bbox": [
+       0.298883,
+       0.10105,
+       0.319553,
+       0.109361
+      ],
+      "confidence": 0.9698,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.324022,
+       0.10105,
+       0.385475,
+       0.111111
+      ],
+      "confidence": 0.9558,
+      "text": "completed"
+     },
+     {
+      "bbox": [
+       0.389944,
+       0.100175,
+       0.415642,
+       0.108924
+      ],
+      "confidence": 0.9558,
+      "text": "form"
+     },
+     {
+      "bbox": [
+       0.42067,
+       0.102362,
+       0.430726,
+       0.108924
+      ],
+      "confidence": 0.8016,
+      "text": "tu"
+     },
+     {
+      "bbox": [
+       0.435754,
+       0.10105,
+       0.495531,
+       0.109361
+      ],
+      "confidence": 0.961,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.501117,
+       0.10105,
+       0.55419,
+       0.111111
+      ],
+      "confidence": 0.9609,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.559218,
+       0.100612,
+       0.591061,
+       0.108924
+      ],
+      "confidence": 0.5852,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.595531,
+       0.101925,
+       0.605028,
+       0.109361
+      ],
+      "confidence": 0.96,
+      "text": "at"
+     },
+     {
+      "bbox": [
+       0.610615,
+       0.10105,
+       0.640223,
+       0.111549
+      ],
+      "confidence": 0.9208,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.646369,
+       0.100612,
+       0.667039,
+       0.109361
+      ],
+      "confidence": 0.9511,
+      "text": "555"
+     },
+     {
+      "bbox": [
+       0.672626,
+       0.100612,
+       0.702235,
+       0.109361
+      ],
+      "confidence": 0.7908,
+      "text": "02100"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.130359,
+       0.153631,
+       0.141732
+      ],
+      "confidence": 0.9635,
+      "text": "Urgency"
+     },
+     {
+      "bbox": [
+       0.091061,
+       0.143482,
+       0.103911,
+       0.154418
+      ],
+      "confidence": 0.7482,
+      "text": "&"
+     },
+     {
+      "bbox": [
+       0.110056,
+       0.145232,
+       0.16257,
+       0.154856
+      ],
+      "confidence": 0.8795,
+      "text": "Routine"
+     },
+     {
+      "bbox": [
+       0.186592,
+       0.14392,
+       0.2,
+       0.154418
+      ],
+      "confidence": 0.8795,
+      "text": "O"
+     },
+     {
+      "bbox": [
+       0.206704,
+       0.145669,
+       0.252514,
+       0.15748
+      ],
+      "confidence": 0.9587,
+      "text": "Urgent"
+     },
+     {
+      "bbox": [
+       0.276536,
+       0.143482,
+       0.289385,
+       0.154418
+      ],
+      "confidence": 0.6164,
+      "text": "(1"
+     },
+     {
+      "bbox": [
+       0.295531,
+       0.145232,
+       0.332402,
+       0.154856
+      ],
+      "confidence": 0.8579,
+      "text": "STAT"
+     },
+     {
+      "bbox": [
+       0.363128,
+       0.146107,
+       0.398324,
+       0.156605
+      ],
+      "confidence": 0.8452,
+      "text": "(eave"
+     },
+     {
+      "bbox": [
+       0.403352,
+       0.146544,
+       0.434078,
+       0.154418
+      ],
+      "confidence": 0.8543,
+      "text": "blank"
+     },
+     {
+      "bbox": [
+       0.439106,
+       0.146544,
+       0.46648,
+       0.154418
+      ],
+      "confidence": 0.623,
+      "text": "inet"
+     },
+     {
+      "bbox": [
+       0.472626,
+       0.146544,
+       0.528492,
+       0.156168
+      ],
+      "confidence": 0.2985,
+      "text": "spectied)"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.178478,
+       0.143575,
+       0.187227
+      ],
+      "confidence": 0.9613,
+      "text": "Patient"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.196413,
+       0.136872,
+       0.206037
+      ],
+      "confidence": 0.9638,
+      "text": "Patient"
+     },
+     {
+      "bbox": [
+       0.142458,
+       0.199038,
+       0.179888,
+       0.206037
+      ],
+      "confidence": 0.7763,
+      "text": "name:"
+     },
+     {
+      "bbox": [
+       0.192179,
+       0.194226,
+       0.247486,
+       0.204724
+      ],
+      "confidence": 0.7763,
+      "text": "Lavette"
+     },
+     {
+      "bbox": [
+       0.254749,
+       0.194663,
+       0.301117,
+       0.206912
+      ],
+      "confidence": 0.9191,
+      "text": "Kozey"
+     },
+     {
+      "bbox": [
+       0.463128,
+       0.197288,
+       0.496089,
+       0.206474
+      ],
+      "confidence": 0.6693,
+      "text": "pop;"
+     },
+     {
+      "bbox": [
+       0.506704,
+       0.194226,
+       0.592737,
+       0.204724
+      ],
+      "confidence": 0.9649,
+      "text": "05/22/2010"
+     },
+     {
+      "bbox": [
+       0.725698,
+       0.197725,
+       0.752514,
+       0.206037
+      ],
+      "confidence": 0.962,
+      "text": "Sex:"
+     },
+     {
+      "bbox": [
+       0.764246,
+       0.194226,
+       0.820112,
+       0.204724
+      ],
+      "confidence": 0.9582,
+      "text": "Female"
+     },
+     {
+      "bbox": [
+       0.093855,
+       0.218285,
+       0.149162,
+       0.227472
+      ],
+      "confidence": 0.393,
+      "text": "Address:"
+     },
+     {
+      "bbox": [
+       0.159777,
+       0.215661,
+       0.188268,
+       0.226597
+      ],
+      "confidence": 0.9321,
+      "text": "976"
+     },
+     {
+      "bbox": [
+       0.194972,
+       0.215661,
+       0.249162,
+       0.226597
+      ],
+      "confidence": 0.9236,
+      "text": "Kilback"
+     },
+     {
+      "bbox": [
+       0.255866,
+       0.216098,
+       0.302235,
+       0.229221
+      ],
+      "confidence": 0.9616,
+      "text": "Lodge"
+     },
+     {
+      "bbox": [
+       0.307263,
+       0.216535,
+       0.332961,
+       0.229221
+      ],
+      "confidence": 0.9641,
+      "text": "Apt"
+     },
+     {
+      "bbox": [
+       0.337989,
+       0.216535,
+       0.356983,
+       0.226159
+      ],
+      "confidence": 0.9695,
+      "text": "46"
+     },
+     {
+      "bbox": [
+       0.593296,
+       0.218285,
+       0.636313,
+       0.227909
+      ],
+      "confidence": 0.9621,
+      "text": "Phone:"
+     },
+     {
+      "bbox": [
+       0.648045,
+       0.215661,
+       0.686592,
+       0.229659
+      ],
+      "confidence": 0.9668,
+      "text": "(351)"
+     },
+     {
+      "bbox": [
+       0.693296,
+       0.216098,
+       0.765922,
+       0.227034
+      ],
+      "confidence": 0.6885,
+      "text": "555-0122"
+     },
+     {
+      "bbox": [
+       0.078212,
+       0.221347,
+       0.080447,
+       0.26028
+      ],
+      "confidence": 0.8982,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.240595,
+       0.121229,
+       0.250656
+      ],
+      "confidence": 0.7213,
+      "text": "City;"
+     },
+     {
+      "bbox": [
+       0.132961,
+       0.23797,
+       0.212291,
+       0.248469
+      ],
+      "confidence": 0.9262,
+      "text": "Somerville"
+     },
+     {
+      "bbox": [
+       0.478212,
+       0.240595,
+       0.513966,
+       0.249781
+      ],
+      "confidence": 0.8812,
+      "text": "State:"
+     },
+     {
+      "bbox": [
+       0.52514,
+       0.23797,
+       0.550279,
+       0.248469
+      ],
+      "confidence": 0.9657,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.660335,
+       0.240595,
+       0.684358,
+       0.249344
+      ],
+      "confidence": 0.6644,
+      "text": "zip:"
+     },
+     {
+      "bbox": [
+       0.696089,
+       0.23797,
+       0.743575,
+       0.248469
+      ],
+      "confidence": 0.9626,
+      "text": "02143"
+     },
+     {
+      "bbox": [
+       0.078212,
+       0.268154,
+       0.085475,
+       0.283902
+      ],
+      "confidence": 0.612,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.275153,
+       0.164246,
+       0.283902
+      ],
+      "confidence": 0.8776,
+      "text": "insurance"
+     },
+     {
+      "bbox": [
+       0.078212,
+       0.291339,
+       0.086034,
+       0.311461
+      ],
+      "confidence": 0.4096,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.290901,
+       0.12514,
+       0.29965
+      ],
+      "confidence": 0.8342,
+      "text": "Plan;"
+     },
+     {
+      "bbox": [
+       0.365922,
+       0.290901,
+       0.37933,
+       0.29965
+      ],
+      "confidence": 0.8617,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.383799,
+       0.291776,
+       0.393855,
+       0.299213
+      ],
+      "confidence": 0.8617,
+      "text": "#:"
+     },
+     {
+      "bbox": [
+       0.634078,
+       0.291339,
+       0.675978,
+       0.301837
+      ],
+      "confidence": 0.9083,
+      "text": "Group;"
+     },
+     {
+      "bbox": [
+       0.078212,
+       0.31846,
+       0.080447,
+       0.336833
+      ],
+      "confidence": 0.8489,
+      "text": "|"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.324584,
+       0.159218,
+       0.336395
+      ],
+      "confidence": 0.9637,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.164804,
+       0.325459,
+       0.235196,
+       0.336833
+      ],
+      "confidence": 0.9638,
+      "text": "requested"
+     },
+     {
+      "bbox": [
+       0.240223,
+       0.325022,
+       0.287151,
+       0.336395
+      ],
+      "confidence": 0.9618,
+      "text": "(check"
+     },
+     {
+      "bbox": [
+       0.292179,
+       0.324584,
+       0.323464,
+       0.335958
+      ],
+      "confidence": 0.9601,
+      "text": "one)"
+     },
+     {
+      "bbox": [
+       0.090503,
+       0.33902,
+       0.101117,
+       0.348644
+      ],
+      "confidence": 0.6118,
+      "text": "O"
+     },
+     {
+      "bbox": [
+       0.107263,
+       0.33902,
+       0.178212,
+       0.350831
+      ],
+      "confidence": 0.5561,
+      "text": "Cardiology"
+     },
+     {
+      "bbox": [
+       0.361453,
+       0.339458,
+       0.371508,
+       0.348644
+      ],
+      "confidence": 0.5369,
+      "text": "0"
+     },
+     {
+      "bbox": [
+       0.378212,
+       0.339895,
+       0.46257,
+       0.351269
+      ],
+      "confidence": 0.703,
+      "text": "Derrnatology"
+     },
+     {
+      "bbox": [
+       0.632961,
+       0.339458,
+       0.644134,
+       0.349081
+      ],
+      "confidence": 0.9223,
+      "text": "U"
+     },
+     {
+      "bbox": [
+       0.649721,
+       0.339458,
+       0.744693,
+       0.351706
+      ],
+      "confidence": 0.56,
+      "text": "Endocrinology"
+     },
+     {
+      "bbox": [
+       0.090503,
+       0.354331,
+       0.101117,
+       0.363955
+      ],
+      "confidence": 0.7948,
+      "text": "O"
+     },
+     {
+      "bbox": [
+       0.107263,
+       0.354768,
+       0.221788,
+       0.366142
+      ],
+      "confidence": 0.9166,
+      "text": "Gastroenterolagy"
+     },
+     {
+      "bbox": [
+       0.361453,
+       0.354768,
+       0.372626,
+       0.364392
+      ],
+      "confidence": 0.0796,
+      "text": "O"
+     },
+     {
+      "bbox": [
+       0.378212,
+       0.355206,
+       0.45419,
+       0.366579
+      ],
+      "confidence": 0.3925,
+      "text": "Nephrolagy"
+     },
+     {
+      "bbox": [
+       0.632961,
+       0.355206,
+       0.644134,
+       0.364392
+      ],
+      "confidence": 0.7976,
+      "text": "O"
+     },
+     {
+      "bbox": [
+       0.649721,
+       0.355206,
+       0.717877,
+       0.367017
+      ],
+      "confidence": 0.958,
+      "text": "Neurology"
+     },
+     {
+      "bbox": [
+       0.090503,
+       0.370079,
+       0.101117,
+       0.379265
+      ],
+      "confidence": 0.1316,
+      "text": "&]"
+     },
+     {
+      "bbox": [
+       0.107263,
+       0.370516,
+       0.187709,
+       0.38189
+      ],
+      "confidence": 0.9342,
+      "text": "Orthopedics"
+     },
+     {
+      "bbox": [
+       0.361453,
+       0.370079,
+       0.372626,
+       0.379703
+      ],
+      "confidence": 0.7225,
+      "text": "O"
+     },
+     {
+      "bbox": [
+       0.378212,
+       0.370516,
+       0.478771,
+       0.382327
+      ],
+      "confidence": 0.9582,
+      "text": "Otolaryngology"
+     },
+     {
+      "bbox": [
+       0.632961,
+       0.370516,
+       0.644134,
+       0.38014
+      ],
+      "confidence": 0.7806,
+      "text": "D"
+     },
+     {
+      "bbox": [
+       0.649721,
+       0.370954,
+       0.735754,
+       0.382765
+      ],
+      "confidence": 0.5318,
+      "text": "Pulmonology"
+     },
+     {
+      "bbox": [
+       0.094972,
+       0.387577,
+       0.143575,
+       0.403325
+      ],
+      "confidence": 0.7379,
+      "text": "Service:"
+     },
+     {
+      "bbox": [
+       0.22905,
+       0.388451,
+       0.287151,
+       0.398513
+      ],
+      "confidence": 0.9649,
+      "text": "Consult"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.412948,
+       0.141341,
+       0.421697
+      ],
+      "confidence": 0.9248,
+      "text": "Reason"
+     },
+     {
+      "bbox": [
+       0.146369,
+       0.412948,
+       0.149721,
+       0.42126
+      ],
+      "confidence": 0.9283,
+      "text": "/"
+     },
+     {
+      "bbox": [
+       0.15419,
+       0.412511,
+       0.217877,
+       0.423447
+      ],
+      "confidence": 0.9616,
+      "text": "diagnosis:"
+     },
+     {
+      "bbox": [
+       0.224022,
+       0.409886,
+       0.268715,
+       0.426072
+      ],
+      "confidence": 0.9676,
+      "text": "Right"
+     },
+     {
+      "bbox": [
+       0.274302,
+       0.409886,
+       0.340223,
+       0.426072
+      ],
+      "confidence": 0.9673,
+      "text": "shoulder"
+     },
+     {
+      "bbox": [
+       0.346369,
+       0.410324,
+       0.377654,
+       0.42301
+      ],
+      "confidence": 0.9636,
+      "text": "pain"
+     },
+     {
+      "bbox": [
+       0.383799,
+       0.409886,
+       0.417318,
+       0.420822
+      ],
+      "confidence": 0.9515,
+      "text": "after"
+     },
+     {
+      "bbox": [
+       0.423464,
+       0.409886,
+       0.444693,
+       0.420385
+      ],
+      "confidence": 0.8486,
+      "text": "fall"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.434383,
+       0.138547,
+       0.44357
+      ],
+      "confidence": 0.7069,
+      "text": "ICD-10"
+     },
+     {
+      "bbox": [
+       0.143017,
+       0.433946,
+       0.193296,
+       0.445319
+      ],
+      "confidence": 0.9512,
+      "text": "code(s):"
+     },
+     {
+      "bbox": [
+       0.229609,
+       0.431759,
+       0.294413,
+       0.442257
+      ],
+      "confidence": 0.7532,
+      "text": "M25.511"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.468504,
+       0.159777,
+       0.480315
+      ],
+      "confidence": 0.9582,
+      "text": "Referring"
+     },
+     {
+      "bbox": [
+       0.165363,
+       0.468941,
+       0.224581,
+       0.479878
+      ],
+      "confidence": 0.9601,
+      "text": "provider"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.487752,
+       0.134637,
+       0.4965
+      ],
+      "confidence": 0.94,
+      "text": "Name:"
+     },
+     {
+      "bbox": [
+       0.14581,
+       0.485564,
+       0.187151,
+       0.495626
+      ],
+      "confidence": 0.9567,
+      "text": "Hana"
+     },
+     {
+      "bbox": [
+       0.192179,
+       0.484689,
+       0.277654,
+       0.496063
+      ],
+      "confidence": 0.9262,
+      "text": "Castellano,"
+     },
+     {
+      "bbox": [
+       0.284916,
+       0.485127,
+       0.323464,
+       0.495626
+      ],
+      "confidence": 0.9171,
+      "text": "PA-C"
+     },
+     {
+      "bbox": [
+       0.614525,
+       0.488189,
+       0.640223,
+       0.496938
+      ],
+      "confidence": 0.2347,
+      "text": "NPt;"
+     },
+     {
+      "bbox": [
+       0.652514,
+       0.485127,
+       0.746927,
+       0.496063
+      ],
+      "confidence": 0.8967,
+      "text": "1333872624"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.509186,
+       0.148045,
+       0.518373
+      ],
+      "confidence": 0.934,
+      "text": "Practice:"
+     },
+     {
+      "bbox": [
+       0.159777,
+       0.506999,
+       0.218436,
+       0.523185
+      ],
+      "confidence": 0.9621,
+      "text": "Pioneer"
+     },
+     {
+      "bbox": [
+       0.223464,
+       0.506562,
+       0.269274,
+       0.523185
+      ],
+      "confidence": 0.9621,
+      "text": "Valley"
+     },
+     {
+      "bbox": [
+       0.275419,
+       0.506562,
+       0.350279,
+       0.523185
+      ],
+      "confidence": 0.177,
+      "text": "Pediatrics"
+     },
+     {
+      "bbox": [
+       0.429609,
+       0.521872,
+       0.43352,
+       0.523185
+      ],
+      "confidence": 0.0,
+      "text": ":"
+     },
+     {
+      "bbox": [
+       0.477654,
+       0.521872,
+       0.482123,
+       0.523185
+      ],
+      "confidence": 0.0,
+      "text": "_"
+     },
+     {
+      "bbox": [
+       0.52067,
+       0.52231,
+       0.527374,
+       0.523185
+      ],
+      "confidence": 0.2607,
+      "text": "_"
+     },
+     {
+      "bbox": [
+       0.570391,
+       0.521872,
+       0.575978,
+       0.523185
+      ],
+      "confidence": 0.0,
+      "text": "-"
+     },
+     {
+      "bbox": [
+       0.661453,
+       0.52231,
+       0.663687,
+       0.523185
+      ],
+      "confidence": 0.4125,
+      "text": ";"
+     },
+     {
+      "bbox": [
+       0.094413,
+       0.531059,
+       0.13743,
+       0.540245
+      ],
+      "confidence": 0.9638,
+      "text": "Phone:"
+     },
+     {
+      "bbox": [
+       0.149721,
+       0.528434,
+       0.188268,
+       0.541557
+      ],
+      "confidence": 0.9666,
+      "text": "(508)"
+     },
+     {
+      "bbox": [
+       0.194972,
+       0.528434,
+       0.26648,
+       0.539808
+      ],
+      "confidence": 0.963,
+      "text": "555-0106"
+     },
+     {
+      "bbox": [
+       0.517877,
+       0.532371,
+       0.543575,
+       0.540682
+      ],
+      "confidence": 0.7454,
+      "text": "Fax."
+     },
+     {
+      "bbox": [
+       0.555307,
+       0.528871,
+       0.593855,
+       0.541995
+      ],
+      "confidence": 0.9674,
+      "text": "(617)"
+     },
+     {
+      "bbox": [
+       0.600559,
+       0.528434,
+       0.669832,
+       0.539808
+      ],
+      "confidence": 0.9603,
+      "text": "555-0111"
+     },
+     {
+      "bbox": [
+       0.078771,
+       0.564304,
+       0.137989,
+       0.574366
+      ],
+      "confidence": 0.1088,
+      "text": "Signature:"
+     },
+     {
+      "bbox": [
+       0.367598,
+       0.564304,
+       0.397765,
+       0.572616
+      ],
+      "confidence": 0.9228,
+      "text": "Date;"
+     },
+     {
+      "bbox": [
+       0.405028,
+       0.563867,
+       0.470391,
+       0.572616
+      ],
+      "confidence": 0.9503,
+      "text": "12/01/2026"
+     }
+    ]
+   },
+   "ocr_ms": 1873.043,
+   "page_no": 1,
+   "prepare_ms": 5403.027
+  }
+ ],
+ "profile": "fax_standard",
+ "tier": "packets_edge_cases",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0343",
+    "coverage": {
+     "group_number": null,
+     "member_id": null,
+     "payer_id": null,
+     "payer_name": null
+    },
+    "patient": {
+     "address_line": "976 Kilback Lodge Apt 46",
+     "birth_date": "2010-05-22",
+     "city": "Somerville",
+     "family_name": "Kozey",
+     "given_name": "Lavette",
+     "phone": "(351) 555-0122",
+     "postal_code": "02143",
+     "sex": "female",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "M25.511"
+     ],
+     "reason_text": "Right shoulder pain after fall",
+     "service": "Consult",
+     "specialty": "Orthopedics"
+    },
+    "referrer": {
+     "fax": "(617) 555-0111",
+     "name": "Hana Castellano, PA-C",
+     "npi": "1333872624",
+     "phone": "(508) 555-0106",
+     "practice": "Pioneer Valley Pediatrics"
+    },
+    "synthea_patient_id": "d20bc0bc-3051-ae6f-f391-ceec7ec0370f"
+   }
+  ],
+  "document_id": "doc-42-packets_edge_cases-0035",
+  "expected_missing": [
+   "coverage.member_id"
+  ],
+  "layout": "edge:missing_insurance",
+  "pages": [
+   {
+    "case_id": "case-42-0343",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "packets_edge_cases",
+  "version": "1"
+ }
+}

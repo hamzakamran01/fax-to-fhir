@@ -15,6 +15,7 @@ function field(path: string, page: number | null, highlight = false): ReviewFiel
     critical: false,
     highlight,
     reason: null,
+    second_reading: null,
     check: null,
   };
 }

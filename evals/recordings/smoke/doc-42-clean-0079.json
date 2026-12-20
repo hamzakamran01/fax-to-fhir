@@ -1,0 +1,1616 @@
+{
+ "calls": {
+  "2d20addcae6f79280f715d2a6c18cdb073fc2074a61e7881c9b0338a967a436c": {
+   "format": 1,
+   "output": {
+    "coverage": {
+     "group_number": {
+      "bbox": {
+       "x0": 0.707,
+       "x1": 0.772,
+       "y0": 0.287,
+       "y1": 0.3
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "70150-763",
+      "value": "70150-763"
+     },
+     "member_id": {
+      "bbox": {
+       "x0": 0.354,
+       "x1": 0.444,
+       "y0": 0.287,
+       "y1": 0.3
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "547887287431",
+      "value": "547887287431"
+     },
+     "payer_name": {
+      "bbox": {
+       "x0": 0.126,
+       "x1": 0.183,
+       "y0": 0.287,
+       "y1": 0.3
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Medicaid",
+      "value": "Medicaid"
+     }
+    },
+    "patient": {
+     "address": {
+      "city": {
+       "bbox": {
+        "x0": 0.12,
+        "x1": 0.164,
+        "y0": 0.234,
+        "y1": 0.247
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "Boston",
+       "value": "Boston"
+      },
+      "line": {
+       "bbox": {
+        "x0": 0.149,
+        "x1": 0.263,
+        "y0": 0.211,
+        "y1": 0.226
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "773 Waelchi Knoll",
+       "value": "773 Waelchi Knoll"
+      },
+      "postal_code": {
+       "bbox": {
+        "x0": 0.661,
+        "x1": 0.704,
+        "y0": 0.234,
+        "y1": 0.247
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "02122",
+       "value": "02122"
+      },
+      "state": {
+       "bbox": {
+        "x0": 0.462,
+        "x1": 0.487,
+        "y0": 0.234,
+        "y1": 0.247
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "MA",
+       "value": "MA"
+      }
+     },
+     "birth_date": {
+      "bbox": {
+       "x0": 0.499,
+       "x1": 0.587,
+       "y0": 0.189,
+       "y1": 0.203
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "2006-04-03",
+      "value": "2006-04-03"
+     },
+     "family_name": {
+      "bbox": {
+       "x0": 0.181,
+       "x1": 0.231,
+       "y0": 0.189,
+       "y1": 0.203
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Rohan",
+      "value": "Rohan"
+     },
+     "given_name": {
+      "bbox": {
+       "x0": 0.234,
+       "x1": 0.296,
+       "y0": 0.189,
+       "y1": 0.203
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Lynell",
+      "value": "Lynell"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.592,
+       "x1": 0.705,
+       "y0": 0.211,
+       "y1": 0.226
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(413) 555-0191",
+      "value": "(413) 555-0191"
+     },
+     "sex": {
+      "bbox": {
+       "x0": 0.771,
+       "x1": 0.826,
+       "y0": 0.189,
+       "y1": 0.203
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Female",
+      "value": "female"
+     }
+    },
+    "referral": {
+     "priority": {
+      "bbox": {
+       "x0": 0.096,
+       "x1": 0.151,
+       "y0": 0.137,
+       "y1": 0.15
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Routine",
+      "value": "routine"
+     },
+     "reason_icd10": [
+      {
+       "bbox": {
+        "x0": 0.22,
+        "x1": 0.27,
+        "y0": 0.434,
+        "y1": 0.448
+       },
+       "confidence": 0.99,
+       "page": 1,
+       "raw_text": "G47.33",
+       "value": "G47.33"
+      }
+     ],
+     "reason_text": {
+      "bbox": {
+       "x0": 0.22,
+       "x1": 0.568,
+       "y0": 0.411,
+       "y1": 0.425
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Snoring and daytime sleepiness, suspected sleep apnea",
+      "value": "Snoring and daytime sleepiness, suspected sleep apnea"
+     },
+     "service": {
+      "bbox": {
+       "x0": 0.22,
+       "x1": 0.293,
+       "y0": 0.387,
+       "y1": 0.401
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Sleep study",
+      "value": "Sleep study"
+     },
+     "specialty": {
+      "bbox": {
+       "x0": 0.656,
+       "x1": 0.738,
+       "y0": 0.369,
+       "y1": 0.382
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Pulmonology",
+      "value": "Pulmonology"
+     }
+    },
+    "referrer": {
+     "fax": {
+      "bbox": {
+       "x0": 0.553,
+       "x1": 0.66,
+       "y0": 0.541,
+       "y1": 0.555
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(339) 555-0192",
+      "value": "(339) 555-0192"
+     },
+     "name": {
+      "bbox": {
+       "x0": 0.133,
+       "x1": 0.273,
+       "y0": 0.49,
+       "y1": 0.504
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "Nadia Petrov, MD",
+      "value": "Nadia Petrov, MD"
+     },
+     "npi": {
+      "bbox": {
+       "x0": 0.61,
+       "x1": 0.681,
+       "y0": 0.49,
+       "y1": 0.504
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "1466889379",
+      "value": "1466889379"
+     },
+     "phone": {
+      "bbox": {
+       "x0": 0.137,
+       "x1": 0.242,
+       "y0": 0.541,
+       "y1": 0.555
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "(339) 555-0143",
+      "value": "(339) 555-0143"
+     },
+     "practice": {
+      "bbox": {
+       "x0": 0.148,
+       "x1": 0.429,
+       "y0": 0.512,
+       "y1": 0.526
+      },
+      "confidence": 0.99,
+      "page": 1,
+      "raw_text": "North Shore Internal Medicine Associates",
+      "value": "North Shore Internal Medicine Associates"
+     }
+    }
+   },
+   "prompt": "extract_referral/v1",
+   "provider": "openai",
+   "schema": "ReferralDraft:bb08703986415d29",
+   "usage": {
+    "cost_usd": 0.001461,
+    "input_tokens": 4948,
+    "latency_ms": 20579,
+    "model": "gpt-6-luna",
+    "output_tokens": 1933
+   }
+  },
+  "a1b174067568a8e353d4e84e6d2336245d93527bf7fd9a00e615724c658dafe9": {
+   "format": 1,
+   "output": {
+    "group_number": "70150-763",
+    "member_id": "547887287431",
+    "patient_birth_date": "2006-04-03",
+    "patient_family_name": "Rohan",
+    "patient_given_name": "Lynell",
+    "patient_phone": "(413) 555-0191",
+    "referrer_fax": "(339) 555-0192",
+    "referrer_npi": "1466889379",
+    "referrer_phone": "(339) 555-0143"
+   },
+   "prompt": "verify_identifiers/v1",
+   "provider": "openai",
+   "schema": "IdentifierRead:35349e53f423f786",
+   "usage": {
+    "cost_usd": 0.0004,
+    "input_tokens": 3505,
+    "latency_ms": 29407,
+    "model": "gpt-6-luna",
+    "output_tokens": 99
+   }
+  },
+  "cd7a8b8577e237a2e40b3ed7cc167e05ecfcdeb80d1bd107c60b3dfa4097f210": {
+   "format": 1,
+   "output": {
+    "pages": [
+     {
+      "confidence": 0.99,
+      "doc_type": "referral_form",
+      "page": 1,
+      "starts_new_document": true
+     }
+    ]
+   },
+   "prompt": "classify_page/v1",
+   "provider": "openai",
+   "schema": "PacketClassification:3a05809f9f1a33f2",
+   "usage": {
+    "cost_usd": 0.000403,
+    "input_tokens": 3852,
+    "latency_ms": 1568,
+    "model": "gpt-6-luna",
+    "output_tokens": 35
+   }
+  }
+ },
+ "document_id": "doc-42-clean-0079",
+ "document_sha256": "35852945d660abe8345b23dd9f6138df8fd857787dde2c88c0041c54cb2c14d2",
+ "format": "1",
+ "pages": [
+  {
+   "needs_refax": false,
+   "ocr": {
+    "engine": "tesseract",
+    "engine_version": "5.5.0",
+    "schema": 1,
+    "words": [
+     {
+      "bbox": [
+       0.065882,
+       0.042273,
+       0.142353,
+       0.049545
+      ],
+      "confidence": 0.9652,
+      "text": "12/01/2026"
+     },
+     {
+      "bbox": [
+       0.152353,
+       0.042727,
+       0.189412,
+       0.049545
+      ],
+      "confidence": 0.9675,
+      "text": "12:26"
+     },
+     {
+      "bbox": [
+       0.22,
+       0.042727,
+       0.255294,
+       0.049545
+      ],
+      "confidence": 0.9658,
+      "text": "FROM:"
+     },
+     {
+      "bbox": [
+       0.268235,
+       0.042273,
+       0.303529,
+       0.051818
+      ],
+      "confidence": 0.9668,
+      "text": "(339)"
+     },
+     {
+      "bbox": [
+       0.314118,
+       0.042727,
+       0.375294,
+       0.049545
+      ],
+      "confidence": 0.9603,
+      "text": "555-0192"
+     },
+     {
+      "bbox": [
+       0.384706,
+       0.042273,
+       0.421765,
+       0.049545
+      ],
+      "confidence": 0.9616,
+      "text": "North"
+     },
+     {
+      "bbox": [
+       0.431176,
+       0.042273,
+       0.469412,
+       0.049545
+      ],
+      "confidence": 0.9616,
+      "text": "Shore"
+     },
+     {
+      "bbox": [
+       0.478824,
+       0.042273,
+       0.54,
+       0.049545
+      ],
+      "confidence": 0.9628,
+      "text": "Internal"
+     },
+     {
+      "bbox": [
+       0.548824,
+       0.042273,
+       0.610588,
+       0.049545
+      ],
+      "confidence": 0.9648,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.618824,
+       0.042273,
+       0.696471,
+       0.049545
+      ],
+      "confidence": 0.9648,
+      "text": "Associates"
+     },
+     {
+      "bbox": [
+       0.726471,
+       0.042727,
+       0.746471,
+       0.049545
+      ],
+      "confidence": 0.9556,
+      "text": "TO:"
+     },
+     {
+      "bbox": [
+       0.76,
+       0.042273,
+       0.794706,
+       0.051818
+      ],
+      "confidence": 0.9652,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.805882,
+       0.042727,
+       0.866471,
+       0.049545
+      ],
+      "confidence": 0.9667,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.897059,
+       0.042273,
+       0.934706,
+       0.049545
+      ],
+      "confidence": 0.4754,
+      "text": "P.a/1"
+     },
+     {
+      "bbox": [
+       0.300588,
+       0.074091,
+       0.434706,
+       0.087273
+      ],
+      "confidence": 0.9639,
+      "text": "SPECIALTY"
+     },
+     {
+      "bbox": [
+       0.443529,
+       0.074091,
+       0.574118,
+       0.087273
+      ],
+      "confidence": 0.9609,
+      "text": "REFERRAL"
+     },
+     {
+      "bbox": [
+       0.583529,
+       0.074091,
+       0.7,
+       0.090909
+      ],
+      "confidence": 0.9613,
+      "text": "REQUEST"
+     },
+     {
+      "bbox": [
+       0.292353,
+       0.094091,
+       0.313529,
+       0.101364
+      ],
+      "confidence": 0.9663,
+      "text": "Fax"
+     },
+     {
+      "bbox": [
+       0.318235,
+       0.093636,
+       0.381176,
+       0.103636
+      ],
+      "confidence": 0.9629,
+      "text": "completed"
+     },
+     {
+      "bbox": [
+       0.385294,
+       0.093636,
+       0.412353,
+       0.101364
+      ],
+      "confidence": 0.9629,
+      "text": "form"
+     },
+     {
+      "bbox": [
+       0.417059,
+       0.094545,
+       0.428235,
+       0.101364
+      ],
+      "confidence": 0.9654,
+      "text": "to"
+     },
+     {
+      "bbox": [
+       0.434118,
+       0.093636,
+       0.495294,
+       0.101364
+      ],
+      "confidence": 0.9654,
+      "text": "Riverbend"
+     },
+     {
+      "bbox": [
+       0.500588,
+       0.093636,
+       0.555882,
+       0.103636
+      ],
+      "confidence": 0.9684,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.561176,
+       0.093636,
+       0.593529,
+       0.101364
+      ],
+      "confidence": 0.967,
+      "text": "Clinic"
+     },
+     {
+      "bbox": [
+       0.598235,
+       0.094545,
+       0.608824,
+       0.101364
+      ],
+      "confidence": 0.967,
+      "text": "at"
+     },
+     {
+      "bbox": [
+       0.614118,
+       0.093636,
+       0.644706,
+       0.103636
+      ],
+      "confidence": 0.9589,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.650588,
+       0.093636,
+       0.708235,
+       0.101364
+      ],
+      "confidence": 0.9589,
+      "text": "555-0100"
+     },
+     {
+      "bbox": [
+       0.081176,
+       0.388636,
+       0.132353,
+       0.404545
+      ],
+      "confidence": 0.9628,
+      "text": "Service:"
+     },
+     {
+      "bbox": [
+       0.220588,
+       0.389545,
+       0.264706,
+       0.402273
+      ],
+      "confidence": 0.9638,
+      "text": "Sleep"
+     },
+     {
+      "bbox": [
+       0.271176,
+       0.389545,
+       0.313529,
+       0.402273
+      ],
+      "confidence": 0.9631,
+      "text": "study"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.124091,
+       0.142353,
+       0.135
+      ],
+      "confidence": 0.9676,
+      "text": "Urgency"
+     },
+     {
+      "bbox": [
+       0.079412,
+       0.139545,
+       0.088235,
+       0.145909
+      ],
+      "confidence": 0.6386,
+      "text": "x]"
+     },
+     {
+      "bbox": [
+       0.097647,
+       0.138636,
+       0.151765,
+       0.147727
+      ],
+      "confidence": 0.9647,
+      "text": "Routine"
+     },
+     {
+      "bbox": [
+       0.197059,
+       0.136818,
+       0.244706,
+       0.152273
+      ],
+      "confidence": 0.967,
+      "text": "Urgent"
+     },
+     {
+      "bbox": [
+       0.289412,
+       0.139091,
+       0.327059,
+       0.147727
+      ],
+      "confidence": 0.9663,
+      "text": "STAT"
+     },
+     {
+      "bbox": [
+       0.358824,
+       0.14,
+       0.394706,
+       0.15
+      ],
+      "confidence": 0.9348,
+      "text": "(leave"
+     },
+     {
+      "bbox": [
+       0.400588,
+       0.14,
+       0.431765,
+       0.147727
+      ],
+      "confidence": 0.9661,
+      "text": "blank"
+     },
+     {
+      "bbox": [
+       0.437647,
+       0.14,
+       0.443529,
+       0.147727
+      ],
+      "confidence": 0.9667,
+      "text": "if"
+     },
+     {
+      "bbox": [
+       0.448235,
+       0.140909,
+       0.465882,
+       0.147727
+      ],
+      "confidence": 0.9667,
+      "text": "not"
+     },
+     {
+      "bbox": [
+       0.471176,
+       0.14,
+       0.528824,
+       0.15
+      ],
+      "confidence": 0.9628,
+      "text": "specified)"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.172273,
+       0.132353,
+       0.180909
+      ],
+      "confidence": 0.9643,
+      "text": "Patient"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.191818,
+       0.125882,
+       0.2
+      ],
+      "confidence": 0.9656,
+      "text": "Patient"
+     },
+     {
+      "bbox": [
+       0.131176,
+       0.194091,
+       0.17,
+       0.2
+      ],
+      "confidence": 0.9602,
+      "text": "name:"
+     },
+     {
+      "bbox": [
+       0.182353,
+       0.186818,
+       0.237647,
+       0.202273
+      ],
+      "confidence": 0.9693,
+      "text": "Rohan,"
+     },
+     {
+      "bbox": [
+       0.245294,
+       0.186818,
+       0.289412,
+       0.203182
+      ],
+      "confidence": 0.92,
+      "text": "Lynell"
+     },
+     {
+      "bbox": [
+       0.454118,
+       0.192273,
+       0.487647,
+       0.2
+      ],
+      "confidence": 0.6343,
+      "text": "bos:"
+     },
+     {
+      "bbox": [
+       0.499412,
+       0.189091,
+       0.59,
+       0.198636
+      ],
+      "confidence": 0.9633,
+      "text": "2006-04-03"
+     },
+     {
+      "bbox": [
+       0.731176,
+       0.192273,
+       0.758824,
+       0.2
+      ],
+      "confidence": 0.9645,
+      "text": "Sex:"
+     },
+     {
+      "bbox": [
+       0.771176,
+       0.188636,
+       0.829412,
+       0.198636
+      ],
+      "confidence": 0.9665,
+      "text": "Female"
+     },
+     {
+      "bbox": [
+       0.080588,
+       0.213636,
+       0.137647,
+       0.221818
+      ],
+      "confidence": 0.955,
+      "text": "Address:"
+     },
+     {
+      "bbox": [
+       0.149412,
+       0.211364,
+       0.177647,
+       0.220909
+      ],
+      "confidence": 0.9327,
+      "text": "773"
+     },
+     {
+      "bbox": [
+       0.182941,
+       0.210909,
+       0.245294,
+       0.220909
+      ],
+      "confidence": 0.9282,
+      "text": "Waelchi"
+     },
+     {
+      "bbox": [
+       0.252941,
+       0.210909,
+       0.290588,
+       0.220909
+      ],
+      "confidence": 0.9424,
+      "text": "Knoll"
+     },
+     {
+      "bbox": [
+       0.537647,
+       0.213636,
+       0.581765,
+       0.221818
+      ],
+      "confidence": 0.9682,
+      "text": "Phone:"
+     },
+     {
+      "bbox": [
+       0.594118,
+       0.210909,
+       0.633529,
+       0.223636
+      ],
+      "confidence": 0.9617,
+      "text": "(413)"
+     },
+     {
+      "bbox": [
+       0.64,
+       0.211364,
+       0.715294,
+       0.220909
+      ],
+      "confidence": 0.9635,
+      "text": "555-0191"
+     },
+     {
+      "bbox": [
+       0.081176,
+       0.235909,
+       0.108824,
+       0.246364
+      ],
+      "confidence": 0.6867,
+      "text": "City:"
+     },
+     {
+      "bbox": [
+       0.121176,
+       0.233636,
+       0.174706,
+       0.243182
+      ],
+      "confidence": 0.9684,
+      "text": "Boston"
+     },
+     {
+      "bbox": [
+       0.414118,
+       0.236364,
+       0.450588,
+       0.244091
+      ],
+      "confidence": 0.9115,
+      "text": "State:"
+     },
+     {
+      "bbox": [
+       0.462941,
+       0.233636,
+       0.488235,
+       0.243182
+      ],
+      "confidence": 0.9696,
+      "text": "MA"
+     },
+     {
+      "bbox": [
+       0.626471,
+       0.236364,
+       0.651176,
+       0.244091
+      ],
+      "confidence": 0.6711,
+      "text": "zip:"
+     },
+     {
+      "bbox": [
+       0.662941,
+       0.233636,
+       0.711765,
+       0.243182
+      ],
+      "confidence": 0.9669,
+      "text": "02122"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.271364,
+       0.153529,
+       0.279545
+      ],
+      "confidence": 0.9636,
+      "text": "Insurance"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.290455,
+       0.112941,
+       0.298636
+      ],
+      "confidence": 0.966,
+      "text": "Plan:"
+     },
+     {
+      "bbox": [
+       0.125294,
+       0.287727,
+       0.194706,
+       0.297727
+      ],
+      "confidence": 0.9668,
+      "text": "Medicaid"
+     },
+     {
+      "bbox": [
+       0.314118,
+       0.290909,
+       0.342353,
+       0.298636
+      ],
+      "confidence": 0.6776,
+      "text": "ID"
+     },
+     {
+      "bbox": [
+       0.333529,
+       0.286364,
+       0.348235,
+       0.303182
+      ],
+      "confidence": 0.476,
+      "text": "#:"
+     },
+     {
+      "bbox": [
+       0.354118,
+       0.288182,
+       0.472941,
+       0.297727
+      ],
+      "confidence": 0.966,
+      "text": "547887287431"
+     },
+     {
+      "bbox": [
+       0.654118,
+       0.290909,
+       0.697059,
+       0.300909
+      ],
+      "confidence": 0.5406,
+      "text": "Group:"
+     },
+     {
+      "bbox": [
+       0.709412,
+       0.288182,
+       0.793529,
+       0.297727
+      ],
+      "confidence": 0.5406,
+      "text": "70150-763"
+     },
+     {
+      "bbox": [
+       0.081176,
+       0.325455,
+       0.148235,
+       0.336818
+      ],
+      "confidence": 0.9619,
+      "text": "Specialty"
+     },
+     {
+      "bbox": [
+       0.154118,
+       0.325455,
+       0.225882,
+       0.336818
+      ],
+      "confidence": 0.9662,
+      "text": "requested"
+     },
+     {
+      "bbox": [
+       0.231765,
+       0.325455,
+       0.28,
+       0.336818
+      ],
+      "confidence": 0.9659,
+      "text": "(check"
+     },
+     {
+      "bbox": [
+       0.285882,
+       0.325455,
+       0.317059,
+       0.336818
+      ],
+      "confidence": 0.9659,
+      "text": "one)"
+     },
+     {
+      "bbox": [
+       0.094118,
+       0.338182,
+       0.168235,
+       0.352727
+      ],
+      "confidence": 0.9673,
+      "text": "Cardiology"
+     },
+     {
+      "bbox": [
+       0.374706,
+       0.338182,
+       0.461765,
+       0.352727
+      ],
+      "confidence": 0.9686,
+      "text": "Dermatology"
+     },
+     {
+      "bbox": [
+       0.654706,
+       0.34,
+       0.752353,
+       0.350909
+      ],
+      "confidence": 0.965,
+      "text": "Endocrinology"
+     },
+     {
+      "bbox": [
+       0.094118,
+       0.354091,
+       0.212941,
+       0.368636
+      ],
+      "confidence": 0.9619,
+      "text": "Gastroenterology"
+     },
+     {
+      "bbox": [
+       0.374706,
+       0.354091,
+       0.452941,
+       0.369091
+      ],
+      "confidence": 0.9673,
+      "text": "Nephrology"
+     },
+     {
+      "bbox": [
+       0.654706,
+       0.355909,
+       0.724706,
+       0.366818
+      ],
+      "confidence": 0.959,
+      "text": "Neurology"
+     },
+     {
+      "bbox": [
+       0.094118,
+       0.371818,
+       0.177059,
+       0.383182
+      ],
+      "confidence": 0.9605,
+      "text": "Orthopedics"
+     },
+     {
+      "bbox": [
+       0.374118,
+       0.371818,
+       0.478235,
+       0.382727
+      ],
+      "confidence": 0.9648,
+      "text": "Otolaryngology"
+     },
+     {
+      "bbox": [
+       0.639412,
+       0.373182,
+       0.646471,
+       0.379091
+      ],
+      "confidence": 0.5071,
+      "text": "Xx]"
+     },
+     {
+      "bbox": [
+       0.654706,
+       0.371818,
+       0.743529,
+       0.382727
+      ],
+      "confidence": 0.9645,
+      "text": "Pulmonology"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.415,
+       0.129412,
+       0.422727
+      ],
+      "confidence": 0.8266,
+      "text": "Reason"
+     },
+     {
+      "bbox": [
+       0.134706,
+       0.414545,
+       0.138824,
+       0.422727
+      ],
+      "confidence": 0.7262,
+      "text": "/"
+     },
+     {
+      "bbox": [
+       0.143529,
+       0.414545,
+       0.208824,
+       0.425
+      ],
+      "confidence": 0.7262,
+      "text": "diagnosis:"
+     },
+     {
+      "bbox": [
+       0.220588,
+       0.411818,
+       0.280588,
+       0.424545
+      ],
+      "confidence": 0.9676,
+      "text": "Snoring"
+     },
+     {
+      "bbox": [
+       0.287059,
+       0.411818,
+       0.315294,
+       0.421818
+      ],
+      "confidence": 0.9643,
+      "text": "and"
+     },
+     {
+      "bbox": [
+       0.322353,
+       0.411818,
+       0.384118,
+       0.424545
+      ],
+      "confidence": 0.9634,
+      "text": "daytime"
+     },
+     {
+      "bbox": [
+       0.39,
+       0.411818,
+       0.477647,
+       0.424545
+      ],
+      "confidence": 0.9628,
+      "text": "sleepiness,"
+     },
+     {
+      "bbox": [
+       0.484706,
+       0.411818,
+       0.565294,
+       0.424545
+      ],
+      "confidence": 0.9636,
+      "text": "suspected"
+     },
+     {
+      "bbox": [
+       0.571765,
+       0.411818,
+       0.613529,
+       0.424545
+      ],
+      "confidence": 0.9644,
+      "text": "sleep"
+     },
+     {
+      "bbox": [
+       0.62,
+       0.414545,
+       0.669412,
+       0.424545
+      ],
+      "confidence": 0.9644,
+      "text": "apnea"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.437273,
+       0.126471,
+       0.445
+      ],
+      "confidence": 0.9122,
+      "text": "ICD-10"
+     },
+     {
+      "bbox": [
+       0.131765,
+       0.436818,
+       0.183529,
+       0.447273
+      ],
+      "confidence": 0.969,
+      "text": "code(s):"
+     },
+     {
+      "bbox": [
+       0.22,
+       0.434545,
+       0.278235,
+       0.444091
+      ],
+      "confidence": 0.8386,
+      "text": "G47.33"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.471818,
+       0.148235,
+       0.483182
+      ],
+      "confidence": 0.9644,
+      "text": "Referring"
+     },
+     {
+      "bbox": [
+       0.155294,
+       0.471818,
+       0.215882,
+       0.483182
+      ],
+      "confidence": 0.9684,
+      "text": "provider"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.491818,
+       0.122941,
+       0.499545
+      ],
+      "confidence": 0.9608,
+      "text": "Name:"
+     },
+     {
+      "bbox": [
+       0.134706,
+       0.488182,
+       0.180588,
+       0.498182
+      ],
+      "confidence": 0.9634,
+      "text": "Nadia"
+     },
+     {
+      "bbox": [
+       0.187059,
+       0.488636,
+       0.24,
+       0.5
+      ],
+      "confidence": 0.9658,
+      "text": "Petrov,"
+     },
+     {
+      "bbox": [
+       0.247647,
+       0.488636,
+       0.273529,
+       0.498182
+      ],
+      "confidence": 0.9693,
+      "text": "MD"
+     },
+     {
+      "bbox": [
+       0.572353,
+       0.491818,
+       0.598824,
+       0.499545
+      ],
+      "confidence": 0.8927,
+      "text": "NPI:"
+     },
+     {
+      "bbox": [
+       0.610588,
+       0.488636,
+       0.708824,
+       0.498182
+      ],
+      "confidence": 0.9401,
+      "text": "1466889379"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.513182,
+       0.136471,
+       0.521364
+      ],
+      "confidence": 0.9611,
+      "text": "Practice:"
+     },
+     {
+      "bbox": [
+       0.148824,
+       0.510455,
+       0.190588,
+       0.520455
+      ],
+      "confidence": 0.9611,
+      "text": "North"
+     },
+     {
+      "bbox": [
+       0.197647,
+       0.510455,
+       0.244118,
+       0.520455
+      ],
+      "confidence": 0.9627,
+      "text": "Shore"
+     },
+     {
+      "bbox": [
+       0.251176,
+       0.510455,
+       0.308235,
+       0.520455
+      ],
+      "confidence": 0.9642,
+      "text": "Internal"
+     },
+     {
+      "bbox": [
+       0.315882,
+       0.510455,
+       0.385882,
+       0.520455
+      ],
+      "confidence": 0.9667,
+      "text": "Medicine"
+     },
+     {
+      "bbox": [
+       0.390588,
+       0.510455,
+       0.476471,
+       0.520455
+      ],
+      "confidence": 0.9614,
+      "text": "Associates"
+     },
+     {
+      "bbox": [
+       0.081765,
+       0.535455,
+       0.125882,
+       0.543636
+      ],
+      "confidence": 0.9579,
+      "text": "Phone:"
+     },
+     {
+      "bbox": [
+       0.138235,
+       0.532727,
+       0.177647,
+       0.545455
+      ],
+      "confidence": 0.963,
+      "text": "(339)"
+     },
+     {
+      "bbox": [
+       0.184706,
+       0.533182,
+       0.259412,
+       0.542727
+      ],
+      "confidence": 0.9644,
+      "text": "555-0143"
+     },
+     {
+      "bbox": [
+       0.515294,
+       0.535909,
+       0.541176,
+       0.543636
+      ],
+      "confidence": 0.951,
+      "text": "Fax:"
+     },
+     {
+      "bbox": [
+       0.553529,
+       0.532727,
+       0.592941,
+       0.545455
+      ],
+      "confidence": 0.964,
+      "text": "(339)"
+     },
+     {
+      "bbox": [
+       0.6,
+       0.533182,
+       0.674706,
+       0.542727
+      ],
+      "confidence": 0.9677,
+      "text": "555-0192"
+     },
+     {
+      "bbox": [
+       0.065294,
+       0.568636,
+       0.125882,
+       0.578636
+      ],
+      "confidence": 0.9658,
+      "text": "Signature:"
+     },
+     {
+      "bbox": [
+       0.364118,
+       0.569091,
+       0.394706,
+       0.576364
+      ],
+      "confidence": 0.9672,
+      "text": "Date:"
+     },
+     {
+      "bbox": [
+       0.401176,
+       0.568636,
+       0.471176,
+       0.576364
+      ],
+      "confidence": 0.9676,
+      "text": "2026-12-01"
+     }
+    ]
+   },
+   "ocr_ms": 2042.66,
+   "page_no": 1,
+   "prepare_ms": 367.463
+  }
+ ],
+ "profile": "none",
+ "tier": "clean",
+ "truth": {
+  "cases": [
+   {
+    "case_id": "case-42-0079",
+    "coverage": {
+     "group_number": "70150-763",
+     "member_id": "547887287431",
+     "payer_id": "payer:medicaid",
+     "payer_name": "Medicaid"
+    },
+    "patient": {
+     "address_line": "773 Waelchi Knoll",
+     "birth_date": "2006-04-03",
+     "city": "Boston",
+     "family_name": "Rohan",
+     "given_name": "Lynell",
+     "phone": "(413) 555-0191",
+     "postal_code": "02122",
+     "sex": "female",
+     "state": "MA"
+    },
+    "referral": {
+     "priority": "routine",
+     "reason_icd10": [
+      "G47.33"
+     ],
+     "reason_text": "Snoring and daytime sleepiness, suspected sleep apnea",
+     "service": "Sleep study",
+     "specialty": "Pulmonology"
+    },
+    "referrer": {
+     "fax": "(339) 555-0192",
+     "name": "Nadia Petrov, MD",
+     "npi": "1466889379",
+     "phone": "(339) 555-0143",
+     "practice": "North Shore Internal Medicine Associates"
+    },
+    "synthea_patient_id": "58691180-d650-9cfd-fd6f-49d22a29a90b"
+   }
+  ],
+  "document_id": "doc-42-clean-0079",
+  "expected_missing": [],
+  "layout": "checkbox_form",
+  "pages": [
+   {
+    "case_id": "case-42-0079",
+    "doc_type": "referral_form",
+    "page_no": 1
+   }
+  ],
+  "seed": 42,
+  "tier": "clean",
+  "version": "1"
+ }
+}
