@@ -114,6 +114,7 @@ docs/           PRD, architecture, data model, AI design, evals, security, plan,
 | [AI design](docs/AI_DESIGN.md), [Evals](docs/EVALS.md)                  | Prompts, schemas, bounded AI, how accuracy is measured |
 | [Security](docs/SECURITY.md), [Threat model](docs/THREAT_MODEL.md)      | PHI rules, RBAC, audit, STRIDE by trust boundary       |
 | [Runbook](docs/RUNBOOK.md), [Deploy](docs/DEPLOY.md)                    | Operating, recovering and deploying the stack          |
+| [Audit](docs/AUDIT.md)                                                  | What a critical review found, and what is being fixed  |
 | [Demo](docs/DEMO.md)                                                    | The 3-minute walkthrough                               |
 | [Plan](docs/PLAN.md), [Decisions](docs/DECISIONS.md), [ADRs](docs/adr/) | Roadmap and every decision with its reason             |
 
