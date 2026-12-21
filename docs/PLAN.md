@@ -166,7 +166,7 @@ Considered and not chosen: prior authorization APIs (a broad integration with no
 - [ ] 8.6 **Accessibility check** (F6): axe on every screen of the running app, violations fixed, result recorded.
 - [ ] 8.7 **Supply chain** (F8): actions pinned by commit, static security scan in CI, a coverage floor.
 - [ ] 8.8 **Rate limits** (F7) on webhook and sign-in routes.
-- [ ] 8.9 **Diagnosis codes** (F12): repair a look-alike first letter only when the code set leaves one possibility.
+- [x] 8.9 **Diagnosis codes** (F12): tried and dropped. Repairing the first letter from the ICD-10-CM set was never wrong on its 74,879 codes, but it also turned 5 of 30 common ICD-9 codes into a real and wrong diagnosis (`162.9` lung cancer into `I62.9` brain bleed). A misread code stays invalid and a person sees it.
 - [ ] 8.10 **Second held-out run** (7.11), after everything above that changes results.
 - [ ] 8.11 **Restore drill and a run with several workers** (F10).
 - [ ] 8.12 **First release** (F11): changelog and tag. Topics, Dependabot alerts and the public demo need the owner.
