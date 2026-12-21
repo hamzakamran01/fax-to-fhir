@@ -38,6 +38,15 @@ from faxfhir_platform.llm import LLMOutputError, LLMRefusalError
 from faxfhir_worker.imaging import black_out
 
 
+def refax_needed(flags: Sequence[bool]) -> bool:
+    """True if no page can be read. ``flags`` is ``needs_refax`` of every page with content.
+
+    One weak page does not stop the others: it stays flagged, is read as well as possible,
+    and routing sends the document to a person (``pages:needs_refax``).
+    """
+    return bool(flags) and all(flags)
+
+
 def without_ssn(images: Sequence[PageImage], ocr_pages: Mapping[int, OCRPage]) -> list[PageImage]:
     """The page images with every masked SSN blacked out. Untouched pages keep their bytes."""
     out: list[PageImage] = []

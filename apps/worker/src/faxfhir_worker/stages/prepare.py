@@ -39,6 +39,7 @@ from faxfhir_worker.imaging import (
     thumbnail,
     to_png,
 )
+from faxfhir_worker.steps import refax_needed
 
 STAGE = "prepare"
 STAGE_VERSION = "1"
@@ -75,7 +76,7 @@ class PrepareStage:
         doc.page_count = len(prepared)
         session.flush()
 
-        if any(p.metrics.needs_refax for p in prepared):
+        if refax_needed([p.metrics.needs_refax for p in prepared if not p.metrics.blank]):
             self._attention(session, doc, "needs_refax")
             return
         if all(p.metrics.blank for p in prepared):
