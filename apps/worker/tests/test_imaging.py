@@ -4,12 +4,15 @@ import pytest
 from PIL import Image
 
 from faxfhir_worker.imaging import (
+    BRIGHT_PAPER,
     TooManyPagesError,
     UnreadableDocumentError,
+    brighten,
     detect_rotation,
     detect_skew,
     load_pages,
     measure_quality,
+    paper_brightness,
     prepare_page,
     square_pixels,
     thumbnail,
@@ -113,6 +116,19 @@ def test_quality_ranks_clean_above_degraded() -> None:
     assert clean.quality_score > washed.quality_score
     assert clean.quality_score > tiny.quality_score
     assert blurry.needs_refax
+
+
+def test_a_dark_photo_is_brightened_and_other_pages_are_untouched() -> None:
+    dark = PAGE.point([round(level * 0.5) for level in range(256)])
+    assert paper_brightness(dark) == pytest.approx(128, abs=2)
+    assert paper_brightness(brighten(dark)) == pytest.approx(BRIGHT_PAPER, abs=2)
+    before = measure_quality(dark, source_height_px=2200).quality_score
+    assert prepare_page(1, dark).metrics.quality_score > before
+
+    dim = PAGE.point([round(level * 0.8) for level in range(256)])
+    black = Image.new("L", (1700, 2200), 10)
+    for page in (PAGE, dim, black):
+        assert brighten(page) is page
 
 
 def test_blank_page_is_blank_not_refax() -> None:

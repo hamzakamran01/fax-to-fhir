@@ -41,6 +41,12 @@ MAX_PIXELS = 40_000_000
 THUMB_WIDTH = 200
 REFAX_THRESHOLD = 0.35
 BLANK_INK_RATIO = 0.002
+DARK_PAPER = 180
+"""A page whose paper is darker than this (0 to 255) is an underexposed photo. Of 78
+development pages the only dark one measures 127 and the next 225."""
+BLACK_PAPER = 40
+"""Below this there is nothing to recover: brightening would only show noise."""
+BRIGHT_PAPER = 230
 ANALYSIS_WIDTH = 800
 """Analysis runs on a downscaled copy: fast and stable across input resolutions."""
 
@@ -306,8 +312,24 @@ def measure_quality(image: Image.Image, *, source_height_px: int) -> PageMetrics
 # --------------------------------------------------------------------------- pipeline
 
 
+def paper_brightness(image: Image.Image) -> float:
+    """Gray level of the paper: 95 percent of the pixels are darker or equal."""
+    small = _analysis_copy(image)
+    return float(np.percentile(np.asarray(small), 95))
+
+
+def brighten(image: Image.Image) -> Image.Image:
+    """Lift an underexposed photo to normal paper brightness. Other pages are returned as is."""
+    paper = paper_brightness(image)
+    if not BLACK_PAPER <= paper < DARK_PAPER:
+        return image
+    gain = BRIGHT_PAPER / paper
+    return image.point([min(255, round(level * gain)) for level in range(256)])
+
+
 def prepare_page(page_no: int, image: Image.Image) -> PreparedPage:
-    """Rotate, deskew and score one page."""
+    """Brighten if too dark, rotate, deskew and score one page."""
+    image = brighten(image)
     source_height = max(image.size)
     rotation = detect_rotation(image)
     upright = image.rotate(-rotation, expand=True) if rotation else image
