@@ -1,5 +1,5 @@
 {
-  "version": "3",
+  "version": "4",
   "routing": {
     "critical_min_confidence": 0.8,
     "highlight_below": 0.9,
@@ -20,7 +20,8 @@
     "margin": 0.05
   },
   "ocr_agreement": {
-    "agree_at": 0.85
+    "agree_at": 0.85,
+    "confirm_min_confidence": 0.5
   },
   "page_quality": {
     "refax_below": 0.35,

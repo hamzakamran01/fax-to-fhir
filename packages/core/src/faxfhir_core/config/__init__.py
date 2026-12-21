@@ -44,6 +44,8 @@ class MatchingConfig(_Frozen):
 
 class AgreementConfig(_Frozen):
     agree_at: float = Field(ge=0, le=1)
+    confirm_min_confidence: float = Field(ge=0, le=1)
+    """An OCR reading less sure than this cannot confirm an identifier."""
 
 
 class PageQualityConfig(_Frozen):

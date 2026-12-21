@@ -82,9 +82,13 @@ def assess_field(field: FieldInput, cfg: Thresholds | None = None) -> FieldAsses
         agreement_factor = 1.0
     elif not field.agreement.ocr_found:
         agreement_factor = routing.agreement_factor_no_ocr
-    elif field.agreement.agrees and field.agreement.score >= config.ocr_agreement.agree_at:
+    elif (
+        field.agreement.agrees
+        and field.agreement.score >= config.ocr_agreement.agree_at
+        and field.agreement.ocr_confidence >= config.ocr_agreement.confirm_min_confidence
+    ):
         agreement_factor = 1.0
-    else:  # includes an identifier that is one character off, however similar it looks
+    else:  # an identifier one character off, however similar, or one the OCR only guessed
         agreement_factor = min(field.agreement.score, routing.agreement_factor_mismatch)
 
     disputed = field.second_read is Verdict.DIFFERS

@@ -36,7 +36,7 @@ def replace(fields: list[FieldInput], path: str, new: FieldInput) -> list[FieldI
 
 def test_config_loads_and_matches_module_constants() -> None:
     cfg = load_thresholds()
-    assert cfg.version == "3"
+    assert cfg.version == "4"
     assert cfg.ocr_agreement.agree_at == agreement.AGREE_THRESHOLD
     defaults = Thresholds()
     assert (cfg.matching.existing, cfg.matching.possible, cfg.matching.margin) == (
@@ -53,7 +53,7 @@ def test_clean_document_is_ready_for_review() -> None:
     assert decision.target is DocumentState.READY_FOR_REVIEW
     assert decision.reasons == ()
     assert decision.priority is Priority.ROUTINE
-    assert decision.thresholds_version == "3"
+    assert decision.thresholds_version == "4"
     assert not any(f.highlight for f in decision.fields)
 
 
@@ -93,6 +93,17 @@ def test_a_near_match_that_does_not_agree_is_highlighted() -> None:
     )
     assert assessed.highlight
     assert assessed.reason == "low_confidence"
+
+
+@pytest.mark.parametrize(("sure", "highlight"), [(0.38, True), (0.5, False), (0.97, False)])
+def test_an_ocr_guess_confirms_nothing(sure: float, highlight: bool) -> None:
+    """The model may have copied the guess, so the two readings are not independent."""
+    agreed = Agreement(score=1.0, agrees=True, ocr_found=True, ocr_confidence=sure)
+    assessed = assess_field(
+        FieldInput("coverage.member_id", True, 0.99, Check(Status.OK, "ok"), agreed)
+    )
+    assert assessed.highlight is highlight
+    assert assessed.reason == ("low_confidence" if highlight else None)
 
 
 def test_ocr_disagreement_lowers_confidence() -> None:
