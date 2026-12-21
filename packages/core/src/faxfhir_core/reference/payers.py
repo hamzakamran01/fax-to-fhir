@@ -63,6 +63,7 @@ PAYERS: tuple[Payer, ...] = (
 )
 
 _NON_WORD = re.compile(r"[^a-z0-9]+")
+_SPACING = re.compile(r"[\s-]")
 
 
 def normalize_text(text: str) -> str:
@@ -99,3 +100,31 @@ def matches_member_id_pattern(member_id: str, pattern: str) -> bool:
         elif char != rule:
             return False
     return True
+
+
+_AS_DIGIT = MappingProxyType(
+    {"O": "0", "I": "1", "L": "1", "/": "1", "|": "1", "S": "5", "B": "8", "Z": "2"}
+)
+_AS_LETTER = MappingProxyType({"0": "O", "5": "S", "8": "B", "2": "Z"})
+"""``1`` is left out: it may be an ``I`` or an ``L``, and the format cannot say which."""
+
+
+def repair_member_id(member_id: str, pattern: str) -> str | None:
+    """``member_id`` with look-alike characters replaced where ``pattern`` decides them.
+
+    A payer format says which positions hold a digit, so an ``O`` there was a ``0``. Returns
+    None when nothing needs repair or when the result still would not fit the format: the
+    value then stays as it was read.
+    """
+    compact = _SPACING.sub("", member_id).upper()
+    if len(compact) != len(pattern) or matches_member_id_pattern(compact, pattern):
+        return None
+    repaired = "".join(
+        _AS_DIGIT.get(char, char)
+        if rule == "9"
+        else _AS_LETTER.get(char, char)
+        if rule == "A"
+        else char
+        for char, rule in zip(compact, pattern, strict=True)
+    )
+    return repaired if matches_member_id_pattern(repaired, pattern) else None

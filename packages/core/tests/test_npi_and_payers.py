@@ -6,6 +6,7 @@ from faxfhir_core.reference.payers import (
     normalize_payer,
     normalize_text,
     payer_by_id,
+    repair_member_id,
 )
 from faxfhir_core.validators.npi import is_valid_npi, npi_check_digit
 
@@ -84,3 +85,21 @@ def test_member_id_patterns() -> None:
     assert not matches_member_id_pattern("W12345678", "W999999999")
     assert matches_member_id_pattern("ABC123456789", "AAA999999999")
     assert not matches_member_id_pattern("abc123456789", "AAA999999999")
+
+
+@pytest.mark.parametrize(
+    ("read", "payer", "repaired"),
+    [
+        ("H/49 21643", "payer:humana", "H14921643"),  # a handwritten 1 read as a slash
+        ("3WVOJN1VQ49", "payer:medicare", "3WV0JN1VQ49"),  # O where only a digit can be
+        ("BBS751571284", "payer:anthem", "BBS751S71284"),  # 5 where only a letter can be
+        ("5KP7R180E82", "payer:medicare", None),  # 1 for a letter: I or L, nobody knows
+        ("H14921643", "payer:humana", None),  # already fits
+        ("H1492164", "payer:humana", None),  # a character is missing
+        ("U27026728", "payer:humana", None),  # the fixed letter differs
+    ],
+)
+def test_look_alikes_are_repaired_only_where_the_format_decides(
+    read: str, payer: str, repaired: str | None
+) -> None:
+    assert repair_member_id(read, payer_by_id(payer).member_id_pattern) == repaired
