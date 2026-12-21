@@ -219,3 +219,14 @@ def test_exact_agreement_ignores_labels_and_punctuation_only() -> None:
     assert exact_agreement("W123", _box_words("ID:W123"), BOX).agrees
     assert not exact_agreement("45678", _box_words("12345678"), BOX).agrees  # part of a number
     assert not exact_agreement("9IU3YS6TUO7", _box_words("9IU3YS6TU07"), BOX).agrees  # O for 0
+
+
+def test_exact_agreement_reports_the_least_sure_word_it_used() -> None:
+    words = [
+        OCRWord(text="ID:", confidence=0.2, bbox=(0.11, 0.21, 0.15, 0.24)),
+        OCRWord(text="365", confidence=0.9, bbox=(0.16, 0.21, 0.25, 0.24)),
+        OCRWord(text="564721293", confidence=0.38, bbox=(0.26, 0.21, 0.45, 0.24)),
+    ]
+    result = exact_agreement("365 564721293", words, BOX)
+    assert result.agrees
+    assert result.ocr_confidence == 0.38  # the label's 0.2 does not count

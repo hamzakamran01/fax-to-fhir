@@ -189,6 +189,7 @@ def inputs_to_json(inputs: Sequence[FieldInput]) -> dict[str, Any]:
                     "score": f.agreement.score,
                     "agrees": f.agreement.agrees,
                     "ocr_found": f.agreement.ocr_found,
+                    "ocr_confidence": f.agreement.ocr_confidence,
                 },
                 "second_read": f.second_read.value if f.second_read else None,
             }
@@ -215,6 +216,8 @@ def inputs_from_json(data: Mapping[str, Any]) -> list[FieldInput]:
                     score=float(a["score"]),
                     agrees=bool(a["agrees"]),
                     ocr_found=bool(a["ocr_found"]),
+                    # Absent in results stored before thresholds version 4.
+                    ocr_confidence=float(a.get("ocr_confidence", 1.0)),
                 ),
                 # Absent in results stored before the second read existed.
                 second_read=Verdict(f["second_read"]) if f.get("second_read") else None,

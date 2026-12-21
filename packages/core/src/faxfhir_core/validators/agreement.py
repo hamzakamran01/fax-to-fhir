@@ -60,11 +60,15 @@ def _overlap(word: tuple[float, float, float, float], box: BoundingBox) -> float
     return width * height / area
 
 
-def words_in_box(words: Sequence[OCRWord], box: BoundingBox, *, min_overlap: float = 0.5) -> str:
-    """OCR text of the words mostly inside ``box``, in reading order (top then left)."""
+def _inside(words: Sequence[OCRWord], box: BoundingBox, min_overlap: float = 0.5) -> list[OCRWord]:
+    """The words mostly inside ``box``, in reading order (top then left)."""
     inside = [w for w in words if _overlap(w.bbox, box) >= min_overlap]
-    inside.sort(key=lambda w: (round(w.bbox[1], 2), w.bbox[0]))
-    return " ".join(w.text for w in inside)
+    return sorted(inside, key=lambda w: (round(w.bbox[1], 2), w.bbox[0]))
+
+
+def words_in_box(words: Sequence[OCRWord], box: BoundingBox, *, min_overlap: float = 0.5) -> str:
+    """OCR text of the words mostly inside ``box``."""
+    return " ".join(w.text for w in _inside(words, box, min_overlap))
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,6 +77,9 @@ class Agreement:
     agrees: bool
     ocr_found: bool
     """False when no OCR word falls inside the cited box (evidence points at nothing)."""
+    ocr_confidence: float = 1.0
+    """How sure the OCR was of the words that agree: the least sure one counts. The model
+    sees the OCR text and may copy it, so agreement with a guess confirms nothing."""
 
 
 _SEPARATORS = re.compile(r"[\s:#|]+")
@@ -84,17 +91,24 @@ def exact_agreement(value: str, words: Sequence[OCRWord], box: BoundingBox) -> A
     ``value`` must equal a run of whole OCR tokens in the box. A label in the box is
     fine ("ID: W123"); a value cut out of a longer number is not.
     """
-    ocr_text = words_in_box(words, box)
+    inside = _inside(words, box)
+    ocr_text = " ".join(w.text for w in inside)
     if not normalize(ocr_text):
         return Agreement(score=0.0, agrees=False, ocr_found=False)
     target = normalize(value)
-    tokens = [t for part in _SEPARATORS.split(ocr_text) if (t := normalize(part))]
+    tokens = [
+        (token, word.confidence)
+        for word in inside
+        for part in _SEPARATORS.split(word.text)
+        if (token := normalize(part))
+    ]
     for start in range(len(tokens)):
-        joined = ""
-        for token in tokens[start:]:
+        joined, sure = "", 1.0
+        for token, confidence in tokens[start:]:
             joined += token
+            sure = min(sure, confidence)
             if joined == target:
-                return Agreement(score=1.0, agrees=True, ocr_found=True)
+                return Agreement(1.0, agrees=True, ocr_found=True, ocr_confidence=round(sure, 4))
             if len(joined) > len(target):
                 break
     return Agreement(score=round(similarity(value, ocr_text), 4), agrees=False, ocr_found=True)
