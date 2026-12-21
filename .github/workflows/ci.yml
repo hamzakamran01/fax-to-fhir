@@ -45,7 +45,7 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy packages/core/src packages/platform/src apps/api/src apps/worker/src apps/mcp/src evals/src
-      - run: uv run pytest -m "not integration" --cov=packages/core/src --cov-report=term-missing
+      - run: uv run pytest -m "not integration" --cov=packages/core/src --cov-report=term-missing --cov-fail-under=95
 
   python-integration:
     name: Python integration (Postgres 16)
