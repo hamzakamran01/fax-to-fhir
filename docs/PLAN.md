@@ -154,6 +154,23 @@ Considered and not chosen: prior authorization APIs (a broad integration with no
 
 ---
 
+## Phase 8: Keep every promise (audit of 2026-12-21)
+
+**Why this phase.** The [audit](AUDIT.md) found protections that are documented but not built, and faxes that are refused although a person can read them. Every task closes one finding. The order is by harm: privacy first, then lost work, then proof.
+
+- [ ] 8.1 **Mask SSNs** (F1) in OCR text before it is stored or sent to a model. Done when a test pushes a page with an SSN through OCR and finds it neither in the store nor in the model's text, and phone numbers, NPIs and member IDs are untouched on all development documents.
+- [ ] 8.2 **Retention that deletes** (F2): finished documents lose their page images, thumbnails, OCR text and extracted values after a configurable number of days; audit rows and the FHIR record stay. Done when an integration test shows old documents purged, open and recent ones untouched, shared files kept, and a second run changing nothing.
+- [ ] 8.3 **Heartbeat for long jobs** (F3): the worker renews its lease while a stage runs. Done when a test runs a stage longer than its lease next to a second worker and the stage runs once.
+- [ ] 8.4 **Read what a person can read** (F4): brighten underexposed photos, and flag a weak page without stopping the rest. Done when the dark development photo is read and page images of the other documents do not change.
+- [ ] 8.5 **Correct the sentences** the code does not back (F9).
+- [ ] 8.6 **Accessibility check** (F6): axe on every screen of the running app, violations fixed, result recorded.
+- [ ] 8.7 **Supply chain** (F8): actions pinned by commit, static security scan in CI, a coverage floor.
+- [ ] 8.8 **Rate limits** (F7) on webhook and sign-in routes.
+- [ ] 8.9 **Diagnosis codes** (F12): repair a look-alike first letter only when the code set leaves one possibility.
+- [ ] 8.10 **Second held-out run** (7.11), after everything above that changes results.
+- [ ] 8.11 **Restore drill and a run with several workers** (F10).
+- [ ] 8.12 **First release** (F11): changelog and tag. Topics, Dependabot alerts and the public demo need the owner.
+
 ## Open questions and PRD corrections
 
 Decided items are mirrored in [DECISIONS.md](DECISIONS.md). Status: **proposed** until the owner confirms.
