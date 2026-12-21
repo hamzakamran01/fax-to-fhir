@@ -34,3 +34,4 @@ Short records of significant decisions. Create one with the template [0000-templ
 | [0028](0028-repair-look-alike-characters-by-payer-format.md) | Repair look-alike characters by payer format                      | accepted |
 | [0029](0029-a-misread-member-id-is-not-another-person.md)    | A misread member ID is not another person                         | accepted |
 | [0030](0030-phone-captures-on-photographed-paper.md)         | Phone captures on photographed paper                              | accepted |
+| [0031](0031-retention-deletes-working-copies.md)             | Retention deletes working copies and keeps the proof              | accepted |

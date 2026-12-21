@@ -12,7 +12,7 @@ Source: [PRD section 12](PRD.md). To report a vulnerability, see the root [SECUR
    - Structured logging only; a redaction processor drops any key not on an allow-list.
    - Exceptions are logged by type and id; messages that may embed values are not logged.
 3. **Minimum necessary.** Classification sees every page of a fax; extraction sees only the pages of its referral. Cover sheets, adverts and other patients' pages are left out of it. Social Security numbers are masked right after OCR, before the text is stored, sent to a model or shown to a validator, and the same spot is blacked out in the image sent to the model (`faxfhir_core/masking.py`). Limits: a number the OCR misreads can slip through, nine digits without a label stay because some insurers use them as member IDs, and the original fax and the page images for staff are kept as received.
-4. **Retention** is configurable per artifact type (originals, page images, OCR text). Defaults for the demo: 30 days.
+4. **Retention.** `FAXFHIR_RETENTION_DAYS` (off by default, because deleting cannot be undone) removes the page images, thumbnails, OCR text, extracted and edited values, approval snapshots, letters and SMS texts of a fax that many days after it was written or rejected. The document row, FHIR ids, counts and the audit chain stay. A rejected fax also loses its original. The original of a written fax stays, because the EHR record links to it, until `FAXFHIR_RETENTION_ORIGINAL_DAYS` says otherwise. Faxes nobody finished are never deleted. Database backups and versioned buckets need their own expiry ([ADR 0031](adr/0031-retention-deletes-working-copies.md)).
 
 ### Canary log test (CI)
 

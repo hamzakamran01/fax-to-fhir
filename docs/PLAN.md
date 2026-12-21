@@ -159,7 +159,7 @@ Considered and not chosen: prior authorization APIs (a broad integration with no
 **Why this phase.** The [audit](AUDIT.md) found protections that are documented but not built, and faxes that are refused although a person can read them. Every task closes one finding. The order is by harm: privacy first, then lost work, then proof.
 
 - [x] 8.1 **Mask SSNs** (F1) in OCR text before it is stored or sent to a model, and black them out in the images a model gets. Tested end to end; none of the 35,938 words on the development pages changes.
-- [ ] 8.2 **Retention that deletes** (F2): finished documents lose their page images, thumbnails, OCR text and extracted values after a configurable number of days; audit rows and the FHIR record stay. Done when an integration test shows old documents purged, open and recent ones untouched, shared files kept, and a second run changing nothing.
+- [x] 8.2 **Retention that deletes** (F2, [ADR 0031](adr/0031-retention-deletes-working-copies.md)): written and rejected faxes lose their page images, OCR text and values after a configurable number of days; the audit chain and FHIR ids stay. Tested against Postgres, including shared pages, a failed delete and a second run.
 - [ ] 8.3 **Heartbeat for long jobs** (F3): the worker renews its lease while a stage runs. Done when a test runs a stage longer than its lease next to a second worker and the stage runs once.
 - [ ] 8.4 **Read what a person can read** (F4): brighten underexposed photos, and flag a weak page without stopping the rest. Done when the dark development photo is read and page images of the other documents do not change.
 - [x] 8.5 **Correct the sentences** the code does not back (F9): which pages a model sees, and the accuracy we may quote.
