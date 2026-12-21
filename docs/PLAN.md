@@ -148,7 +148,7 @@ Next steps, most important first. The order follows one question: what could mak
 - [x] 7.8 **Look-alike characters in identifiers**: a payer's format repairs what it decides, and every repaired value is highlighted ([ADR 0028](adr/0028-repair-look-alike-characters-by-payer-format.md)). On development documents right member IDs rose from 39 to 44 of 52 and no right one was changed.
 - [x] 7.9 **Lost accents and misread names**: comparing accents was dropped. The English OCR kept the accent in 0 of 4 accented names, so the rule could only have flagged names the model got right. Instead a patient name is highlighted when the OCR only guessed it ([ADR 0027](adr/0027-an-ocr-guess-confirms-nothing.md)). A lost accent stays a known limit.
 - [x] 7.10 **Fewer needless duplicate warnings**: a member ID misread by one or two characters no longer hides a known patient ([ADR 0029](adr/0029-a-misread-member-id-is-not-another-person.md)). Match recall on real handwriting (development) rose from 59 to 88 percent with precision at 100 percent.
-- [ ] 7.11 **Second held-out run (`release-2`)** with all 340 documents, once, after 7.7 to 7.10 are merged. Costs about 0.30 USD and needs the owner's approval.
+- [x] 7.11 **Second held-out run ([`release-2`](../evals/reports/release-2/README.md))** on all 138 held-out documents: critical fields 92.8%, zero critical errors 78.3% (both below target), 7 silent critical errors. New spending 0.03 USD.
 
 Considered and not chosen: prior authorization APIs (a broad integration with nothing to measure against without a payer), a scale test (one clinic's volume is small), more document types (more surface with the same unproven safety claim).
 
@@ -164,12 +164,13 @@ Considered and not chosen: prior authorization APIs (a broad integration with no
 - [x] 8.4 **Read what a person can read** (F4): underexposed photos are brightened, and one weak page is flagged without stopping the fax. The dark development photo went from "stopped" to every critical field right; the model input of the 9 other development photos did not change.
 - [x] 8.5 **Correct the sentences** the code does not back (F9): which pages a model sees, and the accuracy we may quote.
 - [ ] 8.6 **Accessibility check** (F6): axe on every screen of the running app, violations fixed, result recorded.
-- [ ] 8.7 **Supply chain** (F8): actions pinned by commit, static security scan in CI, a coverage floor.
+- [x] 8.7 **Supply chain** (F8): actions pinned by commit, CodeQL on Python, TypeScript and the workflows, and a floor of 95% test coverage for `packages/core` (98% now). Dependabot alerts still need the owner.
 - [ ] 8.8 **Rate limits** (F7) on webhook and sign-in routes.
 - [x] 8.9 **Diagnosis codes** (F12): tried and dropped. Repairing the first letter from the ICD-10-CM set was never wrong on its 74,879 codes, but it also turned 5 of 30 common ICD-9 codes into a real and wrong diagnosis (`162.9` lung cancer into `I62.9` brain bleed). A misread code stays invalid and a person sees it.
-- [ ] 8.10 **Second held-out run** (7.11), after everything above that changes results.
+- [x] 8.10 **Second held-out run** (7.11), after everything above that changes results.
 - [ ] 8.11 **Restore drill and a run with several workers** (F10).
 - [ ] 8.12 **First release** (F11): changelog and tag. Topics, Dependabot alerts and the public demo need the owner.
+- [ ] 8.13 **Test records that agree with the fax**: a synthetic patient appears in several documents with different phones, insurers and member IDs, and the test EHR keeps only the first. Give every patient one identity, or give the EHR all of them, before match recall is quoted again.
 
 ## Open questions and PRD corrections
 

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FaxToFHIR eval: held_out (live)</title>
+<style>
+ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 70rem; color: #1a1a1a; }
+ h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+ table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; }
+ th, td { border-bottom: 1px solid #ddd; padding: .35rem .5rem; text-align: left; }
+ th { background: #f4f4f4; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+ .miss { color: #a40000; font-weight: 600; } .meet { color: #0a6b2d; font-weight: 600; }
+ .meta { color: #555; } code { background: #f4f4f4; padding: 0 .2rem; }
+</style>
+</head>
+<body>
+<h1>FaxToFHIR eval report</h1>
+<p class="meta">Split <code>held_out</code>, mode <code>live</code>,
+138 documents, git <code>d12f0b9</code>,
+prompts <code>classify_page/v1</code> <code>extract_referral/v1</code> .
+Synthetic data only. HIPAA-aware architecture on synthetic data.</p>
+
+<h2>Headline</h2>
+<table>
+<thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Target</th><th scope="col">Status</th></tr></thead>
+<tbody>
+
+<tr><td>Critical fields correct after validation</td><td class="num">92.8%</td>
+<td>&gt;= 95.0%</td>
+<td><span class="miss">below target</span></td>
+</tr>
+
+<tr><td>All fields correct after validation</td><td class="num">95.7%</td>
+<td></td><td></td></tr>
+
+<tr><td>Documents with zero critical errors</td><td class="num">78.3%</td>
+<td>&gt;= 85.0%</td>
+<td><span class="miss">below target</span></td>
+</tr>
+
+<tr><td>Page classification accuracy</td><td class="num">100.0%</td>
+<td>&gt;= 97.0%</td>
+<td><span class="meet">meets</span></td>
+</tr>
+
+<tr><td>Packet split accuracy</td><td class="num">100.0%</td>
+<td></td><td></td></tr>
+
+<tr><td>Patient match precision</td><td class="num">100.0%</td>
+<td>&gt;= 98.0%</td>
+<td><span class="meet">meets</span></td>
+</tr>
+
+<tr><td>Patient match recall</td><td class="num">50.9%</td>
+<td></td><td></td></tr>
+
+<tr><td>Silent critical errors (wrong and not highlighted)</td><td class="num">7</td>
+<td></td><td></td></tr>
+
+<tr><td>Documents the pipeline failed on</td><td class="num">0</td>
+<td></td><td></td></tr>
+
+</tbody></table>
+
+<h2>By tier</h2>
+<table>
+<thead><tr><th scope="col">Tier</th><th scope="col">Documents</th><th scope="col">Critical fields</th><th scope="col">All fields</th><th scope="col">Zero critical errors</th><th scope="col">Classification</th><th scope="col">Split</th><th scope="col">Needs attention</th><th scope="col">Failed</th></tr></thead>
+<tbody>
+
+<tr><td>clean</td><td class="num">33</td>
+<td class="num">99.5%</td><td class="num">99.9%</td>
+<td class="num">97.0%</td><td class="num">100.0%</td>
+<td class="num">100.0%</td><td class="num">36.4%</td>
+<td class="num">0</td></tr>
+
+<tr><td>degraded</td><td class="num">49</td>
+<td class="num">91.2%</td><td class="num">94.4%</td>
+<td class="num">77.5%</td><td class="num">100.0%</td>
+<td class="num">100.0%</td><td class="num">55.1%</td>
+<td class="num">0</td></tr>
+
+<tr><td>handwritten</td><td class="num">24</td>
+<td class="num">79.2%</td><td class="num">88.1%</td>
+<td class="num">33.3%</td><td class="num">100.0%</td>
+<td class="num">100.0%</td><td class="num">100.0%</td>
+<td class="num">0</td></tr>
+
+<tr><td>packets_edge_cases</td><td class="num">16</td>
+<td class="num">100.0%</td><td class="num">98.8%</td>
+<td class="num">100.0%</td><td class="num">100.0%</td>
+<td class="num">100.0%</td><td class="num">100.0%</td>
+<td class="num">0</td></tr>
+
+<tr><td>real_world_capture</td><td class="num">16</td>
+<td class="num">97.9%</td><td class="num">99.2%</td>
+<td class="num">87.5%</td><td class="num">100.0%</td>
+<td class="num">100.0%</td><td class="num">93.8%</td>
+<td class="num">0</td></tr>
+
+</tbody></table>
+
+<h2>Fields (overall)</h2>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Exact</th><th scope="col">Normalized</th><th scope="col">Missed</th><th scope="col">Hallucinated</th></tr></thead>
+<tbody>
+
+<tr><td><code>coverage.group_number</code></td>
+<td class="num">92.7%</td><td class="num">94.9%</td>
+<td class="num">1</td><td class="num">0</td></tr>
+
+<tr><td><code>coverage.member_id</code> (critical)</td>
+<td class="num">84.7%</td><td class="num">84.7%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>coverage.payer_name</code></td>
+<td class="num">93.4%</td><td class="num">97.1%</td>
+<td class="num">1</td><td class="num">0</td></tr>
+
+<tr><td><code>patient.address.city</code></td>
+<td class="num">95.6%</td><td class="num">96.4%</td>
+<td class="num">2</td><td class="num">0</td></tr>
+
+<tr><td><code>patient.address.line</code></td>
+<td class="num">83.9%</td><td class="num">86.1%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>patient.address.postal_code</code></td>
+<td class="num">97.1%</td><td class="num">97.1%</td>
+<td class="num">2</td><td class="num">0</td></tr>
+
+<tr><td><code>patient.address.state</code></td>
+<td class="num">97.8%</td><td class="num">98.5%</td>
+<td class="num">2</td><td class="num">0</td></tr>
+
+<tr><td><code>patient.birth_date</code> (critical)</td>
+<td class="num">94.2%</td><td class="num">94.2%</td>
+<td class="num">3</td><td class="num">0</td></tr>
+
+<tr><td><code>patient.family_name</code> (critical)</td>
+<td class="num">94.2%</td><td class="num">95.6%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>patient.given_name</code> (critical)</td>
+<td class="num">94.2%</td><td class="num">94.2%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>patient.phone</code></td>
+<td class="num">95.6%</td><td class="num">96.4%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>patient.sex</code></td>
+<td class="num">99.3%</td><td class="num">99.3%</td>
+<td class="num">1</td><td class="num">0</td></tr>
+
+<tr><td><code>referral.priority</code></td>
+<td class="num">99.3%</td><td class="num">99.3%</td>
+<td class="num">1</td><td class="num">0</td></tr>
+
+<tr><td><code>referral.reason_icd10</code></td>
+<td class="num">94.2%</td><td class="num">94.9%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>referral.reason_text</code> (critical)</td>
+<td class="num">94.9%</td><td class="num">97.1%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>referral.service</code></td>
+<td class="num">84.7%</td><td class="num">99.3%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>referral.specialty</code></td>
+<td class="num">99.3%</td><td class="num">99.3%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>referrer.fax</code></td>
+<td class="num">97.1%</td><td class="num">97.8%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>referrer.name</code></td>
+<td class="num">93.4%</td><td class="num">95.6%</td>
+<td class="num">1</td><td class="num">0</td></tr>
+
+<tr><td><code>referrer.npi</code> (critical)</td>
+<td class="num">90.5%</td><td class="num">91.2%</td>
+<td class="num">2</td><td class="num">0</td></tr>
+
+<tr><td><code>referrer.phone</code></td>
+<td class="num">96.4%</td><td class="num">97.1%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+<tr><td><code>referrer.practice</code></td>
+<td class="num">94.9%</td><td class="num">98.5%</td>
+<td class="num">0</td><td class="num">0</td></tr>
+
+</tbody></table>
+
+<h2>Patient matching</h2>
+<table><tbody>
+<tr><td>true_existing</td><td class="num">59</td></tr><tr><td>false_existing</td><td class="num">0</td></tr><tr><td>missed_existing</td><td class="num">57</td></tr><tr><td>true_new</td><td class="num">10</td></tr><tr><td>review</td><td class="num">61</td></tr><tr><td>precision</td><td class="num">1.0</td></tr><tr><td>recall</td><td class="num">0.5086</td></tr>
+</tbody></table>
+
+<h2>Calibration (field confidence vs correctness)</h2>
+<table>
+<thead><tr><th scope="col">Confidence</th><th scope="col">Fields</th><th scope="col">Correct</th></tr></thead>
+<tbody>
+
+<tr><td>0.0 to 0.5</td><td class="num">424</td><td class="num">76.9%</td></tr>
+
+<tr><td>0.5 to 0.7</td><td class="num">65</td><td class="num">83.1%</td></tr>
+
+<tr><td>0.7 to 0.8</td><td class="num">78</td><td class="num">91.0%</td></tr>
+
+<tr><td>0.8 to 0.9</td><td class="num">98</td><td class="num">94.9%</td></tr>
+
+<tr><td>0.9 to 0.95</td><td class="num">87</td><td class="num">97.7%</td></tr>
+
+<tr><td>0.95 to 1.0</td><td class="num">2198</td><td class="num">99.6%</td></tr>
+
+</tbody></table>
+
+<h2>Latency and cost</h2>
+<p>Document total p50 19.84 s, p95 57.69 s.
+Cost 0.271542 USD in total, 0.001982 USD per referral.
+</p>
+<table>
+<thead><tr><th scope="col">Stage</th><th scope="col">p50</th><th scope="col">p95</th></tr></thead>
+<tbody>
+<tr><td>classify</td><td class="num">2.44 s</td><td class="num">21.96 s</td></tr><tr><td>extract</td><td class="num">12.65 s</td><td class="num">29.87 s</td></tr><tr><td>match</td><td class="num">0.00 s</td><td class="num">0.01 s</td></tr><tr><td>ocr</td><td class="num">2.17 s</td><td class="num">9.38 s</td></tr><tr><td>prepare</td><td class="num">1.83 s</td><td class="num">6.61 s</td></tr><tr><td>route</td><td class="num">0.00 s</td><td class="num">0.00 s</td></tr><tr><td>validate</td><td class="num">0.01 s</td><td class="num">0.07 s</td></tr>
+</tbody></table>
+</body>
+</html>

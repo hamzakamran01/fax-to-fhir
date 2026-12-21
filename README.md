@@ -6,7 +6,7 @@ FaxToFHIR reads messy faxed referrals (scans, handwriting, multi-document packet
 
 > **Synthetic data only.** HIPAA-aware architecture, built and tested on synthetic data. Not a HIPAA compliant product. See [docs/SECURITY.md](docs/SECURITY.md).
 
-**Status:** the full pipeline, the review app, exactly-once write-back, missing-information outreach, the MCP server and the ops dashboard are built and tested. The first model release run is published: 92.0% of critical fields correct on held-out documents, below the 95% target. See [Results](#results). Roadmap: [docs/PLAN.md](docs/PLAN.md), log: [docs/PROGRESS.md](docs/PROGRESS.md).
+**Status:** the full pipeline, the review app, exactly-once write-back, missing-information outreach, the MCP server and the ops dashboard are built and tested. Two model release runs are published; the latest has 92.8% of critical fields correct on held-out documents, below the 95% target. See [Results](#results). Roadmap: [docs/PLAN.md](docs/PLAN.md), log: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Screenshots
 
@@ -124,51 +124,51 @@ Every number below is measured on synthetic data and links to how it was measure
 
 ### System guarantees (measured)
 
-| Measure                                                | Target | Result                                                                     | How                                                                                                               |
-| ------------------------------------------------------ | ------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Duplicate resources across 50 forced worker kills      | 0      | **0** (fake target, and three runs against live Medplum 5.2.18: 150 kills) | `just crash-test`, `just crash-test-live` ([ADR 0015](docs/adr/0015-exactly-once-write-original-in-own-store.md)) |
-| Patient-match precision at the default threshold (dev) | >= 98% | **100%** (recall 94%, review rate 20%, 170 generated patients)             | `faxfhir-eval match-eval` ([ADR 0010](docs/adr/0010-patient-matching-stage.md))                                   |
-| PHI in logs and traces                                 | none   | **none found** (log and trace canary tests in CI)                          | [SECURITY.md](docs/SECURITY.md#canary-log-test-ci)                                                                |
-| Writes after the kill switch is set                    | none   | **none** (stops new writes within about 1 s)                               | Kill switch integration tests                                                                                     |
+| Measure                                                | Target | Result                                                                                       | How                                                                                                               |
+| ------------------------------------------------------ | ------ | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Duplicate resources across 50 forced worker kills      | 0      | **0** (fake target, and three runs against live Medplum 5.2.18: 150 kills)                   | `just crash-test`, `just crash-test-live` ([ADR 0015](docs/adr/0015-exactly-once-write-original-in-own-store.md)) |
+| Patient-match precision at the default threshold (dev) | >= 98% | **99.3%** (recall 81.7%, review rate 33%; 180 generated patients with twins and misread IDs) | `faxfhir-eval match-eval` ([ADR 0010](docs/adr/0010-patient-matching-stage.md))                                   |
+| PHI in logs and traces                                 | none   | **none found** (log and trace canary tests in CI)                                            | [SECURITY.md](docs/SECURITY.md#canary-log-test-ci)                                                                |
+| Writes after the kill switch is set                    | none   | **none** (stops new writes within about 1 s)                                                 | Kill switch integration tests                                                                                     |
 
 ### Evaluation: extraction accuracy on the held-out split
 
-110 synthetic documents that no prompt, rule or threshold was tuned on. The model is `gpt-6-luna`; the baseline is OCR plus deterministic rules, with no model ([full report](evals/reports/release-1/README.md)).
+All 138 held-out documents, none of which was used for tuning. The model is `gpt-6-luna`; the baseline is OCR plus deterministic rules, with no model ([full report](evals/reports/release-2/README.md), [first run](evals/reports/release-1/README.md)).
 
 | Measure                                      | Target | Rules baseline | `gpt-6-luna`            |
 | -------------------------------------------- | ------ | -------------- | ----------------------- |
-| Critical fields correct                      | >= 95% | 77.5%          | **92.0%** (below)       |
-| Documents with zero critical errors          | >= 85% | 45.5%          | **76.4%** (below)       |
-| Page classification                          | >= 97% | 98.7%          | **100%**                |
-| Patient-match precision                      | >= 98% | 100%           | **100%** (recall 59.3%) |
-| Processing time p95                          | < 60 s | 10.0 s         | **41.3 s**              |
-| Silent critical errors (wrong, no highlight) |        | 0              | **5**                   |
-| Documents sent for attention                 |        | 98.2%          | 58.2%                   |
+| Critical fields correct                      | >= 95% | 70.2%          | **92.8%** (below)       |
+| Documents with zero critical errors          | >= 85% | 39.9%          | **78.3%** (below)       |
+| Page classification                          | >= 97% | 98.9%          | **100%**                |
+| Patient-match precision                      | >= 98% | 100%           | **100%** (recall 50.9%) |
+| Processing time p95                          | < 60 s | 11.5 s         | **57.7 s**              |
+| Silent critical errors (wrong, no highlight) |        | 0              | **7**                   |
 | Model cost per referral                      |        | 0              | 0.002 USD               |
 
-| Tier                 | Documents | Critical fields correct | Zero critical errors |
-| -------------------- | --------- | ----------------------- | -------------------- |
-| `clean`              | 33        | 99.0%                   | 93.9%                |
-| `degraded`           | 49        | 90.1%                   | 73.5%                |
-| `handwritten`        | 12        | 72.2%                   | 16.7%                |
-| `packets_edge_cases` | 16        | 98.9%                   | 93.8%                |
+| Tier                                     | Documents | Critical fields correct | Zero critical errors |
+| ---------------------------------------- | --------- | ----------------------- | -------------------- |
+| `clean`                                  | 33        | 99.5%                   | 97.0%                |
+| `degraded`                               | 49        | 91.2%                   | 77.5%                |
+| `handwritten` (half of it real ink)      | 24        | 79.2%                   | 33.3%                |
+| `packets_edge_cases`                     | 16        | 100%                    | 100%                 |
+| `real_world_capture` (phone, real paper) | 16        | 97.9%                   | 87.5%                |
 
-**Where it fails:** 42 of the 52 critical errors are in the 22 heavily degraded or handwritten documents; the other 88 score 98.1%. Member IDs are the weakest field (79.8%). In those 88 documents the typical error is a look-alike character in a member ID, such as `0` and `O`.
+**Where it fails:** 51 of the 59 critical errors are in the 34 handwritten or heavily degraded documents. Member IDs are the weakest field (84.7%). Match recall is low mostly because the test EHR contradicts 54 of its 116 known patients; where it does not, 59 of 62 are matched ([details](evals/reports/release-2/README.md#patient-matching-half-of-this-test-contradicts-itself)).
 
 **How the data is made:** Synthea patients rendered into referral forms, letters and packets, then degraded like real faxes. The ground truth comes from the same source, so labels are exact, and every document's checksum is committed.
 
-**Known limits:** synthetic documents only. The handwriting in these results is drawn with fonts. 30 forms in [real handwriting](docs/adr/0026-real-handwriting-from-nist-sd19.md) (NIST SD19) and 40 [phone captures on real paper](docs/adr/0030-phone-captures-on-photographed-paper.md) were added after this run and are not in the numbers. On the 12 held-out forms in real handwriting the model later got 86.1% of critical fields right, with 3 wrong values shown without a highlight.
+**Known limits:** synthetic documents only. Half of the handwriting is drawn with fonts, half is [real ink](docs/adr/0026-real-handwriting-from-nist-sd19.md) (NIST SD19). Phone captures are printed onto [photos of real paper](docs/adr/0030-phone-captures-on-photographed-paper.md). 122 of the 138 documents were already run once before; nothing was tuned on them.
 
-**Check it yourself:** `just eval-smoke` replays 40 recorded development documents in seconds, with no key. `just eval-full --source generated` repeats the held-out run (needs a key, about 0.22 USD).
+**Check it yourself:** `just eval-smoke` replays 40 recorded development documents in seconds, with no key. `just eval-full` repeats the held-out run (needs a key, about 0.30 USD).
 
 ### Measured and not yet measured
 
-| Measured                                                                                                     | Not yet measured                                                       |
-| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
-| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-1/README.md)) | Other models on held-out; the optional second read on held-out         |
-| Wrong critical fields shown without a highlight: 5 in 110 documents (model)                                  | The model on phone captures; the current rules on held-out (PLAN 7.11) |
-| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load beyond a single worker; a real EHR other than Medplum and HAPI    |
-| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)                    |
+| Measured                                                                                                     | Not yet measured                                                      |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-2/README.md)) | Other models on held-out; the optional second read on held-out        |
+| Wrong critical fields shown without a highlight: 7 in 138 documents (model)                                  | Match recall against test records that agree with the fax (PLAN 8.13) |
+| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load beyond a single worker; a real EHR other than Medplum and HAPI   |
+| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)                   |
 
 How the eval works, the tiers and the CI gate: [docs/EVALS.md](docs/EVALS.md).
 
