@@ -21,6 +21,7 @@ faxfhir-eval = "faxfhir_evals.cli:main"
 [project.optional-dependencies]
 render = [
     "augraphy==8.2.6",
+    "h5py==3.16.0",
     "pillow==13.0.0",
     "pypdfium2==5.15.2",
     "weasyprint==70.0",

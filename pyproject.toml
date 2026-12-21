@@ -75,7 +75,7 @@ strict = true
 
 # These ship no type information; adapters wrap them in typed functions and classes.
 [[tool.mypy.overrides]]
-module = ["boto3", "boto3.*", "botocore", "botocore.*", "pypdfium2", "pypdfium2.*", "weasyprint", "weasyprint.*", "augraphy", "augraphy.*"]
+module = ["boto3", "boto3.*", "botocore", "botocore.*", "pypdfium2", "pypdfium2.*", "weasyprint", "weasyprint.*", "augraphy", "augraphy.*", "cv2", "h5py", "scipy", "scipy.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- pytest
