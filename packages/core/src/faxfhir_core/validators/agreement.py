@@ -123,3 +123,23 @@ def ocr_agreement(value: str, words: Sequence[OCRWord], box: BoundingBox) -> Agr
     if normalize(value) and normalize(value) in normalize(ocr_text):
         score = max(score, AGREE_THRESHOLD)
     return Agreement(score=round(score, 4), agrees=score >= AGREE_THRESHOLD, ocr_found=True)
+
+
+_SAME_WORD = 0.6
+"""Similar enough to be one reading of the word, and not the label printed next to it."""
+
+
+def least_sure_word(value: str, words: Sequence[OCRWord], box: BoundingBox) -> float:
+    """Lowest OCR confidence among the words in ``box`` that read a part of ``value``.
+
+    1.0 when none does: then there is nothing to doubt here, and the agreement score decides.
+    """
+    parts = [part for part in value.split() if normalize(part)]
+    return min(
+        (
+            word.confidence
+            for word in _inside(words, box)
+            if normalize(word.text) and any(similarity(word.text, p) >= _SAME_WORD for p in parts)
+        ),
+        default=1.0,
+    )

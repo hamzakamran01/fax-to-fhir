@@ -159,3 +159,19 @@ def test_a_repaired_member_id_is_always_highlighted() -> None:
         )["coverage.member_id"]
         assert field.check.code == code
         assert assess_field(field).highlight is highlight
+
+
+def test_a_name_the_ocr_only_guessed_is_highlighted() -> None:
+    def flagged(name_confidence: float) -> bool:
+        words = [
+            OCRWord("Patient:", 0.2, (0.1, 0.1, 0.15, 0.12)),  # a badly read label is no doubt
+            OCRWord("Rubig", name_confidence, (0.16, 0.1, 0.3, 0.12)),
+        ]
+        patient = PatientExtraction(given_name=ex("Rubig", conf=1.0))
+        inputs = validate_extraction(
+            result(patient=patient), ocr_pages={1: OCRPage(1, words, "fake", "1")}, today=TODAY
+        )
+        return assess_field(by_path(inputs)["patient.given_name"]).highlight
+
+    assert flagged(0.35)
+    assert not flagged(0.9)

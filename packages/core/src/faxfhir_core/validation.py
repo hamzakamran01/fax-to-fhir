@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import datetime as dt
 from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
+from dataclasses import replace
 from typing import Any
 
 from faxfhir_core.providers import OCRPage
@@ -23,7 +24,12 @@ from faxfhir_core.reference.payers import Payer, normalize_payer
 from faxfhir_core.routing import FieldInput
 from faxfhir_core.schemas.extraction import Extracted, ExtractionResult
 from faxfhir_core.second_read import SecondRead, Verdict
-from faxfhir_core.validators.agreement import Agreement, exact_agreement, ocr_agreement
+from faxfhir_core.validators.agreement import (
+    Agreement,
+    exact_agreement,
+    least_sure_word,
+    ocr_agreement,
+)
 from faxfhir_core.validators.base import Check, Status, ok
 from faxfhir_core.validators.fields import (
     check_birth_date,
@@ -41,6 +47,7 @@ NpiRegistryCheck = Callable[[str, str | None], Check]
 VALIDATION_FORMAT = 1
 _SECTIONS = ("patient", "coverage", "referrer", "referral")
 _BIRTH_DATE = "patient.birth_date"
+_PATIENT_NAMES = ("patient.given_name", "patient.family_name")
 EXACT_FIELDS = frozenset(
     {
         _BIRTH_DATE,
@@ -65,7 +72,12 @@ def _agreement(path: str, field: Extracted[Any], page: OCRPage) -> Agreement | N
     if evidence is None:
         return None
     if not is_exact_field(path):
-        return ocr_agreement(evidence.raw_text, page.words, evidence.bbox)
+        agreement = ocr_agreement(evidence.raw_text, page.words, evidence.bbox)
+        if path not in _PATIENT_NAMES:
+            return agreement
+        # A wrong letter in a patient's name is as easy to copy from the OCR as a digit.
+        sure = least_sure_word(str(field.value), page.words, evidence.bbox)
+        return replace(agreement, ocr_confidence=sure)
     # The stored value is what gets written, so it is compared, not the model's quote. Only
     # the birth date differs by design: ISO in the value, as printed in the quote.
     text = evidence.raw_text if path == _BIRTH_DATE else str(field.value)
