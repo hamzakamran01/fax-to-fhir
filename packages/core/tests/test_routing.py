@@ -36,7 +36,7 @@ def replace(fields: list[FieldInput], path: str, new: FieldInput) -> list[FieldI
 
 def test_config_loads_and_matches_module_constants() -> None:
     cfg = load_thresholds()
-    assert cfg.version == "4"
+    assert cfg.version == "5"
     assert cfg.ocr_agreement.agree_at == agreement.AGREE_THRESHOLD
     defaults = Thresholds()
     assert (cfg.matching.existing, cfg.matching.possible, cfg.matching.margin) == (
@@ -53,7 +53,7 @@ def test_clean_document_is_ready_for_review() -> None:
     assert decision.target is DocumentState.READY_FOR_REVIEW
     assert decision.reasons == ()
     assert decision.priority is Priority.ROUTINE
-    assert decision.thresholds_version == "4"
+    assert decision.thresholds_version == "5"
     assert not any(f.highlight for f in decision.fields)
 
 
