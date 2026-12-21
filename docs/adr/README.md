@@ -32,3 +32,4 @@ Short records of significant decisions. Create one with the template [0000-templ
 | [0026](0026-real-handwriting-from-nist-sd19.md)              | Real handwriting comes from NIST Special Database 19              | accepted |
 | [0027](0027-an-ocr-guess-confirms-nothing.md)                | An OCR guess confirms nothing                                     | accepted |
 | [0028](0028-repair-look-alike-characters-by-payer-format.md) | Repair look-alike characters by payer format                      | accepted |
+| [0029](0029-a-misread-member-id-is-not-another-person.md)    | A misread member ID is not another person                         | accepted |
