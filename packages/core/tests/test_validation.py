@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 
 from faxfhir_core.providers import OCRPage, OCRWord
-from faxfhir_core.routing import route_document
+from faxfhir_core.routing import assess_field, route_document
 from faxfhir_core.schemas.extraction import (
     BoundingBox,
     CoverageExtraction,
@@ -142,3 +142,20 @@ def test_json_round_trip_and_routing() -> None:
         match_decision=None,
     )
     assert decision.fields  # routing accepts stored inputs as is
+
+
+def test_a_repaired_member_id_is_always_highlighted() -> None:
+    """Even when the OCR shows the repaired value with full confidence."""
+    page = OCRPage(1, [OCRWord("H14921643", 0.99, (0.1, 0.1, 0.3, 0.12))], "fake", "1")
+    for quote, code, highlight in (
+        ("H/49 21643", "repaired_characters", True),
+        ("Member ID: H149 21643", "ok", False),
+    ):
+        coverage = CoverageExtraction(
+            payer_name=ex("Humana"), member_id=ex("H14921643", raw=quote, conf=1.0)
+        )
+        field = by_path(
+            validate_extraction(result(coverage=coverage), ocr_pages={1: page}, today=TODAY)
+        )["coverage.member_id"]
+        assert field.check.code == code
+        assert assess_field(field).highlight is highlight

@@ -134,7 +134,8 @@ def validate_extraction(
         if path == "coverage.payer_name":
             return payer_check
         if path == "coverage.member_id":
-            return check_member_id(text, payer)
+            quote = field.evidence.raw_text if field.evidence else None
+            return check_member_id(text, payer, quote=quote)
         if path == "referrer.npi":
             digits = check_npi(text)
             if not digits.passed or npi_registry is None or digits.normalized is None:

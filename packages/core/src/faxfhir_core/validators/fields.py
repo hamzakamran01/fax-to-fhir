@@ -275,12 +275,20 @@ def check_npi(value: str | None) -> Check:
     return ok(normalized=digits)
 
 
-def check_member_id(value: str | None, payer: Payer | None) -> Check:
+def _compact_id(text: str) -> str:
+    return re.sub(r"[\s-]", "", text).upper()
+
+
+def check_member_id(value: str | None, payer: Payer | None, *, quote: str | None = None) -> Check:
+    """``quote`` is the text on the page. A value that is not in it was repaired from the
+    payer's format, which is likely right but must be seen by the reviewer."""
     if value is None or not value.strip():
         return missing()
-    compact = re.sub(r"[\s-]", "", value).upper()
+    compact = _compact_id(value)
     if payer is None:
         return Check(Status.NOT_CHECKED, "unknown_payer", compact)
     if not matches_member_id_pattern(compact, payer.member_id_pattern):
         return Check(Status.WARNING, "unexpected_shape", compact)
+    if quote is not None and compact not in _compact_id(quote):
+        return Check(Status.WARNING, "repaired_characters", compact)
     return ok(normalized=compact)
