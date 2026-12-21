@@ -167,3 +167,7 @@ class ObjectStore(Protocol):
     def exists(self, *, key: str) -> bool:
         """Return True if the key exists."""
         ...
+
+    def delete(self, *, key: str) -> None:
+        """Remove an object. A key that does not exist is not an error."""
+        ...
