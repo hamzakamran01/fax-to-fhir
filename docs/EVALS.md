@@ -9,7 +9,7 @@ Source: [PRD section 11](PRD.md). Code: `evals/`. The point of this project is t
 | `clean`              | Synthea patients rendered into 6 referral layouts (Jinja2 + WeasyPrint)                           | 80           |
 | `degraded`           | Same documents through Augraphy: fax noise, skew, blur, compression, ink bleed                    | 120          |
 | `handwritten`        | 30 forms filled in with handwriting fonts, 30 with real handwriting from NIST Special Database 19 | 60           |
-| `real_world_capture` | Printed then photographed or re-scanned on a phone (manual task for the owner)                    | 40           |
+| `real_world_capture` | Printed onto photographs of real folded and crumpled paper (UVDoc)                                | 40           |
 | `packets_edge_cases` | Multi-document packets, missing insurance, two patients in one fax, wrong referral type, junk     | 40           |
 
 Total 340. Ground truth JSON is produced from the same source data that rendered each document, so labels are exact.
@@ -20,7 +20,7 @@ How the generated tiers are made (`faxfhir-eval dataset`, run with `just data-bu
 - **Degradation profiles** (Augraphy plus a controlled skew): `scan` (grayscale image PDF), `fax_fine` (G4 TIFF, 204 x 196 dpi), `fax_standard` (G4 TIFF, 204 x 98 dpi, half vertical resolution), `fax_heavy` (streaks, toner loss, up to 2.5 degrees of skew). The degraded tier uses 50 fine, 30 standard, 20 heavy and 20 scan.
 - **Handwritten**: the fill-in fields of 30 forms use OFL handwriting fonts. Another 30 are written with real ink from [NIST Special Database 19](https://doi.org/10.18434/T4H01C), one person per document ([ADR 0026](adr/0026-real-handwriting-from-nist-sd19.md)). It is hand-printed, not cursive; spacing, punctuation and accents are drawn by our code. Reports list them as layout `handwritten:nist_ink`. Credit: National Institute of Standards and Technology. Changes made: writers sampled, characters cleaned, scaled and set into words.
 - **Packets and edge cases** (40): two patients' referrals in one fax (8), referral with insurance card and lab pages (6), insurance section blank (6), one critical field blank (8: DOB, referrer NPI or reason), non-referral documents (8: records request, refill request, prior auth decision, lab result) and fax adverts (4). Deliberately blank critical fields are listed in `expected_missing`.
-- **Phone captures**: ground truth and print material (`owner_kit/`) are produced now; captures are registered with `faxfhir-eval attach`, which marks the manifest entry ready.
+- **Phone captures** (40): our pages printed onto photographs of real folded, curled and crumpled sheets from the [UVDoc dataset](https://github.com/tanguymagne/UVDoc-Dataset), one sheet per page ([ADR 0030](adr/0030-phone-captures-on-photographed-paper.md)). Half are plain photos (`photo`), half look like a scanning app made them (`photo_scan`). Paper, folds and light are real; print, blur and noise are ours. Credit: UVDoc, MIT licence, Copyright (c) 2023 Tanguy Magne; changed by us.
 
 Each case is used by at most one document. Case generation produces 360 cases; the plan uses 348.
 
