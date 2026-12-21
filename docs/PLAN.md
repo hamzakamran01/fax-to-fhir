@@ -126,7 +126,7 @@ Blocked on the owner (in order of value):
 
 1. Voice-over recording of the 3-minute demo (6.6 makes the silent version).
 2. VM and DNS for the public demo (3.9).
-3. Approval for the paid held-out run (7.10).
+3. Approval for the paid held-out run (7.11).
 4. Confirm or reject the proposed PRD corrections C2 to C10 below.
 
 Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
@@ -141,13 +141,14 @@ Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
 - [x] 7.4 **Measure it** on development documents: errors caught, extra highlights, cost, latency. Result: disagreed with 4 of 4 wrong identifiers and 2 of 325 right ones, but every error was already highlighted, so it stays off.
 - [x] 7.5 **Show both readings** in the review app when the readers disagree.
 
-Next steps, most important first. The order follows one question: what could make a reviewer trust a wrong value? Every rule is chosen on development documents; the held-out set is only read by 7.10.
+Next steps, most important first. The order follows one question: what could make a reviewer trust a wrong value? Every rule is chosen on development documents; the held-out set is only read by 7.11.
 
-- [ ] 7.6 **Re-fax check for badly degraded pages**: only 1 of 10 `fax_heavy` held-out documents was flagged. Done when development documents show which measure separates pages the model misreads from pages it reads, and the chosen limit does not flag more than 2 percent of readable pages.
-- [ ] 7.7 **Look-alike characters in identifiers**: use payer formats (Medicare IDs have a fixed pattern) to repair only what the format decides, and highlight `0`/`O`, `1`/`I` and similar pairs it leaves open. Done when no repair turns a right value into a wrong one on development documents.
-- [ ] 7.8 **Lost accents**: 3 of the 5 silent errors were names without their accent. Highlight a name when the two readings differ only in accents.
-- [ ] 7.9 **Fewer needless duplicate warnings**: match recall is 59 percent, and 12 of 64 flagged documents had no other reason. Done when recall rises and precision stays at 98 percent or more.
-- [ ] 7.10 **Second held-out run (`release-2`)** with all 340 documents, once, after 7.6 to 7.9 are merged. Costs about 0.30 USD and needs the owner's approval.
+- [x] 7.6 **An OCR guess confirms nothing**: agreement on an identifier counts only if the OCR was sure of what it read ([ADR 0027](adr/0027-an-ocr-guess-confirms-nothing.md)). On development documents: 4 of 13 agreements below the limit were wrong, 0 of 276 above it.
+- [ ] 7.7 **Re-fax check for badly degraded pages**: only 1 of 10 `fax_heavy` held-out documents was flagged. Done when development documents show which measure separates pages the model misreads from pages it reads, and the chosen limit does not flag more than 2 percent of readable pages.
+- [ ] 7.8 **Look-alike characters in identifiers**: use payer formats (Medicare IDs have a fixed pattern) to repair only what the format decides, and highlight `0`/`O`, `1`/`I` and similar pairs it leaves open. Done when no repair turns a right value into a wrong one on development documents.
+- [ ] 7.9 **Lost accents**: 3 of the 5 silent errors were names without their accent. Highlight a name when the two readings differ only in accents.
+- [ ] 7.10 **Fewer needless duplicate warnings**: match recall is 59 percent, and 12 of 64 flagged documents had no other reason. Done when recall rises and precision stays at 98 percent or more.
+- [ ] 7.11 **Second held-out run (`release-2`)** with all 340 documents, once, after 7.7 to 7.10 are merged. Costs about 0.30 USD and needs the owner's approval.
 
 Considered and not chosen: prior authorization APIs (a broad integration with nothing to measure against without a payer), a scale test (one clinic's volume is small), more document types (more surface with the same unproven safety claim).
 
