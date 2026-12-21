@@ -62,6 +62,8 @@ export interface ReviewDetail {
   assigned_to: string | null;
   reviewed_by: string | null;
   reject_reason: string | null;
+  /** Set when retention deleted the pages and values of this fax. */
+  purged_at?: string | null;
   pages: Array<{
     page_no: number;
     doc_type: string | null;
