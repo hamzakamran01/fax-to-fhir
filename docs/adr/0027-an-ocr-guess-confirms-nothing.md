@@ -28,7 +28,8 @@ The held-out documents were not looked at, only their summary numbers.
 - On those 58 documents no unhighlighted value is wrong any more (891 shown), and 8 correct values more are highlighted. The limit was chosen on the same documents, so the next held-out run has to confirm it.
 - With 0 wrong in 276, the true rate above the limit can still be up to 1.1 percent (95 percent confidence).
 - It costs nothing: no model call, no new dependency.
-- Names and addresses are not covered. They are compared by similarity, which is the next gap (PLAN 7.9).
+- Patient names follow the same limit since thresholds version 5. On 80 development documents that highlights 5 more of 139 correct names and sends no document to a person that was not going there already. It has not caught an error there, because no wrong name was shown.
+- Other text fields, such as the address, are not covered. They are compared by similarity.
 - Confidence is defined by the OCR engine. Changing the engine means measuring the limit again.
 
 ## Alternatives considered
