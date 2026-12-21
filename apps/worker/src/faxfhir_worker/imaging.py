@@ -23,12 +23,13 @@ from __future__ import annotations
 
 import io
 import warnings
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import numpy as np
 import numpy.typing as npt
 import pypdfium2 as pdfium
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 from faxfhir_core.ingest import MAX_PAGES
 
@@ -341,3 +342,16 @@ def to_png(image: Image.Image) -> bytes:
 def thumbnail(image: Image.Image, width: int = THUMB_WIDTH) -> Image.Image:
     ratio = width / image.width
     return image.resize((width, max(1, round(image.height * ratio))), Image.Resampling.LANCZOS)
+
+
+def black_out(png: bytes, boxes: Sequence[tuple[float, float, float, float]]) -> bytes:
+    """The page with each box (normalized 0 to 1, origin top left) painted black."""
+    with Image.open(io.BytesIO(png)) as image:
+        page = image.convert("L")
+    draw = ImageDraw.Draw(page)
+    for x0, y0, x1, y1 in boxes:
+        draw.rectangle(
+            (x0 * page.width - 2, y0 * page.height - 2, x1 * page.width + 2, y1 * page.height + 2),
+            fill=0,
+        )
+    return to_png(page)

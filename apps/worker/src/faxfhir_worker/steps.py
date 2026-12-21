@@ -20,6 +20,7 @@ from faxfhir_core.extraction_draft import PROMPT_ID as EXTRACT_PROMPT_ID
 from faxfhir_core.extraction_draft import PROMPT_VERSION as EXTRACT_PROMPT_VERSION
 from faxfhir_core.extraction_draft import FieldCheck, ReferralDraft, draft_to_result
 from faxfhir_core.legibility import is_legible
+from faxfhir_core.masking import is_masked
 from faxfhir_core.matching import MatchDecision, MatchResult, match_patient
 from faxfhir_core.patient_search import (
     SearchOutcome,
@@ -34,6 +35,16 @@ from faxfhir_core.second_read import PROMPT_ID as SECOND_READ_PROMPT_ID
 from faxfhir_core.second_read import PROMPT_VERSION as SECOND_READ_PROMPT_VERSION
 from faxfhir_core.second_read import IdentifierRead, SecondRead, compare_reads, nothing_read
 from faxfhir_platform.llm import LLMOutputError, LLMRefusalError
+from faxfhir_worker.imaging import black_out
+
+
+def without_ssn(images: Sequence[PageImage], ocr_pages: Mapping[int, OCRPage]) -> list[PageImage]:
+    """The page images with every masked SSN blacked out. Untouched pages keep their bytes."""
+    out: list[PageImage] = []
+    for image in images:
+        boxes = [w.bbox for w in ocr_pages[image.page].words if is_masked(w)]
+        out.append(replace(image, png=black_out(image.png, boxes)) if boxes else image)
+    return out
 
 
 def ocr_text(pages: Sequence[OCRPage]) -> str:
@@ -66,7 +77,7 @@ def classify_packet(
     result, usage = llm.extract(
         prompt_id=CLASSIFY_PROMPT_ID,
         prompt_version=CLASSIFY_PROMPT_VERSION,
-        pages=images,
+        pages=without_ssn(images, {p.page: p for p in ocr_pages}),
         ocr_text=ocr_text(ocr_pages),
         output_schema=PacketClassification,
     )
@@ -117,6 +128,7 @@ def extract_segment(
     ``images``, ``ocr_pages`` and ``page_labels`` cover the segment's pages only.
     ``second_read`` adds a small call that sees the images and nothing else.
     """
+    images = without_ssn(images, ocr_pages)
     draft, usage = llm.extract(
         prompt_id=EXTRACT_PROMPT_ID,
         prompt_version=EXTRACT_PROMPT_VERSION,
