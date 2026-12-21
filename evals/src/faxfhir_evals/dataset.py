@@ -224,15 +224,22 @@ def read_manifest(dataset_dir: Path) -> list[ManifestEntry]:
 
 
 def select(
-    entries: Sequence[ManifestEntry], split: Split, *, release: bool, source: str | None = None
+    entries: Sequence[ManifestEntry],
+    split: Split,
+    *,
+    release: bool,
+    source: str | None = None,
+    profile: str | None = None,
 ) -> list[ManifestEntry]:
-    """Documents of a split, optionally of one source. Held-out needs a release run."""
+    """Documents of a split, optionally of one source or image quality profile.
+
+    Held-out needs a release run."""
     assert_split_allowed(split, release=release)
     if split is Split.SMOKE:
         chosen = [e for e in entries if e.smoke]
     else:
         chosen = [e for e in entries if e.split == split.value]
-    return [e for e in chosen if source in (None, e.source)]
+    return [e for e in chosen if source in (None, e.source) and profile in (None, e.profile)]
 
 
 def summary(entries: Sequence[ManifestEntry]) -> dict[str, object]:

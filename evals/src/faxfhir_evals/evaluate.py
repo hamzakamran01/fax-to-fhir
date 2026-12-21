@@ -76,6 +76,8 @@ class RunOptions:
     tier: str | None = None
     source: str | None = None
     """Manifest source, live runs only: ``generated`` repeats a run made before real handwriting."""
+    profile: str | None = None
+    """Image quality, live runs only: one of :class:`~faxfhir_evals.render.specs.Profile`."""
     workers: int = 1
     max_cost_usd: float = 1.0
     cache_dir: Path = Path("data/eval-cache")
@@ -127,6 +129,7 @@ def live_run_info(options: RunOptions) -> dict[str, Any]:
         "started_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "workers": options.workers,
         "source": options.source or "all",
+        "profile": options.profile or "all",
         "second_read": f"{SECOND_READ_ID}/{SECOND_READ_VERSION}"
         if second_read_enabled(options.env)
         else None,
@@ -209,6 +212,7 @@ def _live_items(
         options.split,
         release=options.release,
         source=options.source,
+        profile=options.profile,
     )
     if options.tier:
         entries = [e for e in entries if e.tier == options.tier]

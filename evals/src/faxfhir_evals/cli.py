@@ -15,6 +15,7 @@ import os
 import sys
 from pathlib import Path
 
+from faxfhir_evals.render.specs import Profile
 from faxfhir_evals.splits import Split, Tier, assert_split_allowed
 
 DATA_DIR = Path("data")
@@ -121,6 +122,7 @@ def run_command(args: argparse.Namespace) -> int:
             env=read_env_file(args.env_file),
             tier=args.tier,
             source=args.source,
+            profile=args.profile,
             workers=args.workers,
             max_cost_usd=args.max_cost,
             cache_dir=args.cache,
@@ -162,6 +164,12 @@ def main(argv: list[str] | None = None) -> int:
         choices=["generated", "nist_ink", "uvdoc_sheet"],
         default=None,
         help="only documents made this way (live, record)",
+    )
+    run.add_argument(
+        "--profile",
+        choices=[p.value for p in Profile],
+        default=None,
+        help="only documents of this image quality (live, record)",
     )
     run.add_argument("--workers", type=int, default=1, help="documents in flight (live, record)")
     run.add_argument(

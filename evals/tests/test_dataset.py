@@ -413,6 +413,13 @@ def test_select_by_source_splits_font_from_real_handwriting(built_dataset: Path)
         select(entries, Split.HELD_OUT, release=False, source="nist_ink")
 
 
+def test_select_by_profile(built_dataset: Path) -> None:
+    entries = read_manifest(built_dataset)
+    heavy = select(entries, Split.DEV, release=False, profile="fax_heavy")
+    assert heavy
+    assert {(e.split, e.profile) for e in heavy} == {("dev", "fax_heavy")}
+
+
 def test_split_check_catches_drift(workdir: Path) -> None:
     result = assign_splits(synthetic_entries(), SEED)
     committed = write_splits(workdir / "splits.json", result)
