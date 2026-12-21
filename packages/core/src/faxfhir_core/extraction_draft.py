@@ -12,6 +12,9 @@ produces the stored :class:`~faxfhir_core.schemas.ExtractionResult` directly.
   is grounded. When not found, the model's box is kept if valid and the
   confidence is multiplied by :data:`UNGROUNDED_FACTOR`; with no valid box the
   value is dropped.
+* **Member ID.** A look-alike character is corrected when the payer's format decides it
+  (:func:`~faxfhir_core.reference.payers.repair_member_id`). The quote keeps what was read,
+  and the validators highlight every value that differs from its quote.
 * **Typing.** Dates must be ISO ``YYYY-MM-DD``; sex and priority must be enum
   values. Anything else becomes "not found" rather than a guess.
 * ``attachments`` come from the page labels and ``missing`` from the critical
@@ -33,6 +36,7 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
 from faxfhir_core.providers import OCRPage, OCRWord
+from faxfhir_core.reference.payers import normalize_payer, repair_member_id
 from faxfhir_core.schemas.extraction import (
     CRITICAL_FIELD_PATHS,
     Address,
@@ -295,6 +299,18 @@ def _icd_codes(c: _Converter, drafts: Sequence[FieldDraft]) -> tuple[Extracted[s
     return tuple(codes)
 
 
+def _repaired_coverage(coverage: CoverageExtraction) -> CoverageExtraction:
+    payer = normalize_payer(coverage.payer_name.value or "")
+    member_id = coverage.member_id
+    if payer is None or member_id.value is None:
+        return coverage
+    repaired = repair_member_id(member_id.value, payer.member_id_pattern)
+    if repaired is None:
+        return coverage
+    field = member_id.model_copy(update={"value": repaired})
+    return coverage.model_copy(update={"member_id": field})
+
+
 def draft_to_result(
     draft: ReferralDraft,
     *,
@@ -318,10 +334,12 @@ def draft_to_result(
                 postal_code=c.field("patient.address.postal_code", p.address.postal_code),
             ),
         ),
-        coverage=CoverageExtraction(
-            payer_name=c.field("coverage.payer_name", cov.payer_name),
-            member_id=c.field("coverage.member_id", cov.member_id),
-            group_number=c.field("coverage.group_number", cov.group_number),
+        coverage=_repaired_coverage(
+            CoverageExtraction(
+                payer_name=c.field("coverage.payer_name", cov.payer_name),
+                member_id=c.field("coverage.member_id", cov.member_id),
+                group_number=c.field("coverage.group_number", cov.group_number),
+            )
         ),
         referrer=ReferrerExtraction(
             name=c.field("referrer.name", ref.name),
