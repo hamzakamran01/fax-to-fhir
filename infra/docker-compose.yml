@@ -115,7 +115,7 @@ services:
         ]
 
   medplum-server:
-    image: medplum/medplum-server:5.2.18
+    image: medplum/medplum-server:5.2.20
     restart: unless-stopped
     depends_on:
       medplum-postgres:
