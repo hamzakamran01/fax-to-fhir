@@ -4,10 +4,11 @@ The "EHR" is a set of synthetic patients. Queries imitate what extraction
 produces from a fax:
 
 * **positives**: an EHR patient with realistic noise (OCR character errors,
-  given and family swapped, day and month transposed, missing phone or member id);
+  given and family swapped, day and month transposed, a misread or missing member id,
+  missing phone);
 * **negatives**: people who are *not* in the EHR but look alike (a relative with
   the same family name and address, a namesake with another birth date, a
-  near-identical name typo with another birth date).
+  near-identical name typo with another birth date, a twin on the same family plan).
 
 Precision is about ``existing`` decisions: of the documents the matcher linked
 to an EHR patient, how many were linked to the right one. ``possible_duplicate``
@@ -20,6 +21,7 @@ from __future__ import annotations
 import dataclasses
 import datetime as dt
 import random
+import string
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -62,6 +64,13 @@ def ocr_typo(rng: random.Random, text: str) -> str:
     return text[:i] + replacement + text[i + 1 :]
 
 
+def misread_id(rng: random.Random, member_id: str) -> str:
+    """One character of a member id replaced by another of the same kind."""
+    i = rng.randrange(len(member_id))
+    pool = string.digits if member_id[i].isdigit() else string.ascii_uppercase
+    return member_id[:i] + rng.choice(pool.replace(member_id[i], "")) + member_id[i + 1 :]
+
+
 def _swap_day_month(day: dt.date) -> dt.date:
     if day.day > 12 or day.day == day.month:
         return day.replace(year=day.year + 1)  # not swappable: one field off instead
@@ -83,7 +92,20 @@ def noisy_copy(rng: random.Random, facts: PatientFacts) -> PatientFacts:
     for name in ("phone_e164", "member_id", "postal_code", "sex"):
         if rng.random() < 0.4:
             changes[name] = None
+    if facts.member_id and "member_id" not in changes and rng.random() < 0.2:
+        changes["member_id"] = misread_id(rng, facts.member_id)
     return dataclasses.replace(facts, **changes)  # type: ignore[arg-type]
+
+
+def twin(rng: random.Random, facts: PatientFacts, others: Sequence[PatientFacts]) -> PatientFacts:
+    """The hardest negative query: same birth date, address, phone and family plan, with a
+    member id one character away. Only the given name tells the two people apart."""
+    names = sorted({p.given_name for p in others if p.given_name} - {facts.given_name})
+    return dataclasses.replace(
+        facts,
+        given_name=rng.choice(names),
+        member_id=misread_id(rng, facts.member_id) if facts.member_id else None,
+    )
 
 
 def lookalike(
@@ -149,6 +171,7 @@ def evaluate(
     seed: int,
     thresholds: Thresholds | None = None,
     negatives_per_positive: float = 1.0,
+    twins_per_positive: float = 0.2,
 ) -> MatchMetrics:
     rng = random.Random(seed)
     ehr = [Candidate(fhir_id=f"Patient/{i}", facts=p) for i, p in enumerate(people)]
@@ -159,6 +182,8 @@ def evaluate(
     for _ in range(negatives):
         target = rng.choice(ehr)
         queries.append((lookalike(rng, target.facts, people), None))
+    for _ in range(round(len(ehr) * twins_per_positive)):
+        queries.append((twin(rng, rng.choice(ehr).facts, people), None))
 
     existing = correct = wrong = review = 0
     for query, truth in queries:

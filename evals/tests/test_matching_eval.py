@@ -8,8 +8,10 @@ from faxfhir_evals.matching_eval import (
     blocking_candidates,
     evaluate,
     lookalike,
+    misread_id,
     noisy_copy,
     ocr_typo,
+    twin,
 )
 
 GIVEN = ["Aurelia", "Tobin", "Imani", "Corwin", "Delphine", "Ezra", "Marisol", "Henrik"]
@@ -51,6 +53,25 @@ def test_noisy_copy_and_lookalike_shapes() -> None:
     assert other.birth_date != person.birth_date
 
 
+def test_a_twin_differs_only_in_given_name_and_one_id_character() -> None:
+    rng = random.Random(5)
+    person = people(1)[0]
+    other = twin(rng, person, people(20))
+    assert other.given_name != person.given_name
+    assert (other.family_name, other.birth_date) == (person.family_name, person.birth_date)
+    assert person.member_id is not None
+    assert other.member_id is not None
+    assert sum(a != b for a, b in zip(person.member_id, other.member_id, strict=True)) == 1
+
+
+def test_a_misread_id_keeps_its_shape() -> None:
+    rng = random.Random(6)
+    for _ in range(50):
+        read = misread_id(rng, "9AA9AA9AA99")
+        assert read != "9AA9AA9AA99"
+        assert [c.isdigit() for c in read] == [c.isdigit() for c in "9AA9AA9AA99"]
+
+
 def test_blocking_finds_the_true_patient() -> None:
     crowd = people()
     ehr = [Candidate(fhir_id=str(i), facts=p) for i, p in enumerate(crowd)]
@@ -60,7 +81,7 @@ def test_blocking_finds_the_true_patient() -> None:
 
 def test_evaluate_meets_precision_target_on_synthetic_people() -> None:
     metrics = evaluate(people(), seed=3)
-    assert metrics.queries == 120
+    assert metrics.queries == 132  # 60 patients, 60 lookalikes, 12 twins
     assert metrics.precision >= 0.98
     assert metrics.recall > 0.8
     assert metrics.correct_existing + metrics.wrong_existing == metrics.existing_decisions
