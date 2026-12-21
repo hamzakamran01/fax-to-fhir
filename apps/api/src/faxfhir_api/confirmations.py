@@ -26,6 +26,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, sessionmaker
 
 from faxfhir_api.auth import Principal, require
+from faxfhir_api.ratelimit import count_failure, refuse_repeat_failures
 from faxfhir_api.settings import Settings
 from faxfhir_core.confirmation import ClinicIdentity
 from faxfhir_core.rbac import Permission
@@ -147,7 +148,11 @@ def post_resolve(
     return {"confirmation_id": str(confirmation_id), "changed": changed}
 
 
-@router.post("/sms/twilio/inbound", include_in_schema=False)
+@router.post(
+    "/sms/twilio/inbound",
+    include_in_schema=False,
+    dependencies=[Depends(refuse_repeat_failures)],
+)
 async def twilio_inbound(
     request: Request,
     signature: Annotated[str, Header(alias="X-Twilio-Signature")] = "",
@@ -161,6 +166,7 @@ async def twilio_inbound(
         raise HTTPException(status_code=413, detail={"reason": "too_large"})
     params = dict(urllib.parse.parse_qsl(raw.decode("utf-8", "replace"), keep_blank_values=True))
     if not verify_twilio_signature(token, cfg.sms_webhook_url, params, signature):
+        count_failure(request)
         raise HTTPException(status_code=403, detail={"reason": "bad_signature"})
     with session_scope(_factory(request)) as session:
         record_reply(

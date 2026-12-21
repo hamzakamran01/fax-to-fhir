@@ -14,6 +14,32 @@ Next:
 
 ---
 
+## 2026-12-21: Phase 8 finished (tasks 8.6, 8.8, 8.11, 8.12, 8.13)
+
+Done:
+
+- The matcher compares every phone of a chart, and the test charts no longer contradict the faxes (8.13).
+- An address whose webhook calls keep being rejected gets 429 before its body is read (8.8).
+- `just a11y`: axe on every screen, tab, dialog and menu, light and dark, also in CI. Two kinds of problems found and fixed (8.6).
+- `just drill`: several workers, backup, total loss, restore, comparison (8.11).
+- Changelog for `v0.1.0` (8.12).
+
+Verified:
+
+- Held-out answers scored again without a model call: match recall 50.9% to 84.5%, no wrong match. The first number stays published.
+- Drill with 12 clean faxes (14 pages, rules, no model): one worker 129 s, three workers 69 s after start-up, on a busy 8-core laptop. No stage failed or ran twice. After the restore 15 tables and 55 files were identical, 60 audit events verified, audit rows still locked, a repeated fax was recognized and a new one processed.
+
+Not done / blocked:
+
+- Accuracy is still below target: 92.8% of critical fields, 78.3% of documents without a critical error.
+- axe finds only part of all accessibility problems. Nobody has used the app with a screen reader yet.
+- The drill does not cover the Medplum database.
+- For the owner: Dependabot alerts, retention days, topics, public demo.
+
+Next:
+
+- Accuracy on handwriting and heavily degraded faxes, tuned on development documents only.
+
 ## 2026-12-21: Second held-out run (Phase 7.11 and 8.10)
 
 Done:

@@ -151,6 +151,18 @@ def test_member_id_prefers_the_coverage_that_matches_the_query() -> None:
     assert other[0].facts.member_id == "A000"
 
 
+def test_any_phone_of_the_chart_can_match() -> None:
+    phones = ["617-555-0142", "not a number", "(413) 555-0199"]
+    chart = patient_resource("p1", telecom=[{"system": "phone", "value": p} for p in phones])
+    for query, compared in (
+        ("+14135550199", "+14135550199"),  # the second number
+        ("+12125550100", "+16175550142"),  # a number the chart does not have: a mismatch
+        (None, "+16175550142"),
+    ):
+        found = candidates_from_resources([chart], query_member_id=None, query_phone=query)
+        assert found[0].facts.phone_e164 == compared
+
+
 def test_merge_flags_a_full_page_as_truncated() -> None:
     full = [patient_resource(f"p{i}") for i in range(SEARCH_PAGE_SIZE)]
     outcome = merge_search_pages([full, [patient_resource("p0")]], query_member_id=None)

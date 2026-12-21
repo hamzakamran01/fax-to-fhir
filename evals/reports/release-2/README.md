@@ -53,7 +53,20 @@ Recall of 50.9% is lower than the matcher deserves, and the fault is in the test
 | agree            | 62        | 59      | 0              | 3              |
 | disagree         | 54        | 0       | 50             | 4              |
 
-Asking a person is right when phone and insurance differ. The headline number stays as measured. Fixing the test records is PLAN 8.13.
+Asking a person is right when phone and insurance differ. The headline number stays as measured.
+
+### Rescored with corrected test records
+
+The test chart now holds every phone and insurance of a patient (PLAN 8.13), and the matcher compares all phones of a chart instead of the first. The stored model answers were scored again, with no new model call. Only matching changed:
+
+| Measure                      | As measured | Rescored  |
+| ---------------------------- | ----------- | --------- |
+| Patient-match recall         | 50.9%       | **84.5%** |
+| Wrong patient matched        | 0           | 0         |
+| Known patients found         | 59 of 116   | 98 of 116 |
+| Documents sent for attention | 94          | 81        |
+
+[Rescored report](gpt-6-luna-rescored/report.md). 10 of the 18 patients not found are in handwriting drawn with fonts, which the model reads worst. A chart that is out of date still goes to a person, as the first table shows.
 
 ## Caveats
 

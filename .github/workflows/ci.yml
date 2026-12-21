@@ -91,6 +91,8 @@ jobs:
       - run: pnpm -r typecheck
       - run: pnpm -r test
       - run: pnpm -r build
+      # axe on every screen, light and dark, in the Chrome of the runner.
+      - run: pnpm --filter @faxfhir/web a11y
 
   compose:
     name: Compose file is valid

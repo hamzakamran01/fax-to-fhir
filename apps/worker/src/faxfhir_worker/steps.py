@@ -191,6 +191,8 @@ def match_segment(fhir: FHIRAdapter, result: ExtractionResult) -> SegmentMatch:
     if not is_searchable(facts):
         return SegmentMatch(MatchDecision.INSUFFICIENT_DATA, None, None)
     pages = [list(fhir.search("Patient", q)) for q in candidate_queries(facts)]
-    outcome = merge_search_pages(pages, query_member_id=facts.member_id)
+    outcome = merge_search_pages(
+        pages, query_member_id=facts.member_id, query_phone=facts.phone_e164
+    )
     matched = match_patient(facts, outcome.candidates)
     return SegmentMatch(matched.decision, matched, outcome)

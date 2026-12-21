@@ -48,6 +48,7 @@ from faxfhir_api.ingest import (
 from faxfhir_api.metrics import router as metrics_router
 from faxfhir_api.outreach import router as outreach_router
 from faxfhir_api.prior_auth import router as prior_auth_router
+from faxfhir_api.ratelimit import FailureLimiter, count_failure, refuse_repeat_failures
 from faxfhir_api.review import router as review_router
 from faxfhir_api.settings import Settings
 from faxfhir_core import __version__ as core_version
@@ -134,6 +135,7 @@ def create_app(
         telemetry=telemetry,
     )
     app.state.settings = cfg
+    app.state.webhook_failures = FailureLimiter(cfg.webhook_failures_per_minute)
     app.state.session_factory = session_factory
     app.state.store = store
     app.state.token_verifier = token_verifier or _default_verifier(cfg)
@@ -173,14 +175,16 @@ def create_app(
         }
         return JSONResponse(body, status_code=200 if ready else 503)
 
-    @app.post("/v1/webhooks/fax", tags=["ingest"])
+    limited = [Depends(refuse_repeat_failures)]
+
+    @app.post("/v1/webhooks/fax", tags=["ingest"], dependencies=limited)
     async def fax_webhook(request: Request) -> JSONResponse:
         body = await _read_limited(request, cfg.max_upload_bytes)
         _verify_signature(request, body, cfg)
         result = await _ingest(request, body, source="webhook", actor="system:fax-webhook")
         return _ingest_response(result)
 
-    @app.post("/v1/webhooks/email", tags=["ingest"])
+    @app.post("/v1/webhooks/email", tags=["ingest"], dependencies=limited)
     async def email_webhook(request: Request) -> JSONResponse:
         # A MIME message is larger than its attachments (base64): allow 4/3 plus headers.
         body = await _read_limited(request, cfg.max_upload_bytes * 4 // 3 + 64 * 1024)
@@ -251,6 +255,7 @@ def _verify_signature(request: Request, body: bytes, cfg: Settings) -> None:
             tolerance_seconds=cfg.webhook_tolerance_seconds,
         )
     except WebhookAuthError as exc:
+        count_failure(request)
         log.warning("webhook rejected", extra={"reason_code": exc.reason.value})
         raise HTTPException(status_code=401, detail={"reason": exc.reason.value}) from None
 

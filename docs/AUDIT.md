@@ -2,6 +2,8 @@
 
 A critical review of the whole repository at commit `2088d66`: what the documents promise, what the code does, and what the numbers show. Method: every security and privacy claim was searched for in the code, dependencies were scanned, unit tests were run with coverage, and the pipeline was run on all 202 development documents (rules, free) and 80 of them with the model. Held-out documents were not read.
 
+**Status:** the findings below are as found. All are closed except F5 (accuracy, still below target) and the parts that need the owner: Dependabot alerts (F8), topics and a public demo (F11).
+
 The work that follows from it is Phase 8 in [PLAN.md](PLAN.md#phase-8-keep-every-promise-audit-of-2026-12-21).
 
 ## Verdict

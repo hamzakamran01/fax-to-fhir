@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     webhook_secrets: SecretStr = SecretStr("")
     """Comma-separated HMAC secrets for the fax webhook. Several allow rotation. Empty = closed."""
     webhook_tolerance_seconds: int = 300
+    webhook_failures_per_minute: int = 30
+    """Rejected webhook calls one address may make before it gets 429. 0 = no limit."""
     max_upload_bytes: int = MAX_UPLOAD_BYTES
 
     auth_issuer: str = ""

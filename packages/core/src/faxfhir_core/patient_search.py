@@ -118,13 +118,14 @@ def candidate_queries(facts: PatientFacts) -> list[dict[str, str]]:
 # --------------------------------------------------------------------------- reading results
 
 
-def _telecom_phone(patient: Mapping[str, Any]) -> str | None:
-    for item in patient.get("telecom") or ():
-        if item.get("system") == "phone" and item.get("value"):
-            normalized = check_us_phone(str(item["value"])).normalized
-            if normalized:
-                return normalized
-    return None
+def _phones(patient: Mapping[str, Any]) -> list[str]:
+    """Every valid phone number of the chart (home, mobile, work), in its order."""
+    numbers = (
+        check_us_phone(str(item["value"])).normalized
+        for item in patient.get("telecom") or ()
+        if item.get("system") == "phone" and item.get("value")
+    )
+    return [n for n in numbers if n]
 
 
 def _official_name(patient: Mapping[str, Any]) -> tuple[str | None, str | None]:
@@ -167,13 +168,16 @@ def _member_ids_by_patient(resources: Iterable[Mapping[str, Any]]) -> dict[str, 
 
 
 def candidates_from_resources(
-    resources: Iterable[Mapping[str, Any]], *, query_member_id: str | None
+    resources: Iterable[Mapping[str, Any]],
+    *,
+    query_member_id: str | None,
+    query_phone: str | None = None,
 ) -> list[Candidate]:
     """Patients (deduplicated by id, in first-seen order) with their coverage member ids.
 
-    The matcher compares one member id per side. A patient can hold several
-    coverages, so the candidate carries the query's id when any coverage has it,
-    otherwise an arbitrary (sorted first) one, which then counts as a mismatch.
+    The matcher compares one member id and one phone per side. A patient can hold
+    several coverages and phones, so the candidate carries the query's value when the
+    chart has it, otherwise the first one, which then counts as a mismatch.
     """
     items = list(resources)
     member_ids = _member_ids_by_patient(items)
@@ -187,6 +191,8 @@ def candidates_from_resources(
         given, family = _official_name(res)
         ids = member_ids.get(fhir_id, set())
         member = query_member_id if query_member_id in ids else min(ids, default=None)
+        phones = _phones(res)
+        phone = query_phone if query_phone in phones else next(iter(phones), None)
         seen[fhir_id] = Candidate(
             fhir_id=fhir_id,
             facts=PatientFacts(
@@ -194,7 +200,7 @@ def candidates_from_resources(
                 family_name=family,
                 birth_date=_birth_date(res),
                 sex=res.get("gender"),
-                phone_e164=_telecom_phone(res),
+                phone_e164=phone,
                 postal_code=_postal_code(res),
                 member_id=member,
             ),
@@ -211,7 +217,10 @@ class SearchOutcome:
 
 
 def merge_search_pages(
-    pages: Sequence[Sequence[Mapping[str, Any]]], *, query_member_id: str | None
+    pages: Sequence[Sequence[Mapping[str, Any]]],
+    *,
+    query_member_id: str | None,
+    query_phone: str | None = None,
 ) -> SearchOutcome:
     """Combine the results of :func:`candidate_queries` into one candidate list."""
     truncated = any(
@@ -220,7 +229,11 @@ def merge_search_pages(
     )
     flat = [res for page in pages for res in page]
     return SearchOutcome(
-        candidates=tuple(candidates_from_resources(flat, query_member_id=query_member_id)),
+        candidates=tuple(
+            candidates_from_resources(
+                flat, query_member_id=query_member_id, query_phone=query_phone
+            )
+        ),
         queries=len(pages),
         truncated=truncated,
     )

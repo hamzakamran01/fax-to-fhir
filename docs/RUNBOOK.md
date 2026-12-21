@@ -122,14 +122,16 @@ The table is insert-only: triggers reject UPDATE, DELETE and TRUNCATE, so a brea
 
 The demo has no backup schedule. For a stack you care about:
 
-| What             | Backup                                                                                              |
-| ---------------- | --------------------------------------------------------------------------------------------------- |
-| App Postgres     | `... exec app-postgres pg_dump -U faxfhir -Fc faxfhir > faxfhir-$(date +%F).dump`                   |
-| Medplum Postgres | `... exec medplum-postgres pg_dump -U medplum -Fc medplum > medplum-$(date +%F).dump`               |
-| Object storage   | Copy the `s3-data` volume, or `aws s3 sync` against the SeaweedFS endpoint with the app credentials |
-| Configuration    | `infra/.env*` files, kept in your secret store, never in git                                        |
+| What             | Backup                                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| App Postgres     | `... exec app-postgres pg_dump -U faxfhir -Fc faxfhir > faxfhir-$(date +%F).dump`                                              |
+| Medplum Postgres | `... exec medplum-postgres pg_dump -U medplum -Fc medplum > medplum-$(date +%F).dump`                                          |
+| Object storage   | Stop `s3`, copy the `s3-data` volume, start it again. Or `aws s3 sync` against the SeaweedFS endpoint with the app credentials |
+| Configuration    | `infra/.env*` files, kept in your secret store, never in git                                                                   |
 
-Restore order: stop the stack (`just down`), restore both databases with `pg_restore --clean`, restore the object store volume, `just up`, then `faxfhir-db verify-audit`. Restore app Postgres and Medplum from the same point in time; otherwise an outbox row may point at resources that no longer exist (the retry recreates them through conditional creates).
+Restore order: stop the stack (`just down`), restore both databases with `pg_restore --clean --if-exists --exit-on-error`, restore the object store volume, `just up`, then `faxfhir-db verify-audit`. Restore app Postgres and Medplum from the same point in time; otherwise an outbox row may point at resources that no longer exist (the retry recreates them through conditional creates).
+
+Rehearse it with `just drill`. It runs synthetic faxes through real workers in throwaway containers, takes the two backups of this app, deletes everything, restores into new containers and compares every row and every file. It does not cover the Medplum database or your own backup schedule.
 
 ## 8. Staff access
 

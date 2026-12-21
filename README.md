@@ -28,20 +28,20 @@ Design principles: deterministic pipeline with bounded AI, humans own every writ
 
 ## Features
 
-| Area                | What it does                                                                                                                        |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Ingest              | Signed fax and email webhooks (HMAC, replay window), staff upload, SHA-256 dedupe, PDF and TIFF up to 30 pages                      |
-| Page preparation    | Split, auto-rotate, deskew, quality score, thumbnails, "needs re-fax" flag                                                          |
-| Classification      | Page types and packet splitting, so one fax with two referrals becomes two drafts                                                   |
-| Extraction          | Versioned prompts, schema-only model output, every value grounded in OCR text with a page and bounding box                          |
-| Validation          | NPI check digit and NPPES lookup, ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement       |
-| Routing             | Field confidence, reason codes, urgency from explicit text only, SLA due times                                                      |
-| Patient matching    | Precision-first matching against the EHR; possible duplicates go to a human                                                         |
-| Review app          | Queue with SLA badges and shortcuts, side-by-side evidence viewer, inline edit, approve, reject with reason, reassign (WCAG 2.1 AA) |
-| Write-back          | One FHIR transaction per approval, conditional create on every entry, Provenance, outbox relay with retries, kill switch            |
-| Missing information | Drafts a request letter and a FHIR CommunicationRequest for staff to approve and fax                                                |
-| MCP server          | Staff tools for agents over OAuth, with content-bound approval tokens for the one write tool                                        |
-| Operations          | Hash-chained audit log, OpenTelemetry tracing with PHI masking, cost per referral, ops dashboard                                    |
+| Area                | What it does                                                                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ingest              | Signed fax and email webhooks (HMAC, replay window), staff upload, SHA-256 dedupe, PDF and TIFF up to 30 pages                                                           |
+| Page preparation    | Split, auto-rotate, deskew, quality score, thumbnails, "needs re-fax" flag                                                                                               |
+| Classification      | Page types and packet splitting, so one fax with two referrals becomes two drafts                                                                                        |
+| Extraction          | Versioned prompts, schema-only model output, every value grounded in OCR text with a page and bounding box                                                               |
+| Validation          | NPI check digit and NPPES lookup, ICD-10-CM code set, dates and age, phone, ZIP and state, payer normalization, OCR agreement                                            |
+| Routing             | Field confidence, reason codes, urgency from explicit text only, SLA due times                                                                                           |
+| Patient matching    | Precision-first matching against the EHR; possible duplicates go to a human                                                                                              |
+| Review app          | Queue with SLA badges and shortcuts, side-by-side evidence viewer, inline edit, approve, reject with reason, reassign. Every screen passes the axe rules for WCAG 2.2 AA |
+| Write-back          | One FHIR transaction per approval, conditional create on every entry, Provenance, outbox relay with retries, kill switch                                                 |
+| Missing information | Drafts a request letter and a FHIR CommunicationRequest for staff to approve and fax                                                                                     |
+| MCP server          | Staff tools for agents over OAuth, with content-bound approval tokens for the one write tool                                                                             |
+| Operations          | Hash-chained audit log, OpenTelemetry tracing with PHI masking, cost per referral, ops dashboard                                                                         |
 
 ## Stack
 
@@ -135,15 +135,15 @@ Every number below is measured on synthetic data and links to how it was measure
 
 All 138 held-out documents, none of which was used for tuning. The model is `gpt-6-luna`; the baseline is OCR plus deterministic rules, with no model ([full report](evals/reports/release-2/README.md), [first run](evals/reports/release-1/README.md)).
 
-| Measure                                      | Target | Rules baseline | `gpt-6-luna`            |
-| -------------------------------------------- | ------ | -------------- | ----------------------- |
-| Critical fields correct                      | >= 95% | 70.2%          | **92.8%** (below)       |
-| Documents with zero critical errors          | >= 85% | 39.9%          | **78.3%** (below)       |
-| Page classification                          | >= 97% | 98.9%          | **100%**                |
-| Patient-match precision                      | >= 98% | 100%           | **100%** (recall 50.9%) |
-| Processing time p95                          | < 60 s | 11.5 s         | **57.7 s**              |
-| Silent critical errors (wrong, no highlight) |        | 0              | **7**                   |
-| Model cost per referral                      |        | 0              | 0.002 USD               |
+| Measure                                      | Target | Rules baseline | `gpt-6-luna`                       |
+| -------------------------------------------- | ------ | -------------- | ---------------------------------- |
+| Critical fields correct                      | >= 95% | 70.2%          | **92.8%** (below)                  |
+| Documents with zero critical errors          | >= 85% | 39.9%          | **78.3%** (below)                  |
+| Page classification                          | >= 97% | 98.9%          | **100%**                           |
+| Patient-match precision                      | >= 98% | 100%           | **100%** (recall 84.5%, see below) |
+| Processing time p95                          | < 60 s | 11.5 s         | **57.7 s**                         |
+| Silent critical errors (wrong, no highlight) |        | 0              | **7**                              |
+| Model cost per referral                      |        | 0              | 0.002 USD                          |
 
 | Tier                                     | Documents | Critical fields correct | Zero critical errors |
 | ---------------------------------------- | --------- | ----------------------- | -------------------- |
@@ -153,7 +153,7 @@ All 138 held-out documents, none of which was used for tuning. The model is `gpt
 | `packets_edge_cases`                     | 16        | 100%                    | 100%                 |
 | `real_world_capture` (phone, real paper) | 16        | 97.9%                   | 87.5%                |
 
-**Where it fails:** 51 of the 59 critical errors are in the 34 handwritten or heavily degraded documents. Member IDs are the weakest field (84.7%). Match recall is low mostly because the test EHR contradicts 54 of its 116 known patients; where it does not, 59 of 62 are matched ([details](evals/reports/release-2/README.md#patient-matching-half-of-this-test-contradicts-itself)).
+**Where it fails:** 51 of the 59 critical errors are in the 34 handwritten or heavily degraded documents. Member IDs are the weakest field (84.7%). Match recall was first measured at 50.9%, because the test charts contradicted 54 of the 116 known patients. The same answers scored against corrected charts give 84.5%, with no wrong match ([details](evals/reports/release-2/README.md#patient-matching-half-of-this-test-contradicts-itself)).
 
 **How the data is made:** Synthea patients rendered into referral forms, letters and packets, then degraded like real faxes. The ground truth comes from the same source, so labels are exact, and every document's checksum is committed.
 
@@ -163,12 +163,13 @@ All 138 held-out documents, none of which was used for tuning. The model is `gpt
 
 ### Measured and not yet measured
 
-| Measured                                                                                                     | Not yet measured                                                      |
-| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-2/README.md)) | Other models on held-out; the optional second read on held-out        |
-| Wrong critical fields shown without a highlight: 7 in 138 documents (model)                                  | Match recall against test records that agree with the fax (PLAN 8.13) |
-| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load beyond a single worker; a real EHR other than Medplum and HAPI   |
-| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)                   |
+| Measured                                                                                                     | Not yet measured                                               |
+| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-2/README.md)) | Other models on held-out; the optional second read on held-out |
+| Wrong critical fields shown without a highlight: 7 in 138 documents (model)                                  | Matching against a real clinic's charts                        |
+| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load on a server; a real EHR other than Medplum and HAPI       |
+| Backup, total loss and restore: every row and file identical ([drill](docs/RUNBOOK.md#7-backup-and-restore)) | Screen reader use by a person                                  |
+| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)            |
 
 How the eval works, the tiers and the CI gate: [docs/EVALS.md](docs/EVALS.md).
 

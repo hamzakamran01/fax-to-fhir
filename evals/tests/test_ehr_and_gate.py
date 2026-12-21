@@ -4,8 +4,8 @@ import datetime as dt
 
 import pytest
 
-from faxfhir_core.matching import PatientFacts
-from faxfhir_core.patient_search import candidate_queries
+from faxfhir_core.matching import MatchDecision, PatientFacts, match_patient
+from faxfhir_core.patient_search import candidate_queries, merge_search_pages
 from faxfhir_evals.ehr import (
     LOOKALIKES_PER_PATIENT,
     InMemoryEHR,
@@ -40,6 +40,29 @@ def test_ehr_holds_known_patients_coverages_and_lookalikes() -> None:
     assert len(coverages) == len(ehr.known_patient_ids)
     assert len(patients) == len(ehr.known_patient_ids) + 30 * LOOKALIKES_PER_PATIENT
     assert build_ehr(cases(30)) == ehr  # deterministic
+
+
+def test_the_chart_holds_what_every_referral_of_a_patient_says() -> None:
+    known = next(c for c in cases(40) if not is_withheld(c.synthea_patient_id or ""))
+    moved = known.model_copy(
+        update={
+            "case_id": "later",
+            "patient": known.patient.model_copy(update={"phone": "413-555-0199"}),
+            "coverage": known.coverage.model_copy(update={"member_id": "NEW123456"}),
+        }
+    )
+    ehr = InMemoryEHR(build_ehr([known, moved]))
+    for case in (known, moved):
+        facts = facts_from_case(case)
+        pages = [ehr.search("Patient", q) for q in candidate_queries(facts)]
+        found = merge_search_pages(
+            pages, query_member_id=facts.member_id, query_phone=facts.phone_e164
+        )
+        matched = match_patient(facts, found.candidates)
+        assert matched.decision is MatchDecision.EXISTING
+        chart = next(c for c in found.candidates if c.fhir_id == known.synthea_patient_id)
+        assert chart.facts.phone_e164 == facts.phone_e164
+        assert chart.facts.member_id == facts.member_id
 
 
 def test_uninsured_patient_has_no_coverage() -> None:
