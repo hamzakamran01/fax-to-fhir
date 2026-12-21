@@ -14,6 +14,26 @@ Next:
 
 ---
 
+## 2026-12-21: Second held-out run (Phase 7.11 and 8.10)
+
+Done:
+
+- `release-2` on all 138 held-out documents, model and rules baseline, published as it came out. README numbers updated.
+
+Verified:
+
+- Critical fields 92.8%, zero critical errors 78.3%, both below target. Page classification and match precision 100%. 7 silent critical errors, p95 57.7 s.
+- On the 110 documents of `release-1`: critical fields 92.0% to 92.8%, zero critical errors 76.4% to 80.0%, silent critical errors 5 to 3.
+- `match-eval` rerun: precision 99.3%, recall 81.7%. The README still had the numbers from before twins and misread IDs were part of it.
+
+Not done / blocked:
+
+- Match recall of 50.9% is measured against test records that contradict 54 of 116 known patients (8.13).
+
+Next:
+
+- 8.13, then 8.7, 8.8, 8.6, 8.11, 8.12.
+
 ## 2026-12-21: Phone captures, an audit, and the promises it found broken (Phase 7 and 8)
 
 Done:
