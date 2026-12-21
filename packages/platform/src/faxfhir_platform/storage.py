@@ -82,6 +82,11 @@ class S3ObjectStore:
         self.put(key=key, data=data, content_type=content_type)
         return True
 
+    def delete(self, *, key: str) -> None:
+        """S3 answers a missing key like a deleted one. On a versioned bucket old
+        versions stay until a lifecycle rule expires them (docs/SECURITY.md)."""
+        self._client.delete_object(Bucket=self.bucket, Key=key)
+
     def ping(self) -> bool:
         """Readiness check: the bucket is reachable with these credentials."""
         try:
@@ -125,6 +130,10 @@ class InMemoryObjectStore:
             self._objects[key] = (bytes(data), content_type)
             self.put_count += 1
             return True
+
+    def delete(self, *, key: str) -> None:
+        with self._lock:
+            self._objects.pop(key, None)
 
     def content_type(self, key: str) -> str:
         with self._lock:

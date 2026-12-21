@@ -22,6 +22,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
 
+from faxfhir_core.validators.agreement import levenshtein
+
 # --------------------------------------------------------------------------- string similarity
 
 
@@ -125,6 +127,26 @@ def _equal(a: str | None, b: str | None) -> float | None:
     return 1.0 if a.strip().upper() == b.strip().upper() else 0.0
 
 
+MISREAD_CHARACTERS = 2
+"""Member IDs this close count as one ID misread, if name and birth date agree exactly."""
+
+
+def member_id_similarity(a: str | None, b: str | None, *, same_person: bool) -> float | None:
+    """1 when equal, 0 when different, in between for a likely misreading.
+
+    Without ``same_person`` (exact name and birth date) a near ID earns nothing: twins on one
+    family plan can have IDs that differ in the last digit.
+    """
+    equal = _equal(a, b)
+    if not a or not b or equal == 1.0 or not same_person:
+        return equal
+    left, right = a.strip().upper(), b.strip().upper()
+    edits = levenshtein(left, right)
+    if edits > MISREAD_CHARACTERS:
+        return 0.0
+    return 1.0 - edits / max(len(left), len(right))
+
+
 WEIGHTS: dict[str, float] = {
     "name": 0.35,
     "birth_date": 0.35,
@@ -154,7 +176,11 @@ def score_candidate(query: PatientFacts, candidate: Candidate) -> Score:
         "postal_code": _equal(
             (query.postal_code or "")[:5] or None, (candidate.facts.postal_code or "")[:5] or None
         ),
-        "member_id": _equal(query.member_id, candidate.facts.member_id),
+        "member_id": member_id_similarity(
+            query.member_id,
+            candidate.facts.member_id,
+            same_person=features["name"] == 1.0 and features["birth_date"] == 1.0,
+        ),
     }
     features.update({k: v for k, v in optional.items() if v is not None})
     # Renormalize over the features actually available, so missing data neither helps

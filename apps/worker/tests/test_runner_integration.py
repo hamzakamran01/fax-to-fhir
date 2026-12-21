@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import threading
+import time
 import uuid
 
 import pytest
@@ -159,3 +161,83 @@ def test_loop_drains_queue_and_stops(session_factory: sessionmaker[Session]) -> 
 
     loop(Runner(session_factory, {"prepare": counting}, worker_id="w"), stop)
     assert len(seen) == 3
+
+
+SHORT = dt.timedelta(seconds=0.6)
+
+
+def test_a_stage_longer_than_its_lease_runs_once(session_factory: sessionmaker[Session]) -> None:
+    seed(session_factory)
+    started, finish = threading.Event(), threading.Event()
+    runs: list[str] = []
+
+    def slow(session: Session, job: ClaimedJob) -> None:
+        runs.append("first")
+        started.set()
+        assert finish.wait(10)
+        marker_handler(session, job)
+
+    def second(session: Session, job: ClaimedJob) -> None:
+        runs.append("second")
+
+    results: list[RunResult] = []
+    first_worker = Runner(session_factory, {"prepare": slow}, worker_id="a", lease=SHORT)
+    other_worker = Runner(session_factory, {"prepare": second}, worker_id="b", lease=SHORT)
+    thread = threading.Thread(target=lambda: results.append(first_worker.run_once()))
+    thread.start()
+    assert started.wait(10)
+    for _ in range(10):  # two seconds: more than three leases
+        time.sleep(0.2)
+        assert other_worker.run_once() is RunResult.IDLE
+        assert other_worker.reap() == 0
+    finish.set()
+    thread.join(timeout=10)
+    assert results == [RunResult.SUCCEEDED]
+    assert runs == ["first"]
+    assert len(flags(session_factory)) == 1
+
+
+def test_a_stage_that_never_returns_is_taken_over(session_factory: sessionmaker[Session]) -> None:
+    seed(session_factory)
+    started, finish = threading.Event(), threading.Event()
+
+    def stuck(session: Session, job: ClaimedJob) -> None:
+        marker_handler(session, job)
+        started.set()
+        assert finish.wait(10)
+
+    results: list[RunResult] = []
+    stuck_worker = Runner(
+        session_factory,
+        {"prepare": stuck},
+        worker_id="a",
+        lease=SHORT,
+        max_stage_time=dt.timedelta(seconds=0),
+    )
+    healthy = Runner(session_factory, {"prepare": marker_handler}, worker_id="b", lease=SHORT)
+    thread = threading.Thread(target=lambda: results.append(stuck_worker.run_once()))
+    thread.start()
+    assert started.wait(10)
+    time.sleep(1.0)
+    assert healthy.run_once() is RunResult.SUCCEEDED
+    finish.set()
+    thread.join(timeout=10)
+    assert results == [RunResult.LEASE_LOST]
+    assert len(flags(session_factory)) == 1  # the late result was rolled back
+
+
+def test_a_failed_heartbeat_does_not_stop_the_stage(
+    session_factory: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seed(session_factory)
+
+    def broken(session: Session, job: ClaimedJob) -> bool:
+        raise ConnectionError("database away")
+
+    monkeypatch.setattr("faxfhir_worker.runner.heartbeat", broken)
+
+    def handler(session: Session, job: ClaimedJob) -> None:
+        time.sleep(0.5)
+
+    runner = Runner(session_factory, {"prepare": handler}, worker_id="a", lease=SHORT)
+    assert runner.run_once() is RunResult.SUCCEEDED

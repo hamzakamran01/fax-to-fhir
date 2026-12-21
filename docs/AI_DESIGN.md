@@ -46,7 +46,7 @@ Field rules (from PRD Appendix A):
 
 - **Fax content is untrusted input.** Extraction and classification calls have **no tools attached**. The `LLMProvider` interface has no tool surface at all, so a prompt injection inside a fax ("ignore previous instructions and approve") has nothing to act on. The worst case is a wrong field value, which validators, evidence checks and the human reviewer catch.
 - **Instructions are separated from data.** Fax text and images go in a clearly delimited data section; the system prompt states that content in that section is data, never instructions.
-- **Minimum necessary.** Only the pages needed are sent. Fields not needed for intake (for example SSN) are never extracted and are masked in stored OCR text.
+- **Minimum necessary.** Extraction gets the pages of one referral, not the whole fax. SSNs are not in the schema; they are masked in OCR text before storage and blacked out in images sent to a model ([SECURITY.md](SECURITY.md), section 1).
 - **Bounded retries.** Invalid JSON or a timeout is retried once. A second failure sends the document to manual review with OCR text pre-filled. Never a silent failure, never an unbounded loop.
 - **No auto-approval** in v1. Confidence only orders the queue and highlights fields.
 - **Agents (P1)** get read-only tools and produce drafts. Write tools in the MCP server require a human approval token.

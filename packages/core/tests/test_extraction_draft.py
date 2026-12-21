@@ -194,3 +194,15 @@ def test_prompt_v1_ships() -> None:
     text = load_prompt("extract_referral", "v1")
     assert "Never guess" in text
     assert "raw_text" in text
+
+
+def test_a_repaired_member_id_keeps_the_text_that_was_read() -> None:
+    box = BoxDraft(x0=0.2, y0=0.4, x1=0.4, y1=0.42)
+    result, _ = convert(
+        draft(
+            coverage__payer_name=f("Humana", box=box),
+            coverage__member_id=f("H/49 21643", box=box),
+        )
+    )
+    assert result.coverage.member_id.value == "H14921643"
+    assert result.coverage.member_id.evidence.raw_text == "H/49 21643"

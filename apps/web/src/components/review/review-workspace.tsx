@@ -423,6 +423,12 @@ export function ReviewWorkspace({
             <span aria-hidden>·</span>
             <span className="font-mono">#{shortId(detail.document_id)}</span>
           </p>
+          {detail.purged_at ? (
+            <p role="status" className="mt-1 text-xs font-medium">
+              Page images and extracted values were deleted on {shortDateTime(detail.purged_at)}{' '}
+              under the retention policy. Records in the EHR are not affected.
+            </p>
+          ) : null}
         </div>
         <div className="flex items-center gap-2">
           {reviewable ? (

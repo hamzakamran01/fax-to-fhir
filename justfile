@@ -193,17 +193,13 @@ data-gen:
 generator-image:
     docker build -f infra/docker/generator.Dockerfile -t faxfhir/generator:dev .
 
-# Render the 340-document dataset, ground truth, owner kits and manifest in the generator image
+# Render the 340-document dataset, ground truth and manifest in the generator image
 data-build *args: generator-image
     docker run --rm -v "{{justfile_directory()}}/data:/work/data" faxfhir/generator:dev dataset {{args}}
 
 # Download the CMS ICD-10-CM order file (public domain) into data/reference/; set FAXFHIR_ICD10_ORDER_FILE to the printed path
 icd10-download year="2027":
     uv run python infra/scripts/fetch_icd10.py {{year}}
-
-# Register an owner scan or photo for a pending document (task 1.11): just data-attach doc-42-real_world_capture-0000 scan.pdf
-data-attach document_id file:
-    uv run faxfhir-eval attach {{document_id}} {{file}}
 
 # ---------------------------------------------------------------- cleanup
 

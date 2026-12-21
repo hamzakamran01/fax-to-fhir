@@ -6,10 +6,10 @@ What gives it away is that OCR finds few words it is sure of. The measure is the
 share of words read with at least ``legible_word_confidence``; a page below
 ``legible_share_min`` should be faxed again.
 
-On the development documents, pages from which the model could read nothing scored
-0.00 to 0.24 and readable faxes scored 0.41 or more, handwriting fonts included.
-Real handwriting may score lower, so the flag only asks a person to look; the
-document is still extracted.
+On the 202 development documents two referral pages score below 0.5 (0.12 and 0.47).
+The model got 6 of their 11 critical fields wrong. Every other referral page scores 0.53
+or more, real handwriting and phone photos included. That gap is narrow and rests on few
+bad pages, so the flag only asks a person to look; the document is still extracted.
 """
 
 from __future__ import annotations

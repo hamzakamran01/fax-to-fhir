@@ -26,6 +26,10 @@ def test_a_page_with_no_words_is_not_legible() -> None:
 
 
 def test_degraded_but_readable_pages_pass() -> None:
-    worn = page(*[("word", 0.9)] * 4, *[("wrd", 0.5)] * 6)
-    assert legible_share(worn) == 0.4
+    worn = page(*[("word", 0.9)] * 11, *[("wrd", 0.5)] * 9)
+    assert legible_share(worn) == 0.55
     assert is_legible(worn)
+
+
+def test_a_page_with_more_guesses_than_words_is_flagged() -> None:
+    assert not is_legible(page(*[("word", 0.9)] * 9, *[("wrd", 0.5)] * 11))

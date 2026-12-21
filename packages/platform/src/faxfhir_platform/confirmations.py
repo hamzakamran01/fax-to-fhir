@@ -54,6 +54,8 @@ class ConfirmationResult:
 
 def mask_phone(e164: str) -> str:
     """``+14135550142`` to ``(***) ***-0142``: enough for staff to recognize it."""
+    if not e164:
+        return "deleted"  # by retention, ADR 0031
     return f"(***) ***-{e164[-4:]}"
 
 

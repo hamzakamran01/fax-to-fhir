@@ -12,8 +12,7 @@ Synthetic dataset generator, ground truth, eval runner and reports. Design and r
 
 ```bash
 just data-gen     # Synthea patients -> referral cases and ground truth (host, needs Java)
-just data-build    # cases -> 340 documents, ground truth, owner kits, manifest (generator image)
-just data-attach doc-42-real_world_capture-0000 scan.pdf   # register an owner capture
+just data-build    # cases -> 340 documents, ground truth, manifest (generator image)
 just eval-smoke   # CI gate: smoke split, replay mode
 just eval-full    # held-out release run (requires --release, live providers)
 ```

@@ -20,3 +20,4 @@ evals/recordings/
 evals/baselines/
 evals/splits/
 evals/src/faxfhir_evals/render/nist_ink_index.json
+evals/src/faxfhir_evals/render/uvdoc_index.json

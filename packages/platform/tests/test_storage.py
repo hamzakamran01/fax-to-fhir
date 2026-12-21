@@ -69,6 +69,20 @@ def test_missing_key_raises_not_found(stubbed: tuple[S3ObjectStore, Stubber]) ->
         store.get(key="missing")
 
 
+def test_delete_is_safe_to_repeat(stubbed: tuple[S3ObjectStore, Stubber]) -> None:
+    store, stub = stubbed
+    stub.add_response("delete_object", {}, {"Bucket": "test-bucket", "Key": "k"})
+    with stub:
+        store.delete(key="k")
+    stub.assert_no_pending_responses()
+
+    memory = InMemoryObjectStore()
+    memory.put(key="k", data=b"x", content_type="image/png")
+    memory.delete(key="k")
+    memory.delete(key="k")
+    assert not memory.exists(key="k")
+
+
 def test_exists_maps_404_to_false_and_other_errors_raise(
     stubbed: tuple[S3ObjectStore, Stubber],
 ) -> None:

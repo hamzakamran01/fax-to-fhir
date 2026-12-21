@@ -1,5 +1,5 @@
 {
-  "version": "3",
+  "version": "5",
   "routing": {
     "critical_min_confidence": 0.8,
     "highlight_below": 0.9,
@@ -20,12 +20,13 @@
     "margin": 0.05
   },
   "ocr_agreement": {
-    "agree_at": 0.85
+    "agree_at": 0.85,
+    "confirm_min_confidence": 0.5
   },
   "page_quality": {
     "refax_below": 0.35,
     "legible_word_confidence": 0.8,
-    "legible_share_min": 0.2
+    "legible_share_min": 0.5
   },
   "sla_hours": {
     "stat": 2,

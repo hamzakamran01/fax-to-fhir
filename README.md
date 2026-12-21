@@ -114,6 +114,7 @@ docs/           PRD, architecture, data model, AI design, evals, security, plan,
 | [AI design](docs/AI_DESIGN.md), [Evals](docs/EVALS.md)                  | Prompts, schemas, bounded AI, how accuracy is measured |
 | [Security](docs/SECURITY.md), [Threat model](docs/THREAT_MODEL.md)      | PHI rules, RBAC, audit, STRIDE by trust boundary       |
 | [Runbook](docs/RUNBOOK.md), [Deploy](docs/DEPLOY.md)                    | Operating, recovering and deploying the stack          |
+| [Audit](docs/AUDIT.md)                                                  | What a critical review found, and what is being fixed  |
 | [Demo](docs/DEMO.md)                                                    | The 3-minute walkthrough                               |
 | [Plan](docs/PLAN.md), [Decisions](docs/DECISIONS.md), [ADRs](docs/adr/) | Roadmap and every decision with its reason             |
 
@@ -156,18 +157,18 @@ Every number below is measured on synthetic data and links to how it was measure
 
 **How the data is made:** Synthea patients rendered into referral forms, letters and packets, then degraded like real faxes. The ground truth comes from the same source, so labels are exact, and every document's checksum is committed.
 
-**Known limits:** synthetic documents only. The handwriting in these results is drawn with fonts. 30 forms in [real handwriting](docs/adr/0026-real-handwriting-from-nist-sd19.md) (NIST SD19) were added after this run and are not in the numbers. The 40 phone-captured documents are not made yet.
+**Known limits:** synthetic documents only. The handwriting in these results is drawn with fonts. 30 forms in [real handwriting](docs/adr/0026-real-handwriting-from-nist-sd19.md) (NIST SD19) and 40 [phone captures on real paper](docs/adr/0030-phone-captures-on-photographed-paper.md) were added after this run and are not in the numbers. On the 12 held-out forms in real handwriting the model later got 86.1% of critical fields right, with 3 wrong values shown without a highlight.
 
 **Check it yourself:** `just eval-smoke` replays 40 recorded development documents in seconds, with no key. `just eval-full --source generated` repeats the held-out run (needs a key, about 0.22 USD).
 
 ### Measured and not yet measured
 
-| Measured                                                                                                     | Not yet measured                                                    |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-1/README.md)) | Other models on held-out; the optional second read on held-out      |
-| Wrong critical fields shown without a highlight: 5 in 110 documents (model)                                  | The model on real handwriting; phone-captured faxes (PLAN 1.11)     |
-| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load beyond a single worker; a real EHR other than Medplum and HAPI |
-| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)                 |
+| Measured                                                                                                     | Not yet measured                                                       |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Vision model and rules baseline accuracy on held-out, per tier ([report](evals/reports/release-1/README.md)) | Other models on held-out; the optional second read on held-out         |
+| Wrong critical fields shown without a highlight: 5 in 110 documents (model)                                  | The model on phone captures; the current rules on held-out (PLAN 7.11) |
+| Exactly-once writes under 150 forced worker kills against live Medplum                                       | Load beyond a single worker; a real EHR other than Medplum and HAPI    |
+| Patient-match precision on generated duplicates                                                              | Reviewer time saved per referral (needs real users)                    |
 
 How the eval works, the tiers and the CI gate: [docs/EVALS.md](docs/EVALS.md).
 

@@ -44,6 +44,10 @@ class Profile(StrEnum):
     """Fax in standard mode: bilevel G4 TIFF at 204 x 98 dpi (half vertical resolution)."""
     FAX_HEAVY = "fax_heavy"
     """Worst case fax: heavy noise, streaks, toner loss, larger skew."""
+    PHOTO = "photo"
+    """Phone photograph of the printed page with the table around it (see ``photo``)."""
+    PHOTO_SCAN = "photo_scan"
+    """The same after a phone scanning app: cut out, straightened, light evened out."""
 
 
 class OutputFormat(StrEnum):
@@ -57,7 +61,18 @@ PROFILE_FORMAT: dict[Profile, OutputFormat] = {
     Profile.FAX_FINE: OutputFormat.TIFF,
     Profile.FAX_STANDARD: OutputFormat.TIFF,
     Profile.FAX_HEAVY: OutputFormat.TIFF,
+    Profile.PHOTO: OutputFormat.PDF,
+    Profile.PHOTO_SCAN: OutputFormat.PDF,
 }
+CAPTURE_PROFILES = (Profile.PHOTO, Profile.PHOTO_SCAN)
+
+
+@dataclass(frozen=True)
+class CaptureStyle:
+    """The real sheets of paper a document is photographed on, one per page."""
+
+    sheets: tuple[str, ...]
+    sheets_dir: str
 
 
 @dataclass(frozen=True)
@@ -89,6 +104,8 @@ class DocumentSpec:
     """Values in a handwriting font."""
     ink: InkStyle | None = None
     """Values in a real person's handwriting."""
+    capture: CaptureStyle | None = None
+    """Sheets of paper, for the capture profiles only."""
 
     @property
     def page_count(self) -> int:

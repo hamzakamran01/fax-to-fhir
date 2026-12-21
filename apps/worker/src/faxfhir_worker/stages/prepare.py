@@ -29,6 +29,7 @@ from faxfhir_core.storage_keys import page_image_key, thumbnail_key
 from faxfhir_platform.db.models import InboundDocument, Page
 from faxfhir_platform.documents import transition
 from faxfhir_platform.queue import ClaimedJob, enqueue
+from faxfhir_platform.retention import lock_page_files
 from faxfhir_worker.imaging import (
     PreparedPage,
     TooManyPagesError,
@@ -38,6 +39,7 @@ from faxfhir_worker.imaging import (
     thumbnail,
     to_png,
 )
+from faxfhir_worker.steps import refax_needed
 
 STAGE = "prepare"
 STAGE_VERSION = "1"
@@ -68,12 +70,13 @@ class PrepareStage:
             return
 
         prepared = [prepare_page(index, image) for index, image in enumerate(images, start=1)]
+        lock_page_files(session, exclusive=False)
         for page in prepared:
             self._store_page(session, doc, page)
         doc.page_count = len(prepared)
         session.flush()
 
-        if any(p.metrics.needs_refax for p in prepared):
+        if refax_needed([p.metrics.needs_refax for p in prepared if not p.metrics.blank]):
             self._attention(session, doc, "needs_refax")
             return
         if all(p.metrics.blank for p in prepared):

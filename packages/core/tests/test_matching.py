@@ -1,3 +1,4 @@
+import dataclasses
 import datetime as dt
 
 import pytest
@@ -133,3 +134,26 @@ def test_thresholds_are_configurable() -> None:
     strict = Thresholds(existing=0.999, possible=0.99, margin=0.0)
     query = PatientFacts(given_name="Aurella", family_name="Quillfeather", birth_date=DOB)
     assert match_patient(query, [cand("p1")], strict).decision is MatchDecision.NEW
+
+
+@pytest.mark.parametrize(
+    ("read", "decision"),
+    [
+        ("W123456789", MatchDecision.EXISTING),
+        ("W123456780", MatchDecision.EXISTING),  # one digit misread
+        ("W12345670", MatchDecision.EXISTING),  # one misread, one lost
+        ("W987654321", MatchDecision.POSSIBLE_DUPLICATE),  # another ID: a human looks
+    ],
+)
+def test_a_misread_member_id_does_not_hide_a_known_patient(
+    read: str, decision: MatchDecision
+) -> None:
+    query = dataclasses.replace(AURELIA, member_id=read)
+    assert match_patient(query, [cand("Patient/1")]).decision is decision
+
+
+def test_a_twin_with_a_neighbouring_member_id_is_not_the_same_person() -> None:
+    twin = dataclasses.replace(AURELIA, given_name="Amelia", member_id="W123456788")
+    score = score_candidate(twin, cand("Patient/1"))
+    assert score.features["member_id"] == 0.0
+    assert match_patient(twin, [cand("Patient/1")]).decision is not MatchDecision.EXISTING

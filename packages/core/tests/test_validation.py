@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 
 from faxfhir_core.providers import OCRPage, OCRWord
-from faxfhir_core.routing import route_document
+from faxfhir_core.routing import assess_field, route_document
 from faxfhir_core.schemas.extraction import (
     BoundingBox,
     CoverageExtraction,
@@ -142,3 +142,36 @@ def test_json_round_trip_and_routing() -> None:
         match_decision=None,
     )
     assert decision.fields  # routing accepts stored inputs as is
+
+
+def test_a_repaired_member_id_is_always_highlighted() -> None:
+    """Even when the OCR shows the repaired value with full confidence."""
+    page = OCRPage(1, [OCRWord("H14921643", 0.99, (0.1, 0.1, 0.3, 0.12))], "fake", "1")
+    for quote, code, highlight in (
+        ("H/49 21643", "repaired_characters", True),
+        ("Member ID: H149 21643", "ok", False),
+    ):
+        coverage = CoverageExtraction(
+            payer_name=ex("Humana"), member_id=ex("H14921643", raw=quote, conf=1.0)
+        )
+        field = by_path(
+            validate_extraction(result(coverage=coverage), ocr_pages={1: page}, today=TODAY)
+        )["coverage.member_id"]
+        assert field.check.code == code
+        assert assess_field(field).highlight is highlight
+
+
+def test_a_name_the_ocr_only_guessed_is_highlighted() -> None:
+    def flagged(name_confidence: float) -> bool:
+        words = [
+            OCRWord("Patient:", 0.2, (0.1, 0.1, 0.15, 0.12)),  # a badly read label is no doubt
+            OCRWord("Rubig", name_confidence, (0.16, 0.1, 0.3, 0.12)),
+        ]
+        patient = PatientExtraction(given_name=ex("Rubig", conf=1.0))
+        inputs = validate_extraction(
+            result(patient=patient), ocr_pages={1: OCRPage(1, words, "fake", "1")}, today=TODAY
+        )
+        return assess_field(by_path(inputs)["patient.given_name"]).highlight
+
+    assert flagged(0.35)
+    assert not flagged(0.9)

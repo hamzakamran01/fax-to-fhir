@@ -4,14 +4,19 @@ The cache sits in object storage under :func:`faxfhir_core.storage_keys.ocr_key`
 A hit costs one GET; a miss runs the engine once and stores the JSON, so repeat
 eval runs and retried stages never pay for OCR twice. A new engine version gets
 new keys, so stale results are never served.
+
+Social Security numbers are masked here (:mod:`faxfhir_core.masking`), the one place
+every OCR result passes on its way to storage, the model and the validators.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+from dataclasses import replace
 from typing import Any, Protocol
 
+from faxfhir_core.masking import mask_ssn
 from faxfhir_core.providers import ObjectStore, OCRPage, OCRProvider, OCRWord
 from faxfhir_core.storage_keys import ocr_key
 from faxfhir_platform.telemetry import record_ocr_page
@@ -57,7 +62,7 @@ def page_from_json(data: bytes, *, page: int) -> OCRPage:
     ]
     return OCRPage(
         page=page,
-        words=words,
+        words=mask_ssn(words),  # again, for text stored before masking existed
         engine=str(body["engine"]),
         engine_version=str(body["engine_version"]),
     )
@@ -88,6 +93,7 @@ class CachedOCR:
             return page_from_json(self.store.get(key=key), page=page)
         self.misses += 1
         result = self._inner.recognize(page=page, png=png)
+        result = replace(result, words=mask_ssn(result.words))
         record_ocr_page(cost_usd=self.price_per_page)
         self.store.put(key=key, data=page_to_json(result), content_type="application/json")
         return result

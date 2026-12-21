@@ -20,6 +20,7 @@ from faxfhir_platform.fhir import build_fhir_adapter
 from faxfhir_platform.llm import build_llm_provider, second_read_enabled
 from faxfhir_platform.logs import configure_logging
 from faxfhir_platform.ocr import build_ocr_provider
+from faxfhir_platform.retention import RetentionSweep, policy_from_env
 from faxfhir_platform.sms import build_sms_provider
 from faxfhir_platform.storage import S3ObjectStore, S3Settings
 from faxfhir_platform.telemetry import configure_tracing
@@ -112,7 +113,11 @@ def run() -> None:
             ),
             worker_id=worker_id,
         )
-        loop(runner, stop, relays)
+        policy = policy_from_env(os.environ)
+        if policy is None:
+            log.warning("FAXFHIR_RETENTION_DAYS not set; finished documents are kept forever")
+        sweep = RetentionSweep(factory, store, policy) if policy is not None else None
+        loop(runner, stop, relays, sweep)
         if fhir is not None:
             fhir.close()
         engine.dispose()
@@ -139,11 +144,16 @@ class Relay(Protocol):
     def run_once(self) -> RelayResult: ...
 
 
-def loop(runner: Runner, stop: threading.Event, relays: Sequence[Relay] = ()) -> None:
+def loop(
+    runner: Runner,
+    stop: threading.Event,
+    relays: Sequence[Relay] = (),
+    sweep: RetentionSweep | None = None,
+) -> None:
     """Process writes and jobs until ``stop`` is set. Sleeps only when all are idle.
 
     Outbox writes (approvals, outreach requests, then patient SMS) go first each round, so
-    pipeline work never starves them.
+    pipeline work never starves them. The retention sweep only runs when nothing waits.
     """
     since_reap = REAP_EVERY_SECONDS
     while not stop.is_set():
@@ -163,6 +173,11 @@ def loop(runner: Runner, stop: threading.Event, relays: Sequence[Relay] = ()) ->
             log.warning("job loop error", extra={"error_class": type(exc).__name__})
             result = RunResult.IDLE
         if result is RunResult.IDLE and not wrote:
+            if sweep is not None:
+                try:
+                    sweep.run_if_due()
+                except Exception as exc:
+                    log.warning("retention error", extra={"error_class": type(exc).__name__})
             stop.wait(IDLE_POLL_SECONDS)
             since_reap += IDLE_POLL_SECONDS
 

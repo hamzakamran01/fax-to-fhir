@@ -13,6 +13,10 @@ Transaction layout (why each step commits where it does):
    rolled back. When the job is dead-lettered the document moves to
    ``DEAD_LETTER`` with an audit event in that same transaction.
 
+While a handler runs, a second thread renews the lease on its own connection, so a slow
+stage is not started again by another worker. A handler that never returns loses the
+lease after ``max_stage_time``, and the job is retried.
+
 Every attempt, succeeded or not, also writes a ``stage_runs`` row (duration,
 model tokens and cost, OCR pages) in the transaction that records its outcome,
 and is one ``stage`` span (PRD F12).
@@ -24,9 +28,11 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+import threading
 import time
 import uuid
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -39,7 +45,16 @@ from faxfhir_platform.db.engine import session_scope
 from faxfhir_platform.db.models import InboundDocument
 from faxfhir_platform.documents import StaleStateError, transition
 from faxfhir_platform.metrics import record_stage_run
-from faxfhir_platform.queue import ClaimedJob, FailOutcome, claim, complete, fail, reap_expired
+from faxfhir_platform.queue import (
+    DEFAULT_LEASE,
+    ClaimedJob,
+    FailOutcome,
+    claim,
+    complete,
+    fail,
+    heartbeat,
+    reap_expired,
+)
 from faxfhir_platform.telemetry import StageUsage, metered, tracer
 
 log = logging.getLogger("faxfhir.worker.runner")
@@ -66,11 +81,15 @@ class Runner:
     handlers: Mapping[str, Handler]
     worker_id: str
     actor: str = "system:worker"
+    lease: dt.timedelta = DEFAULT_LEASE
+    max_stage_time: dt.timedelta = dt.timedelta(minutes=30)
 
     def run_once(self) -> RunResult:
         """Process at most one job. Returns what happened, for loops and tests."""
         with session_scope(self.session_factory) as session:
-            job = claim(session, worker_id=self.worker_id, stages=list(self.handlers))
+            job = claim(
+                session, worker_id=self.worker_id, stages=list(self.handlers), lease=self.lease
+            )
         if job is None:
             return RunResult.IDLE
 
@@ -93,7 +112,8 @@ class Runner:
         ):
             try:
                 with session_scope(self.session_factory) as session:
-                    self.handlers[job.stage](session, job)
+                    with self._lease_renewed(job):
+                        self.handlers[job.stage](session, job)
                     if not complete(session, job):
                         raise LeaseLostError
                     record_stage_run(
@@ -126,6 +146,32 @@ class Runner:
         if result is RunResult.SUCCEEDED:
             log.info("job succeeded", extra={"job_id": str(job.id), "stage": job.stage})
         return result
+
+    @contextmanager
+    def _lease_renewed(self, job: ClaimedJob) -> Iterator[None]:
+        """Renew the lease from a second thread until the block ends."""
+        done = threading.Event()
+        give_up = time.monotonic() + self.max_stage_time.total_seconds()
+
+        def renew() -> None:
+            while not done.wait(self.lease.total_seconds() / 3) and time.monotonic() < give_up:
+                try:
+                    with session_scope(self.session_factory) as session:
+                        if not heartbeat(session, job):
+                            return  # taken over: complete() will notice and roll back
+                except Exception as exc:  # the next beat tries again
+                    log.warning(
+                        "heartbeat failed",
+                        extra={"job_id": str(job.id), "error_class": type(exc).__name__},
+                    )
+
+        thread = threading.Thread(target=renew, name="lease", daemon=True)
+        thread.start()
+        try:
+            yield
+        finally:
+            done.set()
+            thread.join()
 
     def _record_failure(
         self,
@@ -163,7 +209,7 @@ class Runner:
     def reap(self) -> int:
         """Dead-letter jobs whose workers kept crashing. Returns how many were reaped."""
         with session_scope(self.session_factory) as session:
-            reaped = reap_expired(session)
+            reaped = reap_expired(session, lease=self.lease)
             for _job_id, document_id in reaped:
                 dead_letter_document(session, document_id, actor=self.actor)
         return len(reaped)

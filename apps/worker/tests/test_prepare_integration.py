@@ -5,6 +5,7 @@ from __future__ import annotations
 import uuid
 
 import pytest
+from PIL import Image
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -66,14 +67,25 @@ def test_clean_pdf_is_prepared_and_classify_is_enqueued(
         assert verify_chain(session).ok
 
 
-def test_blurry_page_routes_to_needs_attention(session_factory: sessionmaker[Session]) -> None:
+def test_one_blurry_page_is_flagged_and_the_fax_goes_on(
+    session_factory: sessionmaker[Session],
+) -> None:
     store = InMemoryObjectStore()
     doc_id = ingest_and_run(
         session_factory, store, as_tiff(text_page(), blurred(text_page(seed=4)))
     )
     doc, pages = load(session_factory, doc_id)
+    assert doc.state == "PREPARED"
+    assert [p.needs_refax for p in pages] == [False, True]  # routing asks a person to look
+
+
+def test_a_fax_nobody_can_read_stops(session_factory: sessionmaker[Session]) -> None:
+    store = InMemoryObjectStore()
+    blank = Image.new("L", (1700, 2200), 255)
+    doc_id = ingest_and_run(session_factory, store, as_tiff(blurred(text_page()), blank))
+    doc, pages = load(session_factory, doc_id)
     assert (doc.state, doc.attention_reason) == ("NEEDS_ATTENTION", "needs_refax")
-    assert [p.needs_refax for p in pages] == [False, True]
+    assert [p.needs_refax for p in pages] == [True, False]
     with session_scope(session_factory) as session:
         assert "classify" not in set(session.execute(select(Job.stage)).scalars())
 

@@ -34,7 +34,7 @@ Goal: a fax dropped into the simulator becomes a document with page thumbnails; 
 - [x] 1.8 **Generator part 1**: Synthea patients, synthetic NPIs with valid check digits, payer alias table, ground truth JSON model (`faxfhir-eval generate`: seed 42 gives 340 cases from 170 Synthea patients)
 - [x] 1.9 **Generator part 2**: 6 referral layouts (Jinja2 + WeasyPrint in Docker), clean tier (`just data-render --tier clean --count 80`: 80 PDFs, page counts checked against ground truth)
 - [x] 1.10 **Generator part 3**: Augraphy degradation, handwriting fonts, packets and edge cases; split manifest with fixed seed (`just data-build`: 270 generated documents, 70 owner documents planned with truth and print kits, patient-grouped splits committed in `evals/splits/seed-42.json`)
-- [ ] 1.11 Owner task: print and phone-capture 40 documents; register each with `just data-attach <id> <file>` (kits in `data/docs/42/owner_kit/`)
+- [x] 1.11 **Phone captures without a phone**: the 40 planned documents are printed onto photographs of real folded and crumpled paper ([ADR 0030](adr/0030-phone-captures-on-photographed-paper.md)). All 340 documents rebuild byte for byte and the other 300 kept their checksums.
 - [x] 1.12 **Real handwriting**: the 30 forms planned for filling in by hand are written with real ink from NIST SD19, one person per document ([ADR 0026](adr/0026-real-handwriting-from-nist-sd19.md))
 
 Acceptance:
@@ -126,7 +126,7 @@ Blocked on the owner (in order of value):
 
 1. Voice-over recording of the 3-minute demo (6.6 makes the silent version).
 2. VM and DNS for the public demo (3.9).
-3. Phone-captured documents (1.11). Until then no document has been on paper.
+3. Approval for the paid held-out run (7.11).
 4. Confirm or reject the proposed PRD corrections C2 to C10 below.
 
 Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
@@ -140,13 +140,36 @@ Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
 - [x] 7.3 **Bound the risk**: report the share of referrals with an unhighlighted error together with its 95 percent upper limit (exact binomial, one referral as the unit), so a small sample cannot look like proof.
 - [x] 7.4 **Measure it** on development documents: errors caught, extra highlights, cost, latency. Result: disagreed with 4 of 4 wrong identifiers and 2 of 325 right ones, but every error was already highlighted, so it stays off.
 - [x] 7.5 **Show both readings** in the review app when the readers disagree.
-- [ ] 7.6 **Re-fax check for badly degraded pages**: only 1 of 10 `fax_heavy` held-out documents was flagged. Tune on development documents only.
-- [ ] 7.7 **Look-alike characters in identifiers**: use payer formats (Medicare IDs have a fixed pattern) and highlight or repair `0`/`O` and `1`/`I`.
-- [ ] 7.8 **Fewer needless duplicate warnings**: match recall is 59%, and 12 of 64 flagged documents had no other reason.
+
+Next steps, most important first. The order follows one question: what could make a reviewer trust a wrong value? Every rule is chosen on development documents; the held-out set is only read by 7.11.
+
+- [x] 7.6 **An OCR guess confirms nothing**: agreement on an identifier counts only if the OCR was sure of what it read ([ADR 0027](adr/0027-an-ocr-guess-confirms-nothing.md)). On development documents: 4 of 13 agreements below the limit were wrong, 0 of 276 above it.
+- [x] 7.7 **Re-fax check for badly degraded pages**: a referral page is flagged when OCR is sure of less than half of its words (was 20 percent). On 202 development documents that flags the two pages that score 0.12 and 0.47, where the model got 6 of 11 critical fields wrong. Every other referral page scores 0.53 or more.
+- [x] 7.8 **Look-alike characters in identifiers**: a payer's format repairs what it decides, and every repaired value is highlighted ([ADR 0028](adr/0028-repair-look-alike-characters-by-payer-format.md)). On development documents right member IDs rose from 39 to 44 of 52 and no right one was changed.
+- [x] 7.9 **Lost accents and misread names**: comparing accents was dropped. The English OCR kept the accent in 0 of 4 accented names, so the rule could only have flagged names the model got right. Instead a patient name is highlighted when the OCR only guessed it ([ADR 0027](adr/0027-an-ocr-guess-confirms-nothing.md)). A lost accent stays a known limit.
+- [x] 7.10 **Fewer needless duplicate warnings**: a member ID misread by one or two characters no longer hides a known patient ([ADR 0029](adr/0029-a-misread-member-id-is-not-another-person.md)). Match recall on real handwriting (development) rose from 59 to 88 percent with precision at 100 percent.
+- [ ] 7.11 **Second held-out run (`release-2`)** with all 340 documents, once, after 7.7 to 7.10 are merged. Costs about 0.30 USD and needs the owner's approval.
 
 Considered and not chosen: prior authorization APIs (a broad integration with nothing to measure against without a payer), a scale test (one clinic's volume is small), more document types (more surface with the same unproven safety claim).
 
 ---
+
+## Phase 8: Keep every promise (audit of 2026-12-21)
+
+**Why this phase.** The [audit](AUDIT.md) found protections that are documented but not built, and faxes that are refused although a person can read them. Every task closes one finding. The order is by harm: privacy first, then lost work, then proof.
+
+- [x] 8.1 **Mask SSNs** (F1) in OCR text before it is stored or sent to a model, and black them out in the images a model gets. Tested end to end; none of the 35,938 words on the development pages changes.
+- [x] 8.2 **Retention that deletes** (F2, [ADR 0031](adr/0031-retention-deletes-working-copies.md)): written and rejected faxes lose their page images, OCR text and values after a configurable number of days; the audit chain and FHIR ids stay. Tested against Postgres, including shared pages, a failed delete and a second run.
+- [x] 8.3 **Heartbeat for long jobs** (F3): the worker renews its lease while a stage runs, for at most 30 minutes. Tested with a stage three leases long next to a second worker: it runs once.
+- [x] 8.4 **Read what a person can read** (F4): underexposed photos are brightened, and one weak page is flagged without stopping the fax. The dark development photo went from "stopped" to every critical field right; the model input of the 9 other development photos did not change.
+- [x] 8.5 **Correct the sentences** the code does not back (F9): which pages a model sees, and the accuracy we may quote.
+- [ ] 8.6 **Accessibility check** (F6): axe on every screen of the running app, violations fixed, result recorded.
+- [ ] 8.7 **Supply chain** (F8): actions pinned by commit, static security scan in CI, a coverage floor.
+- [ ] 8.8 **Rate limits** (F7) on webhook and sign-in routes.
+- [x] 8.9 **Diagnosis codes** (F12): tried and dropped. Repairing the first letter from the ICD-10-CM set was never wrong on its 74,879 codes, but it also turned 5 of 30 common ICD-9 codes into a real and wrong diagnosis (`162.9` lung cancer into `I62.9` brain bleed). A misread code stays invalid and a person sees it.
+- [ ] 8.10 **Second held-out run** (7.11), after everything above that changes results.
+- [ ] 8.11 **Restore drill and a run with several workers** (F10).
+- [ ] 8.12 **First release** (F11): changelog and tag. Topics, Dependabot alerts and the public demo need the owner.
 
 ## Open questions and PRD corrections
 
@@ -164,7 +187,7 @@ Decided items are mirrored in [DECISIONS.md](DECISIONS.md). Status: **proposed**
 | C8  | `DEAD_LETTER` missing from the state list                   | Added to the state machine                                                                                                                                                        | accepted           |
 | C9  | MinIO (PRD) is unmaintained, image removed from Docker Hub  | SeaweedFS locally, S3 in AWS ([ADR 0008](adr/0008-seaweedfs-object-storage.md))                                                                                                   | accepted           |
 | C10 | ICD-10-CM "against the CMS code set"                        | Code set is maintained by CDC/NCHS (distributed by CMS); use the current fiscal year files                                                                                        | proposed           |
-| C11 | Handwritten and real-world tiers need physical work         | 1.12 (NIST ink), 1.11 (owner)                                                                                                                                                     | accepted           |
+| C11 | Handwritten and real-world tiers need physical work         | 1.12 (NIST ink), 1.11 (UVDoc)                                                                                                                                                     | accepted           |
 | C12 | Local OCR fallback (docTR or PaddleOCR) is heavy (PyTorch)  | Pick in task 2.1 via ADR; Tesseract considered for size                                                                                                                           | open               |
 | C13 | Langfuse self-hosting needs ClickHouse                      | Not bundled; OTLP export works with Langfuse, Jaeger is the opt-in profile ([ADR 0016](adr/0016-tracing-and-cost.md))                                                             | accepted           |
 | C14 | PRD lists "DocumentReference + Binary" for the original fax | No Binary: DocumentReference links to the original in FaxToFHIR's store ([ADR 0015](adr/0015-exactly-once-write-original-in-own-store.md))                                        | accepted           |

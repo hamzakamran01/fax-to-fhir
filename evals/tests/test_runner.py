@@ -6,6 +6,7 @@ import io
 import json
 import time
 from collections.abc import Sequence
+from dataclasses import replace
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -25,8 +26,16 @@ from faxfhir_evals.ehr import InMemoryEHR, build_ehr, is_withheld
 from faxfhir_evals.ground_truth import DocumentTruth, PageTruth, ReferralCase
 from faxfhir_evals.metrics import compute_metrics, truth_values
 from faxfhir_evals.outcomes import DocumentOutcome
-from faxfhir_evals.recordings import EvalRecording, recording_path
-from faxfhir_evals.runner import Timer, record_document, replay_document, run_all, timed_ocr
+from faxfhir_evals.recordings import EvalRecording, ReplayLLM, recording_path
+from faxfhir_evals.runner import (
+    Timer,
+    prepare_from_recording,
+    record_document,
+    replay_document,
+    run_all,
+    run_pipeline,
+    timed_ocr,
+)
 from faxfhir_platform.ocr import CachedOCR
 from faxfhir_platform.storage import InMemoryObjectStore
 
@@ -261,6 +270,34 @@ def test_refax_pages_stop_before_the_model(tmp_path: Path) -> None:
     replayed = replay_document(recording, ehr=ehr)
     assert replayed.error is None
     assert replayed.reasons == ("pages:needs_refax",)
+
+
+def test_one_weak_page_of_a_fax_does_not_stop_it(tmp_path: Path) -> None:
+    _, recording, _, ehr = record(tmp_path)
+    prepared = replace(prepare_from_recording(recording, Timer()), needs_refax=frozenset({1}))
+    assert not prepared.unreadable
+    outcome = run_pipeline(
+        "doc", "clean", prepared, llm=ReplayLLM(recording), ehr=ehr, timer=Timer()
+    )
+    assert len(outcome.segments) == 1
+    assert outcome.pages[0].needs_refax
+    assert "s1:pages:needs_refax" in outcome.reasons
+
+
+def test_a_fax_is_unreadable_only_if_every_written_page_is(tmp_path: Path) -> None:
+    _, recording, _, _ = record(tmp_path)
+    first = recording.pages[0]
+    weak = first.model_copy(update={"needs_refax": True})
+    blank = first.model_copy(update={"page_no": 2, "blank": True})
+    clear = first.model_copy(update={"page_no": 2})
+    for pages, unreadable in (
+        ([weak], True),
+        ([weak, blank], True),
+        ([weak, clear], False),
+        ([blank], False),
+    ):
+        recording.pages = pages
+        assert prepare_from_recording(recording, Timer()).unreadable is unreadable
 
 
 def test_cli_replay_report_and_gate(tmp_path: Path) -> None:

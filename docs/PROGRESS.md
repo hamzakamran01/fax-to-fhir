@@ -14,6 +14,31 @@ Next:
 
 ---
 
+## 2026-12-21: Phone captures, an audit, and the promises it found broken (Phase 7 and 8)
+
+Done:
+
+- All 340 documents exist: 40 phone captures on photographed real paper (1.11, ADR 0030).
+- Fewer silent errors: an unsure OCR word confirms nothing (7.6), look-alike characters in member IDs are repaired by payer format (7.8), a misread member ID no longer hides a known patient (7.10), pages the OCR mostly guesses are flagged (7.7), unsure patient names are highlighted (7.9).
+- [AUDIT.md](AUDIT.md): 13 findings. Phase 8 fixes them in order.
+- SSNs are masked before storage and in model images (8.1). Retention deletes finished faxes when it is switched on (8.2, ADR 0031, migration 0016). Slow stages keep their lease (8.3). Dark photos are read and one weak page no longer stops a fax (8.4). Documents say only what the code does (8.5).
+- Repairing misread diagnosis codes was tried and dropped, because it could invent a real but wrong diagnosis (8.9).
+
+Verified:
+
+- Model on development documents: phone captures 95.8% of critical fields (24) before the dark photo was fixed, and the 10 plain photos 100% after it, real ink 87.0% (18), heavy faxes 90.0% (10). No silent critical error in any of them. These rules were tuned on development documents, so these are not held-out results.
+- Smoke gate: critical fields 98.3% to 99.1%.
+- SSN masking changed none of 35,938 words on development pages. Retention, lease and shared-page tests ran against Postgres.
+
+Not done / blocked:
+
+- Real ink stays well below the 95% target.
+- 8.6 to 8.8, 8.11 and 8.12 are open.
+
+Next:
+
+- Publish the second held-out run (8.10), then supply chain (8.7), rate limits (8.8) and the accessibility check (8.6).
+
 ## 2026-12-21: Real handwriting without a person to write it (Phase 1, task 1.12)
 
 Done:

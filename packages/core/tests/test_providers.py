@@ -10,6 +10,8 @@ def test_protocols_are_runtime_checkable() -> None:
         def exists(self, *, key: str) -> bool:
             return False
 
+        def delete(self, *, key: str) -> None: ...
+
     assert isinstance(FakeStore(), ObjectStore)
     assert not isinstance(object(), FHIRAdapter)
     assert not isinstance(object(), LLMProvider)
