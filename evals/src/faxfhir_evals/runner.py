@@ -51,6 +51,7 @@ from faxfhir_worker.steps import (
     extract_segment,
     illegible_pages,
     match_segment,
+    refax_needed,
 )
 
 EVAL_DATE = dt.date(2026, 12, 1)
@@ -98,6 +99,8 @@ class PreparedInput:
     images: tuple[PageImage, ...]
     ocr: tuple[OCRPage, ...]
     needs_refax: frozenset[int]
+    unreadable: bool = False
+    """No page can be read: the prepare stage stops and asks for a new fax."""
 
 
 def content_type_for(path: Path) -> str:
@@ -144,22 +147,30 @@ def prepare_from_file(
             RecordedPage.from_ocr(
                 ocr_page,
                 needs_refax=prepared.metrics.needs_refax,
+                blank=prepared.metrics.blank,
                 prepare_ms=prepare_ms,
                 ocr_ms=ocr_ms,
             )
         )
-    refax = frozenset(r.page_no for r in recorded if r.needs_refax)
-    return PreparedInput(tuple(images), tuple(pages), refax), recorded
+    refax, unreadable = _refax(recorded)
+    return PreparedInput(tuple(images), tuple(pages), refax, unreadable), recorded
+
+
+def _refax(pages: Sequence[RecordedPage]) -> tuple[frozenset[int], bool]:
+    flagged = frozenset(p.page_no for p in pages if p.needs_refax)
+    return flagged, refax_needed([p.needs_refax for p in pages if not p.blank])
 
 
 def prepare_from_recording(recording: EvalRecording, timer: Timer) -> PreparedInput:
     for page in recording.pages:
         timer.add("prepare", page.prepare_ms)
         timer.add("ocr", page.ocr_ms)
+    refax, unreadable = _refax(recording.pages)
     return PreparedInput(
         images=tuple(PageImage(page=p.page_no, png=b"") for p in recording.pages),
         ocr=tuple(p.ocr_page() for p in recording.pages),
-        needs_refax=frozenset(p.page_no for p in recording.pages if p.needs_refax),
+        needs_refax=refax,
+        unreadable=unreadable,
     )
 
 
@@ -198,7 +209,7 @@ def run_pipeline(
         PageOutcome(page_no=p.page, doc_type=None, needs_refax=p.page in prepared.needs_refax)
         for p in prepared.images
     ]
-    if prepared.needs_refax:  # the prepare stage stops here (NEEDS_ATTENTION, needs_refax)
+    if prepared.unreadable:  # the prepare stage stops here (NEEDS_ATTENTION, needs_refax)
         return DocumentOutcome(
             document_id=document_id,
             tier=tier,
@@ -287,7 +298,7 @@ def run_pipeline(
             [s[2] for s in segments],
             received_at=RECEIVED_AT,
             classification_confidence=min(referral_confidences, default=None),
-            needs_refax=bool(illegible),
+            needs_refax=bool(illegible or prepared.needs_refax),
         )
     return DocumentOutcome(
         document_id=document_id,

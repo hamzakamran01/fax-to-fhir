@@ -128,6 +128,9 @@ class DirectoryObjectStore:
     def exists(self, *, key: str) -> bool:
         return self._path(key).is_file()
 
+    def delete(self, *, key: str) -> None:
+        self._path(key).unlink(missing_ok=True)
+
 
 class MeteredLLM:
     """A live provider behind an answer cache and a spending limit. Thread-safe."""

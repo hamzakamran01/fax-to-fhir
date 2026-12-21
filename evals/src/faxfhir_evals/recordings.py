@@ -38,6 +38,7 @@ class RecordedPage(BaseModel):
 
     page_no: int = Field(ge=1)
     needs_refax: bool
+    blank: bool = False
     prepare_ms: float
     ocr_ms: float
     ocr: dict[str, Any]
@@ -48,11 +49,12 @@ class RecordedPage(BaseModel):
 
     @classmethod
     def from_ocr(
-        cls, page: OCRPage, *, needs_refax: bool, prepare_ms: float, ocr_ms: float
+        cls, page: OCRPage, *, needs_refax: bool, blank: bool, prepare_ms: float, ocr_ms: float
     ) -> RecordedPage:
         return cls(
             page_no=page.page,
             needs_refax=needs_refax,
+            blank=blank,
             prepare_ms=round(prepare_ms, 3),
             ocr_ms=round(ocr_ms, 3),
             ocr=json.loads(page_to_json(page)),
