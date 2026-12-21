@@ -161,7 +161,7 @@ Considered and not chosen: prior authorization APIs (a broad integration with no
 - [x] 8.1 **Mask SSNs** (F1) in OCR text before it is stored or sent to a model, and black them out in the images a model gets. Tested end to end; none of the 35,938 words on the development pages changes.
 - [x] 8.2 **Retention that deletes** (F2, [ADR 0031](adr/0031-retention-deletes-working-copies.md)): written and rejected faxes lose their page images, OCR text and values after a configurable number of days; the audit chain and FHIR ids stay. Tested against Postgres, including shared pages, a failed delete and a second run.
 - [x] 8.3 **Heartbeat for long jobs** (F3): the worker renews its lease while a stage runs, for at most 30 minutes. Tested with a stage three leases long next to a second worker: it runs once.
-- [ ] 8.4 **Read what a person can read** (F4): brighten underexposed photos, and flag a weak page without stopping the rest. Done when the dark development photo is read and page images of the other documents do not change.
+- [x] 8.4 **Read what a person can read** (F4): underexposed photos are brightened, and one weak page is flagged without stopping the fax. The dark development photo went from "stopped" to every critical field right; the model input of the 9 other development photos did not change.
 - [x] 8.5 **Correct the sentences** the code does not back (F9): which pages a model sees, and the accuracy we may quote.
 - [ ] 8.6 **Accessibility check** (F6): axe on every screen of the running app, violations fixed, result recorded.
 - [ ] 8.7 **Supply chain** (F8): actions pinned by commit, static security scan in CI, a coverage floor.
