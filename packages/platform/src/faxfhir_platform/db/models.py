@@ -129,6 +129,10 @@ class InboundDocument(Base):
     reviewed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
     reject_reason: Mapped[str | None] = mapped_column(String(32))
     updated_at: Mapped[dt.datetime] = _now()
+    purged_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    """When retention deleted the page images, OCR text and values (ADR 0031)."""
+    original_purged_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    """When retention deleted the original fax."""
 
 
 class Page(Base):
