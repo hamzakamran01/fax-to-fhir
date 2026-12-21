@@ -1,0 +1,788 @@
+{
+ "source": "UVDoc dataset, ETH Zurich, https://github.com/tanguymagne/UVDoc-Dataset",
+ "notice": "MIT License, Copyright (c) 2023 Tanguy Magne. Sheets sampled; used as paper.",
+ "url": "https://igl.ethz.ch/projects/uvdoc/UVDoc_raw.zip",
+ "seed": "uvdoc:1",
+ "sheets": {
+  "00_00023_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 21194335567,
+    "length": 1227447,
+    "sha256": "3391ca35a1fea9bea34114031e21ddb4945f6fc9c8d85a6fe41d3d9600c09b43"
+   },
+   "grid": {
+    "offset": 23884107888,
+    "length": 34413,
+    "sha256": "a9071d3ef46dbe482143e0847d927a3d98c3ae9ed1ac1e30f0950127ec12b3ad"
+   }
+  },
+  "00_00024_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 20798380300,
+    "length": 1250105,
+    "sha256": "d877a27d975f63ff3e97b9b4e8a39d7e8b4b3a6e33033ce81c61f160ae2b0893"
+   },
+   "grid": {
+    "offset": 23899831399,
+    "length": 34724,
+    "sha256": "f2d69ec4f6db3ec286f2be7df0acc043f6f3778a96408f6606142a8e67f2818d"
+   }
+  },
+  "00_00040_1": {
+   "tags": "Perspective",
+   "photo": {
+    "offset": 21273840038,
+    "length": 1299095,
+    "sha256": "47fba6434bbb0dbc244ca8d9532127ab4565bbf3400d3bd325f02d509c956e00"
+   },
+   "grid": {
+    "offset": 23886361217,
+    "length": 33709,
+    "sha256": "8e50f745d0f0ddaf9533a68e033ef183df9ca8d4f9dd4cb082a2d7e75c54f66f"
+   }
+  },
+  "00_00053_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 21508219497,
+    "length": 1263245,
+    "sha256": "05b7dc8c76b00cf38e4404c2ab15545eb740ba185508f1e6179120789d04934f"
+   },
+   "grid": {
+    "offset": 23910935221,
+    "length": 34613,
+    "sha256": "537c8dadb804ced5a5fdd0544aebe8ae5ce50b5c956a34a9de2c5baa71d1d0e8"
+   }
+  },
+  "00_00057_1": {
+   "tags": "Curved+Folded",
+   "photo": {
+    "offset": 21386239291,
+    "length": 1258736,
+    "sha256": "06bbab130d6a7db67f0940e0db481c87626b3f4caf9bd5878c10ff6895fdd2ad"
+   },
+   "grid": {
+    "offset": 23916280622,
+    "length": 34382,
+    "sha256": "85105b8a0296f51158b515569f242e07a9a639a74f193f312a8813cd8141dd00"
+   }
+  },
+  "00_00078_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 20771785829,
+    "length": 818955,
+    "sha256": "d85ddcb57dcd67f1c16b7702bf60b3588cfb9bbce40c170f4c90af43d712906f"
+   },
+   "grid": {
+    "offset": 23898354265,
+    "length": 33419,
+    "sha256": "3622725bd5e33e5d45bbc97ec760bd4218e331fb6c593aaae9a79aadc653fe44"
+   }
+  },
+  "00_00131_1": {
+   "tags": "Perspective",
+   "photo": {
+    "offset": 21730995810,
+    "length": 1237533,
+    "sha256": "1b32b2e043c97df311c0919680711e4be7844c4f75243d5872424dcac0acd59f"
+   },
+   "grid": {
+    "offset": 23909345241,
+    "length": 34915,
+    "sha256": "3987b9bbccb19331ff577d9fea4c353c35a10b23b590f60ab808620b42dfc2cb"
+   }
+  },
+  "00_00147_1": {
+   "tags": "Crumpled",
+   "photo": {
+    "offset": 20962897747,
+    "length": 1654485,
+    "sha256": "80bced7fabd71d550c03892e765125af95e4826a844a85a6d74904082e43085a"
+   },
+   "grid": {
+    "offset": 23895115184,
+    "length": 35692,
+    "sha256": "0a85e0b6598b4a221e431b292eada1a14e99b47d9d259ae25de0ef809a69ff7d"
+   }
+  },
+  "00_00154_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 21837700669,
+    "length": 1210563,
+    "sha256": "180c5c4b6fd4e893f5951f5181287c47ce8c8631572f83643282c9061eb88726"
+   },
+   "grid": {
+    "offset": 23901594376,
+    "length": 34325,
+    "sha256": "650c45b37ad08b9840dea06bd8084a19a686feeeeef454549384629beb3bdd14"
+   }
+  },
+  "00_00218_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 20854104397,
+    "length": 1071742,
+    "sha256": "89260c507a3f712b8d47ab105e1b59e4dfc99df5a4ffa3c3ce1838a0d4747e3a"
+   },
+   "grid": {
+    "offset": 23893698924,
+    "length": 34853,
+    "sha256": "443770ac9634dbae2ae010cc40af4f6f950681e902653af781e9af0416ed014f"
+   }
+  },
+  "00_00231_1": {
+   "tags": "Perspective",
+   "photo": {
+    "offset": 21354408258,
+    "length": 1318953,
+    "sha256": "e86cb91b3f9b5a239f1a69eb625ee0d401bd3d0942731c2861122327f332520d"
+   },
+   "grid": {
+    "offset": 23915042314,
+    "length": 34375,
+    "sha256": "ba846930c5328cccf40db40edfa0bf235f65501e377b986cea4312869e96a584"
+   }
+  },
+  "00_00235_1": {
+   "tags": "Perspective",
+   "photo": {
+    "offset": 21540264729,
+    "length": 1280019,
+    "sha256": "9eed803046d7ea4b549ea72a7b3b1a716655b10c5359777bec16c05dedc0d257"
+   },
+   "grid": {
+    "offset": 23912027278,
+    "length": 34673,
+    "sha256": "013755b78c8f9c998eb1a978193797ee818ea83db17bf586b25d5518b3dc074d"
+   }
+  },
+  "00_00245_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 21225004837,
+    "length": 1311221,
+    "sha256": "5451f590c6dc1b7acc3151824b7f5eab90eb6de8c61dd3c2fcd0eb20bc6deef6"
+   },
+   "grid": {
+    "offset": 23885343768,
+    "length": 34264,
+    "sha256": "637550d6f5f04889b8cd149bcce933fb464f8d96b983ed8a2b430e7208c87109"
+   }
+  },
+  "00_00269_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21592112241,
+    "length": 1296332,
+    "sha256": "a08e8d51690a2b59fb5c5669d642aab8c7200ab19abbaa60c20745a3a122334f"
+   },
+   "grid": {
+    "offset": 23912876057,
+    "length": 35536,
+    "sha256": "564501af7de77508a193c158b768ebf08ee0c0e3c1286751221274ea4225ddf7"
+   }
+  },
+  "00_00274_1": {
+   "tags": "Crumpled",
+   "photo": {
+    "offset": 21355727585,
+    "length": 1703262,
+    "sha256": "9640e9c7e782de292cb939629e77e4d60d3db55ce471de2dcc356e0fe6943ce0"
+   },
+   "grid": {
+    "offset": 23915077069,
+    "length": 35475,
+    "sha256": "14b7e481cd3f03caa0a74f30c7ca959616d09019ee5ce926bc22fb9058e24770"
+   }
+  },
+  "00_00276_1": {
+   "tags": "Folded+Crumpled",
+   "photo": {
+    "offset": 21379684492,
+    "length": 1708505,
+    "sha256": "b760025fc185df028847d0bf8f573b54521d802e39300dd75bfd3963d1d8fa71"
+   },
+   "grid": {
+    "offset": 23916701987,
+    "length": 35556,
+    "sha256": "c97aee8fbe0de3b35e05de4c84e3c4b14a326f9ef12f8aa0eec2228fb7ff20b9"
+   }
+  },
+  "00_00288_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 21728518203,
+    "length": 1302743,
+    "sha256": "7b39681ae7d3d5a906089f28954ff3af5b02000a11e63715d579cd158d216da3"
+   },
+   "grid": {
+    "offset": 23909380536,
+    "length": 35087,
+    "sha256": "b47b217170eda2d4642c018952b5050172b059b6f1bea54ec6cefc2e13be65cc"
+   }
+  },
+  "01_00002_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 21547525943,
+    "length": 1389717,
+    "sha256": "fd251529915078475a8264f4803488ac813fecac237866c18b5c4620e33aa62b"
+   },
+   "grid": {
+    "offset": 23911637090,
+    "length": 34880,
+    "sha256": "394e5f2fa780ad815d53308e79c4bef7c1f98d44ee9a243c1c581a1acbbefcc0"
+   }
+  },
+  "01_00013_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21258954957,
+    "length": 1358223,
+    "sha256": "a1f9698829ab305acdd4991032a32f5fb205a6eab3f8608142fba7fb1b9e98f0"
+   },
+   "grid": {
+    "offset": 23886714440,
+    "length": 34502,
+    "sha256": "18d78426a0162a2788bb7b7f1677eb366ebb423b981204f5786bf4c0a3c759b2"
+   }
+  },
+  "01_00017_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 20967564416,
+    "length": 1349377,
+    "sha256": "3e72495965970bb91961ebcd39d785067361cb1167253cbfd5e95c0f3d065fcf"
+   },
+   "grid": {
+    "offset": 23887950822,
+    "length": 34848,
+    "sha256": "9bff7d9afb5fc6708903df22679e7c4103c95ad8a04ef0ca32f700a74df47012"
+   }
+  },
+  "01_00018_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21880948880,
+    "length": 1256835,
+    "sha256": "1b13d7c2b74c2fe83f58dab7c9ea18952c2fcfea2539e0dd178586944bd101bf"
+   },
+   "grid": {
+    "offset": 23903018225,
+    "length": 35125,
+    "sha256": "1ad611ec65e590a91775fe35c133647f58795e15d8c06cf67f5933967bf54aea"
+   }
+  },
+  "01_00030_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 20683004524,
+    "length": 1368492,
+    "sha256": "a2061b9ed7bb4de4fbde4bbf4145c8c199c973389fb6fafcdfa7f21462165b06"
+   },
+   "grid": {
+    "offset": 23895997339,
+    "length": 34701,
+    "sha256": "723e0da7c7bd70301af2b1c1a8f1cedd1010c768ff6b1637d2533f3de0d9844a"
+   }
+  },
+  "01_00035_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21177263743,
+    "length": 1264780,
+    "sha256": "18c36b6027a0363c4c1c8fa18b070811793680c33795548569a4fce67e092094"
+   },
+   "grid": {
+    "offset": 23884459407,
+    "length": 35399,
+    "sha256": "a76e4509d0dfa9d3fd0d7f75b223aac9c8a7e0a2d6d2bec9a74044b677baea20"
+   }
+  },
+  "01_00037_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21230068659,
+    "length": 1293867,
+    "sha256": "ede4ed34b47b7924e868a80025d11218891c721ee851cb7ac98483f1dd24be25"
+   },
+   "grid": {
+    "offset": 23884954442,
+    "length": 35403,
+    "sha256": "b5d3588ccf76388c73e1b74a6ce144bb59512386dca5fc4d6c9b6026c699714c"
+   }
+  },
+  "01_00104_1": {
+   "tags": "Perspective",
+   "photo": {
+    "offset": 21457038512,
+    "length": 1242238,
+    "sha256": "5c0047824fb61fcb8873f430357e7fc2713645262e82270761045b7f5d995ff2"
+   },
+   "grid": {
+    "offset": 23909910661,
+    "length": 34851,
+    "sha256": "e6cba6f21114933c62a9ef35d9b8537af9fbbeeca8b102f31e792e886611b593"
+   }
+  },
+  "03_00018_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 20900049757,
+    "length": 1547855,
+    "sha256": "ad645377a2fa69ccfdafbc8d35fc16f0deed1b727e003ecc022081f5a08ee7f4"
+   },
+   "grid": {
+    "offset": 23894726201,
+    "length": 35153,
+    "sha256": "3574ebb4de04ee6f92f5fd42517f4f46a29a62a7d919298cc23a0e3efe8964e2"
+   }
+  },
+  "03_00024_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21128835895,
+    "length": 1561488,
+    "sha256": "5e4d6d57acb063b23347f7758660d10eab5d855497ce5108d77709ce74069d85"
+   },
+   "grid": {
+    "offset": 23883373431,
+    "length": 34725,
+    "sha256": "ffc0f203f5fccba8dec6f4323d234d5f78a199e4fe5590fc26c2fe8154f52199"
+   }
+  },
+  "04_00014_1": {
+   "tags": "Perspective+Curved",
+   "photo": {
+    "offset": 20945582228,
+    "length": 1169802,
+    "sha256": "5f52f7e90b44a6880ab41d803ad5fad488692bf28753d000d2a09bbb76166ca7"
+   },
+   "grid": {
+    "offset": 23895220907,
+    "length": 35327,
+    "sha256": "a73edd52391023e90533991f3ba81c3e132abe722208638361223f94a60e1e46"
+   }
+  },
+  "04_00019_1": {
+   "tags": "Perspective+Curved",
+   "photo": {
+    "offset": 21389942782,
+    "length": 1381905,
+    "sha256": "6d8452b9d9b9cc9b760ffa415414b1b0dcb4ae9ecbe0e9725bb971e3cbb4d8b5"
+   },
+   "grid": {
+    "offset": 23916175664,
+    "length": 34505,
+    "sha256": "129ecc451a8f17d49e48a5cb44495b373b38115224c02d8cd1c69baffdbc955d"
+   }
+  },
+  "04_00029_1": {
+   "tags": "Perspective+Curved",
+   "photo": {
+    "offset": 20941785899,
+    "length": 1392412,
+    "sha256": "443941e54e6aaca704c945a6c2673ad21d13ece0f49789a699e86d04b09e25b2"
+   },
+   "grid": {
+    "offset": 23895715795,
+    "length": 34885,
+    "sha256": "28cf33a1c7bfc7825817dc335bea91c789c85f1363001389e2bf266f6fe64416"
+   }
+  },
+  "05_00003_1": {
+   "tags": "Curved+Folded",
+   "photo": {
+    "offset": 21182335790,
+    "length": 1172738,
+    "sha256": "645e50f9f8507d1528e39de9f6e4b195eae2048ecf316044c651853cea7593cb"
+   },
+   "grid": {
+    "offset": 23884038018,
+    "length": 34450,
+    "sha256": "309a3e287eb9fbe7416489f2c766b959da31b295054cc65d1ae38fa47c5d604d"
+   }
+  },
+  "06_00026_1": {
+   "tags": "Perspective+Curved",
+   "photo": {
+    "offset": 21015520257,
+    "length": 1159086,
+    "sha256": "fd1af3c61342b567cb6f411ef298d9107d5aa554cf1d56195550b537f4e5c5eb"
+   },
+   "grid": {
+    "offset": 23888941941,
+    "length": 33794,
+    "sha256": "9d52e50af456b36015a0f3cc3425324436dbcd5ea43029ad720daaa9b0d23fa7"
+   }
+  },
+  "06_00031_1": {
+   "tags": "Perspective+Curved",
+   "photo": {
+    "offset": 21451886605,
+    "length": 1162255,
+    "sha256": "1e147a93ad6be7b260e97396fe368ab9c57823cac1151ecb7a54468909962c68"
+   },
+   "grid": {
+    "offset": 23910407033,
+    "length": 34445,
+    "sha256": "6abc517e57e58eba0dd5f03d5a7ddd8cbd07f9e101ac7152842a919c1f3e8229"
+   }
+  },
+  "06_00032_1": {
+   "tags": "Perspective+Curved",
+   "photo": {
+    "offset": 21809698394,
+    "length": 1179005,
+    "sha256": "88092817f264eb996a0dbc63d16f3d087f8c14ad961b1a816e420bdd82cbd84e"
+   },
+   "grid": {
+    "offset": 23902167358,
+    "length": 34620,
+    "sha256": "3592e3e916434214bfd121a76c3579e59005f6598162d8190cbb9f5f86ac7438"
+   }
+  },
+  "06_00038_1": {
+   "tags": "Curved+Folded",
+   "photo": {
+    "offset": 20889796618,
+    "length": 1111971,
+    "sha256": "a51f60937692b0659d6ad870217d22e509970836466e6a664528bca90411074d"
+   },
+   "grid": {
+    "offset": 23894655511,
+    "length": 35118,
+    "sha256": "1a614d6fabbb693985e059199f962d728f566e31c14340383b9fc7c5d0001fd2"
+   }
+  },
+  "06_00045_1": {
+   "tags": "Folded+Crumpled",
+   "photo": {
+    "offset": 21086084352,
+    "length": 1396743,
+    "sha256": "955451d6e9b623da8d3b4d25c07eb5c465341cea683604611a862bade6059be2"
+   },
+   "grid": {
+    "offset": 23891159198,
+    "length": 35042,
+    "sha256": "974a3ce12a87c8eec09323684830c37ef77c4c4099ad1ab5bc124f375759e394"
+   }
+  },
+  "06_00072_1": {
+   "tags": "Folded+Crumpled",
+   "photo": {
+    "offset": 21322014564,
+    "length": 1236629,
+    "sha256": "ea3f118919ae0e52955c83a845aff7c4ee4e6612aee84b5114b05e601503b71e"
+   },
+   "grid": {
+    "offset": 23914157256,
+    "length": 35070,
+    "sha256": "a617724e37f1918814b1ad19a7c5ac663cc80b5ec100917ccfeeab324e8ae9f2"
+   }
+  },
+  "07_00006_1": {
+   "tags": "Perspective",
+   "photo": {
+    "offset": 21631213897,
+    "length": 1414343,
+    "sha256": "0133a0c85eb17a5b6deebbdb4c32f93b154c75a54c7963eef9b47add355e2bc1"
+   },
+   "grid": {
+    "offset": 23905212123,
+    "length": 34540,
+    "sha256": "bb6e84fd6d49e0d7661ebf36f5fc39c520bdd912282be8142d4b4ede8172a5e1"
+   }
+  },
+  "07_00017_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 20700870140,
+    "length": 1145679,
+    "sha256": "47664aabb91e5a3c0214c65e1bb5a845896de268156d0c6b865c2f2a145d5be1"
+   },
+   "grid": {
+    "offset": 23897578916,
+    "length": 34356,
+    "sha256": "f9277d82bfe8a9c6d328b4f9bfdefed12c204b77865311a0fa94e7e275077387"
+   }
+  },
+  "07_00032_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21056883160,
+    "length": 1106707,
+    "sha256": "730c218ad0a488bb8869f9af98b320426e4465b776fd46f4cb06a33bf8eb1c07"
+   },
+   "grid": {
+    "offset": 23890313323,
+    "length": 35039,
+    "sha256": "12b61d29e02ab15d4bdab49f730e785777dcec29721919acb7ffb0c2e6049729"
+   }
+  },
+  "07_00045_1": {
+   "tags": "Folded+Crumpled",
+   "photo": {
+    "offset": 21770995034,
+    "length": 1385405,
+    "sha256": "9f333d77a6160fdc648019bd7adfea8d96dc47ce9faf78a71acc3191beb06ce1"
+   },
+   "grid": {
+    "offset": 23901278326,
+    "length": 34628,
+    "sha256": "196cc7e3c924c4041dbfeaca5d306de1ac21e117d461a0df2c14020f0c71d662"
+   }
+  },
+  "07_00072_1": {
+   "tags": "Perspective",
+   "photo": {
+    "offset": 20947847683,
+    "length": 1408845,
+    "sha256": "4e3f460a331fe7f923bec31416c5e45fed398ce6dd423f31439dbd39b584602f"
+   },
+   "grid": {
+    "offset": 23895186077,
+    "length": 34450,
+    "sha256": "f6f273e2fb3b33eeede31c6a8ca3a4705466f0f9496dc302a846fc1cfddf4f68"
+   }
+  },
+  "07_00089_1": {
+   "tags": "Perspective+Folded",
+   "photo": {
+    "offset": 20788597035,
+    "length": 1112159,
+    "sha256": "2ed7502a41254df60863804139fa777f9d20a82e6f14ed0b0090beffa4d55de5"
+   },
+   "grid": {
+    "offset": 23900111553,
+    "length": 35121,
+    "sha256": "ce273a5835fe77b7cd955c79d9b343c9a45a6cc7aff789590bf374c18583d64e"
+   }
+  },
+  "07_00090_1": {
+   "tags": "Perspective+Folded",
+   "photo": {
+    "offset": 20738931884,
+    "length": 1355993,
+    "sha256": "4550f7c5dbc196067cb334c5bd0de701a59a3a95415c0b448ca006059b9e0f63"
+   },
+   "grid": {
+    "offset": 23899338705,
+    "length": 33871,
+    "sha256": "e0259c5504086adb01e161d4ce26cdeba92820a627c75742bb602efd6ff8b9d4"
+   }
+  },
+  "07_00091_1": {
+   "tags": "Perspective+Folded",
+   "photo": {
+    "offset": 21000287249,
+    "length": 1120873,
+    "sha256": "b76788b27bb1b17c209295577cfaacb52ae5bf0f2d213329a1368f122112d582"
+   },
+   "grid": {
+    "offset": 23887489804,
+    "length": 34539,
+    "sha256": "abc1cdc443c5e40a403138551440f5ab9f48cbe5150d75c95f57ff5b072d8a02"
+   }
+  },
+  "07_00100_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21699417662,
+    "length": 1175572,
+    "sha256": "d7ad5784bb41bac84bd96334a97060f066e26cc7e0e26e3446040d82a939d776"
+   },
+   "grid": {
+    "offset": 23907968834,
+    "length": 34833,
+    "sha256": "60a8f2e244575a1048f3bfb0d49229081f03239538623322953a163083e5d442"
+   }
+  },
+  "07_00109_1": {
+   "tags": "Perspective+Folded",
+   "photo": {
+    "offset": 20977127615,
+    "length": 1135563,
+    "sha256": "40cc1572afd01d1cfde724134fc73b2e9c346ca61b59ff2db22790b01e193231"
+   },
+   "grid": {
+    "offset": 23887704140,
+    "length": 34322,
+    "sha256": "f0f315cd5eed77a3800054775ee8e956f8af6a66ebc2ae47ce5c7e7cfc692d4e"
+   }
+  },
+  "07_00120_1": {
+   "tags": "Folded+Crumpled",
+   "photo": {
+    "offset": 21785575932,
+    "length": 1408730,
+    "sha256": "4696dd9235e87fd2d0eada48bac7a067ec2fdeea21a60f1f83101beec32a1201"
+   },
+   "grid": {
+    "offset": 23900819857,
+    "length": 34204,
+    "sha256": "0270ff4018fbc1f44871b2743d00657be7918ee2e94c087b53cb75928484ac05"
+   }
+  },
+  "08_00005_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 21707332336,
+    "length": 1453097,
+    "sha256": "1e1f1938b3d3cdabddba156125b3aae27cab1dbc1bcbfce004465f9325613236"
+   },
+   "grid": {
+    "offset": 23907652328,
+    "length": 35366,
+    "sha256": "94911a9910460ebd28c760713b9d2cffb2f364237bc71ffcaa053d179150ee75"
+   }
+  },
+  "08_00007_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 21638243681,
+    "length": 1259177,
+    "sha256": "926eeccac521a24162aa242fe9b90f543eba44c82b44e6b39c3001a441139694"
+   },
+   "grid": {
+    "offset": 23907052806,
+    "length": 34795,
+    "sha256": "66e6bd4772fcabfb21386676194590962c4a731e5b2df2d3b3dba0531864ed7b"
+   }
+  },
+  "08_00013_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21163870543,
+    "length": 1285945,
+    "sha256": "44a44db4a6cfbb35b59457e2802942a3820bac8b24d6b87d11f085b49cff0394"
+   },
+   "grid": {
+    "offset": 23884777731,
+    "length": 34853,
+    "sha256": "6c2aebb301e66726223edc10980a421bc3f569fe6ca1c5c71561f606a7a9f218"
+   }
+  },
+  "08_00015_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21042475782,
+    "length": 1282829,
+    "sha256": "753bb1fa8988bf5b3b51f3c7b533f47c7f6d4f18cc20a2a9a4c9f1cef09a46b1"
+   },
+   "grid": {
+    "offset": 23888336921,
+    "length": 35598,
+    "sha256": "bcab56d9232cd419a846cc7eba91de2690a4193701a99d85a799c38a42e428fb"
+   }
+  },
+  "08_00020_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21353021276,
+    "length": 1386608,
+    "sha256": "611af8d44dde50bd8a30d6a992c6ba33d0ec05d13f4fa4a7a65d194c95ddfdc5"
+   },
+   "grid": {
+    "offset": 23915112924,
+    "length": 34486,
+    "sha256": "36ab5abadd20a01c9f2ea537a6daee06c9b3e6c09bdd589ecfdf7eeb4d74be22"
+   }
+  },
+  "08_00046_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 21854716170,
+    "length": 1493946,
+    "sha256": "43c88b340514f12ddb5a14c333df0c07f0337def68a2a98bf6fa9d8566318fa0"
+   },
+   "grid": {
+    "offset": 23903479319,
+    "length": 34802,
+    "sha256": "5d6f884a14a937b1c675fcdc59c7769cb3fd89e435f366e1db983eccc05a5fbd"
+   }
+  },
+  "08_00053_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 20674442321,
+    "length": 1464023,
+    "sha256": "15bb60b0ab585702a8b104fa1f2ef3462cba9ba1b0de49856675c78e2fec0ff1"
+   },
+   "grid": {
+    "offset": 23896456405,
+    "length": 34932,
+    "sha256": "0abe607ae8a632ddf4757a569e9975f413f91dfa9d2afb75b5e2772b19176be6"
+   }
+  },
+  "12_00002_1": {
+   "tags": "Perspective",
+   "photo": {
+    "offset": 21762890701,
+    "length": 1128656,
+    "sha256": "f2dd4e83a301924cf0ed1cb592b548b95727bd7c526325f5cbf3e2ac5cf382b0"
+   },
+   "grid": {
+    "offset": 23901208887,
+    "length": 34812,
+    "sha256": "8a0d60a1dc6ae2633d2a989c5ea9db2de0a271d552be32e227950b8e39a0e8b4"
+   }
+  },
+  "12_00017_1": {
+   "tags": "Perspective+Folded",
+   "photo": {
+    "offset": 20763315783,
+    "length": 1119192,
+    "sha256": "c4a4abaed7742bbe99a3fbccfe360f02af662ab1396a45888dabf79964062fd3"
+   },
+   "grid": {
+    "offset": 23898215484,
+    "length": 34988,
+    "sha256": "61f7ca2b3386311b8ddf2b0c3872dcba872ea5e92b5aed72a4b0ba6f457f3886"
+   }
+  },
+  "12_00027_1": {
+   "tags": "Perspective+Folded",
+   "photo": {
+    "offset": 21571814684,
+    "length": 1176726,
+    "sha256": "42eefbfedb508a59ff2e9318989bc8f2abb84dcc96e077591f0067801919596c"
+   },
+   "grid": {
+    "offset": 23913479857,
+    "length": 34648,
+    "sha256": "ecdda8d6e4d1364392e37ee096a17eb309f836008b8425c78c50caaf2f3bbe07"
+   }
+  },
+  "12_00051_1": {
+   "tags": "Curved",
+   "photo": {
+    "offset": 21111974347,
+    "length": 1332876,
+    "sha256": "64a261fa64ddb64bf20ec6f2461db666eb8f0a1c74e81a4ae322ba95c47f45b4"
+   },
+   "grid": {
+    "offset": 23890843431,
+    "length": 33724,
+    "sha256": "4da473454c06fc0b93fc80dba4d565111a12efb43324abc983952d6ece0ca17c"
+   }
+  },
+  "12_00059_1": {
+   "tags": "Folded",
+   "photo": {
+    "offset": 21409509883,
+    "length": 1387761,
+    "sha256": "8b1ccc6d93d71a88b24fee16efbc1085f8386b6481b4548570182f209fcc9829"
+   },
+   "grid": {
+    "offset": 23917800305,
+    "length": 34256,
+    "sha256": "77cc506f6eb383096dfe43ae9a745ea03eb672d9496dd17076d8d57d09f3254e"
+   }
+  }
+ }
+}
