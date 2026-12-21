@@ -2,14 +2,14 @@
   "format": "1",
   "headline": {
     "classification_accuracy": 1.0,
-    "critical_field_accuracy": 0.9829059829059829,
+    "critical_field_accuracy": 0.9914529914529915,
     "failed_documents": 0.0,
-    "field_accuracy": 0.9906759906759907,
+    "field_accuracy": 0.993006993006993,
     "match_precision": 1.0,
-    "match_recall": 0.8529411764705882,
+    "match_recall": 0.8823529411764706,
     "silent_critical_errors": 0.0,
     "split_accuracy": 1.0,
-    "zero_critical_error_rate": 0.9
+    "zero_critical_error_rate": 0.95
   },
   "run": {
     "documents": 40,
