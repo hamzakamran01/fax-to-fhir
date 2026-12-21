@@ -9,7 +9,7 @@ tier                      docs   how
 clean                     80     6 layouts, vector PDF
 degraded                  120    6 layouts, fax and scan profiles
 handwritten (generated)   30     form layouts, handwriting fonts, scan/fax
-handwritten (owner)       30     reserved: printed blank, filled by hand
+handwritten (real ink)    30     form layouts, real characters from NIST SD19
 real_world_capture        40     reserved: printed, photographed by owner
 packets_edge_cases        40     packets, missing fields, non-referrals, junk
 ========================  =====  ==========================================
@@ -20,12 +20,13 @@ from __future__ import annotations
 import random
 from collections import deque
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 
 from faxfhir_core.schemas import DocType
 from faxfhir_evals.ground_truth import CoverageTruth, ReferralCase
 from faxfhir_evals.render.handwriting import HANDWRITTEN_LAYOUTS, pick_handwriting
+from faxfhir_evals.render.ink import INK_DIR, fill_text, pick_ink
 from faxfhir_evals.render.layouts import Layout
 from faxfhir_evals.render.specs import (
     DocumentSpec,
@@ -42,7 +43,10 @@ GENERATED_COUNTS: dict[Tier, int] = {
     Tier.HANDWRITTEN: 30,
     Tier.PACKETS_EDGE_CASES: 40,
 }
-OWNER_COUNTS: dict[Tier, int] = {Tier.HANDWRITTEN: 30, Tier.REAL_WORLD_CAPTURE: 40}
+INK_COUNT = 30
+"""Forms filled in with real handwriting (:mod:`faxfhir_evals.render.ink`)."""
+INK_LAYOUT = "handwritten:nist_ink"
+OWNER_COUNTS: dict[Tier, int] = {Tier.REAL_WORLD_CAPTURE: 40}
 
 DEGRADED_PROFILES: dict[Profile, int] = {
     Profile.FAX_FINE: 50,
@@ -108,20 +112,20 @@ ADS = (
 
 def cases_needed() -> int:
     """Cases the plan consumes (a two-referral packet takes two)."""
-    single = sum(GENERATED_COUNTS.values()) + sum(OWNER_COUNTS.values())
+    single = sum(GENERATED_COUNTS.values()) + INK_COUNT + sum(OWNER_COUNTS.values())
     return single + EDGE_COUNTS[EdgeKind.TWO_REFERRALS]
 
 
 @dataclass(frozen=True)
 class OwnerItem:
-    """A document the owner makes by hand (task 1.11). Ground truth is fixed now."""
+    """A page to print and photograph (task 1.11). Ground truth is fixed now."""
 
     document_id: str
     tier: Tier
     layout: Layout
     case: ReferralCase
     source: str
-    """``owner_handwritten`` (blank form filled by hand) or ``owner_capture`` (photographed)."""
+    """``owner_capture``."""
 
 
 @dataclass(frozen=True)
@@ -180,7 +184,15 @@ def blank_field(case: ReferralCase, path: str) -> ReferralCase:
     return case.model_copy(update={section: group})
 
 
-def plan_dataset(cases: Sequence[ReferralCase], seed: int) -> DatasetPlan:
+def with_ink(spec: DocumentSpec, ink_dir: str, used: Sequence[str]) -> DocumentSpec:
+    """``spec`` filled in by one real writer who has every character it needs."""
+    text = " ".join(fill_text(page) for page, _ in spec.html_parts())
+    return replace(spec, layout=INK_LAYOUT, ink=pick_ink(text, spec.rng("writer"), ink_dir, used))
+
+
+def plan_dataset(
+    cases: Sequence[ReferralCase], seed: int, ink_dir: str = f"data/{INK_DIR}"
+) -> DatasetPlan:
     if len(cases) < cases_needed():
         raise ValueError(f"dataset plan needs {cases_needed()} cases, got {len(cases)}")
     pool = CasePool(cases)
@@ -220,18 +232,21 @@ def plan_dataset(cases: Sequence[ReferralCase], seed: int) -> DatasetPlan:
         hand=True,
     )
 
-    owner: list[OwnerItem] = []
-    hand_layouts = cycle_layouts(HANDWRITTEN_LAYOUTS, OWNER_COUNTS[Tier.HANDWRITTEN], rng)
-    for offset, layout in enumerate(hand_layouts):
-        owner.append(
-            OwnerItem(
-                document_id=_doc_id(seed, Tier.HANDWRITTEN, handwritten + offset),
-                tier=Tier.HANDWRITTEN,
-                layout=layout,
-                case=pool.take(),
-                source="owner_handwritten",
-            )
+    ink: list[DocumentSpec] = []
+    ink_profiles = spread(HANDWRITTEN_PROFILES, random.Random(f"{seed}:ink"))
+    ink_layouts = cycle_layouts(HANDWRITTEN_LAYOUTS, INK_COUNT, rng)
+    for offset, (layout, profile) in enumerate(zip(ink_layouts, ink_profiles, strict=True)):
+        spec = single_layout_spec(
+            pool.take(),
+            document_id=_doc_id(seed, Tier.HANDWRITTEN, handwritten + offset),
+            tier=Tier.HANDWRITTEN,
+            layout=layout,
+            seed=seed,
+            profile=profile,
         )
+        ink.append(with_ink(spec, ink_dir, [s.ink.writer for s in ink if s.ink]))
+
+    owner: list[OwnerItem] = []
     capture_layouts = cycle_layouts(list(Layout), OWNER_COUNTS[Tier.REAL_WORLD_CAPTURE], rng)
     for index, layout in enumerate(capture_layouts):
         owner.append(
@@ -245,7 +260,7 @@ def plan_dataset(cases: Sequence[ReferralCase], seed: int) -> DatasetPlan:
         )
 
     documents.extend(plan_edge_cases(pool, seed, rng))
-    return DatasetPlan(seed=seed, documents=tuple(documents), owner_items=tuple(owner))
+    return DatasetPlan(seed=seed, documents=tuple(documents + ink), owner_items=tuple(owner))
 
 
 def plan_edge_cases(pool: CasePool, seed: int, rng: random.Random) -> list[DocumentSpec]:

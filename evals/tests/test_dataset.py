@@ -33,14 +33,18 @@ from faxfhir_evals.dataset import (
     write_splits,
 )
 from faxfhir_evals.ground_truth import ReferralCase
-from faxfhir_evals.render.assemble import blank_case, write_dataset
+from faxfhir_evals.render import specs
+from faxfhir_evals.render.assemble import write_dataset
 from faxfhir_evals.render.build import build_document, to_fax_resolution
+from faxfhir_evals.render.ink import Hand
 from faxfhir_evals.render.layouts import Layout
 from faxfhir_evals.render.raster import images_to_pdf
 from faxfhir_evals.render.specs import DocumentSpec, Profile, single_layout_spec
 from faxfhir_evals.render.tiers import (
     EDGE_COUNTS,
     GENERATED_COUNTS,
+    INK_COUNT,
+    INK_LAYOUT,
     OWNER_COUNTS,
     CasePool,
     DatasetPlan,
@@ -87,6 +91,17 @@ def workdir() -> Iterator[Path]:
         yield Path(name)
 
 
+@pytest.fixture(scope="module", autouse=True)
+def drawn_hand() -> Iterator[None]:
+    """Every writer's characters are plain bars, so tests never download NIST data."""
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+    bar = Image.new("L", (12, 30), 255)
+    hand = Hand(dict.fromkeys(letters, (bar,)), cap_height=30, x_height=20, stroke=3)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(specs, "load_hand", lambda *_: hand)
+        yield
+
+
 def fake_pdf(html: str, pages: int) -> bytes:
     """Stand-in for WeasyPrint: ``pages`` blank letter pages at 72 dpi."""
     return images_to_pdf([Image.new("L", (612, 792), 255)] * pages, 72)
@@ -108,7 +123,7 @@ def test_plan_counts_match_tier_targets(plan: DatasetPlan) -> None:
     counts = Counter(spec.tier for spec in plan.documents)
     counts.update(item.tier for item in plan.owner_items)
     assert dict(counts) == TIER_TARGET_COUNTS
-    assert len(plan.documents) == sum(GENERATED_COUNTS.values())
+    assert len(plan.documents) == sum(GENERATED_COUNTS.values()) + INK_COUNT
     assert len(plan.owner_items) == sum(OWNER_COUNTS.values())
 
 
@@ -127,7 +142,14 @@ def test_every_case_is_used_at_most_once(plan: DatasetPlan) -> None:
 def test_document_ids_are_unique_and_tier_numbered(plan: DatasetPlan) -> None:
     ids = [spec.document_id for spec in plan.documents] + [i.document_id for i in plan.owner_items]
     assert len(ids) == len(set(ids))
-    assert "doc-42-handwritten-0030" in ids  # owner hand-filled forms follow the generated ones
+    assert "doc-42-handwritten-0030" in ids  # real handwriting follows the handwriting fonts
+
+
+def test_every_real_handwriting_document_has_its_own_writer(plan: DatasetPlan) -> None:
+    inked = [spec for spec in plan.documents if spec.ink]
+    assert len(inked) == INK_COUNT
+    assert len({spec.ink.writer for spec in inked if spec.ink}) == INK_COUNT
+    assert all(spec.layout == INK_LAYOUT and spec.handwriting is None for spec in inked)
 
 
 def test_plan_is_deterministic() -> None:
@@ -152,7 +174,7 @@ def test_profiles_per_tier(plan: DatasetPlan) -> None:
     assert Profile.NONE not in by_tier[Tier.DEGRADED]
     assert by_tier[Tier.DEGRADED][Profile.FAX_STANDARD] == 30
     handwritten = [s for s in plan.documents if s.tier is Tier.HANDWRITTEN]
-    assert all(s.handwriting is not None for s in handwritten)
+    assert all((s.handwriting is None) != (s.ink is None) for s in handwritten)
     assert all(s.handwriting is None for s in plan.documents if s.tier is not Tier.HANDWRITTEN)
 
 
@@ -385,6 +407,19 @@ def test_select_guards_held_out_and_skips_pending() -> None:
     assert all(e.tier != "clean" for e in select(pending, Split.DEV, release=False))
 
 
+def test_select_by_source_splits_font_from_real_handwriting(built_dataset: Path) -> None:
+    entries = read_manifest(built_dataset)
+    everything = select(entries, Split.HELD_OUT, release=True)
+    ink = select(entries, Split.HELD_OUT, release=True, source="nist_ink")
+    fonts = select(entries, Split.HELD_OUT, release=True, source="generated")
+    assert ink == [e for e in everything if e.layout == INK_LAYOUT]
+    assert {e.source for e in fonts} == {"generated"}
+    assert ink
+    assert len(fonts) == sum(e.source == "generated" for e in everything)
+    with pytest.raises(HeldOutAccessError):
+        select(entries, Split.HELD_OUT, release=False, source="nist_ink")
+
+
 def test_split_check_catches_drift(workdir: Path) -> None:
     result = assign_splits(synthetic_entries(), SEED)
     committed = write_splits(workdir / "splits.json", result)
@@ -420,41 +455,28 @@ def built_dataset(plan: DatasetPlan) -> Iterator[Path]:
 def test_write_dataset_outputs(built_dataset: Path) -> None:
     entries = read_manifest(built_dataset)
     assert len(entries) == 340
-    assert summary(entries)["pending_owner"] == 70
+    assert summary(entries)["pending_owner"] == 40
     for e in entries:
         if e.status == Status.READY.value:
             assert e.file is not None
             assert (built_dataset / e.file).is_file()
             assert (built_dataset / e.tier / f"{e.document_id}.truth.json").is_file()
     kit = built_dataset / "owner_kit"
-    assert len(list((kit / "handwritten").glob("*.blank.pdf"))) == 30
-    assert len(list((kit / "handwritten").glob("*.fill_sheet.pdf"))) == 30
     assert len(list((kit / "real_world_capture").glob("*.print.pdf"))) == 40
-    assert len(list(kit.rglob("*.truth.json"))) == 70
+    assert len(list(kit.rglob("*.truth.json"))) == 40
     assert (built_dataset / "splits.json").is_file()
-
-
-def test_blank_case_prints_an_empty_form() -> None:
-    spec = single_layout_spec(
-        blank_case(INSURED),
-        document_id="d",
-        tier=Tier.HANDWRITTEN,
-        layout=Layout.BOXED_FORM,
-        seed=1,
-    )
-    text = visible_text(spec.html_parts()[0][0])
-    assert "Quillfeather" not in text
-    assert "OUTPATIENT REFERRAL FORM" in text
 
 
 def test_attach_marks_owner_document_ready(built_dataset: Path, workdir: Path) -> None:
     capture = workdir / "scan.PDF"
     capture.write_bytes(fake_pdf("", 1))
-    entry_ = attach_capture(built_dataset, "doc-42-handwritten-0030", capture)
+    entry_ = attach_capture(built_dataset, "doc-42-real_world_capture-0000", capture)
     assert entry_.status == Status.READY.value
-    assert entry_.file == "handwritten/doc-42-handwritten-0030.pdf"
-    assert (built_dataset / "handwritten" / "doc-42-handwritten-0030.truth.json").is_file()
-    again = attach_capture(built_dataset, "doc-42-handwritten-0030", capture)
+    assert entry_.file == "real_world_capture/doc-42-real_world_capture-0000.pdf"
+    assert (
+        built_dataset / "real_world_capture" / "doc-42-real_world_capture-0000.truth.json"
+    ).is_file()
+    again = attach_capture(built_dataset, "doc-42-real_world_capture-0000", capture)
     assert again.sha256 == entry_.sha256
 
 
@@ -462,6 +484,7 @@ def test_attach_marks_owner_document_ready(built_dataset: Path, workdir: Path) -
     ("document_id", "name", "body", "message"),
     [
         ("doc-42-clean-0000", "a.pdf", b"%PDF-1.4", "generated"),
+        ("doc-42-handwritten-0030", "a.pdf", b"%PDF-1.4", "generated"),
         ("doc-42-nope-0000", "a.pdf", b"%PDF-1.4", "unknown"),
         ("doc-42-real_world_capture-0000", "a.jpg", b"\xff\xd8", "PDF or TIFF"),
         ("doc-42-real_world_capture-0000", "a.pdf", b"not a pdf", "content"),

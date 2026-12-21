@@ -34,7 +34,8 @@ Goal: a fax dropped into the simulator becomes a document with page thumbnails; 
 - [x] 1.8 **Generator part 1**: Synthea patients, synthetic NPIs with valid check digits, payer alias table, ground truth JSON model (`faxfhir-eval generate`: seed 42 gives 340 cases from 170 Synthea patients)
 - [x] 1.9 **Generator part 2**: 6 referral layouts (Jinja2 + WeasyPrint in Docker), clean tier (`just data-render --tier clean --count 80`: 80 PDFs, page counts checked against ground truth)
 - [x] 1.10 **Generator part 3**: Augraphy degradation, handwriting fonts, packets and edge cases; split manifest with fixed seed (`just data-build`: 270 generated documents, 70 owner documents planned with truth and print kits, patient-grouped splits committed in `evals/splits/seed-42.json`)
-- [ ] 1.11 Owner task: print, hand-fill (30) and phone-capture (40) documents; register each with `just data-attach <id> <file>` (kits in `data/docs/42/owner_kit/`)
+- [ ] 1.11 Owner task: print and phone-capture 40 documents; register each with `just data-attach <id> <file>` (kits in `data/docs/42/owner_kit/`)
+- [x] 1.12 **Real handwriting**: the 30 forms planned for filling in by hand are written with real ink from NIST SD19, one person per document ([ADR 0026](adr/0026-real-handwriting-from-nist-sd19.md))
 
 Acceptance:
 
@@ -125,7 +126,7 @@ Blocked on the owner (in order of value):
 
 1. Voice-over recording of the 3-minute demo (6.6 makes the silent version).
 2. VM and DNS for the public demo (3.9).
-3. Hand-filled and phone-captured documents (1.11). Until then the handwritten and real-world tiers are generated, not physical.
+3. Phone-captured documents (1.11). Until then no document has been on paper.
 4. Confirm or reject the proposed PRD corrections C2 to C10 below.
 
 Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
@@ -163,7 +164,7 @@ Decided items are mirrored in [DECISIONS.md](DECISIONS.md). Status: **proposed**
 | C8  | `DEAD_LETTER` missing from the state list                   | Added to the state machine                                                                                                                                                        | accepted           |
 | C9  | MinIO (PRD) is unmaintained, image removed from Docker Hub  | SeaweedFS locally, S3 in AWS ([ADR 0008](adr/0008-seaweedfs-object-storage.md))                                                                                                   | accepted           |
 | C10 | ICD-10-CM "against the CMS code set"                        | Code set is maintained by CDC/NCHS (distributed by CMS); use the current fiscal year files                                                                                        | proposed           |
-| C11 | Handwritten and real-world tiers need physical work         | Owner task 1.11                                                                                                                                                                   | accepted           |
+| C11 | Handwritten and real-world tiers need physical work         | 1.12 (NIST ink), 1.11 (owner)                                                                                                                                                     | accepted           |
 | C12 | Local OCR fallback (docTR or PaddleOCR) is heavy (PyTorch)  | Pick in task 2.1 via ADR; Tesseract considered for size                                                                                                                           | open               |
 | C13 | Langfuse self-hosting needs ClickHouse                      | Not bundled; OTLP export works with Langfuse, Jaeger is the opt-in profile ([ADR 0016](adr/0016-tracing-and-cost.md))                                                             | accepted           |
 | C14 | PRD lists "DocumentReference + Binary" for the original fax | No Binary: DocumentReference links to the original in FaxToFHIR's store ([ADR 0015](adr/0015-exactly-once-write-original-in-own-store.md))                                        | accepted           |

@@ -74,6 +74,8 @@ class RunOptions:
     limit: int | None
     env: Mapping[str, str]
     tier: str | None = None
+    source: str | None = None
+    """Manifest source, live runs only: ``generated`` repeats a run made before real handwriting."""
     workers: int = 1
     max_cost_usd: float = 1.0
     cache_dir: Path = Path("data/eval-cache")
@@ -124,6 +126,7 @@ def live_run_info(options: RunOptions) -> dict[str, Any]:
         "dataset_sha256": hashlib.sha256(manifest).hexdigest(),
         "started_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "workers": options.workers,
+        "source": options.source or "all",
         "second_read": f"{SECOND_READ_ID}/{SECOND_READ_VERSION}"
         if second_read_enabled(options.env)
         else None,
@@ -201,7 +204,12 @@ def _live_items(
     from faxfhir_platform.llm import build_llm_provider
     from faxfhir_platform.ocr import build_ocr_provider
 
-    entries = select(read_manifest(options.dataset_dir), options.split, release=options.release)
+    entries = select(
+        read_manifest(options.dataset_dir),
+        options.split,
+        release=options.release,
+        source=options.source,
+    )
     if options.tier:
         entries = [e for e in entries if e.tier == options.tier]
     entries = entries[: options.limit]

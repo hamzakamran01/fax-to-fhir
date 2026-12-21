@@ -54,16 +54,21 @@ def dataset(args: argparse.Namespace) -> int:
     from faxfhir_evals.generator.cases import read_cases
     from faxfhir_evals.render.assemble import write_dataset
     from faxfhir_evals.render.degrade import degrade_page
+    from faxfhir_evals.render.ink import INK_DIR, ensure_ink
     from faxfhir_evals.render.pdf import render_pdf
     from faxfhir_evals.render.tiers import plan_dataset
-
-    cases_file: Path = args.cases_file or args.out / "cases" / str(args.seed) / "cases.jsonl"
-    plan = plan_dataset(read_cases(cases_file), args.seed)
-    target = args.out / "docs" / str(args.seed)
 
     def progress(message: str) -> None:
         sys.stdout.write(f"[faxfhir-eval] {message}\n")
         sys.stdout.flush()
+
+    cases_file: Path = args.cases_file or args.out / "cases" / str(args.seed) / "cases.jsonl"
+    ink_dir: Path = args.out / INK_DIR
+    fetched = ensure_ink(ink_dir)
+    if fetched:
+        progress(f"downloaded the handwriting of {fetched} writers (NIST SD19)")
+    plan = plan_dataset(read_cases(cases_file), args.seed, str(ink_dir))
+    target = args.out / "docs" / str(args.seed)
 
     entries = write_dataset(
         plan,
@@ -123,6 +128,7 @@ def run_command(args: argparse.Namespace) -> int:
             limit=args.limit,
             env=read_env_file(args.env_file),
             tier=args.tier,
+            source=args.source,
             workers=args.workers,
             max_cost_usd=args.max_cost,
             cache_dir=args.cache,
@@ -159,6 +165,12 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--tolerance", type=float, default=0.0)
     run.add_argument("--limit", type=int, default=None, help="first N documents only")
     run.add_argument("--tier", choices=[t.value for t in Tier], default=None)
+    run.add_argument(
+        "--source",
+        choices=["generated", "nist_ink", "owner_capture"],
+        default=None,
+        help="only documents made this way (live, record)",
+    )
     run.add_argument("--workers", type=int, default=1, help="documents in flight (live, record)")
     run.add_argument(
         "--max-cost", type=float, default=1.0, help="stop new model calls after this many USD"

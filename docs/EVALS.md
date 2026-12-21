@@ -4,13 +4,13 @@ Source: [PRD section 11](PRD.md). Code: `evals/`. The point of this project is t
 
 ## 1. Dataset tiers (all synthetic)
 
-| Tier                 | How it is made                                                                                                  | Target count |
-| -------------------- | --------------------------------------------------------------------------------------------------------------- | ------------ |
-| `clean`              | Synthea patients rendered into 6 referral layouts (Jinja2 + WeasyPrint)                                         | 80           |
-| `degraded`           | Same documents through Augraphy: fax noise, skew, blur, compression, ink bleed                                  | 120          |
-| `handwritten`        | Handwriting fonts for filled fields, plus about 30 forms filled by hand and scanned (manual task for the owner) | 60           |
-| `real_world_capture` | Printed then photographed or re-scanned on a phone (manual task for the owner)                                  | 40           |
-| `packets_edge_cases` | Multi-document packets, missing insurance, two patients in one fax, wrong referral type, junk                   | 40           |
+| Tier                 | How it is made                                                                                    | Target count |
+| -------------------- | ------------------------------------------------------------------------------------------------- | ------------ |
+| `clean`              | Synthea patients rendered into 6 referral layouts (Jinja2 + WeasyPrint)                           | 80           |
+| `degraded`           | Same documents through Augraphy: fax noise, skew, blur, compression, ink bleed                    | 120          |
+| `handwritten`        | 30 forms filled in with handwriting fonts, 30 with real handwriting from NIST Special Database 19 | 60           |
+| `real_world_capture` | Printed then photographed or re-scanned on a phone (manual task for the owner)                    | 40           |
+| `packets_edge_cases` | Multi-document packets, missing insurance, two patients in one fax, wrong referral type, junk     | 40           |
 
 Total 340. Ground truth JSON is produced from the same source data that rendered each document, so labels are exact.
 
@@ -18,9 +18,9 @@ How the generated tiers are made (`faxfhir-eval dataset`, run with `just data-bu
 
 - **Layouts**: boxed form, narrative letter, EHR printout, checkbox form, two-column form, and a 3-page fax (cover sheet, form, progress note). Date format, name order and sex notation vary per document from a seed; printed text is always derived from the case.
 - **Degradation profiles** (Augraphy plus a controlled skew): `scan` (grayscale image PDF), `fax_fine` (G4 TIFF, 204 x 196 dpi), `fax_standard` (G4 TIFF, 204 x 98 dpi, half vertical resolution), `fax_heavy` (streaks, toner loss, up to 2.5 degrees of skew). The degraded tier uses 50 fine, 30 standard, 20 heavy and 20 scan.
-- **Handwritten**: 30 generated with OFL handwriting fonts on the fill-in fields of form layouts, plus 30 blank forms the owner fills by hand (task 1.11).
+- **Handwritten**: the fill-in fields of 30 forms use OFL handwriting fonts. Another 30 are written with real ink from [NIST Special Database 19](https://doi.org/10.18434/T4H01C), one person per document ([ADR 0026](adr/0026-real-handwriting-from-nist-sd19.md)). It is hand-printed, not cursive; spacing, punctuation and accents are drawn by our code. Reports list them as layout `handwritten:nist_ink`. Credit: National Institute of Standards and Technology. Changes made: writers sampled, characters cleaned, scaled and set into words.
 - **Packets and edge cases** (40): two patients' referrals in one fax (8), referral with insurance card and lab pages (6), insurance section blank (6), one critical field blank (8: DOB, referrer NPI or reason), non-referral documents (8: records request, refill request, prior auth decision, lab result) and fax adverts (4). Deliberately blank critical fields are listed in `expected_missing`.
-- **Owner tiers**: ground truth and print material (`owner_kit/`) are produced now; captures are registered with `faxfhir-eval attach`, which marks the manifest entry ready.
+- **Phone captures**: ground truth and print material (`owner_kit/`) are produced now; captures are registered with `faxfhir-eval attach`, which marks the manifest entry ready.
 
 Each case is used by at most one document. Case generation produces 360 cases; the plan uses 348.
 
@@ -38,7 +38,7 @@ Enforcement:
 
 - `evals/src/faxfhir_evals/splits.py::assert_split_allowed` refuses `held_out` unless `--release` is passed. Tested.
 - The split assignment is a committed manifest (document id to split) generated once with a fixed seed: `evals/splits/seed-42.json` (ids, tiers and splits only). `dataset.check_splits` refuses a dataset that disagrees with it. Changing it needs an ADR (last change: [ADR 0025](adr/0025-dataset-rebuilt-with-pinned-synthea.md)). `seed-42.sha256.json` next to it holds the checksum of every document; runs on different documents are refused.
-- Splits are grouped by patient: every document of one Synthea patient lands in the same split, so a patient seen while tuning never appears in the held-out set. The held-out share is met per tier. Smoke documents are generated (not owner-made), so CI can rebuild them.
+- Splits are grouped by patient: every document of one Synthea patient lands in the same split, so a patient seen while tuning never appears in the held-out set. The held-out share is met per tier. Smoke documents are generated and have no real handwriting, so the recorded gate is unchanged.
 - Generated documents are not committed (`evals/datasets/` is gitignored); the generator, seed and manifest are, so the dataset is reproducible. The one exception is three older `dev` documents in [`samples/faxes/`](../samples/faxes/README.md), for trying the stack without building the dataset.
 
 ## 3. Metrics

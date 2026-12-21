@@ -12,11 +12,13 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass, field
 from enum import StrEnum
+from pathlib import Path
 from typing import Any
 
 from faxfhir_core.schemas import DocType
 from faxfhir_evals.ground_truth import DocumentTruth, PageTruth, ReferralCase
 from faxfhir_evals.render.handwriting import HandwritingStyle, handwriting_css
+from faxfhir_evals.render.ink import InkStyle, ink_html, load_hand
 from faxfhir_evals.render.layouts import (
     PAGE_TYPES,
     UNLINKED_PAGE_TYPES,
@@ -84,6 +86,9 @@ class DocumentSpec:
     expected_missing: tuple[str, ...] = ()
     profile: Profile = Profile.NONE
     handwriting: HandwritingStyle | None = None
+    """Values in a handwriting font."""
+    ink: InkStyle | None = None
+    """Values in a real person's handwriting."""
 
     @property
     def page_count(self) -> int:
@@ -149,7 +154,11 @@ class DocumentSpec:
                 sender_fax=part.extras.get("sender_fax", sender.fax),
                 extras=part.extras,
             )
-            rendered.append((render_template(part.template, context), len(part.doc_types)))
+            page = render_template(part.template, context)
+            if self.ink is not None:
+                hand = load_hand(Path(self.ink.ink_dir), self.ink.writer)
+                page = ink_html(page, self.ink, hand, self.rng(f"ink-{offset}"))
+            rendered.append((page, len(part.doc_types)))
             offset += len(part.doc_types)
         return rendered
 

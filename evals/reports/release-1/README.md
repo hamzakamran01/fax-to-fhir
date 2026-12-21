@@ -45,8 +45,10 @@ Five wrong critical values in 4 documents were shown without a highlight: three 
 
 ```bash
 just data-gen && just data-build   # same documents: checksums are verified
-just eval-full --max-cost 0.35     # needs OPENAI_API_KEY, about 0.22 USD
-just eval-baseline held_out --release
+just eval-full --source generated --max-cost 0.35     # needs OPENAI_API_KEY, about 0.22 USD
+just eval-baseline held_out --release --source generated
 ```
+
+`--source generated` leaves out the 12 documents in real handwriting that were added after this run ([ADR 0026](../../../docs/adr/0026-real-handwriting-from-nist-sd19.md)).
 
 Model answers can vary slightly between runs. The baseline does not vary.
