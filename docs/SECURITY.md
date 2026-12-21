@@ -11,7 +11,7 @@ Source: [PRD section 12](PRD.md). To report a vulnerability, see the root [SECUR
    - Uvicorn access logs are disabled (query strings can carry PHI).
    - Structured logging only; a redaction processor drops any key not on an allow-list.
    - Exceptions are logged by type and id; messages that may embed values are not logged.
-3. **Minimum necessary.** Only the pages a field needs are sent to a model. SSNs and similar are never extracted and are masked in stored OCR text.
+3. **Minimum necessary.** Classification sees every page of a fax; extraction sees only the pages of its referral. Cover sheets, adverts and other patients' pages are left out of it. Social Security numbers are masked right after OCR, before the text is stored, sent to a model or shown to a validator, and the same spot is blacked out in the image sent to the model (`faxfhir_core/masking.py`). Limits: a number the OCR misreads can slip through, nine digits without a label stay because some insurers use them as member IDs, and the original fax and the page images for staff are kept as received.
 4. **Retention** is configurable per artifact type (originals, page images, OCR text). Defaults for the demo: 30 days.
 
 ### Canary log test (CI)
@@ -95,9 +95,9 @@ The full model (data flow, trust boundaries, STRIDE per boundary, abuse cases an
 
 ## 7. What to say, and never say
 
-| Say                                                                                                            | Never say                                                               |
-| -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| "HIPAA-aware architecture, built and tested on synthetic data"                                                 | "HIPAA compliant" or "HIPAA certified" (there is no such certification) |
-| "Designed to run on BAA-eligible services such as Bedrock and Textract"                                        | "Used by clinics" or "processed real referrals"                         |
-| "95%+ on our held-out synthetic set; here is the report; we would measure on your de-identified samples first" | "95% accurate" without the dataset and conditions                       |
-| "Every write needs human approval and is audited"                                                              | "Fully automated" or "no human needed"                                  |
+| Say                                                                                                                                      | Never say                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| "HIPAA-aware architecture, built and tested on synthetic data"                                                                           | "HIPAA compliant" or "HIPAA certified" (there is no such certification)                        |
+| "Designed to run on BAA-eligible services such as Bedrock and Textract"                                                                  | "Used by clinics" or "processed real referrals"                                                |
+| "92.0% of critical fields on 110 held-out synthetic documents; here is the report; we would measure on your de-identified samples first" | "95% accurate" (the target, not reached yet), or any number without the dataset and conditions |
+| "Every write needs human approval and is audited"                                                                                        | "Fully automated" or "no human needed"                                                         |
