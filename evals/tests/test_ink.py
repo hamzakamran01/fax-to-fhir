@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 from PIL import Image, ImageDraw
 
-from faxfhir_evals.render import ink
+from faxfhir_evals.render import ink, pinned
 from faxfhir_evals.render.ink import (
     Hand,
     InkError,
@@ -25,6 +25,7 @@ from faxfhir_evals.render.ink import (
     read_characters,
     write_word,
 )
+from faxfhir_evals.render.pinned import PinnedDownloadError
 
 ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 STYLE = InkStyle(writer="hsf_0/f0000_00", colour="#101c4f", cap_height_mm=3.5, ink_dir="unused")
@@ -156,9 +157,9 @@ def test_a_damaged_download_is_refused(tmp_path: Path, monkeypatch: pytest.Monke
     pin = {"offset": 0, "length": 4, "sha256": hashlib.sha256(b"good").hexdigest()}
     index = {"url": "https://example.test/x.zip", "writers": {"hsf_0/f1": pin}}
     monkeypatch.setattr(ink, "load_index", lambda: index)
-    monkeypatch.setattr(ink.urllib.request, "urlopen", lambda *_, **__: io.BytesIO(b"evil"))
-    with pytest.raises(InkError, match="sha256"):
+    monkeypatch.setattr(pinned, "fetch_range", lambda *_: b"evil")
+    with pytest.raises(PinnedDownloadError, match="sha256"):
         ink.ensure_ink(tmp_path)
-    monkeypatch.setattr(ink.urllib.request, "urlopen", lambda *_, **__: io.BytesIO(b"good"))
+    monkeypatch.setattr(pinned, "fetch_range", lambda *_: b"good")
     assert ink.ensure_ink(tmp_path) == 1
     assert ink.ensure_ink(tmp_path) == 0  # already there

@@ -28,11 +28,9 @@ import re
 import statistics
 import struct
 import unicodedata
-import urllib.request
 import zlib
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -40,6 +38,7 @@ from typing import Any
 from PIL import Image, ImageDraw, ImageFilter
 
 from faxfhir_evals.render.handwriting import PEN_COLOURS
+from faxfhir_evals.render.pinned import Pin, ensure_pinned
 
 INDEX_PATH = Path(__file__).parent / "nist_ink_index.json"
 INK_DIR = "nist_sd19"
@@ -87,27 +86,13 @@ def _range_path(ink_dir: Path, writer: str) -> Path:
 def ensure_ink(ink_dir: Path) -> int:
     """Download the pinned writers that are missing. Returns how many were fetched."""
     index = load_index()
-    ink_dir.mkdir(parents=True, exist_ok=True)
-
-    def present(writer: str) -> bool:
-        path = _range_path(ink_dir, writer)
-        sha256 = index["writers"][writer]["sha256"]
-        return path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == sha256
-
-    def fetch(writer: str) -> None:
-        pin = index["writers"][writer]
-        span = {"Range": f"bytes={pin['offset']}-{pin['offset'] + pin['length'] - 1}"}
-        request = urllib.request.Request(index["url"], headers=span)  # noqa: S310 - pinned https URL
-        with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310
-            body = response.read(pin["length"] + 1)
-        if hashlib.sha256(body).hexdigest() != pin["sha256"]:
-            raise InkError(f"{writer}: the download does not match the pinned sha256")
-        _range_path(ink_dir, writer).write_bytes(body)
-
-    missing = [writer for writer in index["writers"] if not present(writer)]
-    with ThreadPoolExecutor(8) as pool:
-        list(pool.map(fetch, missing))
-    return len(missing)
+    pins: dict[Path, Pin] = {
+        _range_path(ink_dir, writer): Pin(
+            offset=pin["offset"], length=pin["length"], sha256=pin["sha256"]
+        )
+        for writer, pin in index["writers"].items()
+    }
+    return ensure_pinned(index["url"], pins, connections=8)
 
 
 def character_key(name: str) -> str:
