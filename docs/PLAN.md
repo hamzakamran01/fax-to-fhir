@@ -147,7 +147,7 @@ Next steps, most important first. The order follows one question: what could mak
 - [ ] 7.7 **Re-fax check for badly degraded pages**: only 1 of 10 `fax_heavy` held-out documents was flagged. Done when development documents show which measure separates pages the model misreads from pages it reads, and the chosen limit does not flag more than 2 percent of readable pages.
 - [x] 7.8 **Look-alike characters in identifiers**: a payer's format repairs what it decides, and every repaired value is highlighted ([ADR 0028](adr/0028-repair-look-alike-characters-by-payer-format.md)). On development documents right member IDs rose from 39 to 44 of 52 and no right one was changed.
 - [ ] 7.9 **Lost accents**: 3 of the 5 silent errors were names without their accent. Highlight a name when the two readings differ only in accents.
-- [ ] 7.10 **Fewer needless duplicate warnings**: match recall is 59 percent, and 12 of 64 flagged documents had no other reason. Done when recall rises and precision stays at 98 percent or more.
+- [x] 7.10 **Fewer needless duplicate warnings**: a member ID misread by one or two characters no longer hides a known patient ([ADR 0029](adr/0029-a-misread-member-id-is-not-another-person.md)). Match recall on real handwriting (development) rose from 59 to 88 percent with precision at 100 percent.
 - [ ] 7.11 **Second held-out run (`release-2`)** with all 340 documents, once, after 7.7 to 7.10 are merged. Costs about 0.30 USD and needs the owner's approval.
 
 Considered and not chosen: prior authorization APIs (a broad integration with nothing to measure against without a payer), a scale test (one clinic's volume is small), more document types (more surface with the same unproven safety claim).
