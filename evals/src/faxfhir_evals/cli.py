@@ -3,7 +3,6 @@
 faxfhir-eval generate --seed 42                   Synthea patients -> referral cases
 faxfhir-eval generate --csv-dir data/synthea/42/csv   reuse an existing Synthea run
 faxfhir-eval dataset --seed 42                    cases -> 340 documents + truth (generator image)
-faxfhir-eval attach DOC_ID scan.pdf              register an owner capture (task 1.11)
 faxfhir-eval run --split smoke --replay          CI gate: replay committed recordings
 faxfhir-eval run --split smoke --mode record     live OCR and model, write recordings
 faxfhir-eval compare REPORT_A REPORT_B           headline and per-field deltas
@@ -56,6 +55,7 @@ def dataset(args: argparse.Namespace) -> int:
     from faxfhir_evals.render.degrade import degrade_page
     from faxfhir_evals.render.ink import INK_DIR, ensure_ink
     from faxfhir_evals.render.pdf import render_pdf
+    from faxfhir_evals.render.photo import SHEETS_DIR, ensure_sheets
     from faxfhir_evals.render.tiers import plan_dataset
 
     def progress(message: str) -> None:
@@ -67,7 +67,11 @@ def dataset(args: argparse.Namespace) -> int:
     fetched = ensure_ink(ink_dir)
     if fetched:
         progress(f"downloaded the handwriting of {fetched} writers (NIST SD19)")
-    plan = plan_dataset(read_cases(cases_file), args.seed, str(ink_dir))
+    sheets_dir: Path = args.out / SHEETS_DIR
+    fetched = ensure_sheets(sheets_dir)
+    if fetched:
+        progress(f"downloaded {fetched // 2} photographed sheets of paper (UVDoc)")
+    plan = plan_dataset(read_cases(cases_file), args.seed, str(ink_dir), str(sheets_dir))
     target = args.out / "docs" / str(args.seed)
 
     entries = write_dataset(
@@ -79,18 +83,6 @@ def dataset(args: argparse.Namespace) -> int:
         workers=args.workers,
     )
     sys.stdout.write(json.dumps(summary(entries), indent=2) + "\n")
-    return 0
-
-
-def attach(args: argparse.Namespace) -> int:
-    from faxfhir_evals.dataset import AttachError, attach_capture
-
-    try:
-        entry = attach_capture(args.out / "docs" / str(args.seed), args.document_id, args.file)
-    except AttachError as exc:
-        sys.stderr.write(f"[faxfhir-eval] {exc}\n")
-        return 1
-    sys.stdout.write(f"[faxfhir-eval] {entry.document_id} ready: {entry.file}\n")
     return 0
 
 
@@ -167,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--tier", choices=[t.value for t in Tier], default=None)
     run.add_argument(
         "--source",
-        choices=["generated", "nist_ink", "owner_capture"],
+        choices=["generated", "nist_ink", "uvdoc_sheet"],
         default=None,
         help="only documents made this way (live, record)",
     )
@@ -200,12 +192,6 @@ def main(argv: list[str] | None = None) -> int:
     ds.add_argument("--cases-file", type=Path, default=None)
     ds.add_argument("--workers", type=int, default=os.cpu_count() or 1)
 
-    at = sub.add_parser("attach", help="register an owner scan or photo (PDF or TIFF)")
-    at.add_argument("document_id")
-    at.add_argument("file", type=Path)
-    at.add_argument("--seed", type=int, default=42)
-    at.add_argument("--out", type=Path, default=DATA_DIR)
-
     me = sub.add_parser("match-eval", help="patient-matching precision and recall")
     me.add_argument("cases_file", type=Path, help="cases.jsonl from `generate`")
     me.add_argument("--seed", type=int, default=1)
@@ -222,8 +208,6 @@ def main(argv: list[str] | None = None) -> int:
         return compare_command(args)
     if args.command == "dataset":
         return dataset(args)
-    if args.command == "attach":
-        return attach(args)
     if args.command == "match-eval":
         return match_eval(args)
     if args.command == "run":

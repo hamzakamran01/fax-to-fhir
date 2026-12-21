@@ -223,8 +223,6 @@ def _live_items(
     truths: list[DocumentTruth] = []
     runs: list[DocumentRun] = []
     for entry in entries:
-        if entry.file is None:
-            continue
         document = options.dataset_dir / entry.file
         truth_file = document.with_name(document.name.split(".")[0] + ".truth.json")
         truth = DocumentTruth.model_validate_json(truth_file.read_text(encoding="utf-8"))

@@ -1,19 +1,17 @@
-"""Dataset assembly: manifest, splits, owner kits and the labeling helper.
+"""Dataset assembly: manifest, splits and checksums.
 
 Layout under ``data/docs/<seed>/``::
 
     <tier>/<document_id>.(pdf|tiff)       the document
     <tier>/<document_id>.truth.json       exact ground truth
     manifest.jsonl                        one entry per document (all 340)
-    owner_kit/real_world_capture/...      print-ready pages (task 1.11)
 
 **Splits.** All documents of one patient share a split, so a patient seen while
 tuning never reappears in the held-out set. Groups are assigned greedily in a
 seeded order towards :data:`SPLIT_TARGET_COUNTS`, per tier. The smoke split is
 40 generated dev documents, stratified by tier.
 
-The manifest is fixed when the dataset is planned. Owner documents start as
-``pending_owner`` and become ``ready`` through :func:`attach_capture`.
+Every document can be rebuilt byte for byte, so all checksums are committed.
 """
 
 from __future__ import annotations
@@ -21,11 +19,9 @@ from __future__ import annotations
 import hashlib
 import json
 import random
-import shutil
 from collections import Counter, defaultdict
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass, replace
-from enum import StrEnum
 from pathlib import Path
 
 from faxfhir_evals.ground_truth import DocumentTruth
@@ -37,16 +33,6 @@ SPLITS_NAME = "splits.json"
 CHECKSUMS_NAME = "checksums.json"
 """Document id to sha256; committed as ``evals/splits/seed-<n>.sha256.json``."""
 SMOKE_SIZE = SPLIT_TARGET_COUNTS[Split.SMOKE]
-CAPTURE_SUFFIXES = {".pdf": "pdf", ".tif": "tiff", ".tiff": "tiff"}
-
-
-class Status(StrEnum):
-    READY = "ready"
-    PENDING_OWNER = "pending_owner"
-
-
-REBUILT_SOURCES = ("generated", "nist_ink")
-"""Documents anyone can rebuild byte for byte, so their checksums are committed."""
 
 
 @dataclass(frozen=True)
@@ -57,16 +43,15 @@ class ManifestEntry:
     """``dev`` or ``held_out``; smoke documents are a subset of dev."""
     smoke: bool
     source: str
-    """``generated``, ``nist_ink`` (real handwriting) or ``owner_capture``."""
-    status: str
+    """``generated``, ``nist_ink`` (real handwriting) or ``uvdoc_sheet`` (real paper)."""
     layout: str
     profile: str
     pages: int
     case_ids: tuple[str, ...]
     patient_ids: tuple[str, ...]
-    file: str | None
-    """Path relative to the dataset directory; None until an owner capture is attached."""
-    sha256: str | None
+    file: str
+    """Path relative to the dataset directory."""
+    sha256: str
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), sort_keys=True)
@@ -203,12 +188,8 @@ class DatasetDriftError(RuntimeError):
 
 
 def checksums(entries: Sequence[ManifestEntry]) -> dict[str, str]:
-    """Document id to sha256, generated documents only (owner captures arrive later)."""
-    return {
-        e.document_id: e.sha256
-        for e in sorted(entries, key=lambda e: e.document_id)
-        if e.source in REBUILT_SOURCES and e.sha256 is not None
-    }
+    """Document id to sha256."""
+    return {e.document_id: e.sha256 for e in entries}
 
 
 def write_checksums(path: Path, entries: Sequence[ManifestEntry]) -> Path:
@@ -226,9 +207,7 @@ def check_checksums(dataset_dir: Path, entries: Sequence[ManifestEntry], committ
     differing = [
         e.document_id
         for e in entries
-        if e.source in REBUILT_SOURCES
-        and e.file is not None
-        and hashlib.sha256((dataset_dir / e.file).read_bytes()).hexdigest()
+        if hashlib.sha256((dataset_dir / e.file).read_bytes()).hexdigest()
         != expected.get(e.document_id)
     ]
     if differing:
@@ -247,14 +226,13 @@ def read_manifest(dataset_dir: Path) -> list[ManifestEntry]:
 def select(
     entries: Sequence[ManifestEntry], split: Split, *, release: bool, source: str | None = None
 ) -> list[ManifestEntry]:
-    """Ready documents of a split, optionally of one source. Held-out needs a release run."""
+    """Documents of a split, optionally of one source. Held-out needs a release run."""
     assert_split_allowed(split, release=release)
     if split is Split.SMOKE:
         chosen = [e for e in entries if e.smoke]
     else:
         chosen = [e for e in entries if e.split == split.value]
-    ready = [e for e in chosen if e.status == Status.READY.value]
-    return [e for e in ready if source in (None, e.source)]
+    return [e for e in chosen if source in (None, e.source)]
 
 
 def summary(entries: Sequence[ManifestEntry]) -> dict[str, object]:
@@ -263,50 +241,4 @@ def summary(entries: Sequence[ManifestEntry]) -> dict[str, object]:
         "by_tier": dict(sorted(Counter(e.tier for e in entries).items())),
         "by_split": dict(sorted(Counter(e.split for e in entries).items())),
         "smoke": sum(e.smoke for e in entries),
-        "pending_owner": sum(e.status == Status.PENDING_OWNER.value for e in entries),
     }
-
-
-# ------------------------------------------------------------------ labeling helper
-
-
-class AttachError(ValueError):
-    """The capture cannot be attached (unknown id, not an owner document, bad file)."""
-
-
-def attach_capture(dataset_dir: Path, document_id: str, capture: Path) -> ManifestEntry:
-    """Register an owner's scan or photo (as PDF or TIFF) for a pending document.
-
-    Copies the file next to its ground truth, records its sha256 and marks the
-    manifest entry ready. Re-attaching replaces the previous capture.
-    """
-    extension = CAPTURE_SUFFIXES.get(capture.suffix.lower())
-    if extension is None:
-        raise AttachError("capture must be a PDF or TIFF (export phone photos as PDF)")
-    entries = read_manifest(dataset_dir)
-    index = next((i for i, e in enumerate(entries) if e.document_id == document_id), None)
-    if index is None:
-        raise AttachError(f"unknown document id {document_id}")
-    entry = entries[index]
-    if entry.source in REBUILT_SOURCES:
-        raise AttachError(f"{document_id} is generated, not an owner document")
-    body = capture.read_bytes()
-    if not body.startswith((b"%PDF", b"II*\x00", b"MM\x00*")):
-        raise AttachError("file content is not a PDF or TIFF")
-    relative = f"{entry.tier}/{document_id}.{extension}"
-    target = dataset_dir / relative
-    target.parent.mkdir(parents=True, exist_ok=True)
-    for old in target.parent.glob(f"{document_id}.*"):
-        if not old.name.endswith(".truth.json"):
-            old.unlink()
-    shutil.copyfile(capture, target)
-    kit_truth = dataset_dir / "owner_kit" / entry.tier / f"{document_id}.truth.json"
-    shutil.copyfile(kit_truth, target.parent / f"{document_id}.truth.json")
-    entries[index] = replace(
-        entry,
-        status=Status.READY.value,
-        file=relative,
-        sha256=hashlib.sha256(body).hexdigest(),
-    )
-    write_manifest(dataset_dir, entries)
-    return entries[index]

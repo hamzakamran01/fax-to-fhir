@@ -10,7 +10,7 @@ clean                     80     6 layouts, vector PDF
 degraded                  120    6 layouts, fax and scan profiles
 handwritten (generated)   30     form layouts, handwriting fonts, scan/fax
 handwritten (real ink)    30     form layouts, real characters from NIST SD19
-real_world_capture        40     reserved: printed, photographed by owner
+real_world_capture        40     6 layouts on photographed sheets of paper (UVDoc)
 packets_edge_cases        40     packets, missing fields, non-referrals, junk
 ========================  =====  ==========================================
 """
@@ -28,7 +28,10 @@ from faxfhir_evals.ground_truth import CoverageTruth, ReferralCase
 from faxfhir_evals.render.handwriting import HANDWRITTEN_LAYOUTS, pick_handwriting
 from faxfhir_evals.render.ink import INK_DIR, fill_text, pick_ink
 from faxfhir_evals.render.layouts import Layout
+from faxfhir_evals.render.photo import SHEETS_DIR
+from faxfhir_evals.render.photo import load_index as load_sheet_index
 from faxfhir_evals.render.specs import (
+    CaptureStyle,
     DocumentSpec,
     Part,
     Profile,
@@ -46,7 +49,8 @@ GENERATED_COUNTS: dict[Tier, int] = {
 INK_COUNT = 30
 """Forms filled in with real handwriting (:mod:`faxfhir_evals.render.ink`)."""
 INK_LAYOUT = "handwritten:nist_ink"
-OWNER_COUNTS: dict[Tier, int] = {Tier.REAL_WORLD_CAPTURE: 40}
+CAPTURE_COUNTS: dict[Profile, int] = {Profile.PHOTO: 20, Profile.PHOTO_SCAN: 20}
+"""Pages on real sheets of paper (:mod:`faxfhir_evals.render.photo`)."""
 
 DEGRADED_PROFILES: dict[Profile, int] = {
     Profile.FAX_FINE: 50,
@@ -112,27 +116,14 @@ ADS = (
 
 def cases_needed() -> int:
     """Cases the plan consumes (a two-referral packet takes two)."""
-    single = sum(GENERATED_COUNTS.values()) + INK_COUNT + sum(OWNER_COUNTS.values())
+    single = sum(GENERATED_COUNTS.values()) + INK_COUNT + sum(CAPTURE_COUNTS.values())
     return single + EDGE_COUNTS[EdgeKind.TWO_REFERRALS]
-
-
-@dataclass(frozen=True)
-class OwnerItem:
-    """A page to print and photograph (task 1.11). Ground truth is fixed now."""
-
-    document_id: str
-    tier: Tier
-    layout: Layout
-    case: ReferralCase
-    source: str
-    """``owner_capture``."""
 
 
 @dataclass(frozen=True)
 class DatasetPlan:
     seed: int
     documents: tuple[DocumentSpec, ...]
-    owner_items: tuple[OwnerItem, ...]
 
 
 class CasePool:
@@ -191,7 +182,10 @@ def with_ink(spec: DocumentSpec, ink_dir: str, used: Sequence[str]) -> DocumentS
 
 
 def plan_dataset(
-    cases: Sequence[ReferralCase], seed: int, ink_dir: str = f"data/{INK_DIR}"
+    cases: Sequence[ReferralCase],
+    seed: int,
+    ink_dir: str = f"data/{INK_DIR}",
+    sheets_dir: str = f"data/{SHEETS_DIR}",
 ) -> DatasetPlan:
     if len(cases) < cases_needed():
         raise ValueError(f"dataset plan needs {cases_needed()} cases, got {len(cases)}")
@@ -246,21 +240,33 @@ def plan_dataset(
         )
         ink.append(with_ink(spec, ink_dir, [s.ink.writer for s in ink if s.ink]))
 
-    owner: list[OwnerItem] = []
-    capture_layouts = cycle_layouts(list(Layout), OWNER_COUNTS[Tier.REAL_WORLD_CAPTURE], rng)
-    for index, layout in enumerate(capture_layouts):
-        owner.append(
-            OwnerItem(
-                document_id=_doc_id(seed, Tier.REAL_WORLD_CAPTURE, index),
-                tier=Tier.REAL_WORLD_CAPTURE,
-                layout=layout,
-                case=pool.take(),
-                source="owner_capture",
-            )
-        )
-
+    captures = plan_captures(pool, seed, sheets_dir, rng)
     documents.extend(plan_edge_cases(pool, seed, rng))
-    return DatasetPlan(seed=seed, documents=tuple(documents + ink), owner_items=tuple(owner))
+    return DatasetPlan(seed=seed, documents=tuple(documents + ink + captures))
+
+
+def plan_captures(
+    pool: CasePool, seed: int, sheets_dir: str, rng: random.Random
+) -> list[DocumentSpec]:
+    """Every layout photographed on real sheets of paper, each sheet used once."""
+    tier = Tier.REAL_WORLD_CAPTURE
+    own = random.Random(f"{seed}:capture")
+    profiles = spread(CAPTURE_COUNTS, own)
+    sheets = sorted(load_sheet_index()["sheets"])
+    own.shuffle(sheets)
+    captures: list[DocumentSpec] = []
+    for index, layout in enumerate(cycle_layouts(list(Layout), len(profiles), rng)):
+        spec = single_layout_spec(
+            pool.take(),
+            document_id=_doc_id(seed, tier, index),
+            tier=tier,
+            layout=layout,
+            seed=seed,
+            profile=profiles[index],
+        )
+        used = tuple(sheets.pop() for _ in range(spec.page_count))
+        captures.append(replace(spec, capture=CaptureStyle(used, sheets_dir)))
+    return captures
 
 
 def plan_edge_cases(pool: CasePool, seed: int, rng: random.Random) -> list[DocumentSpec]:
