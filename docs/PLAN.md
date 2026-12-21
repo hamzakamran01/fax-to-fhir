@@ -34,7 +34,7 @@ Goal: a fax dropped into the simulator becomes a document with page thumbnails; 
 - [x] 1.8 **Generator part 1**: Synthea patients, synthetic NPIs with valid check digits, payer alias table, ground truth JSON model (`faxfhir-eval generate`: seed 42 gives 340 cases from 170 Synthea patients)
 - [x] 1.9 **Generator part 2**: 6 referral layouts (Jinja2 + WeasyPrint in Docker), clean tier (`just data-render --tier clean --count 80`: 80 PDFs, page counts checked against ground truth)
 - [x] 1.10 **Generator part 3**: Augraphy degradation, handwriting fonts, packets and edge cases; split manifest with fixed seed (`just data-build`: 270 generated documents, 70 owner documents planned with truth and print kits, patient-grouped splits committed in `evals/splits/seed-42.json`)
-- [ ] 1.11 Owner task: print and phone-capture 40 documents; register each with `just data-attach <id> <file>` (kits in `data/docs/42/owner_kit/`)
+- [ ] 1.11 **Phone captures without a phone**: put the 40 planned documents on photographs of real sheets of paper (UVDoc, MIT: real folds, curl, tilt and light with measured geometry) instead of printing and photographing them. Done when all 340 documents rebuild byte for byte and the other 300 keep their checksums.
 - [x] 1.12 **Real handwriting**: the 30 forms planned for filling in by hand are written with real ink from NIST SD19, one person per document ([ADR 0026](adr/0026-real-handwriting-from-nist-sd19.md))
 
 Acceptance:
@@ -126,7 +126,7 @@ Blocked on the owner (in order of value):
 
 1. Voice-over recording of the 3-minute demo (6.6 makes the silent version).
 2. VM and DNS for the public demo (3.9).
-3. Phone-captured documents (1.11). Until then no document has been on paper.
+3. Approval for the paid held-out run (7.10).
 4. Confirm or reject the proposed PRD corrections C2 to C10 below.
 
 Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
@@ -140,9 +140,14 @@ Not planned: F15 eligibility stays deferred; no further Phase 5 extensions.
 - [x] 7.3 **Bound the risk**: report the share of referrals with an unhighlighted error together with its 95 percent upper limit (exact binomial, one referral as the unit), so a small sample cannot look like proof.
 - [x] 7.4 **Measure it** on development documents: errors caught, extra highlights, cost, latency. Result: disagreed with 4 of 4 wrong identifiers and 2 of 325 right ones, but every error was already highlighted, so it stays off.
 - [x] 7.5 **Show both readings** in the review app when the readers disagree.
-- [ ] 7.6 **Re-fax check for badly degraded pages**: only 1 of 10 `fax_heavy` held-out documents was flagged. Tune on development documents only.
-- [ ] 7.7 **Look-alike characters in identifiers**: use payer formats (Medicare IDs have a fixed pattern) and highlight or repair `0`/`O` and `1`/`I`.
-- [ ] 7.8 **Fewer needless duplicate warnings**: match recall is 59%, and 12 of 64 flagged documents had no other reason.
+
+Next steps, most important first. The order follows one question: what could make a reviewer trust a wrong value? Every rule is chosen on development documents; the held-out set is only read by 7.10.
+
+- [ ] 7.6 **Re-fax check for badly degraded pages**: only 1 of 10 `fax_heavy` held-out documents was flagged. Done when development documents show which measure separates pages the model misreads from pages it reads, and the chosen limit does not flag more than 2 percent of readable pages.
+- [ ] 7.7 **Look-alike characters in identifiers**: use payer formats (Medicare IDs have a fixed pattern) to repair only what the format decides, and highlight `0`/`O`, `1`/`I` and similar pairs it leaves open. Done when no repair turns a right value into a wrong one on development documents.
+- [ ] 7.8 **Lost accents**: 3 of the 5 silent errors were names without their accent. Highlight a name when the two readings differ only in accents.
+- [ ] 7.9 **Fewer needless duplicate warnings**: match recall is 59 percent, and 12 of 64 flagged documents had no other reason. Done when recall rises and precision stays at 98 percent or more.
+- [ ] 7.10 **Second held-out run (`release-2`)** with all 340 documents, once, after 7.6 to 7.9 are merged. Costs about 0.30 USD and needs the owner's approval.
 
 Considered and not chosen: prior authorization APIs (a broad integration with nothing to measure against without a payer), a scale test (one clinic's volume is small), more document types (more surface with the same unproven safety claim).
 
