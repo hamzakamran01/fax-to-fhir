@@ -216,6 +216,7 @@ def review_detail(session: Session, document_id: uuid.UUID) -> dict[str, Any]:
         "assigned_to": doc.assigned_to,
         "reviewed_by": doc.reviewed_by,
         "reject_reason": doc.reject_reason,
+        "purged_at": doc.purged_at.isoformat() if doc.purged_at else None,
         "pages": [
             {
                 "page_no": p.page_no,
@@ -257,7 +258,7 @@ def original_object(session: Session, document_id: uuid.UUID) -> tuple[str, str]
     """Storage key and content type of the original fax (linked from DocumentReference)."""
     row = session.execute(
         select(InboundDocument.storage_key, InboundDocument.content_type).where(
-            InboundDocument.id == document_id
+            InboundDocument.id == document_id, InboundDocument.original_purged_at.is_(None)
         )
     ).one_or_none()
     if row is None:

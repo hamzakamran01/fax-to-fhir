@@ -29,6 +29,7 @@ from faxfhir_core.storage_keys import page_image_key, thumbnail_key
 from faxfhir_platform.db.models import InboundDocument, Page
 from faxfhir_platform.documents import transition
 from faxfhir_platform.queue import ClaimedJob, enqueue
+from faxfhir_platform.retention import lock_page_files
 from faxfhir_worker.imaging import (
     PreparedPage,
     TooManyPagesError,
@@ -68,6 +69,7 @@ class PrepareStage:
             return
 
         prepared = [prepare_page(index, image) for index, image in enumerate(images, start=1)]
+        lock_page_files(session, exclusive=False)
         for page in prepared:
             self._store_page(session, doc, page)
         doc.page_count = len(prepared)
