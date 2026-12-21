@@ -38,11 +38,20 @@ Rules baseline with Tesseract on the development documents only, 18 of each kind
 | Fonts       | 34.3% (37 of 108)       | 29.8%              | 0                      |
 | Real ink    | 24.1% (26 of 108)       | 23.5%              | 0                      |
 
-Fonts were the easier test for this baseline. The samples are small and use different patients and forms, so the size of the gap is uncertain. The vision model has not been run on these documents yet.
+Fonts were the easier test for this baseline. The samples are small and use different patients and forms, so the size of the gap is uncertain.
+
+`gpt-6-luna` on the same kind of documents, one run on 2026-12-21, before the fixes of ADR 0027 to 0029:
+
+| Split           | Critical fields correct | Zero critical errors | Match recall | Silent critical errors |
+| --------------- | ----------------------- | -------------------- | ------------ | ---------------------- |
+| `dev` (18)      | 84.3%                   | 22.2%                | 41.2%        | 1                      |
+| `held_out` (12) | 86.1%                   | 50.0%                | 60.0%        | 3                      |
+
+The model reads real handwriting far better than the rules do, but it is below the 95% target and it made silent errors, which matter most. The held-out errors were counted, not read. The development errors led to ADR 0027, 0028 and 0029.
 
 ## Consequences
 
 - This is real ink in assembled words, not forms that people filled in. Joined (cursive) writing is not covered. Spacing, punctuation, accents and missing dots on `i` and `j` are drawn by our code. People also cross things out and squeeze words in; these documents do not.
 - The writers are Americans of the early 1990s who were asked to print neatly.
 - The dataset has 300 finished documents instead of 270. The 270 keep their checksums, so `release-1` can still be repeated on its own documents. Its 110 held-out documents do not include the 12 new ones.
-- The 40 `real_world_capture` documents still need a printer and a phone (PLAN 1.11).
+- The 40 `real_world_capture` documents came later ([ADR 0030](0030-phone-captures-on-photographed-paper.md)).
