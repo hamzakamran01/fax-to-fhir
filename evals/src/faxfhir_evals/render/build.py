@@ -1,6 +1,8 @@
 """Turn a :class:`DocumentSpec` into file bytes.
 
 * Profile ``none`` (clean tier): the single part's vector PDF, as rendered.
+* Capture profiles: every page is rasterized at 200 dpi, laid onto a photographed
+  sheet of paper (``photo``) and written as an image PDF.
 * Any other profile: every part is rendered, rasterized at 200 dpi, degraded
   page by page with a per-page seed, then written as an image PDF (scan) or a
   bilevel Group 4 TIFF at fax resolution (fine 204 x 196, standard 204 x 98).
@@ -16,6 +18,7 @@ from dataclasses import dataclass
 
 from PIL import Image
 
+from faxfhir_evals.render.photo import photograph_pages
 from faxfhir_evals.render.raster import (
     FAX_FINE_DPI,
     FAX_STANDARD_DPI,
@@ -24,7 +27,7 @@ from faxfhir_evals.render.raster import (
     images_to_pdf,
     pdf_to_images,
 )
-from faxfhir_evals.render.specs import DocumentSpec, Profile
+from faxfhir_evals.render.specs import CAPTURE_PROFILES, DocumentSpec, Profile
 
 HtmlToPdf = Callable[[str, int], bytes]
 """``(html, expected_pages) -> pdf``; raises if the page count differs."""
@@ -61,6 +64,9 @@ def build_document(spec: DocumentSpec, *, to_pdf: HtmlToPdf, degrade: Degrade) -
         images.extend(pdf_to_images(to_pdf(html, pages), SCAN_DPI))
     if len(images) != spec.page_count:
         raise ValueError(f"rasterized {len(images)} pages, spec declares {spec.page_count}")
+    if spec.capture is not None:
+        seeds = [page_seed(spec, index) for index in range(len(images))]
+        return finish(photograph_pages(images, spec.capture, spec.profile, seeds), spec.profile)
     finished = [
         degrade(image, spec.profile, page_seed(spec, index)) for index, image in enumerate(images)
     ]
@@ -68,7 +74,7 @@ def build_document(spec: DocumentSpec, *, to_pdf: HtmlToPdf, degrade: Degrade) -
 
 
 def finish(images: Sequence[Image.Image], profile: Profile) -> BuiltDocument:
-    if profile is Profile.SCAN:
+    if profile is Profile.SCAN or profile in CAPTURE_PROFILES:
         return BuiltDocument(images_to_pdf(images, SCAN_DPI), "pdf")
     dpi = FAX_STANDARD_DPI if profile is Profile.FAX_STANDARD else FAX_FINE_DPI
     pages = [to_fax_resolution(image, profile) for image in images]
